@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
@@ -18,7 +17,6 @@ Future<void> showBoosterEmptyDialog(
   return showGameDialog<void>(
     context,
     title: 'No ${kind.label.toLowerCase()} left',
-    ribbonColor: AppColors.blueLip,
     child: Builder(
       builder: (dialogContext) {
         void close(VoidCallback? callback) {

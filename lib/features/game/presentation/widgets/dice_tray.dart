@@ -1,20 +1,18 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_durations.dart';
 import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_radii.dart';
-import '../../../../core/theme/app_spacing.dart';
 import '../../../../shared_widgets/indicators/count_badge.dart';
 import '../../../../shared_widgets/panels/game_panel.dart';
 import '../models/tray_visual.dart';
 import '../painters/board_metrics.dart';
 import 'dice_widget.dart';
 
-/// Inset tray of available dice.
+/// Flat tray of available dice.
 ///
 /// Slots wrap onto a second row when six do not fit, so a narrow phone keeps
-/// every die reachable.
+/// every die reachable. The selected slot gets a flat gold fill.
 class DiceTray extends StatelessWidget {
   const DiceTray({
     super.key,
@@ -38,7 +36,7 @@ class DiceTray extends StatelessWidget {
       radius: AppRadii.tray,
       padding: EdgeInsets.symmetric(
         horizontal: slotSize * 0.3,
-        vertical: slotSize * 0.26,
+        vertical: slotSize * 0.24,
       ),
       child: Wrap(
         alignment: WrapAlignment.center,
@@ -59,7 +57,7 @@ class DiceTray extends StatelessWidget {
   }
 }
 
-/// One tray slot: a die, a count badge and a lift when selected.
+/// One tray slot: a die, a count badge and a flat gold fill when selected.
 class TraySlot extends StatelessWidget {
   const TraySlot({
     super.key,
@@ -82,24 +80,6 @@ class TraySlot extends StatelessWidget {
   Widget build(BuildContext context) {
     final box = size * BoardMetrics.traySlotRatio;
 
-    Widget die = DiceWidget(value: slot.value, size: size, kind: slot.die.kind);
-
-    if (selected) {
-      die = Container(
-        decoration: BoxDecoration(
-          borderRadius: AppRadii.iconButtonAll,
-          boxShadow: [
-            BoxShadow(
-              color: GameColors.trayGlow.withValues(alpha: 0.75),
-              blurRadius: size * 0.35,
-              spreadRadius: size * 0.04,
-            ),
-          ],
-        ),
-        child: die,
-      );
-    }
-
     return Semantics(
       label: _semanticsLabel,
       button: onTap != null,
@@ -114,10 +94,20 @@ class TraySlot extends StatelessWidget {
               clipBehavior: Clip.none,
               alignment: Alignment.center,
               children: [
-                AnimatedSlide(
+                AnimatedContainer(
                   duration: AppDurations.fast,
-                  offset: Offset(0, selected ? -0.08 : 0),
-                  child: die,
+                  decoration: BoxDecoration(
+                    color: selected
+                        ? GameColors.traySelected
+                        : const Color(0x00000000),
+                    borderRadius: AppRadii.iconButtonAll,
+                  ),
+                  padding: EdgeInsets.all(size * 0.04),
+                  child: DiceWidget(
+                    value: slot.value,
+                    size: size,
+                    kind: slot.die.kind,
+                  ),
                 ),
                 if (!slot.isUsedUp)
                   Positioned(
@@ -127,20 +117,6 @@ class TraySlot extends StatelessWidget {
                       count: slot.count,
                       tone: CountBadgeTone.dark,
                       minSize: size * BoardMetrics.trayBadgeRatio,
-                    ),
-                  ),
-                if (selected)
-                  Positioned(
-                    left: AppSpacing.xs,
-                    top: AppSpacing.xs,
-                    child: SizedBox.square(
-                      dimension: size * 0.16,
-                      child: const DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: AppColors.gold,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
                     ),
                   ),
               ],

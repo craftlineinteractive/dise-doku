@@ -7,7 +7,6 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared_widgets/buttons/icon_game_button.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
 import '../../../../shared_widgets/layout/game_top_bar.dart';
-import '../../../../shared_widgets/typography/outlined_text.dart';
 
 /// In-game HUD: home, restart, level title, moves pill and optional hearts.
 ///
@@ -72,36 +71,21 @@ class _MovesPill extends StatelessWidget {
             horizontal: AppSpacing.sm,
             vertical: AppSpacing.xs,
           ),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [AppColors.navyLight, AppColors.navy],
-            ),
+          decoration: const BoxDecoration(
+            color: AppColors.navy,
             borderRadius: AppRadii.pillAll,
-            border: Border.all(color: AppColors.white, width: 2),
-            boxShadow: const [
-              BoxShadow(
-                color: AppColors.shadowMedium,
-                blurRadius: 10,
-                offset: Offset(0, 4),
-              ),
-            ],
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              OutlinedText(
+              Text(
                 '$moves',
+                maxLines: 1,
                 style: AppTextStyles.number.copyWith(
                   fontSize: 20,
                   color: AppColors.textLight,
                   height: 1.0,
                 ),
-                strokeWidth: 3,
-                shadowColor: AppColors.navy,
-                shadowOffset: Offset.zero,
-                maxLines: 1,
               ),
               const SizedBox(height: 2),
               Text(

@@ -168,7 +168,6 @@ class _BoardViewState extends State<BoardView> {
             child: GamePanel(
               variant: GamePanelVariant.inset,
               radius: AppRadii.dialog,
-              showLip: false,
               padding: EdgeInsets.all(pad),
               child: SizedBox(
                 width: contentWidth,
@@ -184,7 +183,8 @@ class _BoardViewState extends State<BoardView> {
 
   /// Largest square cell that still fits, in logical pixels.
   double _fitCell(double maxWidth, double maxHeight, int columns, int rows) {
-    final chrome = 2 * BoardMetrics.panelBorder;
+    // Small safety margin so the outer tiles never touch the panel edge.
+    const chrome = 12.0;
     final columnUnits =
         columns +
         BoardMetrics.gapRatio * (columns - 1) +

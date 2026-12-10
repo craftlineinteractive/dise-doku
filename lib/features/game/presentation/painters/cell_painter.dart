@@ -10,8 +10,10 @@ import 'board_metrics.dart';
 /// What a board cell should look like right now.
 enum CellVisualState { empty, highlighted, invalidHighlight, hint, occupied }
 
-/// Paints the inset grey cell: gradient fill, inner shadow, bottom highlight
-/// and an optional glow ring for hover, invalid drop or hint.
+/// Paints the flat cell: one rounded fill, no inner shadow, no ring.
+///
+/// State is shown with fill colour only: green tint for a valid drop, red tint
+/// for an invalid one, a pulsing gold tint for a hint.
 class CellPainter extends CustomPainter {
   CellPainter({required this.state, this.pulse = 0});
 
@@ -20,10 +22,9 @@ class CellPainter extends CustomPainter {
   /// 0..1 hint pulse, driven by the cell widget.
   final double pulse;
 
-  final Paint _fill = Paint()..isAntiAlias = true;
-  final Paint _stroke = Paint()
+  final Paint _fill = Paint()
     ..isAntiAlias = true
-    ..style = PaintingStyle.stroke;
+    ..style = PaintingStyle.fill;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -34,81 +35,30 @@ class CellPainter extends CustomPainter {
       s,
       s,
     );
-    final radius = Radius.circular(BoardMetrics.cellRadius(s));
-    final rrect = RRect.fromRectAndRadius(rect, radius);
+    final rrect = RRect.fromRectAndRadius(
+      rect,
+      Radius.circular(BoardMetrics.cellRadius(s)),
+    );
 
-    // Face.
-    _fill.shader = GameGradients.cell.createShader(rect);
+    _fill.color = _colorFor();
     canvas.drawRRect(rrect, _fill);
-    _fill.shader = null;
-
-    // Inner shadow: a dark stroke along the top-left edge.
-    _stroke
-      ..strokeWidth = s * BoardMetrics.cellInnerShadowRatio
-      ..shader = GameGradients.cellInner.createShader(rect);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        rect.deflate(s * BoardMetrics.cellInnerShadowRatio / 2),
-        radius,
-      ),
-      _stroke,
-    );
-    _stroke.shader = null;
-
-    // Bottom highlight: white stroke clipped to the lower part of the cell.
-    canvas.save();
-    canvas.clipRect(
-      Rect.fromLTRB(rect.left, rect.top + s * 0.55, rect.right, rect.bottom),
-    );
-    _stroke
-      ..strokeWidth = s * 0.05
-      ..color = GameColors.cellBottomLight;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect.deflate(s * 0.025), radius),
-      _stroke,
-    );
-    canvas.restore();
-
-    if (state == CellVisualState.highlighted) {
-      _paintRing(canvas, rect, radius, s, GameColors.highlightGreen, 0.95);
-    } else if (state == CellVisualState.invalidHighlight) {
-      _paintRing(canvas, rect, radius, s, GameColors.highlightRed, 0.9);
-    } else if (state == CellVisualState.hint) {
-      final glow = 0.45 + 0.45 * pulse;
-      _paintRing(canvas, rect, radius, s, GameColors.hintGold, glow);
-      _fill
-        ..shader = null
-        ..color = GameColors.hintGold.withValues(alpha: 0.16 * pulse);
-      canvas.drawRRect(rrect, _fill);
-    }
   }
 
-  void _paintRing(
-    Canvas canvas,
-    Rect rect,
-    Radius radius,
-    double s,
-    Color color,
-    double alpha,
-  ) {
-    final spread = s * BoardMetrics.cellGlowSpreadRatio;
-    _stroke
-      ..shader = null
-      ..strokeWidth = s * BoardMetrics.cellGlowWidthRatio;
-
-    _fill
-      ..shader = null
-      ..color = color.withValues(alpha: 0.22 * alpha);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect.inflate(spread), radius),
-      _fill,
-    );
-
-    _stroke.color = color.withValues(alpha: alpha);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect.deflate(s * 0.04), radius),
-      _stroke,
-    );
+  Color _colorFor() {
+    const base = GameColors.cellFlat;
+    const t = BoardMetrics.cellTintRatio;
+    return switch (state) {
+      CellVisualState.empty || CellVisualState.occupied => base,
+      CellVisualState.highlighted =>
+        Color.lerp(base, GameColors.cellHighlightGreen, t * 1.4)!,
+      CellVisualState.invalidHighlight =>
+        Color.lerp(base, GameColors.cellHighlightRed, t)!,
+      CellVisualState.hint => Color.lerp(
+        base,
+        GameColors.cellHintGold,
+        0.25 + 0.35 * pulse,
+      )!,
+    };
   }
 
   @override

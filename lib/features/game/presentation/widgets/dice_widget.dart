@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/theme/app_shadows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../models/die_visual.dart';
 import '../painters/board_metrics.dart';
@@ -46,10 +47,19 @@ class DiceWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget die = RepaintBoundary(
-      child: SizedBox.square(
-        dimension: size,
-        child: CustomPaint(
-          painter: DiePainter(value: value, kind: kind, dragging: dragging),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(
+            BoardMetrics.dieRadius(size),
+          ),
+          // Only the lifted die casts a shadow; a resting die is flat.
+          boxShadow: dragging ? AppShadows.drag : null,
+        ),
+        child: SizedBox.square(
+          dimension: size,
+          child: CustomPaint(
+            painter: DiePainter(value: value, kind: kind, dragging: dragging),
+          ),
         ),
       ),
     );

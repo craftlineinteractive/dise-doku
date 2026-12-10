@@ -6,7 +6,7 @@ import '../../../../core/theme/app_game_colors.dart';
 import 'board_metrics.dart';
 import 'clue_style.dart';
 
-/// Small particles that burst out of a cleared decoy die.
+/// Small flat particles that burst out of a cleared decoy die.
 class PoofPainter extends CustomPainter {
   const PoofPainter(this.progress);
 
@@ -25,7 +25,7 @@ class PoofPainter extends CustomPainter {
     for (var i = 0; i < 7; i++) {
       final angle = i * (math.pi * 2 / 7) + 0.4;
       final distance = spread * (0.55 + (i % 3) * 0.25);
-      paint.color = (i.isEven ? GameColors.dieDecoyEdge : GameColors.hintGold)
+      paint.color = (i.isEven ? GameColors.dieDecoyPip : GameColors.cellHintGold)
           .withValues(alpha: fade);
       canvas.drawCircle(
         center + Offset(math.cos(angle), math.sin(angle)) * distance,
@@ -39,9 +39,11 @@ class PoofPainter extends CustomPainter {
   bool shouldRepaint(PoofPainter old) => old.progress != progress;
 }
 
-/// One-shot gold ring and four sparks when a clue turns matched.
-class SparkleRingPainter extends CustomPainter {
-  const SparkleRingPainter(this.progress);
+/// One-shot burst of four gold dots when a clue turns matched.
+///
+/// Flat fill only: no ring, no stroke.
+class SparklePainter extends CustomPainter {
+  const SparklePainter(this.progress);
 
   final double progress;
 
@@ -50,46 +52,28 @@ class SparkleRingPainter extends CustomPainter {
     if (progress <= 0 || progress >= 1) return;
 
     final s = size.shortestSide;
-    final rect = Offset.zero & size;
     final fade = 1 - progress;
-    final ringRect = Rect.fromCenter(
-      center: rect.center,
-      width: s * (0.7 + progress * BoardMetrics.sparkleRingRatio * 2),
-      height: s * (0.7 + progress * BoardMetrics.sparkleRingRatio * 2),
-    );
-
+    final center = Offset(size.width / 2, size.height / 2);
     final paint = Paint()
       ..isAntiAlias = true
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = s * 0.06 * fade
-      ..color = GameColors.hintGold.withValues(alpha: fade * 0.8);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        ringRect,
-        Radius.circular(s * BoardMetrics.clueRadiusRatio),
-      ),
-      paint,
-    );
+      ..color = GameColors.sparkle.withValues(alpha: fade);
 
-    final spark = Paint()
-      ..isAntiAlias = true
-      ..color = GameColors.sparkleRing.withValues(alpha: fade);
     for (var i = 0; i < 4; i++) {
       final angle = i * math.pi / 2 + math.pi / 4;
-      final distance = s * (0.4 + progress * 0.45);
+      final distance = s * (0.3 + progress * 0.5);
       canvas.drawCircle(
-        rect.center + Offset(math.cos(angle), math.sin(angle)) * distance,
-        s * 0.05 * fade,
-        spark,
+        center + Offset(math.cos(angle), math.sin(angle)) * distance,
+        s * 0.055 * fade,
+        paint,
       );
     }
   }
 
   @override
-  bool shouldRepaint(SparkleRingPainter old) => old.progress != progress;
+  bool shouldRepaint(SparklePainter old) => old.progress != progress;
 }
 
-/// Corner badge for a clue tile: check, cross, or nothing.
+/// Flat corner badge for a clue tile: check or cross.
 class ClueBadgePainter extends CustomPainter {
   const ClueBadgePainter(this.badge, this.progress);
 
@@ -107,28 +91,22 @@ class ClueBadgePainter extends CustomPainter {
     }
     final s = size.shortestSide;
     final center = Offset(size.width / 2, size.height / 2);
-    final radius = s * 0.5;
 
-    final face = Paint()
-      ..isAntiAlias = true
-      ..color = GameColors.badgeFace;
-    final edge = Paint()
-      ..isAntiAlias = true
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = s * 0.08
-      ..color = GameColors.cluePendingLip.withValues(alpha: 0.35);
+    canvas.drawCircle(
+      center,
+      s * 0.5,
+      Paint()..color = GameColors.badgeFace,
+    );
+
     final mark = Paint()
       ..isAntiAlias = true
       ..style = PaintingStyle.stroke
-      ..strokeWidth = s * 0.14
+      ..strokeWidth = s * 0.15
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
       ..color = badge == ClueBadge.check
           ? GameColors.badgeCheck
           : GameColors.badgeCross;
-
-    canvas.drawCircle(center, radius, face);
-    canvas.drawCircle(center, radius - s * 0.04, edge);
 
     if (badge == ClueBadge.check) {
       final path = Path()
@@ -155,8 +133,7 @@ class ClueBadgePainter extends CustomPainter {
       old.badge != badge || old.progress != progress;
 }
 
-/// Small padlock for a locked die. Drawn in code so it never waits on an
-/// asset and stays crisp at tray sizes.
+/// Flat padlock for a locked die. No ring, just a white disc and the lock.
 class LockBadgePainter extends CustomPainter {
   const LockBadgePainter();
 
@@ -164,23 +141,19 @@ class LockBadgePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final s = size.shortestSide;
     final center = Offset(size.width / 2, size.height / 2);
-    final face = Paint()
-      ..isAntiAlias = true
-      ..color = GameColors.badgeFace;
-    final edge = Paint()
-      ..isAntiAlias = true
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = s * 0.07
-      ..color = GameColors.cluePendingLip.withValues(alpha: 0.4);
-    canvas.drawCircle(center, s * 0.5, face);
-    canvas.drawCircle(center, s * 0.5 - s * 0.035, edge);
+
+    canvas.drawCircle(
+      center,
+      s * 0.5,
+      Paint()..color = GameColors.badgeFace,
+    );
 
     final shackle = Paint()
       ..isAntiAlias = true
       ..style = PaintingStyle.stroke
-      ..strokeWidth = s * 0.1
+      ..strokeWidth = s * 0.11
       ..strokeCap = StrokeCap.round
-      ..color = GameColors.cluePendingBottom;
+      ..color = GameColors.cluePending;
     canvas.drawArc(
       Rect.fromCenter(
         center: center.translate(0, -s * 0.08),
@@ -193,9 +166,6 @@ class LockBadgePainter extends CustomPainter {
       shackle,
     );
 
-    final body = Paint()
-      ..isAntiAlias = true
-      ..color = GameColors.cluePendingBottom;
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromCenter(
@@ -203,9 +173,9 @@ class LockBadgePainter extends CustomPainter {
           width: s * 0.4,
           height: s * 0.3,
         ),
-        Radius.circular(s * 0.06),
+        Radius.circular(s * 0.07),
       ),
-      body,
+      Paint()..color = GameColors.cluePending,
     );
   }
 
@@ -213,7 +183,7 @@ class LockBadgePainter extends CustomPainter {
   bool shouldRepaint(LockBadgePainter old) => false;
 }
 
-/// Crossed marker for a decoy die: a second signal besides the warm tint.
+/// Flat crossed marker for a decoy die: a second signal besides the tint.
 class DecoyMarkerPainter extends CustomPainter {
   const DecoyMarkerPainter();
 
@@ -221,25 +191,22 @@ class DecoyMarkerPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final s = size.shortestSide;
     final center = Offset(size.width / 2, size.height / 2);
-    final face = Paint()
-      ..isAntiAlias = true
-      ..color = GameColors.badgeFace;
-    final edge = Paint()
-      ..isAntiAlias = true
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = s * 0.08
-      ..color = GameColors.dieDecoyEdge;
+
+    canvas.drawCircle(
+      center,
+      s * 0.5,
+      Paint()..color = GameColors.badgeFace,
+    );
+
     final mark = Paint()
       ..isAntiAlias = true
       ..style = PaintingStyle.stroke
-      ..strokeWidth = s * 0.12
+      ..strokeWidth = s * 0.13
       ..strokeCap = StrokeCap.round
       ..color = GameColors.badgeCross;
-    canvas.drawCircle(center, s * 0.5, face);
-    canvas.drawCircle(center, s * 0.5 - s * 0.04, edge);
     canvas.drawLine(
-      center + Offset(-s * 0.17, s * 0.17),
-      center + Offset(s * 0.17, -s * 0.17),
+      center + Offset(-s * 0.18, s * 0.18),
+      center + Offset(s * 0.18, -s * 0.18),
       mark,
     );
   }

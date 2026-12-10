@@ -5,13 +5,15 @@ import '../../../../core/theme/app_curves.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
+import '../../../../shared_widgets/buttons/icon_game_button.dart';
 import '../../../../shared_widgets/dialogs/game_dialog.dart';
 import '../../../../shared_widgets/feedback/confetti_layer.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
 import '../../../../shared_widgets/icons/coin_shape.dart';
 import '../../../../shared_widgets/indicators/star_rating.dart';
 
-/// Level complete: 3 stars, moves vs par, coin count-up and the next actions.
+/// Level complete: stars, moves vs par, the coin reward and three actions.
+/// Low density on purpose: everything fits a 360x640 phone with the banner.
 class WinDialog extends StatelessWidget {
   const WinDialog({
     super.key,
@@ -53,30 +55,27 @@ class WinDialog extends StatelessWidget {
     return showGameDialog<void>(
       context,
       title: 'Level complete!',
-      ribbonColor: AppColors.green,
       dismissible: false,
       showCloseButton: false,
       child: Builder(
-        builder: (dialogContext) => WinDialog(
-          level: level,
-          stars: stars,
-          moves: moves,
-          par: par,
-          coins: coins,
-          onNext: () {
+        builder: (dialogContext) {
+          void close(VoidCallback? callback) {
             Navigator.of(dialogContext).pop();
-            onNext?.call();
-          },
-          onReplay: () {
-            Navigator.of(dialogContext).pop();
-            onReplay?.call();
-          },
-          onHome: () {
-            Navigator.of(dialogContext).pop();
-            onHome?.call();
-          },
-          onDoubleCoins: onDoubleCoins,
-        ),
+            callback?.call();
+          }
+
+          return WinDialog(
+            level: level,
+            stars: stars,
+            moves: moves,
+            par: par,
+            coins: coins,
+            onNext: () => close(onNext),
+            onReplay: () => close(onReplay),
+            onHome: () => close(onHome),
+            onDoubleCoins: onDoubleCoins,
+          );
+        },
       ),
     );
   }
@@ -88,46 +87,44 @@ class WinDialog extends StatelessWidget {
       children: [
         ExcludeSemantics(
           child: SizedBox(
-            height: 150,
+            height: 84,
             child: Stack(
               alignment: Alignment.center,
               children: [
                 // Lottie slot: swap ConfettiLayer for Lottie.asset when a
                 // celebration file ships. Code-drawn fallback stays.
                 const Positioned.fill(child: ConfettiLayer()),
-                StarRating(value: stars, size: 46),
+                StarRating(value: stars, size: 42),
               ],
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _StatPill(label: 'MOVES', value: '$moves'),
-            const SizedBox(width: AppSpacing.sm),
-            _StatPill(label: 'PAR', value: '$par'),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const CoinShape(size: 26),
-            const SizedBox(width: AppSpacing.sm),
-            TweenAnimationBuilder<double>(
-              tween: Tween<double>(end: coins.toDouble()),
-              duration: const Duration(milliseconds: 900),
-              curve: AppCurves.settle,
-              builder: (context, value, _) => Text(
-                '+${value.round()}',
-                style: AppTextStyles.number.copyWith(
-                  fontSize: 26,
-                  color: AppColors.navy,
+        // Scales down instead of overflowing on a narrow phone at 1.3x text.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _Stat(label: 'MOVES', value: '$moves'),
+              const SizedBox(width: AppSpacing.sm),
+              _Stat(label: 'PAR', value: '$par'),
+              const SizedBox(width: AppSpacing.md),
+              const CoinShape(size: 20),
+              const SizedBox(width: AppSpacing.xs),
+              TweenAnimationBuilder<double>(
+                tween: Tween<double>(end: coins.toDouble()),
+                duration: const Duration(milliseconds: 900),
+                curve: AppCurves.settle,
+                builder: (context, value, _) => Text(
+                  '+${value.round()}',
+                  style: AppTextStyles.numberSmall.copyWith(
+                    fontSize: 18,
+                    color: AppColors.navy,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: AppSpacing.lg),
         GameButton(
@@ -137,65 +134,49 @@ class WinDialog extends StatelessWidget {
           semanticLabel: 'Next level, level ${level + 1}',
         ),
         const SizedBox(height: AppSpacing.sm),
-        Row(
-          children: [
-            Expanded(
-              child: GameButton(
-                label: 'Replay',
-                variant: GameButtonVariant.secondary,
-                expand: true,
-                onPressed: onReplay,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: GameButton(
-                label: 'x2 · Ad',
-                icon: AppIconType.play,
-                variant: GameButtonVariant.gold,
-                expand: true,
-                semanticLabel: 'Double coins with a rewarded ad',
-                onPressed: onDoubleCoins,
-              ),
-            ),
-          ],
+        GameButton(
+          label: 'x2 coins · Ad',
+          icon: AppIconType.play,
+          variant: GameButtonVariant.gold,
+          expand: true,
+          semanticLabel: 'Double coins with a rewarded ad',
+          onPressed: onDoubleCoins,
         ),
         const SizedBox(height: AppSpacing.sm),
-        GameButton(
-          label: 'Home',
-          variant: GameButtonVariant.ghost,
-          size: GameButtonSize.small,
-          expand: true,
-          onPressed: onHome,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            IconGameButton(
+              icon: AppIconType.restart,
+              tooltip: 'Replay',
+              onPressed: onReplay,
+            ),
+            const SizedBox(width: AppSpacing.md),
+            IconGameButton(
+              icon: AppIconType.home,
+              tooltip: 'Home',
+              onPressed: onHome,
+            ),
+          ],
         ),
       ],
     );
   }
 }
 
-class _StatPill extends StatelessWidget {
-  const _StatPill({required this.label, required this.value});
+class _Stat extends StatelessWidget {
+  const _Stat({required this.label, required this.value});
 
   final String label;
   final String value;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.panelGrey,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Text(
-        '$label $value',
-        style: AppTextStyles.caption.copyWith(
-          color: AppColors.navy,
-          letterSpacing: 0.6,
-        ),
+    return Text(
+      '$label $value',
+      style: AppTextStyles.caption.copyWith(
+        color: AppColors.navy.withValues(alpha: 0.75),
+        letterSpacing: 0.6,
       ),
     );
   }

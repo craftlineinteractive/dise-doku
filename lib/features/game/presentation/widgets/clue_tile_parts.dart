@@ -26,18 +26,14 @@ class _ClueNumbers extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            OutlinedText(
+            Text(
               '$target',
+              maxLines: 1,
               style: AppTextStyles.number.copyWith(
                 fontSize: size * BoardMetrics.clueTargetRatio,
                 height: 1.15,
                 color: style.textColor,
               ),
-              strokeColor: style.lip,
-              strokeWidth: size * 0.045,
-              shadowColor: style.lip.withValues(alpha: 0.5),
-              shadowOffset: Offset(0, size * 0.025),
-              maxLines: 1,
             ),
             if (showsCurrent)
               Padding(
@@ -48,7 +44,7 @@ class _ClueNumbers extends StatelessWidget {
                   style: AppTextStyles.numberSmall.copyWith(
                     fontSize: size * BoardMetrics.clueCurrentRatio,
                     height: 1.15,
-                    color: style.textColor.withValues(alpha: 0.92),
+                    color: style.textColor.withValues(alpha: 0.85),
                   ),
                 ),
               ),
@@ -104,16 +100,14 @@ class _HiddenFaceState extends State<_HiddenFace>
             ),
           ],
         ),
-        child: OutlinedText(
+        child: Text(
           '?',
+          maxLines: 1,
           style: AppTextStyles.number.copyWith(
             fontSize: widget.size * 0.5,
             height: 1.15,
-            color: widget.color.withValues(alpha: 0.92),
+            color: widget.color.withValues(alpha: 0.9),
           ),
-          strokeColor: AppColors.navy.withValues(alpha: 0.35),
-          strokeWidth: widget.size * 0.03,
-          maxLines: 1,
         ),
       ),
     );
@@ -127,20 +121,17 @@ class _ShimmerPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final bandWidth = size.width * BoardMetrics.shimmerRatio;
+    final bandWidth = size.width * 0.5;
     final x = -bandWidth + (size.width + bandWidth * 2) * progress;
     final paint = Paint()
       ..shader = LinearGradient(
         colors: [
-          AppColors.transparent,
-          AppColors.white.withValues(alpha: 0.28),
-          AppColors.transparent,
+          const Color(0x00FFFFFF),
+          const Color(0x47FFFFFF),
+          const Color(0x00FFFFFF),
         ],
       ).createShader(Rect.fromLTWH(x, 0, bandWidth, size.height));
-    canvas.save();
-    canvas.clipRect(Offset.zero & size);
     canvas.drawRect(Offset.zero & size, paint);
-    canvas.restore();
   }
 
   @override

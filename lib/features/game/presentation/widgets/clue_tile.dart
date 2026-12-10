@@ -2,11 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_durations.dart';
 import '../../../../core/theme/app_text_styles.dart';
-import '../../../../shared_widgets/buttons/chunky_face.dart';
-import '../../../../shared_widgets/typography/outlined_text.dart';
 import '../models/clue_visual.dart';
 import '../painters/board_metrics.dart';
 import '../painters/cell_painter.dart' show clueSideLabel;
@@ -17,7 +14,7 @@ export 'animated_clue_tile.dart' show AnimatedClueTile;
 
 part 'clue_tile_parts.dart';
 
-/// A clue square that sits beside a row or column.
+/// A flat clue square that sits beside a row or column.
 ///
 /// Pending is navy-grey (untouched), matched is green with a check badge,
 /// mismatch is the only red tile and carries a cross, hidden is grey with a
@@ -50,7 +47,7 @@ class ClueTile extends StatelessWidget {
   /// 0..1 pop on the corner badge.
   final double badgeScale;
 
-  /// 0..1 ring animation; 1 means "finished, draw nothing".
+  /// 0..1 sparkle animation; 1 means "finished, draw nothing".
   final double sparkle;
 
   /// 0..1 half-turn used to reveal a hidden tile.
@@ -78,14 +75,12 @@ class ClueTile extends StatelessWidget {
     final s = size;
     final style = _style;
     final radius = BorderRadius.circular(BoardMetrics.clueRadius(s));
-    final lip = s * BoardMetrics.clueLipRatio;
-    final hidden = style.isHidden;
 
-    Widget content = hidden
+    Widget content = style.isHidden
         ? _HiddenFace(size: s, color: style.textColor)
         : _ClueNumbers(
             target: target,
-            current: style.isHidden ? 0 : current,
+            current: current,
             size: s,
             style: style,
           );
@@ -99,40 +94,21 @@ class ClueTile extends StatelessWidget {
       );
     }
 
-    Widget face = ChunkyFace(
-      gradient: LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [style.faceTop, style.faceBottom],
-      ),
-      borderColor: style.lip,
-      radius: radius,
-      borderWidth: s * 0.035,
-      showGloss: !hidden,
-      glossInset: s * BoardMetrics.clueGlossInsetRatio,
-      glossTop: s * 0.07,
-      glossHeight: s * BoardMetrics.clueGlossHeightRatio,
-      boxShadow: const [],
-      child: Center(child: content),
-    );
-
     Widget tile = SizedBox.square(
       dimension: s,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Positioned(
-            left: 0,
-            right: 0,
-            top: lip,
-            bottom: 0,
-            child: ChunkyLip(color: style.lip, radius: radius),
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(color: style.fill, borderRadius: radius),
+              child: Center(child: content),
+            ),
           ),
-          Positioned(left: 0, right: 0, top: 0, bottom: lip, child: face),
           if (sparkle < 1)
             Positioned.fill(
               child: IgnorePointer(
-                child: CustomPaint(painter: SparkleRingPainter(sparkle)),
+                child: CustomPaint(painter: SparklePainter(sparkle)),
               ),
             ),
           if (style.badge == ClueBadge.check && badgeScale > 0)
