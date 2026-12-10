@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_gradients.dart';
 
-/// Styled slider: rounded glossy track, chunky coin-like thumb.
+/// Flat slider: solid rounded track, plain round thumb. No gloss, no border.
 class GameSlider extends StatelessWidget {
   const GameSlider({
     super.key,
@@ -30,19 +29,19 @@ class GameSlider extends StatelessWidget {
       child: Material(
         type: MaterialType.transparency,
         child: SliderTheme(
-        data: SliderThemeData(
-          trackHeight: 14,
-          activeTrackColor: AppColors.green,
-          inactiveTrackColor: AppColors.cellGrey,
-          overlayColor: AppColors.transparent,
-          overlayShape: const RoundSliderOverlayShape(overlayRadius: 0),
-          thumbShape: const _ChunkyThumb(),
-          trackShape: const _RoundedTrackShape(),
-          showValueIndicator: ShowValueIndicator.never,
-          disabledActiveTrackColor: AppColors.disabled,
-          disabledInactiveTrackColor: AppColors.panelGrey,
-          disabledThumbColor: AppColors.disabled,
-        ),
+          data: SliderThemeData(
+            trackHeight: 12,
+            activeTrackColor: AppColors.green,
+            inactiveTrackColor: AppColors.navy.withValues(alpha: 0.15),
+            overlayColor: AppColors.transparent,
+            overlayShape: const RoundSliderOverlayShape(overlayRadius: 0),
+            thumbShape: const _FlatThumb(),
+            trackShape: const RoundedRectSliderTrackShape(),
+            showValueIndicator: ShowValueIndicator.never,
+            disabledActiveTrackColor: AppColors.disabled,
+            disabledInactiveTrackColor: AppColors.panelGrey,
+            disabledThumbColor: AppColors.cellGrey,
+          ),
           child: Slider(
             value: value.clamp(min, max),
             min: min,
@@ -55,8 +54,8 @@ class GameSlider extends StatelessWidget {
   }
 }
 
-class _ChunkyThumb extends SliderComponentShape {
-  const _ChunkyThumb();
+class _FlatThumb extends SliderComponentShape {
+  const _FlatThumb();
 
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) =>
@@ -78,74 +77,16 @@ class _ChunkyThumb extends SliderComponentShape {
     required Size sizeWithOverflow,
   }) {
     final canvas = context.canvas;
-    const radius = 14.0;
+    final enabled = enableAnimation.value > 0;
     canvas.drawCircle(
       center,
-      radius,
-      Paint()
-        ..shader = AppGradients.lightFace
-            .createShader(Rect.fromCircle(center: center, radius: radius)),
-    );
-    canvas.drawCircle(
-      center,
-      radius,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3
-        ..color = AppColors.white,
+      14,
+      Paint()..color = enabled ? AppColors.cream : AppColors.cellGrey,
     );
     canvas.drawCircle(
       center,
-      radius * 0.45,
-      Paint()..color = AppColors.green,
-    );
-  }
-}
-
-class _RoundedTrackShape extends RoundedRectSliderTrackShape {
-  const _RoundedTrackShape();
-
-  @override
-  void paint(
-    PaintingContext context,
-    Offset offset, {
-    required RenderBox parentBox,
-    required SliderThemeData sliderTheme,
-    required Animation<double> enableAnimation,
-    required TextDirection textDirection,
-    required Offset thumbCenter,
-    Offset? secondaryOffset,
-    bool isDiscrete = false,
-    bool isEnabled = false,
-    double additionalActiveTrackHeight = 2,
-  }) {
-    final rect = getPreferredRect(
-      parentBox: parentBox,
-      offset: offset,
-      sliderTheme: sliderTheme,
-      isEnabled: isEnabled,
-      isDiscrete: isDiscrete,
-    );
-    final radius = Radius.circular(rect.height / 2);
-    final canvas = context.canvas;
-
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect, radius),
-      Paint()..color = AppColors.cellGrey,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTRB(rect.left, rect.top, thumbCenter.dx, rect.bottom),
-        radius,
-      ),
-      Paint()..shader = AppGradients.greenFace.createShader(rect),
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect, radius),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..color = AppColors.white,
+      7,
+      Paint()..color = enabled ? AppColors.green : AppColors.disabled,
     );
   }
 }

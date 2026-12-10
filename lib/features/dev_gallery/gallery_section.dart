@@ -4,21 +4,18 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../shared_widgets/panels/game_panel.dart';
-import '../../shared_widgets/panels/ribbon_header.dart';
 
-/// One labelled block in the dev gallery.
+/// One labelled block in the dev gallery: plain bold title over a flat panel.
 class GallerySection extends StatelessWidget {
   const GallerySection({
     super.key,
     required this.title,
     required this.children,
-    this.ribbonColor = AppColors.blue,
     this.spacing = AppSpacing.md,
   });
 
   final String title;
   final List<Widget> children;
-  final Color ribbonColor;
   final double spacing;
 
   @override
@@ -28,10 +25,14 @@ class GallerySection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(
-            child: SizedBox(
-              width: 220,
-              child: RibbonHeader(title: title, color: ribbonColor),
+          Semantics(
+            header: true,
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.title.copyWith(color: AppColors.navy),
             ),
           ),
           const SizedBox(height: AppSpacing.md),

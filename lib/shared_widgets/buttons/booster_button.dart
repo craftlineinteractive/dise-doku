@@ -3,16 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/feedback/ui_feedback_provider.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_gradients.dart';
 import '../../core/theme/app_radii.dart';
-import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../icons/app_icon.dart';
 import '../indicators/count_badge.dart';
 import 'pressable.dart';
 
-/// Booster tile: rounded face with an icon, a red count badge and a label.
+/// Booster tile: flat rounded face with an icon, a count badge and a label.
 class BoosterButton extends ConsumerStatefulWidget {
   const BoosterButton({
     super.key,
@@ -39,10 +37,7 @@ class BoosterButton extends ConsumerStatefulWidget {
 }
 
 class _BoosterButtonState extends ConsumerState<BoosterButton>
-    with
-        SingleTickerProviderStateMixin,
-        PressableScale<BoosterButton>,
-        PressableSink<BoosterButton> {
+    with SingleTickerProviderStateMixin, PressableScale<BoosterButton> {
   @override
   void initState() {
     super.initState();
@@ -66,6 +61,8 @@ class _BoosterButtonState extends ConsumerState<BoosterButton>
 
   @override
   Widget build(BuildContext context) {
+    final fill = _enabled ? AppColors.cream : AppColors.cellGrey;
+
     return Semantics(
       button: true,
       enabled: _enabled,
@@ -87,59 +84,40 @@ class _BoosterButtonState extends ConsumerState<BoosterButton>
               children: [
                 SizedBox(
                   width: widget.size,
-                  height: widget.size + 4,
+                  height: widget.size,
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        top: 4,
-                        bottom: 0,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: _enabled
-                                ? AppColors.cellGrey
-                                : AppColors.disabled.withValues(alpha: 0.5),
-                            borderRadius: AppRadii.iconButtonAll,
-                          ),
-                        ),
-                      ),
                       AnimatedBuilder(
                         animation: pressAnimation,
-                        builder: (context, child) => Transform.translate(
-                          offset: Offset(0, sinkOffset),
-                          child:
-                              Transform.scale(scale: pressScale, child: child),
-                        ),
-                        child: Container(
-                          height: widget.size,
-                          width: widget.size,
-                          decoration: BoxDecoration(
-                            gradient: _enabled
-                                ? AppGradients.lightFace
-                                : AppGradients.disabledFace,
-                            borderRadius: AppRadii.iconButtonAll,
-                            border: Border.all(
-                              color: AppColors.white,
-                              width: 2,
+                        builder: (context, child) => Transform.scale(
+                          scale: pressScale,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: pressProgress == 0
+                                  ? fill
+                                  : Color.lerp(fill, AppColors.navy, 0.12)!,
+                              borderRadius: AppRadii.iconButtonAll,
                             ),
-                            boxShadow: AppShadows.soft,
+                            child: child,
                           ),
+                        ),
+                        child: SizedBox(
+                          width: widget.size,
+                          height: widget.size,
                           child: Center(
                             child: AppIcon(
                               widget.icon,
                               size: widget.size * 0.44,
-                              color: _enabled
-                                  ? AppColors.navy
-                                  : AppColors.disabled,
+                              color:
+                                  _enabled ? AppColors.navy : AppColors.disabled,
                             ),
                           ),
                         ),
                       ),
                       Positioned(
-                        right: -8,
-                        top: -4,
+                        right: -6,
+                        top: -6,
                         child: Opacity(
                           opacity: _enabled ? 1 : 0.45,
                           child: CountBadge(count: widget.count),

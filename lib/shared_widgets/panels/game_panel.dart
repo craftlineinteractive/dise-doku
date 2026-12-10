@@ -1,15 +1,16 @@
 import 'package:flutter/widgets.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_gradients.dart';
 import '../../core/theme/app_radii.dart';
-import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 
 enum GamePanelVariant { light, dark, inset }
 
-/// The single panel look used by dialogs, sheets, the board tray and cards.
+/// The single panel look used by cards, dialogs, sheets and the tray.
+///
+/// Flat solid fill, large rounded corners, no border, no inner shadow, no
+/// drop shadow. Separate a panel from the page with colour only.
 class GamePanel extends StatelessWidget {
   const GamePanel({
     super.key,
@@ -17,35 +18,19 @@ class GamePanel extends StatelessWidget {
     this.variant = GamePanelVariant.light,
     this.padding = const EdgeInsets.all(AppSpacing.lg),
     this.radius = AppRadii.panel,
-    this.showLip = true,
   });
 
   final Widget child;
   final GamePanelVariant variant;
   final EdgeInsets padding;
   final double radius;
-  final bool showLip;
 
   @override
   Widget build(BuildContext context) {
-    final borderRadius = BorderRadius.all(Radius.circular(radius));
-
-    final (gradient, border, shadows) = switch (variant) {
-      GamePanelVariant.light => (
-        AppGradients.lightFace,
-        Border.all(color: AppColors.white, width: 3),
-        AppShadows.panel,
-      ),
-      GamePanelVariant.dark => (
-        AppGradients.darkFace,
-        Border.all(color: AppColors.navyLight, width: 3),
-        AppShadows.panel,
-      ),
-      GamePanelVariant.inset => (
-        AppGradients.greyFace,
-        Border.all(color: AppColors.cellGrey, width: 3),
-        <BoxShadow>[],
-      ),
+    final color = switch (variant) {
+      GamePanelVariant.light => AppColors.cream,
+      GamePanelVariant.dark => AppColors.navy,
+      GamePanelVariant.inset => AppColors.panelGrey,
     };
 
     // Panels can sit outside a GameScaffold (dev tools, overlays); without a
@@ -54,44 +39,12 @@ class GamePanel extends StatelessWidget {
       style: AppTextStyles.body,
       child: Container(
         decoration: BoxDecoration(
-          gradient: gradient,
-          borderRadius: borderRadius,
-          border: border,
-          boxShadow: showLip ? shadows : null,
+          color: color,
+          borderRadius: BorderRadius.all(Radius.circular(radius)),
         ),
         padding: padding,
-        child: variant == GamePanelVariant.inset
-            ? _InsetShading(borderRadius: borderRadius, child: child)
-            : child,
+        child: child,
       ),
-    );
-  }
-}
-
-/// Fakes an inner shadow for the inset (tray) variant with a dark top edge.
-class _InsetShading extends StatelessWidget {
-  const _InsetShading({required this.borderRadius, required this.child});
-
-  final BorderRadius borderRadius;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: borderRadius,
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            AppColors.shadowSoft,
-            AppColors.transparent,
-            AppColors.glossTop,
-          ],
-          stops: const [0.0, 0.35, 1.0],
-        ),
-      ),
-      child: child,
     );
   }
 }

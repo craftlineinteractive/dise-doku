@@ -24,7 +24,7 @@ class HeartIndicatorController {
   }
 }
 
-/// Heart + count pill, with optional countdown text underneath.
+/// Flat heart + count pill, with optional countdown text underneath.
 class HeartIndicator extends StatefulWidget {
   const HeartIndicator({
     super.key,
@@ -147,9 +147,8 @@ class _AnimatedHeart extends StatelessWidget {
         builder: (context, child) {
           final t = pulse.value;
           final scale = 1 + math.sin(t * math.pi) * 0.22;
-          final shakeX = math.sin(shake.value * math.pi * 6) *
-              (1 - shake.value) *
-              4;
+          final shakeX =
+              math.sin(shake.value * math.pi * 6) * (1 - shake.value) * 4;
           return Transform.translate(
             offset: Offset(shakeX, 0),
             child: Transform.scale(scale: scale, child: child),
@@ -175,19 +174,8 @@ class _CountPill extends StatelessWidget {
         vertical: AppSpacing.xs,
       ),
       decoration: BoxDecoration(
-        gradient: filled
-            ? const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [AppColors.navyLight, AppColors.navy],
-              )
-            : const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [AppColors.panelGrey, AppColors.cellGrey],
-              ),
+        color: filled ? AppColors.navy : AppColors.panelGrey,
         borderRadius: AppRadii.pillAll,
-        border: Border.all(color: AppColors.white, width: 2),
       ),
       child: Text(
         text,

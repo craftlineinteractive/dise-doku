@@ -3,7 +3,6 @@ import 'package:flutter/widgets.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
-import '../typography/outlined_text.dart';
 
 /// A game HUD row: leading controls, an optional title, trailing controls.
 class GameTopBar extends StatelessWidget {
@@ -39,13 +38,12 @@ class GameTopBar extends StatelessWidget {
                     // right-hand slot must never turn "Level 7" into "Le...".
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: OutlinedText(
+                      child: Text(
                         title!,
-                        style: AppTextStyles.title.copyWith(
-                          color: AppColors.textLight,
-                        ),
-                        strokeWidth: 4,
                         maxLines: 1,
+                        style: AppTextStyles.title.copyWith(
+                          color: AppColors.navy,
+                        ),
                       ),
                     ),
                   ),

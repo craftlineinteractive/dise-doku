@@ -1,21 +1,16 @@
 import 'package:flutter/widgets.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_gradients.dart';
 
-/// A glossy heart drawn in code: gradient body, white shine, darker outline.
+/// A flat heart drawn in code. Filled = solid red; empty = soft white-grey.
 class HeartShape extends StatelessWidget {
   const HeartShape({
     super.key,
     this.size = 32,
-    this.gradient = AppGradients.heartFace,
-    this.outlineColor = AppColors.redLip,
     this.filled = true,
   });
 
   final double size;
-  final Gradient gradient;
-  final Color outlineColor;
   final bool filled;
 
   @override
@@ -23,13 +18,7 @@ class HeartShape extends StatelessWidget {
     return RepaintBoundary(
       child: SizedBox.square(
         dimension: size,
-        child: CustomPaint(
-          painter: _HeartPainter(
-            gradient: gradient,
-            outlineColor: outlineColor,
-            filled: filled,
-          ),
-        ),
+        child: CustomPaint(painter: _HeartPainter(filled: filled)),
       ),
     );
   }
@@ -48,58 +37,21 @@ Path heartPath(Size size) {
 }
 
 class _HeartPainter extends CustomPainter {
-  const _HeartPainter({
-    required this.gradient,
-    required this.outlineColor,
-    required this.filled,
-  });
+  const _HeartPainter({required this.filled});
 
-  final Gradient gradient;
-  final Color outlineColor;
   final bool filled;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final path = heartPath(size);
-    final outline = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = size.shortestSide * 0.09
-      ..strokeJoin = StrokeJoin.round
-      ..color = filled ? outlineColor : outlineColor.withValues(alpha: 0.55);
-
-    if (filled) {
-      canvas.drawPath(
-        path,
-        Paint()..shader = gradient.createShader(Offset.zero & size),
-      );
-    } else {
-      canvas.drawPath(
-        path,
-        Paint()..color = AppColors.white.withValues(alpha: 0.55),
-      );
-    }
-
-    canvas.drawPath(path, outline);
-
-    if (filled) {
-      // Glossy shine on the upper-left lobe.
-      canvas.save();
-      canvas.clipPath(path);
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: Offset(size.width * 0.32, size.height * 0.28),
-          width: size.width * 0.22,
-          height: size.height * 0.14,
-        ),
-        Paint()..color = AppColors.white.withValues(alpha: 0.55),
-      );
-      canvas.restore();
-    }
+    canvas.drawPath(
+      heartPath(size),
+      Paint()
+        ..color = filled
+            ? AppColors.red
+            : AppColors.navy.withValues(alpha: 0.18),
+    );
   }
 
   @override
-  bool shouldRepaint(_HeartPainter old) =>
-      old.gradient != gradient ||
-      old.outlineColor != outlineColor ||
-      old.filled != filled;
+  bool shouldRepaint(_HeartPainter old) => old.filled != filled;
 }

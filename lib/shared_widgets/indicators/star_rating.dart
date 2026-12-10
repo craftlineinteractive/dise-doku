@@ -6,7 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_curves.dart';
 import '../../core/theme/app_spacing.dart';
 
-/// 0–3 star rating. Earned stars pop in one after another.
+/// 0–3 flat stars. Earned stars pop in one after another.
 class StarRating extends StatefulWidget {
   const StarRating({
     super.key,
@@ -102,10 +102,8 @@ class _AnimatedStar extends StatelessWidget {
     return RepaintBoundary(
       child: AnimatedBuilder(
         animation: interval,
-        builder: (context, child) => Transform.scale(
-          scale: interval.value,
-          child: child,
-        ),
+        builder: (context, child) =>
+            Transform.scale(scale: interval.value, child: child),
         child: SizedBox.square(
           dimension: size,
           child: CustomPaint(painter: const _StarPainter(earned: true)),
@@ -140,27 +138,12 @@ class _StarPainter extends CustomPainter {
     }
     path.close();
 
-    if (earned) {
-      canvas.drawPath(
-        path,
-        Paint()
-          ..shader = const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.goldLight, AppColors.gold],
-          ).createShader(Offset.zero & size),
-      );
-    } else {
-      canvas.drawPath(path, Paint()..color = AppColors.cellGrey);
-    }
-
     canvas.drawPath(
       path,
       Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = s * 0.08
-        ..strokeJoin = StrokeJoin.round
-        ..color = earned ? AppColors.goldLip : AppColors.disabled,
+        ..color = earned
+            ? AppColors.gold
+            : AppColors.navy.withValues(alpha: 0.18),
     );
   }
 

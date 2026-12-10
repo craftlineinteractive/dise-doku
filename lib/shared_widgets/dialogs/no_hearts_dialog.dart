@@ -96,7 +96,6 @@ Future<void> showNoHeartsDialog(
   return showGameDialog<void>(
     context,
     title: title,
-    ribbonColor: AppColors.redLip,
     child: NoHeartsDialog(
       title: title,
       hearts: hearts,

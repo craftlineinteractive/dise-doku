@@ -19,39 +19,33 @@ class _ButtonFace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = Row(
-      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        if (isLoading)
-          Padding(
-            padding: const EdgeInsets.only(right: AppSpacing.sm),
-            child: _ButtonSpinner(color: palette.label),
-          )
-        else if (icon != null)
-          Padding(
-            padding: const EdgeInsets.only(right: AppSpacing.sm),
-            child: AppIcon(icon!, size: size.iconSize, color: palette.label),
-          ),
-        Flexible(
-          child: OutlinedText(
-            label,
-            style: size.labelStyle.copyWith(color: palette.label),
-            strokeColor: palette.stroke,
-            strokeWidth: 3.5,
-            shadowColor: palette.stroke.withValues(alpha: 0.45),
-            maxLines: 1,
-          ),
-        ),
-      ],
-    );
-
-    return ChunkyFace(
-      gradient: palette.face,
-      borderColor: palette.stroke,
-      radius: AppRadii.buttonAll,
+    return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-      child: Center(child: content),
+      child: Center(
+        child: Row(
+          mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (isLoading)
+              Padding(
+                padding: const EdgeInsets.only(right: AppSpacing.sm),
+                child: _ButtonSpinner(color: palette.label),
+              )
+            else if (icon != null)
+              Padding(
+                padding: const EdgeInsets.only(right: AppSpacing.sm),
+                child: AppIcon(icon!, size: size.iconSize, color: palette.label),
+              ),
+            Flexible(
+              child: OutlinedText(
+                label,
+                style: size.labelStyle.copyWith(color: palette.label),
+                maxLines: 1,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -115,63 +109,41 @@ class _SpinnerPainter extends CustomPainter {
 }
 
 class _ButtonPalette {
-  const _ButtonPalette({
-    required this.face,
-    required this.lip,
-    required this.label,
-    required this.stroke,
-  });
+  const _ButtonPalette({required this.fill, required this.label});
 
-  final Gradient face;
-  final Color lip;
+  final Color fill;
   final Color label;
-  final Color stroke;
 }
 
 _ButtonPalette _paletteFor(GameButtonVariant variant, bool disabled) {
   if (disabled) {
     return const _ButtonPalette(
-      face: AppGradients.disabledFace,
-      lip: AppColors.cellGrey,
-      label: AppColors.textLight,
-      stroke: AppColors.disabled,
+      fill: AppColors.cellGrey,
+      label: AppColors.white,
     );
   }
   switch (variant) {
     case GameButtonVariant.primary:
       return const _ButtonPalette(
-        face: AppGradients.greenFace,
-        lip: AppColors.greenLip,
+        fill: AppColors.green,
         label: AppColors.textLight,
-        stroke: AppColors.greenLip,
       );
     case GameButtonVariant.secondary:
       return const _ButtonPalette(
-        face: AppGradients.blueFace,
-        lip: AppColors.blueLip,
+        fill: AppColors.blue,
         label: AppColors.textLight,
-        stroke: AppColors.blueLip,
       );
     case GameButtonVariant.danger:
       return const _ButtonPalette(
-        face: AppGradients.redFace,
-        lip: AppColors.redLip,
+        fill: AppColors.red,
         label: AppColors.textLight,
-        stroke: AppColors.redLip,
       );
     case GameButtonVariant.gold:
-      return const _ButtonPalette(
-        face: AppGradients.goldFace,
-        lip: AppColors.goldLip,
-        label: AppColors.textLight,
-        stroke: AppColors.navy,
-      );
+      return const _ButtonPalette(fill: AppColors.gold, label: AppColors.navy);
     case GameButtonVariant.ghost:
       return const _ButtonPalette(
-        face: AppGradients.greyFace,
-        lip: AppColors.cellGrey,
+        fill: AppColors.panelGrey,
         label: AppColors.navy,
-        stroke: AppColors.white,
       );
   }
 }

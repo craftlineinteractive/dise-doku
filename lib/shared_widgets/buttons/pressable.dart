@@ -2,14 +2,14 @@ import 'package:flutter/widgets.dart';
 
 import '../../core/theme/app_curves.dart';
 import '../../core/theme/app_durations.dart';
-import '../../core/theme/app_shadows.dart';
 
-/// One implementation of the "chunky game button" press animation.
+/// One implementation of the game press: the control shrinks to 95% and
+/// darkens, then bounces back with an overshoot. No lip, no sink, no outline.
 ///
 /// Mix into a `State` that also uses `SingleTickerProviderStateMixin`:
 /// ```dart
 /// class _State extends State<X>
-///     with SingleTickerProviderStateMixin, PressableScale<X>, PressableSink<X> {}
+///     with SingleTickerProviderStateMixin, PressableScale<X> {}
 /// ```
 mixin PressableScale<T extends StatefulWidget>
     on State<T>, SingleTickerProviderStateMixin<T> {
@@ -21,8 +21,8 @@ mixin PressableScale<T extends StatefulWidget>
   /// 0 = fully released, 1 = fully pressed.
   double get pressProgress => _pressController.value;
 
-  /// Slight shrink while pressed.
-  double get pressScale => 1 - 0.03 * pressProgress;
+  /// Shrink while pressed. 0.95 at full press.
+  double get pressScale => 1 - 0.05 * pressProgress;
 
   void initPressable() {
     _pressController = AnimationController(
@@ -43,7 +43,7 @@ mixin PressableScale<T extends StatefulWidget>
     _pressController.animateBack(
       0,
       duration: AppDurations.base,
-      curve: AppCurves.pop,
+      curve: AppCurves.bounce,
     );
   }
 
@@ -58,10 +58,4 @@ mixin PressableScale<T extends StatefulWidget>
   void disposePressable() {
     _pressController.dispose();
   }
-}
-
-/// Adds the "face sinks onto its lip" metric to [PressableScale].
-mixin PressableSink<T extends StatefulWidget> on State<T>, PressableScale<T> {
-  /// How far the face slides down while pressed.
-  double get sinkOffset => AppShadows.pressDepth * pressProgress;
 }

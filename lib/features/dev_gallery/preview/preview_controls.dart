@@ -119,14 +119,9 @@ class _BoardPicker extends StatelessWidget {
     return Container(
       height: AppSpacing.minTouchTarget,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [AppColors.navyLight, AppColors.navy],
-        ),
+      decoration: const BoxDecoration(
+        color: AppColors.navy,
         borderRadius: AppRadii.pillAll,
-        border: Border.all(color: AppColors.white, width: 2),
       ),
       child: Material(
         type: MaterialType.transparency,

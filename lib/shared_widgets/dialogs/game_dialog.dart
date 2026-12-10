@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,14 +6,13 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_curves.dart';
 import '../../core/theme/app_durations.dart';
 import '../../core/theme/app_radii.dart';
+import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../buttons/icon_game_button.dart';
 import '../icons/app_icon.dart';
-import '../panels/game_panel.dart';
-import '../panels/ribbon_header.dart';
 
-/// The one dialog shell: dimmed blurred barrier, ribbon tab, corner close
+/// The one dialog shell: flat cream panel, plain bold title, small flat close
 /// button, content slot and an actions row. Pops in with an overshoot.
 class GameDialog extends StatelessWidget {
   const GameDialog({
@@ -26,7 +23,6 @@ class GameDialog extends StatelessWidget {
     this.onClose,
     this.maxWidth = 420,
     this.showCloseButton = true,
-    this.ribbonColor = AppColors.blue,
   });
 
   final String title;
@@ -35,30 +31,54 @@ class GameDialog extends StatelessWidget {
   final VoidCallback? onClose;
   final double maxWidth;
   final bool showCloseButton;
-  final Color ribbonColor;
 
   @override
   Widget build(BuildContext context) {
-    // The ribbon and the close button sit outside the panel, so they need the
-    // game text style too; MaterialApp's default is an error style.
     return DefaultTextStyle(
       style: AppTextStyles.body,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth),
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-          GamePanel(
-            radius: AppRadii.dialog,
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.xl,
-              AppSpacing.xxl + AppSpacing.sm,
-              AppSpacing.xl,
-              AppSpacing.xl,
-            ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppColors.cream,
+            borderRadius: AppRadii.dialogAll,
+            boxShadow: AppShadows.overlay,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.xl),
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Row(
+                  children: [
+                    const SizedBox(width: AppSpacing.xs),
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.title.copyWith(
+                            color: AppColors.navy,
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (showCloseButton) ...[
+                      const SizedBox(width: AppSpacing.sm),
+                      IconGameButton(
+                        icon: AppIconType.close,
+                        size: 40,
+                        tooltip: 'Close dialog',
+                        onPressed:
+                            onClose ?? () => Navigator.of(context).maybePop(),
+                      ),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.md),
                 child,
                 if (actions != null) ...[
                   const SizedBox(height: AppSpacing.xl),
@@ -67,36 +87,13 @@ class GameDialog extends StatelessWidget {
               ],
             ),
           ),
-          Positioned(
-            top: -AppSpacing.lg,
-            left: AppSpacing.xl,
-            right: AppSpacing.xl,
-            child: Center(
-              child: SizedBox(
-                width: 200,
-                child: RibbonHeader(title: title, color: ribbonColor),
-              ),
-            ),
-          ),
-            if (showCloseButton)
-              Positioned(
-                top: -AppSpacing.md,
-                right: -AppSpacing.sm,
-                child: IconGameButton(
-                  icon: AppIconType.close,
-                  size: 44,
-                  tooltip: 'Close dialog',
-                  onPressed: onClose ?? () => Navigator.of(context).maybePop(),
-                ),
-              ),
-          ],
         ),
       ),
     );
   }
 }
 
-/// Shows [GameDialog] with the standard barrier, animation and feedback calls.
+/// Shows [GameDialog] with the plain dim barrier, pop-in and feedback calls.
 Future<T?> showGameDialog<T>(
   BuildContext context, {
   required String title,
@@ -105,7 +102,6 @@ Future<T?> showGameDialog<T>(
   bool dismissible = true,
   double maxWidth = 420,
   bool showCloseButton = true,
-  Color ribbonColor = AppColors.blue,
 }) async {
   final feedback =
       ProviderScope.containerOf(context, listen: false).read(uiFeedbackProvider);
@@ -125,7 +121,6 @@ Future<T?> showGameDialog<T>(
           title: title,
           maxWidth: maxWidth,
           showCloseButton: showCloseButton,
-          ribbonColor: ribbonColor,
           onClose: () => Navigator.of(dialogContext).pop(),
           actions: actions,
           child: child,
@@ -169,10 +164,7 @@ class _DialogSurface extends StatelessWidget {
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: dismissible ? onDismiss : null,
-            child: BackdropFilter(
-              filter: ui.ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-              child: const ColoredBox(color: AppColors.barrier),
-            ),
+            child: const ColoredBox(color: AppColors.barrier),
           ),
           SafeArea(
             child: Center(

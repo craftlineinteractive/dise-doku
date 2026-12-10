@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,12 +6,12 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_curves.dart';
 import '../../core/theme/app_durations.dart';
 import '../../core/theme/app_radii.dart';
+import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_spacing.dart';
-import '../typography/outlined_text.dart';
 import '../../core/theme/app_text_styles.dart';
 
-/// Bottom sheet with the same visual language as the dialogs: cream panel,
-/// drawn drag handle, bounce entry and a dimmed blurred barrier.
+/// Bottom sheet with the same flat language as the dialogs: cream panel,
+/// drawn drag handle, bounce entry and a plain dim barrier.
 class GameBottomSheet extends StatelessWidget {
   const GameBottomSheet({
     super.key,
@@ -30,21 +28,12 @@ class GameBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [AppColors.white, AppColors.cream],
-        ),
+      decoration: BoxDecoration(
+        color: AppColors.cream,
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(AppRadii.dialog),
         ),
-        border: Border(
-          top: BorderSide(color: AppColors.white, width: 3),
-        ),
-        boxShadow: [
-          BoxShadow(color: AppColors.shadowStrong, blurRadius: 30),
-        ],
+        boxShadow: AppShadows.overlay,
       ),
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.xl,
@@ -68,11 +57,11 @@ class GameBottomSheet extends StatelessWidget {
             ),
             if (title != null) ...[
               const SizedBox(height: AppSpacing.lg),
-              OutlinedText(
+              Text(
                 title!,
-                style: AppTextStyles.title.copyWith(color: AppColors.textLight),
-                strokeWidth: 3,
                 maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.title.copyWith(color: AppColors.navy),
               ),
             ],
             const SizedBox(height: AppSpacing.lg),
@@ -109,10 +98,7 @@ Future<T?> showGameBottomSheet<T>(
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: dismissible ? dismiss : null,
-            child: BackdropFilter(
-              filter: ui.ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-              child: const ColoredBox(color: AppColors.barrier),
-            ),
+            child: const ColoredBox(color: AppColors.barrier),
           ),
           Align(
             alignment: Alignment.bottomCenter,

@@ -9,7 +9,6 @@ import '../../shared_widgets/feedback/game_toast.dart';
 import '../../shared_widgets/icons/app_icon.dart';
 import '../../shared_widgets/layout/game_scaffold.dart';
 import '../../shared_widgets/layout/game_top_bar.dart';
-import '../../shared_widgets/typography/outlined_text.dart';
 import 'gallery_section.dart';
 import 'sections/buttons_section.dart';
 import 'sections/controls_section.dart';
@@ -69,7 +68,6 @@ class _DevGalleryScreenState extends State<DevGalleryScreen> {
             children: [
               GallerySection(
                 title: 'Text scale',
-                ribbonColor: AppColors.navy,
                 children: [
                   Row(
                     children: [
@@ -83,11 +81,10 @@ class _DevGalleryScreenState extends State<DevGalleryScreen> {
                         ),
                       ),
                       const SizedBox(width: AppSpacing.md),
-                      OutlinedText(
+                      Text(
                         '${_textScale.toStringAsFixed(1)}x',
                         style: AppTextStyles.numberSmall
-                            .copyWith(color: AppColors.textLight),
-                        strokeWidth: 3,
+                            .copyWith(color: AppColors.navy),
                       ),
                     ],
                   ),

@@ -2,26 +2,23 @@ import 'package:flutter/widgets.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_text_styles.dart';
 import '../buttons/icon_game_button.dart';
 import '../icons/app_icon.dart';
-import '../panels/ribbon_header.dart';
 
-/// Page header used by Levels, Shop, Settings and Credits:
-/// back button on the left, ribbon title in the middle, optional right slot.
-/// The ribbon shrinks instead of overflowing; there is no AppBar anywhere.
+/// Page header used by Settings, Shop and Credits: a flat back button and a
+/// plain bold title. No ribbon, no diamond, no AppBar.
 class PageHeader extends StatelessWidget {
   const PageHeader({
     super.key,
     required this.title,
     this.onBack,
     this.trailing = const [],
-    this.ribbonColor,
   });
 
   final String title;
   final VoidCallback? onBack;
   final List<Widget> trailing;
-  final Color? ribbonColor;
 
   @override
   Widget build(BuildContext context) {
@@ -35,11 +32,16 @@ class PageHeader extends StatelessWidget {
             size: 48,
             onPressed: onBack,
           ),
-          const SizedBox(width: AppSpacing.sm),
+          const SizedBox(width: AppSpacing.md),
           Expanded(
-            child: RibbonHeader(
-              title: title,
-              color: ribbonColor ?? AppColors.blue,
+            child: Semantics(
+              header: true,
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.title.copyWith(color: AppColors.navy),
+              ),
             ),
           ),
           for (final widget in trailing) ...[

@@ -1,83 +1,56 @@
 import 'package:flutter/widgets.dart';
 
-import '../../core/theme/app_durations.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_gradients.dart';
-import 'bokeh_painter.dart';
 
-/// Pastel sky with slowly drifting bokeh and dice silhouettes.
+/// Static sky: one soft gradient plus a few very faint flat shapes.
 ///
-/// One controller for the whole scene, isolated in a [RepaintBoundary], and it
-/// stops when the app leaves the foreground so it costs nothing in the
-/// background.
-class GameBackground extends StatefulWidget {
+/// No animation, no blur, no per-frame painting. The whole scene is one
+/// [RepaintBoundary], so the background costs a single paint on first frame.
+class GameBackground extends StatelessWidget {
   const GameBackground({super.key});
 
   @override
-  State<GameBackground> createState() => _GameBackgroundState();
-}
-
-class _GameBackgroundState extends State<GameBackground>
-    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: AppDurations.backgroundDrift,
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    _controller.repeat();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _respectReduceMotion();
-  }
-
-  void _respectReduceMotion() {
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    if (reduceMotion && _controller.isAnimating) {
-      _controller.stop();
-    } else if (!reduceMotion && !_controller.isAnimating) {
-      _controller.repeat();
-    }
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    switch (state) {
-      case AppLifecycleState.resumed:
-        _controller.repeat();
-      case AppLifecycleState.inactive:
-      case AppLifecycleState.paused:
-      case AppLifecycleState.hidden:
-      case AppLifecycleState.detached:
-        _controller.stop();
-    }
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
+    return const RepaintBoundary(
       child: DecoratedBox(
-        decoration: const BoxDecoration(gradient: AppGradients.sky),
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) => CustomPaint(
-            painter: BokehPainter(progress: _controller.value),
-            size: Size.infinite,
-          ),
+        decoration: BoxDecoration(gradient: AppGradients.sky),
+        child: CustomPaint(
+          painter: _SkyShapesPainter(),
+          size: Size.infinite,
         ),
       ),
     );
   }
+}
+
+class _SkyShapesPainter extends CustomPainter {
+  const _SkyShapesPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..isAntiAlias = true;
+
+    // Two large faint circles and one soft rounded square. Flat fills only.
+    paint.color = AppColors.white.withValues(alpha: 0.35);
+    canvas.drawCircle(Offset(size.width * 0.12, size.height * 0.18), 64, paint);
+    canvas.drawCircle(Offset(size.width * 0.9, size.height * 0.62), 48, paint);
+
+    paint.color = AppColors.white.withValues(alpha: 0.22);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(
+          size.width * 0.62,
+          size.height * 0.1,
+          size.width * 0.34,
+          size.width * 0.34,
+        ),
+        const Radius.circular(36),
+      ),
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SkyShapesPainter old) => false;
 }

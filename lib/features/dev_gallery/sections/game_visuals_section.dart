@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_routes.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared_widgets/buttons/game_button.dart';
 import '../../../shared_widgets/icons/app_icon.dart';
@@ -49,7 +48,6 @@ class _GameVisualsSectionState extends State<GameVisualsSection> {
   Widget build(BuildContext context) {
     return GallerySection(
       title: 'Game visuals',
-      ribbonColor: AppColors.green,
       children: [
         const GalleryLabel('Dice faces · 32 / 44 / 56 px'),
         for (final size in const [32.0, 44.0, 56.0])

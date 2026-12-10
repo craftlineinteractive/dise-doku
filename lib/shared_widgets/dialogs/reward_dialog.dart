@@ -41,7 +41,6 @@ class RewardDialog extends StatelessWidget {
     return showGameDialog<void>(
       context,
       title: title,
-      ribbonColor: AppColors.goldLip,
       child: Builder(
         builder: (dialogContext) => RewardDialog(
           title: title,
@@ -74,24 +73,16 @@ class RewardDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 92,
-              height: 92,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [AppColors.goldLight, AppColors.gold],
-                ),
+              width: 88,
+              height: 88,
+              decoration: const BoxDecoration(
+                color: AppColors.gold,
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.white, width: 3),
-                boxShadow: const [
-                  BoxShadow(color: AppColors.shadowMedium, blurRadius: 18),
-                ],
               ),
               child: Center(
                 child: icon == AppIconType.coinOrStar
-                    ? const CoinShape(size: 52)
-                    : AppIcon(icon, size: 46, color: AppColors.navy),
+                    ? const CoinShape(size: 50)
+                    : AppIcon(icon, size: 44, color: AppColors.navy),
               ),
             ),
             const SizedBox(height: AppSpacing.md),
@@ -102,7 +93,7 @@ class RewardDialog extends StatelessWidget {
                 color: AppColors.navy,
               ),
             ),
-            const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.md),
             Container(
               width: 48,
               height: 6,

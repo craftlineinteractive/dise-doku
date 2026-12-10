@@ -3,14 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/feedback/ui_feedback_provider.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_gradients.dart';
 import '../../core/theme/app_radii.dart';
-import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../icons/app_icon.dart';
 import '../typography/outlined_text.dart';
-import 'chunky_face.dart';
 import 'pressable.dart';
 
 part 'game_button_parts.dart';
@@ -34,7 +31,9 @@ enum GameButtonSize {
   };
 }
 
-/// Chunky 3D button: gradient face, gloss, dark lip and a spring press.
+/// Flat game button: solid rounded fill, bold label, spring press.
+///
+/// Press = scale 0.95 and a slightly darker fill. Release bounces back.
 class GameButton extends ConsumerStatefulWidget {
   const GameButton({
     super.key,
@@ -77,10 +76,7 @@ class GameButton extends ConsumerStatefulWidget {
 }
 
 class _GameButtonState extends ConsumerState<GameButton>
-    with
-        SingleTickerProviderStateMixin,
-        PressableScale<GameButton>,
-        PressableSink<GameButton> {
+    with SingleTickerProviderStateMixin, PressableScale<GameButton> {
   @override
   void initState() {
     super.initState();
@@ -105,7 +101,6 @@ class _GameButtonState extends ConsumerState<GameButton>
   @override
   Widget build(BuildContext context) {
     final palette = _paletteFor(widget.variant, !_enabled);
-    final faceHeight = widget.size.height - AppShadows.lipHeight;
 
     return Semantics(
       button: true,
@@ -123,41 +118,29 @@ class _GameButtonState extends ConsumerState<GameButton>
               minHeight: AppSpacing.minTouchTarget,
               minWidth: AppSpacing.minTouchTarget,
             ),
-            child: SizedBox(
-              height: widget.size.height,
-              width: widget.expand ? double.infinity : null,
-              child: Stack(
-                children: [
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    top: AppShadows.lipHeight,
-                    bottom: 0,
-                    child: ChunkyLip(
-                      color: palette.lip,
-                      radius: AppRadii.buttonAll,
-                    ),
+            child: AnimatedBuilder(
+              animation: pressAnimation,
+              builder: (context, child) => Transform.scale(
+                scale: pressScale,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: _pressedFill(palette.fill, pressProgress),
+                    borderRadius: AppRadii.buttonAll,
                   ),
-                  AnimatedBuilder(
-                    animation: pressAnimation,
-                    builder: (context, child) => Transform.translate(
-                      offset: Offset(0, sinkOffset),
-                      child: Transform.scale(scale: pressScale, child: child),
-                    ),
-                    child: SizedBox(
-                      height: faceHeight,
-                      width: widget.expand ? double.infinity : null,
-                      child: _ButtonFace(
-                        palette: palette,
-                        size: widget.size,
-                        label: widget.label,
-                        icon: widget.icon,
-                        isLoading: widget.isLoading,
-                        expand: widget.expand,
-                      ),
-                    ),
-                  ),
-                ],
+                  child: child,
+                ),
+              ),
+              child: SizedBox(
+                height: widget.size.height,
+                width: widget.expand ? double.infinity : null,
+                child: _ButtonFace(
+                  palette: palette,
+                  size: widget.size,
+                  label: widget.label,
+                  icon: widget.icon,
+                  isLoading: widget.isLoading,
+                  expand: widget.expand,
+                ),
               ),
             ),
           ),
@@ -166,3 +149,7 @@ class _GameButtonState extends ConsumerState<GameButton>
     );
   }
 }
+
+/// Flat "darkened while pressed" fill. No gradient, no lip.
+Color _pressedFill(Color base, double progress) =>
+    progress <= 0 ? base : Color.lerp(base, AppColors.navy, 0.16 * progress)!;

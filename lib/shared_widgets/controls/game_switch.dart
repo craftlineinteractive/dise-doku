@@ -5,11 +5,10 @@ import '../../core/feedback/ui_feedback_provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_curves.dart';
 import '../../core/theme/app_durations.dart';
-import '../../core/theme/app_gradients.dart';
 import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_spacing.dart';
 
-/// Pill switch: green when on, grey when off, soft bounce on the thumb.
+/// Flat pill switch: green when on, grey when off, bouncy thumb. No border.
 class GameSwitch extends ConsumerWidget {
   const GameSwitch({
     super.key,
@@ -54,23 +53,12 @@ class GameSwitch extends ConsumerWidget {
                 width: _width,
                 height: _height,
                 decoration: BoxDecoration(
-                  gradient: !enabled
-                      ? AppGradients.disabledFace
+                  color: !enabled
+                      ? AppColors.cellGrey
                       : value
-                          ? AppGradients.greenFace
-                          : AppGradients.greyFace,
+                          ? AppColors.green
+                          : AppColors.navy.withValues(alpha: 0.18),
                   borderRadius: AppRadii.pillAll,
-                  border: Border.all(
-                    color: AppColors.white,
-                    width: 2.5,
-                  ),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: AppColors.shadowSoft,
-                      blurRadius: 8,
-                      offset: Offset(0, 4),
-                    ),
-                  ],
                 ),
                 child: AnimatedAlign(
                   duration: AppDurations.medium,
@@ -78,24 +66,13 @@ class GameSwitch extends ConsumerWidget {
                   alignment:
                       value ? Alignment.centerRight : Alignment.centerLeft,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: Container(
-                      width: _height - 8,
-                      height: _height - 8,
-                      decoration: BoxDecoration(
-                        gradient: AppGradients.lightFace,
+                      width: _height - 10,
+                      height: _height - 10,
+                      decoration: const BoxDecoration(
+                        color: AppColors.cream,
                         shape: BoxShape.circle,
-                        border: Border.all(
-                          color: AppColors.white,
-                          width: 2,
-                        ),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: AppColors.shadowSoft,
-                            blurRadius: 4,
-                            offset: Offset(0, 2),
-                          ),
-                        ],
                       ),
                     ),
                   ),

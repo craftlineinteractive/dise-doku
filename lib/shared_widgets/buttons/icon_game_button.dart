@@ -3,14 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/feedback/ui_feedback_provider.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_gradients.dart';
 import '../../core/theme/app_radii.dart';
-import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_spacing.dart';
 import '../icons/app_icon.dart';
 import 'pressable.dart';
 
-/// Rounded-square icon button used for home, restart, settings and close.
+/// Flat rounded-square icon button used for home, restart, back and close.
 class IconGameButton extends ConsumerStatefulWidget {
   const IconGameButton({
     super.key,
@@ -32,10 +30,7 @@ class IconGameButton extends ConsumerStatefulWidget {
 }
 
 class _IconGameButtonState extends ConsumerState<IconGameButton>
-    with
-        SingleTickerProviderStateMixin,
-        PressableScale<IconGameButton>,
-        PressableSink<IconGameButton> {
+    with SingleTickerProviderStateMixin, PressableScale<IconGameButton> {
   @override
   void initState() {
     super.initState();
@@ -58,7 +53,7 @@ class _IconGameButtonState extends ConsumerState<IconGameButton>
 
   @override
   Widget build(BuildContext context) {
-    final lip = _enabled ? AppColors.cellGrey : AppColors.disabled;
+    final fill = _enabled ? AppColors.cream : AppColors.cellGrey;
 
     return Semantics(
       button: true,
@@ -76,54 +71,30 @@ class _IconGameButtonState extends ConsumerState<IconGameButton>
               minHeight: AppSpacing.minTouchTarget,
               minWidth: AppSpacing.minTouchTarget,
             ),
-            child: SizedBox(
-              width: widget.size,
-              height: widget.size,
-              child: Stack(
-                children: [
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    top: 4,
-                    bottom: 0,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: lip,
-                        borderRadius: AppRadii.iconButtonAll,
-                      ),
-                    ),
+            child: AnimatedBuilder(
+              animation: pressAnimation,
+              builder: (context, child) => Transform.scale(
+                scale: pressScale,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: pressProgress == 0
+                        ? fill
+                        : Color.lerp(fill, AppColors.navy, 0.12) !,
+                    borderRadius: AppRadii.iconButtonAll,
                   ),
-                  AnimatedBuilder(
-                    animation: pressAnimation,
-                    builder: (context, child) => Transform.translate(
-                      offset: Offset(0, sinkOffset),
-                      child: Transform.scale(scale: pressScale, child: child),
-                    ),
-                    child: Container(
-                      height: widget.size - 4,
-                      width: widget.size,
-                      decoration: BoxDecoration(
-                        gradient: _enabled
-                            ? AppGradients.lightFace
-                            : AppGradients.disabledFace,
-                        borderRadius: AppRadii.iconButtonAll,
-                        border: Border.all(
-                          color: _enabled ? AppColors.white : AppColors.disabled,
-                          width: 2,
-                        ),
-                        boxShadow: AppShadows.soft,
-                      ),
-                      child: Center(
-                        child: AppIcon(
-                          widget.icon,
-                          size: widget.size * 0.46,
-                          color:
-                              _enabled ? AppColors.navy : AppColors.disabled,
-                        ),
-                      ),
-                    ),
+                  child: child,
+                ),
+              ),
+              child: SizedBox(
+                width: widget.size,
+                height: widget.size,
+                child: Center(
+                  child: AppIcon(
+                    widget.icon,
+                    size: widget.size * 0.46,
+                    color: _enabled ? AppColors.navy : AppColors.disabled,
                   ),
-                ],
+                ),
               ),
             ),
           ),

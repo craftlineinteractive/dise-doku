@@ -22,7 +22,6 @@ class IconsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return GallerySection(
       title: 'Icons',
-      ribbonColor: AppColors.blueLip,
       children: [
         const GalleryLabel('Asset icons (SVG + white PNG, tinted)'),
         Wrap(
@@ -52,7 +51,7 @@ class IconsSection extends StatelessWidget {
                 child: AppIcon(
                   AppIconType.trophy,
                   size: size,
-                  color: AppColors.goldLip,
+                  color: AppColors.navy,
                 ),
               ),
           ],

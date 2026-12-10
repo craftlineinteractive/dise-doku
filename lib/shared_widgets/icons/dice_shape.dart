@@ -1,10 +1,9 @@
 import 'package:flutter/widgets.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_gradients.dart';
 
-/// A chunky rounded die with pips. Reused by the background silhouettes and
-/// the dev gallery; real dice art lives in the game layer.
+/// A flat rounded die with pips, drawn in code.
+/// Reused by the dev gallery; real dice art lives in the game layer.
 class DiceShape extends StatelessWidget {
   const DiceShape({
     super.key,
@@ -68,42 +67,25 @@ class DicePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.shortestSide;
-    final radius = Radius.circular(s * 0.22);
     final body = RRect.fromRectAndRadius(
       Rect.fromLTWH(s * 0.04, s * 0.04, s * 0.92, s * 0.92),
-      radius,
+      Radius.circular(s * 0.24),
     );
 
     if (silhouette) {
-      canvas.drawRRect(body, Paint()..color = AppColors.white.withValues(alpha: 0.5));
+      canvas.drawRRect(
+        body,
+        Paint()..color = AppColors.white.withValues(alpha: 0.45),
+      );
       return;
     }
 
-    canvas.drawRRect(
-      body.shift(Offset(0, s * 0.05)),
-      Paint()..color = AppColors.shadowMedium,
-    );
-    canvas.drawRRect(
-      body,
-      Paint()
-        ..shader = AppGradients.lightFace.createShader(Offset.zero & size),
-    );
-    canvas.drawRRect(
-      body,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = s * 0.055
-        ..color = AppColors.cellGrey,
-    );
+    canvas.drawRRect(body, Paint()..color = AppColors.cream);
 
     final pipPaint = Paint()..color = AppColors.navy;
     final pips = _pips[value.clamp(1, 6)] ?? _pips[1]!;
     for (final (x, y) in pips) {
-      canvas.drawCircle(
-        Offset(s * x, s * y),
-        s * 0.075,
-        pipPaint,
-      );
+      canvas.drawCircle(Offset(s * x, s * y), s * 0.075, pipPaint);
     }
   }
 

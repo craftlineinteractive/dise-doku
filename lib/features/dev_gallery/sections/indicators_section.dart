@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared_widgets/buttons/game_button.dart';
 import '../../../shared_widgets/indicators/coin_indicator.dart';
@@ -34,7 +33,6 @@ class _IndicatorsSectionState extends State<IndicatorsSection> {
   Widget build(BuildContext context) {
     return GallerySection(
       title: 'Indicators',
-      ribbonColor: AppColors.goldLip,
       children: [
         const GalleryLabel('Hearts · pulse + break triggers'),
         Center(

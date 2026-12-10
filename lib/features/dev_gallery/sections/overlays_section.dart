@@ -11,7 +11,6 @@ import '../../../shared_widgets/dialogs/reward_dialog.dart';
 import '../../../shared_widgets/feedback/game_toast.dart';
 import '../../../shared_widgets/icons/app_icon.dart';
 import '../../../shared_widgets/panels/game_bottom_sheet.dart';
-import '../../../shared_widgets/typography/outlined_text.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../gallery_section.dart';
 
@@ -22,7 +21,6 @@ class OverlaysSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return GallerySection(
       title: 'Overlays',
-      ribbonColor: AppColors.redLip,
       children: [
         const GalleryLabel('Dialogs'),
         Wrap(
@@ -86,15 +84,13 @@ class OverlaysSection extends StatelessWidget {
               onPressed: () => showGameDialog<void>(
                 context,
                 title: 'Custom dialog',
-                child: const OutlinedText(
+                child: const Text(
                   'Any content goes here',
                   style: TextStyle(
                     fontFamily: 'Fredoka',
                     fontSize: 16,
                     color: AppColors.navy,
                   ),
-                  strokeColor: AppColors.white,
-                  strokeWidth: 0,
                 ),
               ),
             ),

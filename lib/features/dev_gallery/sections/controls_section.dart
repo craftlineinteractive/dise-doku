@@ -26,7 +26,6 @@ class _ControlsSectionState extends State<ControlsSection> {
   Widget build(BuildContext context) {
     return GallerySection(
       title: 'Controls',
-      ribbonColor: AppColors.navy,
       children: [
         _SwitchRow(
           icon: AppIconType.soundOn,

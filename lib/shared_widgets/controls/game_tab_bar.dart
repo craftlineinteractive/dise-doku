@@ -5,14 +5,11 @@ import '../../core/feedback/ui_feedback_provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_curves.dart';
 import '../../core/theme/app_durations.dart';
-import '../../core/theme/app_gradients.dart';
 import '../../core/theme/app_radii.dart';
-import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 
-/// Segmented control in the game's chunky style: navy track, green sliding
-/// pill, white labels.
+/// Flat segmented control: navy track, green sliding pill, white labels.
 class GameTabBar extends ConsumerWidget {
   const GameTabBar({
     super.key,
@@ -31,10 +28,8 @@ class GameTabBar extends ConsumerWidget {
       height: 56,
       padding: const EdgeInsets.all(AppSpacing.xs),
       decoration: BoxDecoration(
-        gradient: AppGradients.darkFace,
+        color: AppColors.navy,
         borderRadius: AppRadii.pillAll,
-        border: Border.all(color: AppColors.white, width: 2),
-        boxShadow: AppShadows.soft,
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -49,11 +44,10 @@ class GameTabBar extends ConsumerWidget {
                   top: 0,
                   bottom: 0,
                   width: tabWidth,
-                  child: DecoratedBox(
+                  child: const DecoratedBox(
                     decoration: BoxDecoration(
-                      gradient: AppGradients.greenFace,
+                      color: AppColors.green,
                       borderRadius: AppRadii.pillAll,
-                      border: Border.all(color: AppColors.white, width: 2),
                     ),
                   ),
                 ),
@@ -81,8 +75,7 @@ class GameTabBar extends ConsumerWidget {
                                 fontSize: 15,
                                 color: i == selectedIndex
                                     ? AppColors.textLight
-                                    : AppColors.white
-                                        .withValues(alpha: 0.65),
+                                    : AppColors.white.withValues(alpha: 0.65),
                               ),
                             ),
                           ),

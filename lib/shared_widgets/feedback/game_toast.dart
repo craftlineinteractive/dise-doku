@@ -6,7 +6,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_curves.dart';
 import '../../core/theme/app_durations.dart';
 import '../../core/theme/app_radii.dart';
-import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../icons/app_icon.dart';
@@ -158,17 +157,8 @@ class _ToastBubbleState extends State<_ToastBubble>
                   vertical: AppSpacing.md,
                 ),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Color.alphaBlend(AppColors.white.withValues(alpha: 0.18), _face),
-                      _face,
-                    ],
-                  ),
+                  color: _face,
                   borderRadius: AppRadii.pillAll,
-                  border: Border.all(color: AppColors.white, width: 2),
-                  boxShadow: AppShadows.soft,
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

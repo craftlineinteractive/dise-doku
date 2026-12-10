@@ -5,14 +5,13 @@ import '../../core/feedback/ui_feedback_provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_curves.dart';
 import '../../core/theme/app_durations.dart';
-import '../../core/theme/app_gradients.dart';
 import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../icons/app_icon.dart';
 import '../icons/coin_shape.dart';
 
-/// Navy pill with a coin, an animated amount and an optional green "+".
+/// Flat navy pill with a coin, an animated amount and an optional green "+".
 class CoinIndicator extends StatelessWidget {
   const CoinIndicator({
     super.key,
@@ -41,9 +40,8 @@ class CoinIndicator extends StatelessWidget {
                 AppSpacing.xs,
               ),
               decoration: BoxDecoration(
-                gradient: AppGradients.darkFace,
+                color: AppColors.navy,
                 borderRadius: AppRadii.pillAll,
-                border: Border.all(color: AppColors.white, width: 2),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -56,9 +54,7 @@ class CoinIndicator extends StatelessWidget {
                     curve: AppCurves.settle,
                     builder: (context, animated, _) => Text(
                       '${animated.round()}',
-                      style: AppTextStyles.numberSmall.copyWith(
-                        fontSize: 16,
-                      ),
+                      style: AppTextStyles.numberSmall.copyWith(fontSize: 16),
                     ),
                   ),
                 ],
@@ -114,16 +110,15 @@ class _PlusButtonState extends ConsumerState<_PlusButton> {
             ),
             child: Center(
               child: AnimatedScale(
-                scale: _pressed ? 0.92 : 1,
+                scale: _pressed ? 0.94 : 1,
                 duration: AppDurations.fast,
-                curve: AppCurves.pop,
+                curve: AppCurves.bounce,
                 child: Container(
                   width: 28,
                   height: 28,
-                  decoration: BoxDecoration(
-                    gradient: AppGradients.greenFace,
+                  decoration: const BoxDecoration(
+                    color: AppColors.green,
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.white, width: 2),
                   ),
                   child: const Center(
                     child: AppIcon(

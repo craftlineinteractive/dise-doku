@@ -3,25 +3,24 @@ import 'package:flutter/widgets.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_curves.dart';
 import '../../core/theme/app_durations.dart';
-import '../../core/theme/app_gradients.dart';
 import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 
-/// Rounded progress track with a glossy animated fill and an optional label.
+/// Flat rounded progress track with a solid animated fill.
 class GameProgressBar extends StatelessWidget {
   const GameProgressBar({
     super.key,
     required this.value,
     this.label,
     this.height = 18,
-    this.fill = AppGradients.greenFace,
+    this.fill = AppColors.green,
   });
 
   final double value;
   final String? label;
   final double height;
-  final Gradient fill;
+  final Color fill;
 
   @override
   Widget build(BuildContext context) {
@@ -47,9 +46,8 @@ class GameProgressBar extends StatelessWidget {
             Container(
               height: height,
               decoration: BoxDecoration(
-                color: AppColors.cellGrey,
+                color: AppColors.navy.withValues(alpha: 0.12),
                 borderRadius: AppRadii.pillAll,
-                border: Border.all(color: AppColors.white, width: 2),
               ),
               child: TweenAnimationBuilder<double>(
                 tween: Tween<double>(end: clamped),
@@ -62,21 +60,7 @@ class GameProgressBar extends StatelessWidget {
                     child: FractionallySizedBox(
                       widthFactor: animated == 0 ? 0 : animated,
                       heightFactor: 1,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(gradient: fill),
-                        child: Align(
-                          alignment: Alignment.topCenter,
-                          child: FractionallySizedBox(
-                            heightFactor: 0.4,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                gradient: AppGradients.gloss,
-                                borderRadius: AppRadii.pillAll,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+                      child: ColoredBox(color: fill),
                     ),
                   ),
                 ),

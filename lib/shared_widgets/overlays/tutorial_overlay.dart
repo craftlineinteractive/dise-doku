@@ -150,16 +150,6 @@ class _SpotlightPainter extends CustomPainter {
     }
 
     canvas.drawPath(path, Paint()..color = AppColors.barrier);
-
-    if (hole != null) {
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(hole, const Radius.circular(AppRadii.cell)),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3
-          ..color = AppColors.gold,
-      );
-    }
   }
 
   @override
