@@ -49,6 +49,32 @@ void main() {
     expect(find.text('Dice by the team'), findsOneWidget);
   });
 
+  testWidgets('credits drop rules and flatten tables', (tester) async {
+    const markdown = '# Credits\n\n---\n\n## Kenney\n\n'
+        '| Pack | Used for |\n|---|---|\n| Board Game Icons | `undo` icons |\n\n'
+        '- **Bold** name\n';
+
+    await tester.pumpWidget(
+      testApp(CreditsPage(loader: () async => markdown)),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    // The rule and the separator row are gone.
+    expect(find.textContaining('---'), findsNothing);
+    expect(find.textContaining('___'), findsNothing);
+
+    // Header and body rows become one plain line each.
+    expect(find.text('Pack - Used for'), findsOneWidget);
+    expect(find.text('Board Game Icons - undo icons'), findsOneWidget);
+
+    // Inline markers are dropped, the words stay.
+    expect(find.text('Bold name'), findsOneWidget);
+
+    // Headings still work.
+    expect(find.text('KENNEY'), findsOneWidget);
+  });
+
   testWidgets('credits show an error state and retry', (tester) async {
     await tester.pumpWidget(
       testApp(CreditsPage(loader: () async => throw Exception('missing'))),

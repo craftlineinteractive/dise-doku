@@ -12,7 +12,9 @@ import '../../../../shared_widgets/layout/page_header.dart';
 import '../../../../shared_widgets/panels/game_panel.dart';
 
 /// Credits page. Loads `assets/credits/CREDITS.md` and renders it with a tiny
-/// line parser: `#`, `##`, `-` and plain paragraphs.
+/// line parser: `#`, `##`, `-`, plain paragraphs and table rows. Horizontal
+/// rules (`---`) and table separator rows are dropped, table rows become
+/// `col1 - col2 - col3` lines.
 class CreditsPage extends StatefulWidget {
   const CreditsPage({super.key, this.loader});
 
@@ -110,22 +112,63 @@ class _Block {
   final String text;
 }
 
+/// `---`, `***` and `___` (three or more, spaces allowed) are rules.
+bool _isHorizontalRule(String trimmed) {
+  final bare = trimmed.replaceAll(' ', '');
+  if (bare.length < 3) return false;
+  return bare.split('').every((c) => c == '-') ||
+      bare.split('').every((c) => c == '*') ||
+      bare.split('').every((c) => c == '_');
+}
+
+/// Splits `| a | b |` into `['a', 'b']`. Empty leading and trailing cells drop.
+List<String> _tableCells(String trimmed) {
+  final cells = trimmed.split('|').map((cell) => cell.trim()).toList();
+  if (cells.isNotEmpty && cells.first.isEmpty) cells.removeAt(0);
+  if (cells.isNotEmpty && cells.last.isEmpty) cells.removeLast();
+  return cells;
+}
+
+/// `|---|:--:|` marks the header separator of a Markdown table.
+bool _isTableSeparator(String trimmed) {
+  if (!trimmed.startsWith('|')) return false;
+  final cells = _tableCells(trimmed);
+  if (cells.isEmpty) return false;
+  final dashes = RegExp(r'^:?-{3,}:?$');
+  return cells.every(dashes.hasMatch);
+}
+
+/// Inline markers the tiny parser does not style; show the plain text instead.
+String _plainText(String text) =>
+    text.replaceAll('**', '').replaceAll('`', '').trim();
+
 List<_Block> _parseCredits(String markdown) {
   final blocks = <_Block>[];
   for (final raw in markdown.split('\n')) {
     final line = raw.trimRight();
-    if (line.trim().isEmpty) {
+    final trimmed = line.trim();
+    if (trimmed.isEmpty) {
       blocks.add(const _Block(_BlockKind.paragraph, ''));
       continue;
     }
+    if (_isHorizontalRule(trimmed) || _isTableSeparator(trimmed)) continue;
+    if (trimmed.startsWith('|')) {
+      final cells = _tableCells(trimmed).map(_plainText).toList();
+      if (cells.any((cell) => cell.isNotEmpty)) {
+        blocks.add(_Block(_BlockKind.paragraph, cells.join(' - ')));
+      }
+      continue;
+    }
     if (line.startsWith('# ')) {
-      blocks.add(_Block(_BlockKind.title, line.substring(2).trim()));
+      blocks.add(_Block(_BlockKind.title, _plainText(line.substring(2))));
     } else if (line.startsWith('## ')) {
-      blocks.add(_Block(_BlockKind.section, line.substring(3).trim()));
+      blocks.add(_Block(_BlockKind.section, _plainText(line.substring(3))));
     } else if (line.startsWith('- ')) {
-      blocks.add(_Block(_BlockKind.bullet, line.substring(2).trim()));
+      blocks.add(_Block(_BlockKind.bullet, _plainText(line.substring(2))));
+    } else if (line.startsWith('> ')) {
+      blocks.add(_Block(_BlockKind.paragraph, _plainText(line.substring(2))));
     } else {
-      blocks.add(_Block(_BlockKind.paragraph, line.trim()));
+      blocks.add(_Block(_BlockKind.paragraph, _plainText(trimmed)));
     }
   }
   return blocks;
