@@ -41,3 +41,19 @@ debug-only `/dev/ui-gallery` is the only screen.
 - One press animation, one panel look, one dialog shell (DRY).
 - Files stay around/under 300 lines; private parts split into `_parts` files.
 - Semantics + 48×48 touch targets on every interactive widget.
+
+## Phase 4 — flat redesign (done)
+28. **Plan** — `docs/flat_redesign_plan.md`: every file changed, deleted or added, and the tests/goldens affected.
+29. **Remove the level map** — `/levels` route, the `levels` feature (page, map view, node button, path painter, 120-level mock), its tests and golden, the Home "Levels" button and `goLevels()` are gone. `currentLevelProvider` in the player mock owns linear progression.
+30. **Flat tokens and kit** — no lip colours, no component gradients, one soft shadow token. `GameButton`/`IconGameButton`/`BoosterButton`/`GamePanel`/`GameDialog`/`PageHeader`/indicators/controls/toast/sheet are flat. `ChunkyFace`, `RibbonHeader`, `OutlinedText` strokes and the blur barriers are deleted. `OutlinedText` now draws plain text.
+31. **Flat game art** — `DiePainter` (flat face, flat pips), flat cells with fill-tint states, flat clue tiles with flat badges, flat board panel and tray, flat moves pill. Dice animations kept; the dragged die is the only shadowed component.
+32. **Pages** — home (no version text, three actions), settings (flat rows, version above the banner), shop, daily reward, splash, background (static sky, no animation), win/lose dialogs reduced to fit 360x640.
+33. **Banner slot** — `shared_widgets/ads/banner_slot.dart`: reserved 60 px on every screen except splash, collapses to 0 when ads are off, debug placeholder, AdMob hook.
+34. **Performance** — blur, one shadow token, no animated background, no home idle pulse; see `docs/perf.md`.
+35. **Tests and verify** — goldens regenerated and reviewed, banner-slot tests, layout matrix at 360x640 / 390x844 / 430x932 with 1.0x and 1.3x text, analyze clean, full suite green.
+
+## Constraints (flat redesign)
+- Solid fills only. The sky keeps one soft gradient.
+- No border, no outline, no thick text stroke. State = fill, opacity, scale or badge.
+- One shadow: `AppShadows.overlay` for dialogs, sheets and the dragged die.
+- Titles are plain bold text; no ribbon, no diamond.

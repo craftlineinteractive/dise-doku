@@ -170,7 +170,7 @@ void main() {
     await _pumpGolden(
       tester,
       Container(
-        color: GameColors.boardGrey,
+        color: GameColors.boardPanel,
         padding: const EdgeInsets.all(12),
         child: DiceTray(tray: MockBoards.tray(), slotSize: 46),
       ),

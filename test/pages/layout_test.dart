@@ -16,32 +16,47 @@ void main() {
     AppRoutes.creditsPath,
   ];
 
-  for (final route in routes) {
-    testWidgets('no overflow at 360x640 with 1.3x text: $route', (
-      tester,
-    ) async {
-      await pumpRoute(
-        tester,
-        route,
-        size: const Size(360, 640),
-        textScale: 1.3,
-        frames: 6,
-      );
-      // Long enough to clear the splash timer and the page transition.
-      await tester.pump(const Duration(seconds: 2));
-    });
+  const sizes = <Size>[
+    Size(360, 640),
+    Size(390, 844),
+    Size(430, 932),
+  ];
 
-    testWidgets('no overflow at 360x640: $route', (tester) async {
-      await pumpRoute(tester, route, size: const Size(360, 640), frames: 6);
-      await tester.pump(const Duration(seconds: 2));
-    });
+  for (final size in sizes) {
+    for (final scale in const [1.0, 1.3]) {
+      for (final route in routes) {
+        testWidgets(
+          'no overflow at ${size.width.toInt()}x${size.height.toInt()} '
+          '${scale}x text: $route',
+          (tester) async {
+            await pumpRoute(
+              tester,
+              route,
+              size: size,
+              textScale: scale,
+              frames: 6,
+            );
+            // Long enough to clear the splash timer and the page transition.
+            await tester.pump(const Duration(seconds: 2));
+          },
+        );
+      }
+    }
   }
 
-  testWidgets('no overflow at 430x932', (tester) async {
-    await pumpRoute(tester, AppRoutes.homePath, size: const Size(430, 932));
-  });
+  for (final size in sizes) {
+    testWidgets(
+      'win and lose dialogs fit at ${size.width.toInt()}x'
+      '${size.height.toInt()}',
+      (tester) async {
+        await pumpRoute(tester, AppRoutes.gameFor(7), size: size);
 
-  testWidgets('no overflow at 390x844', (tester) async {
-    await pumpRoute(tester, AppRoutes.homePath, size: const Size(390, 844));
-  });
+        await tester.tap(find.text('Force win').first);
+        await pumpDialog(tester);
+        await tester.pump(const Duration(milliseconds: 900));
+        expect(find.text('Level complete!'), findsOne);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 }

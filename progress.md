@@ -83,3 +83,28 @@
 - Lottie JSONs (slot reserved in `RewardDialog`).
 - Real drag-and-drop (`CellDropTarget`), real rules and level data, and the domain mapping of the view models.
 - `GameSlider` thumb and other kit goldens were regenerated after the `DefaultTextStyle` fix; no other visual changed.
+
+## Phase 4 — flat redesign (done)
+
+Direction: simple, flat, 2D, game-like. Big rounded corners, Lilita One, saturated flat colour, bouncy press, no 3D.
+
+- **Level map removed.** No `/levels` route, no levels feature, no Home "Levels" button. Progression is linear; `currentLevelProvider` lives in the player mock and PLAY opens it. Win "Next level" goes to level + 1.
+- **Tokens.** `AppColors` lost every lip/gloss colour; `AppGradients` keeps the sky only; `AppShadows` keeps one overlay shadow; `GameColors` is flat and `GameGradients` is gone.
+- **Kit.** `GameButton`/`IconGameButton`/`BoosterButton` use a solid fill and a scale-0.95 + darken press. `GamePanel` is a flat fill. `GameDialog` lost the ribbon, the blur and the corner tab, gained a plain title and a small flat close button. `PageHeader` is back + bold text. `ChunkyFace`, `RibbonHeader`, `release_placeholder.dart` and `bokeh_painter.dart` are deleted.
+- **Type.** `OutlinedText` draws plain text; every stroke and shadow argument is gone. Plain bold text, white on colour, navy on light.
+- **Game art.** Flat rounded die with flat pips (1 stays red), cells a clearly darker flat blue-grey, state shown by fill tint; clue tiles flat with flat check/cross badges and filled sparkle dots; flat board panel, tray, selected slot and moves pill.
+- **Pages.** Home has no version text and three actions (Reward with a red dot, Shop, No ads). Settings keeps the version label above the banner. Shop, daily reward, splash and the background are flat; the background no longer animates.
+- **Banner.** `BannerSlot` reserves 60 px at the bottom of every screen except splash, collapses to 0 when ads are disabled, and shows a debug placeholder. The AdMob hook is marked in the file.
+- **Dialogs.** Win: stars, moves/par/coins in one line, Next level, x2 coins, two icon buttons. Lose: die on a flat tile, hearts, Retry, +3 moves, Home icon. Both fit 360x640 without scrolling.
+
+### Verified (phase 4)
+- `flutter analyze` — No issues found.
+- `flutter test` — full suite passing, including the new banner-slot tests and a 42-case layout matrix (7 routes × 3 sizes × 2 text scales) plus three dialog-size runs.
+- Goldens regenerated and reviewed: home, shop coins, settings, win, lose, daily reward, dice faces/kinds, clue states, four boards, two trays, and the kit goldens.
+- Device pass on `emulator-5554` (profile): home, game, leave dialog, settings, shop, daily reward. The banner area is reserved empty space in profile builds, as designed.
+- Grep for `BorderSide`, `Border.all`, `BackdropFilter`, `MaskFilter`, `ShaderMask`, `ribbon` outside the allowed exceptions: clean (one flat `Border.all` in the dev-only preview controls was removed).
+- Perf: see `docs/perf.md`. The game screen now produces no frames while idle; home is 35–48 fps and the remaining cost is raster on the emulator GPU.
+
+### Open items (phase 4)
+- Real-device fps pass (needs a phone on USB).
+- AdMob banner view, interstitial and rewarded hooks behind the reserved slot.

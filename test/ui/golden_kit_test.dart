@@ -3,7 +3,6 @@ import 'package:disedoku/shared_widgets/buttons/game_button.dart';
 import 'package:disedoku/shared_widgets/indicators/heart_indicator.dart';
 import 'package:disedoku/shared_widgets/indicators/star_rating.dart';
 import 'package:disedoku/shared_widgets/panels/game_panel.dart';
-import 'package:disedoku/shared_widgets/typography/outlined_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -70,25 +69,18 @@ void main() {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            GamePanel(
-              child: OutlinedText(
+            const GamePanel(
+              child: Text(
                 'Light panel',
-                style: const TextStyle(fontSize: 18, color: AppColors.navy),
-                strokeColor: AppColors.white,
-                strokeWidth: 0,
+                style: TextStyle(fontSize: 18, color: AppColors.navy),
               ),
             ),
             const SizedBox(height: 16),
-            GamePanel(
+            const GamePanel(
               variant: GamePanelVariant.dark,
-              child: OutlinedText(
+              child: Text(
                 'Dark panel',
-                style: const TextStyle(
-                  fontSize: 18,
-                  color: AppColors.textLight,
-                ),
-                strokeColor: AppColors.navy,
-                strokeWidth: 0,
+                style: TextStyle(fontSize: 18, color: AppColors.textLight),
               ),
             ),
             const SizedBox(height: 16),

@@ -10,13 +10,24 @@ class _NoHeartsPlayer extends PlayerMock {
 }
 
 void main() {
-  testWidgets('wallet, hearts and version show on home', (tester) async {
+  testWidgets('wallet, hearts and current level show on home', (tester) async {
     await pumpRoute(tester, AppRoutes.homePath);
 
     expect(find.text('240'), findsOneWidget);
     expect(find.text('3/5'), findsOneWidget);
     expect(find.text('12:34'), findsOneWidget);
     expect(find.text('Level 7'), findsWidgets);
+  });
+
+  testWidgets('home has no Levels button and no version text', (tester) async {
+    await pumpRoute(tester, AppRoutes.homePath);
+
+    expect(find.text('Levels'), findsNothing);
+    expect(find.textContaining('v1.0.0'), findsNothing);
+    // Progression is linear: the three actions are Reward, Shop and No ads.
+    expect(find.text('Reward'), findsOne);
+    expect(find.text('Shop'), findsOne);
+    expect(find.text('No ads'), findsOne);
   });
 
   testWidgets('out of hearts opens the no-hearts layout', (tester) async {
