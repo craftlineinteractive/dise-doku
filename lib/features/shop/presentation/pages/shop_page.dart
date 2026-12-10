@@ -1,0 +1,101 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/routing/app_navigation.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../shared_widgets/buttons/game_button.dart';
+import '../../../../shared_widgets/controls/game_tab_bar.dart';
+import '../../../../shared_widgets/feedback/game_toast.dart';
+import '../../../../shared_widgets/indicators/coin_indicator.dart';
+import '../../../../shared_widgets/layout/game_scaffold.dart';
+import '../../../../shared_widgets/layout/page_header.dart';
+import '../../../../shared_widgets/motion/staggered_entrance.dart';
+import '../../../home/data/mock/player_mock.dart';
+import '../../../settings/data/mock/settings_mock.dart';
+import '../../data/mock/shop_catalog_mock.dart';
+import '../widgets/shop_item_card.dart';
+
+/// Shop: coin wallet, three tabs of product cards and a restore button.
+class ShopPage extends ConsumerStatefulWidget {
+  const ShopPage({super.key});
+
+  @override
+  ConsumerState<ShopPage> createState() => _ShopPageState();
+}
+
+class _ShopPageState extends ConsumerState<ShopPage> {
+  ShopTab _tab = ShopTab.coins;
+
+  @override
+  Widget build(BuildContext context) {
+    final player = ref.watch(playerMockProvider);
+    final catalog = ref.watch(shopMockCatalogProvider);
+    final animate = !ref.watch(
+      settingsMockProvider.select((s) => s.reduceMotion),
+    );
+    final items = catalog.where((item) => _tab.contains(item.kind)).toList();
+
+    return GameScaffold(
+      topBar: PageHeader(
+        title: 'Shop',
+        onBack: () => context.backOrHome(),
+        trailing: [
+          CoinIndicator(
+            value: player.coins,
+            iconSize: 16,
+            onPlus: () => showGameToast(
+              context,
+              'Purchase flow not connected yet',
+            ),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          GameTabBar(
+            labels: [for (final tab in ShopTab.values) tab.label],
+            selectedIndex: _tab.index,
+            onSelected: (index) =>
+                setState(() => _tab = ShopTab.values[index]),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Expanded(
+            child: ListView.separated(
+              padding: const EdgeInsets.only(
+                top: AppSpacing.sm,
+                bottom: AppSpacing.lg,
+              ),
+              itemCount: items.length,
+              separatorBuilder: (context, index) =>
+                  const SizedBox(height: AppSpacing.md),
+              itemBuilder: (context, index) => StaggeredEntrance(
+                index: index,
+                animate: animate,
+                child: ShopItemCard(
+                  item: items[index],
+                  onBuy: () => showGameToast(
+                    context,
+                    'Purchase flow not connected yet',
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: GameButton(
+              label: 'Restore purchases',
+              variant: GameButtonVariant.ghost,
+              size: GameButtonSize.small,
+              expand: true,
+              onPressed: () => showGameToast(
+                context,
+                'Store not connected yet',
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

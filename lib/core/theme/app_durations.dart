@@ -15,4 +15,7 @@ abstract final class AppDurations {
   static const Duration backgroundDrift = Duration(seconds: 14);
   static const Duration pulse = Duration(milliseconds: 900);
   static const Duration count = Duration(milliseconds: 450);
+
+  /// One sweep of the shimmer on a hidden clue tile.
+  static const Duration shimmer = Duration(milliseconds: 1800);
 }

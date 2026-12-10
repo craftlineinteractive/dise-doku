@@ -1,0 +1,82 @@
+import 'package:disedoku/core/routing/app_router.dart';
+import 'package:disedoku/core/routing/app_routes.dart';
+import 'package:disedoku/core/theme/app_text_styles.dart';
+import 'package:disedoku/core/theme/app_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:disedoku/shared_widgets/buttons/icon_game_button.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+export '../ui/ui_test_helpers.dart';
+
+/// The real app router inside the real theme, for page-level tests.
+Widget routerApp({
+  String initialLocation = AppRoutes.homePath,
+  double textScale = 1.0,
+  List<dynamic> overrides = const [],
+}) {
+  return ProviderScope(
+    overrides: overrides.cast(),
+    child: MaterialApp.router(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.build(),
+      routerConfig: buildAppRouter(initialLocation: initialLocation),
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: TextScaler.linear(textScale),
+        ),
+        child: DefaultTextStyle(
+          style: AppTextStyles.body,
+          child: child ?? const SizedBox.shrink(),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Pumps the router at [location] on a fixed surface and advances a few frames
+/// instead of `pumpAndSettle` (the logo sweep and the pulsing nodes never
+/// settle).
+Future<void> pumpRoute(
+  WidgetTester tester,
+  String location, {
+  Size size = const Size(420, 900),
+  double textScale = 1.0,
+  int frames = 8,
+  List<dynamic> overrides = const [],
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+
+  await tester.pumpWidget(
+    routerApp(
+      initialLocation: location,
+      textScale: textScale,
+      overrides: overrides,
+    ),
+  );
+  await tester.pump();
+  for (var i = 0; i < frames; i++) {
+    await tester.pump(const Duration(milliseconds: 150));
+  }
+}
+
+/// Pumps long enough for a queued toast to show and dismiss itself, so no
+/// timer is left pending when the test ends.
+Future<void> flushToasts(WidgetTester tester) async {
+  for (var i = 0; i < 45; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+/// Pumps a dialog's entrance animation.
+Future<void> pumpDialog(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
+/// Finds a round icon button by its tooltip (the icon has no Tooltip widget).
+Finder iconButton(String tooltip) => find.byWidgetPredicate(
+  (widget) => widget is IconGameButton && widget.tooltip == tooltip,
+);

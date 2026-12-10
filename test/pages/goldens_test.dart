@@ -1,0 +1,86 @@
+import 'package:disedoku/core/routing/app_routes.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'pages_test_helpers.dart';
+
+const ValueKey<String> _sceneKey = ValueKey<String>('golden-scene');
+
+Future<void> _pumpScene(WidgetTester tester, String route) async {
+  tester.view.physicalSize = const Size(420, 900);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+
+  await tester.pumpWidget(
+    KeyedSubtree(
+      key: _sceneKey,
+      child: routerApp(initialLocation: route),
+    ),
+  );
+  await tester.pump();
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 150));
+  }
+  // Let the real asset I/O for the icons finish, then paint once more.
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 120)),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 200));
+}
+
+Future<void> _expectGolden(WidgetTester tester, String name) async {
+  // Dialogs build after the scene prelude; give their icon I/O a real slice.
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 150)),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 200));
+
+  await expectLater(
+    find.byKey(_sceneKey),
+    matchesGoldenFile('goldens/$name.png'),
+  );
+}
+
+void main() {
+  setUpAll(loadAppFonts);
+
+  testWidgets('home', (tester) async {
+    await _pumpScene(tester, AppRoutes.homePath);
+    await _expectGolden(tester, 'home');
+  });
+
+  testWidgets('shop coins tab', (tester) async {
+    await _pumpScene(tester, AppRoutes.shopPath);
+    await _expectGolden(tester, 'shop_coins');
+  });
+
+  testWidgets('settings', (tester) async {
+    await _pumpScene(tester, AppRoutes.settingsPath);
+    await _expectGolden(tester, 'settings');
+  });
+
+  testWidgets('win dialog with 3 stars', (tester) async {
+    await _pumpScene(tester, AppRoutes.gameFor(7));
+    await tester.tap(find.text('Force win').first);
+    await pumpDialog(tester);
+    await tester.pump(const Duration(milliseconds: 900));
+    await _expectGolden(tester, 'win_dialog');
+  });
+
+  testWidgets('lose dialog', (tester) async {
+    await _pumpScene(tester, AppRoutes.gameFor(7));
+    await tester.tap(find.text('Force lose').first);
+    await pumpDialog(tester);
+    await _expectGolden(tester, 'lose_dialog');
+  });
+
+  testWidgets('daily reward dialog', (tester) async {
+    await _pumpScene(tester, AppRoutes.homePath);
+    await tester.tap(find.text('Reward'));
+    await pumpDialog(tester);
+    await tester.pump(const Duration(milliseconds: 600));
+    await _expectGolden(tester, 'daily_reward');
+  });
+}

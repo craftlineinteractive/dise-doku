@@ -1,0 +1,114 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../shared_widgets/buttons/game_button.dart';
+import '../../../../shared_widgets/dialogs/game_dialog.dart';
+import '../../../../shared_widgets/dialogs/reward_dialog.dart';
+import '../../../home/data/mock/player_mock.dart';
+import '../../../settings/data/mock/settings_mock.dart';
+import '../../data/mock/daily_reward_mock.dart';
+import '../widgets/reward_cell.dart';
+
+/// 7-day reward calendar. The claim flips today to claimed and shows the
+/// RewardDialog with the amount (mock, no backend).
+class DailyRewardDialog extends ConsumerStatefulWidget {
+  const DailyRewardDialog({super.key});
+
+  @override
+  ConsumerState<DailyRewardDialog> createState() => _DailyRewardDialogState();
+}
+
+class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (!ref.read(settingsMockProvider).reduceMotion) {
+      _pulse.repeat(reverse: true);
+    } else {
+      _pulse.value = 0.5;
+    }
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  void _claim() {
+    final state = ref.read(dailyRewardMockProvider);
+    final today = state.today;
+    if (today == null) return;
+
+    final amount = ref.read(dailyRewardMockProvider.notifier).claimToday();
+    if (amount <= 0) return;
+    ref.read(playerMockProvider.notifier).addCoins(amount);
+
+    RewardDialog.show(
+      context,
+      title: 'Day ${today.day} reward',
+      amount: '+$amount',
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(dailyRewardMockProvider);
+    final today = state.today;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          'Come back every day for a bigger reward.',
+          textAlign: TextAlign.center,
+          style: AppTextStyles.body.copyWith(
+            color: AppColors.navy.withValues(alpha: 0.75),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            const gap = AppSpacing.sm;
+            final cellWidth = (constraints.maxWidth - gap * 3) / 4;
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [
+                for (final day in state.days)
+                  RewardCell(day: day, width: cellWidth, pulse: _pulse),
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        GameButton(
+          label: today == null ? 'Come back tomorrow' : 'Claim ${today.amount}',
+          variant: GameButtonVariant.gold,
+          expand: true,
+          isDisabled: today == null,
+          onPressed: today == null ? null : _claim,
+        ),
+      ],
+    );
+  }
+}
+
+/// Opens the daily reward calendar in the standard game dialog.
+Future<void> showDailyRewardDialog(BuildContext context) {
+  return showGameDialog<void>(
+    context,
+    title: 'Daily reward',
+    ribbonColor: AppColors.goldLip,
+    child: const DailyRewardDialog(),
+  );
+}

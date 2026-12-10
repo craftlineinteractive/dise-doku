@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -51,11 +53,11 @@ class _CoinPainter extends CustomPainter {
     // Star mark.
     final star = Path();
     for (var i = 0; i < 10; i++) {
-      final r = i.isEven ? s * 0.28 : s * 0.13;
-      final angle = -1.5708 + i * 0.628;
+      final r = i.isEven ? s * 0.3 : s * 0.13;
+      final angle = -math.pi / 2 + i * math.pi / 5;
       final point = Offset(
-        center.dx + r * 0.5 * 1.0 * (1 + 0.0001) * _cos(angle),
-        center.dy + r * 0.5 * _sin(angle),
+        center.dx + math.cos(angle) * r,
+        center.dy + math.sin(angle) * r,
       );
       if (i == 0) {
         star.moveTo(point.dx, point.dy);
@@ -75,9 +77,6 @@ class _CoinPainter extends CustomPainter {
       Paint()..color = AppColors.white.withValues(alpha: 0.5),
     );
   }
-
-  double _cos(double a) => math.cos(a);
-  double _sin(double a) => math.sin(a);
 
   @override
   bool shouldRepaint(_CoinPainter oldDelegate) => false;

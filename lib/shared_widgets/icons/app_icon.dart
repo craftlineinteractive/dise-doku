@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -59,12 +57,6 @@ class AppIcon extends StatelessWidget {
   final double size;
   final Color color;
   final String? semanticLabel;
-
-  static const Map<AppIconType, String> _assetPaths = {
-    AppIconType.undo: 'undo',
-    AppIconType.restart: 'restart',
-    AppIconType.heart: 'heart',
-  };
 
   static final Map<AppIconType, String> _resolvedAssets = {
     AppIconType.undo: AppAssets.icons.undo,

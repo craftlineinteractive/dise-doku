@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -113,5 +111,3 @@ class DicePainter extends CustomPainter {
   bool shouldRepaint(DicePainter old) =>
       old.value != value || old.silhouette != silhouette;
 }
-
-double diceAngle(int seed) => (seed % 7) * math.pi / 36;

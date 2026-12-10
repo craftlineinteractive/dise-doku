@@ -1,30 +1,42 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:disedoku/features/dev_gallery/dev_gallery_screen.dart';
+import 'package:disedoku/features/splash/presentation/pages/splash_page.dart';
+import 'package:disedoku/main.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:disedoku/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('app boots into the splash screen', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: DiceDokuApp()));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.byType(SplashPage), findsOneWidget);
+    expect(find.text('DiceDoku'), findsWidgets);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    // The splash timer runs out and the app moves to home.
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('PLAY'), findsWidgets);
+
+    // Let pending route animations finish; the background loop never settles.
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('the debug dev gallery route still opens', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: DiceDokuApp()));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    final context = tester.element(find.byType(SplashPage));
+    GoRouter.of(context).go('/dev/ui-gallery');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+
+    expect(find.byType(DevGalleryScreen), findsOneWidget);
+
+    // Fire the splash timer so no timer is left pending at teardown.
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 }

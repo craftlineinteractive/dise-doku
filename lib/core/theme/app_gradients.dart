@@ -67,7 +67,7 @@ abstract final class AppGradients {
     colors: [AppColors.glossTop, AppColors.glossBottom],
   );
 
-  static const LinearGradient goldCoin = RadialGradient(
+  static const RadialGradient goldCoin = RadialGradient(
     center: Alignment(-0.3, -0.4),
     radius: 0.9,
     colors: [AppColors.goldLight, AppColors.gold, AppColors.goldLip],

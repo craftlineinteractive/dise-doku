@@ -1,0 +1,70 @@
+import 'package:flutter/foundation.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/dev_gallery/dev_gallery_screen.dart';
+import '../../features/dev_gallery/preview/game_preview_screen.dart';
+import '../../features/game/presentation/pages/game_page.dart';
+import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/settings/presentation/pages/credits_page.dart';
+import '../../features/settings/presentation/pages/settings_page.dart';
+import '../../features/shop/presentation/pages/shop_page.dart';
+import '../../features/splash/presentation/pages/splash_page.dart';
+import 'app_routes.dart';
+import 'game_page_transition.dart';
+import 'not_found_page.dart';
+
+/// Whole app router. Every route uses the game page transition.
+GoRouter buildAppRouter({String initialLocation = AppRoutes.splashPath}) {
+  return GoRouter(
+    initialLocation: initialLocation,
+    errorBuilder: (context, state) =>
+        NotFoundPage(location: state.uri.toString()),
+    routes: [
+      gameRoute(
+        path: AppRoutes.splashPath,
+        name: AppRoutes.splash,
+        builder: (context) => const SplashPage(),
+      ),
+      gameRoute(
+        path: AppRoutes.homePath,
+        name: AppRoutes.home,
+        builder: (context) => const HomePage(),
+      ),
+      gameRoute(
+        path: AppRoutes.gamePath,
+        name: AppRoutes.game,
+        stateBuilder: (context, state) {
+          final raw = state.pathParameters['level'];
+          return GamePage(level: int.tryParse(raw ?? '') ?? 1);
+        },
+      ),
+      gameRoute(
+        path: AppRoutes.settingsPath,
+        name: AppRoutes.settings,
+        builder: (context) => const SettingsPage(),
+      ),
+      gameRoute(
+        path: AppRoutes.shopPath,
+        name: AppRoutes.shop,
+        builder: (context) => const ShopPage(),
+      ),
+      gameRoute(
+        path: AppRoutes.creditsPath,
+        name: AppRoutes.credits,
+        builder: (context) => const CreditsPage(),
+      ),
+      if (kDebugMode) ...[
+        gameRoute(
+          path: AppRoutes.devGalleryPath,
+          name: AppRoutes.devGallery,
+          builder: (context) => const DevGalleryScreen(),
+        ),
+        gameRoute(
+          path: AppRoutes.gamePreviewPath,
+          name: AppRoutes.gamePreview,
+          builder: (context) => const GamePreviewScreen(),
+        ),
+      ],
+    ],
+  );
+}

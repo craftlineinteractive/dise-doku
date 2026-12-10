@@ -1,0 +1,23 @@
+/// Every route path and name in the app. Never write a raw path elsewhere.
+abstract final class AppRoutes {
+  static const String splashPath = '/splash';
+  static const String homePath = '/home';
+  static const String gamePath = '/game/:level';
+  static const String settingsPath = '/settings';
+  static const String shopPath = '/shop';
+  static const String creditsPath = '/credits';
+  static const String devGalleryPath = '/dev/ui-gallery';
+  static const String gamePreviewPath = '/dev/game-preview';
+
+  static const String splash = 'splash';
+  static const String home = 'home';
+  static const String game = 'game';
+  static const String settings = 'settings';
+  static const String shop = 'shop';
+  static const String credits = 'credits';
+  static const String devGallery = 'devGallery';
+  static const String gamePreview = 'gamePreview';
+
+  /// `/game/7` for level 7.
+  static String gameFor(int level) => '/game/$level';
+}

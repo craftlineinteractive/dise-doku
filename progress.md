@@ -1,23 +1,85 @@
-# Progress log — DiceDoku asset pass
+# Progress log — DiceDoku UI kit
 
 ## Done
-- Scanned `row_assets` (3,665 files, ~100 MB, 13 packs + loose `puzzle-1-a.mp3`); row_assets untouched.
-- Read all license/readme text (Kenney packs = CC0; Fredoka/Lilita One = SIL OFL 1.1; SunixMuz pack = CC BY 4.0, attribution required).
-- ffmpeg was not installed → portable ffmpeg 9.1 used from a temp folder (no system install), so all conversions are real.
-- Copied + converted everything into `assets/`: 18 SFX (WAV 16-bit mono, all < 100 KB), 36 alternates,
-  4 jingles (MP3), 3 music loops (MP3 128 kbps), 6 fonts (+ variable spare), 20 white icons, 6 reference images, 12 license texts.
-- `docs/asset_inventory.md`, `docs/asset_manifest.md` (105 rows + role table), `assets/credits/CREDITS.md`.
-- `pubspec.yaml`: 6 asset folders, Fredoka (400/500/600/700) + LilitaOne (400).
-- `lib/core/constants/app_assets.dart` + `test/app_assets_test.dart` (existence checks).
-- `row_assets/` added to `.gitignore`.
+- **Tokens**: `lib/core/theme/` — colors, gradients, radii, spacing, shadows, durations, curves, text styles, `AppTheme` (M3, NoSplash, transparent highlight, no Material page transitions).
+- **Feedback hooks**: `UiFeedback` + `NoopUiFeedback` + `uiFeedbackProvider`; every interactive widget calls it (`tap`/`toggle`/`dialogOpen`/`dialogClose` wired now).
+- **Background**: `GameBackground` — sky gradient, 9 blurred bokeh circles + 3 dice silhouettes in one painter, single controller, RepaintBoundary, stops on `inactive/paused/hidden`, honours reduce-motion.
+- **Layout**: `GameScaffold` (SafeArea, top/bottom/floating slots, keyboard inset), `GameTopBar`.
+- **Icons**: `AppIcon` (26 roles; SVG/PNG from `AppAssets`, tinted, 48 px PNG cap, cached bytes, painted fallback) + code-drawn hintBulb/eye/vibration/play/gift/noAds. Heart, coin and dice shapes drawn in code.
+- **Buttons**: shared `PressableScale`/`PressableSink`; `GameButton` (primary/secondary/danger/gold/ghost; large/medium/small; icon, loading, disabled, expand; `GameButton.watchAd`), `IconGameButton`, `BoosterButton`.
+- **Panels/popups**: `GamePanel` light/dark/inset, painted `RibbonHeader` + `GameSectionTitle`, `showGameDialog` (blurred barrier, ribbon tab, corner close, overshoot), Confirm/Info/Reward (Lottie slot)/NoHearts dialogs, `showGameBottomSheet`, queued `GameToast`.
+- **Indicators/controls**: `HeartIndicator` (+pulse/break controller), `CoinIndicator`, `StarRating`, `GameProgressBar`, `CountBadge`, `GameLoader`, `GameSwitch`, `GameSlider`.
+- **Routing**: `gamePage`/`gamePopPage`/`gameRoute`, placeholder GoRouter, release placeholder, `main.dart` with ProviderScope + text-scale clamp.
+- **Gallery**: `/dev/ui-gallery` with all sections and a 1.0–1.5 text-scale slider.
+- **Tests**: 7 widget test files + goldens (button variants, panel variants, heart, stars 0–3).
 
-## Verification
-- `flutter pub get` — OK
-- `flutter analyze` — No issues found
-- `flutter test` — 5/5 passed (4 asset-existence + 1 default widget smoke test)
-- `assets/` total: ~7.0 MB
+## Verified
+- `flutter analyze` — No issues found.
+- `flutter test` — 32/32 passing (incl. 7 goldens).
+### Performance (profile mode, Android 16 x86_64 emulator, host GPU)
+- Measured with a temporary `lib/perf_probe.dart` entrypoint (now deleted) that logged SchedulerBinding frame timings in windows of 64 frames.
+- 38 windows recorded: `fps` 57.1–60.0 (mostly 59–60), `build` 0.65–1.51 ms, `raster` 13.9–16.4 ms.
+- Raster sits at the 60 Hz vsync interval (~16.1 ms), so the pipeline is vsync-bound, not work-bound: the frame work fits inside the 16.6 ms budget and the frame rate holds 60.
+- Caveat: this is an emulator with a translated host GPU. `dumpsys gfxinfo` reports 0 frames for Flutter and `SurfaceFlinger --latency` returns only the refresh line, so a true device frame-time histogram could not be captured. The numbers above are window averages of real frame timings, not a device-grade profile.
 
-## Open items for the user
-- Audition every SFX role (main + 2 alternates) and the 4 jingles; nothing was judged by listening.
-- Confirm the three music loops sound right at their loop boundary (no explicit loop points in the source).
-- Six icons had no match in the library (hint_bulb, eye, vibration, play, gift, no_ads) — draw in code.
+## Game visuals (phase 2)
+- **View models**: `DieVisual`, `ClueVisual`, `BoardCellVisual`, `BoardVisual`, `TrayVisual` in `lib/features/game/presentation/models`, each marked as a UI view model. `MockBoards` builds four boards (simple 4x4, staggered 5x5, locked, hidden + decoys) and a tray with two used-up slots.
+- **Dice**: `DiePainter` draws the cream face, lip, gloss, shaded pips (value 1 red) and the locked/decoy/ghost variants. `DiceWidget` adds the lock and decoy corner badges and the land/shake/poof/wiggle wrappers.
+- **Cells**: `CellPainter` draws the inset cell with inner shadow plus green hover, red invalid and pulsing gold hint rings. Holes are skipped but keep their grid slot.
+- **Clues**: `ClueTile` (pending navy-grey, matched green + check, mismatch red + cross, hidden grey + "?" shimmer) and `AnimatedClueTile` (colour cross-fade, number tween, check pop, sparkle ring, reveal flip).
+- **Board**: `BoardView` solves the cell size from the box and places cells and clue gutters; each cell and clue is keyed, each die and clue sits in a `RepaintBoundary`. `CellDropTarget` is the marked drag extension point.
+- **Tray and HUD**: `DiceTray`/`TraySlot` (ghost slot, dark count badge, selected lift), `DiceFloatingGhost`, `BoosterBar`, `GameHud`.
+- **Preview**: `/dev/game-preview` with the board picker, 360x640/390x844/430x932 toggle, text-scale slider and the throwaway `DemoBoardController` (tap a tray die, tap a cell).
+
+## Fixed while building phase 2
+- **Yellow double underlines on text**: `MaterialApp` sets Material's error text style as `DefaultTextStyle`, so any `Text` outside a `Material` got a red monospace underline. `GameScaffold`, `GamePanel` and the test helper now set the game body style instead. Every existing kit golden was regenerated without the underline.
+- **Blank restart and undo icons**: `restart.svg` and `undo.svg` had no `viewBox` and their paths live around -27..29, so almost nothing was visible. Added `viewBox="-28 -27 57 52"` and dropped the empty `<defs/>`.
+- **Cut HUD title**: `GameTopBar` now scales its title down with `FittedBox` instead of ellipsizing, so "Level 7" stays whole next to the moves pill and hearts on a 360 wide phone.
+
+## Verified (phase 2)
+- `flutter analyze` — No issues found.
+- `flutter test` — 56/56 passing (24 new game tests, 9 of them goldens).
+- Game goldens inspected by eye: dice faces and kinds, four clue states, all four mock boards at 360x640, tray with ghost slots.
+- Profile run on the Android emulator, `/dev/game-preview`, 32 taps across the board in about 6 s: `fps` 60–61, `build` 0.5–4.6 ms, `raster` 14–16 ms, one window dipped to 57.3 while the taps were landing. Same emulator caveat as the kit: the raster thread waits on the 60 Hz vsync and `dumpsys gfxinfo` gives no usable frame history.
+
+## Pages (phase 3)
+- **Routing**: all nine routes with `gamePage`, splash as the initial route, `NotFoundPage` as the router error page, typed `AppNavigation`, debug-only dev routes. Routes with parameters use `gameRoute(stateBuilder:)` because `GoRouterState.of` is only valid inside the page builder.
+- **Mock state**: `playerMockProvider` (coins 240, hearts 3/5, level 7, stars, boosters, tutorial flag), `settingsMockProvider` (+ `reduceMotion`), `shopMockCatalogProvider`, `dailyRewardMockProvider`, `levelsMockProvider` (120 levels, 30 per world), `gameScreenMockProvider`. Each file is marked "MOCK - replace in logic phase".
+- **Splash**: drop-in wordmark, sweep, loader, 1.6 s minimum, `_preload()` hook.
+- **Home**: wallet, hearts + countdown, settings, logo with 3 bobbing dice, pulsing PLAY, level label, four round actions (reward dot), version text, double-back to exit.
+- **Levels**: winding road painted per 10-level chunk, reverse order (level 1 at the bottom), opens at the current level, completed/current/locked nodes with mini stars, pulsing ring and pointer, shake + toast for locked, per-world pastel gradient and banner.
+- **Game shell**: HUD, board demo, tray, boosters with empty dialog, leave/restart confirms, tutorial on level 1 only, debug Force win / Force lose.
+- **Result flows**: WinDialog (3 stars, moves vs par, coin count-up, confetti fallback, Next/Replay/x2 ad/Home), LoseDialog (sad die, heart break, Retry · 1 heart, +3 moves ad, Home), BoosterEmptyDialog, daily reward calendar with claim → RewardDialog.
+- **Settings / credits**: four toggles, links with InfoDialogs, reset confirm, version; credits page loads `assets/credits/CREDITS.md` with a tiny parser and has loading/error/retry states.
+- **Shop**: game tab bar, cards with code-drawn art and badges, restore button, purchase → toast.
+- **Shared**: `PageHeader`, `GameTabBar`, `StaggeredEntrance`, `TutorialOverlay`, `ConfettiLayer`. `GameLogo` stays in the splash feature. `DemoBoardController` moved to `features/game/data/mock/`.
+
+## Fixed while building phase 3
+- `BoosterButton` was disabled at 0, so the empty dialog was unreachable. Added `allowEmpty` / `allowEmptyTaps`.
+- `PageHeader` overflowed at 360 px with 1.3x text; the ribbon is now flexible and the levels/shop headers use compact indicators (no plus button).
+- `OutlinedText` has three `Text` layers, so `find.text` in tests must use `.first` or `findsWidgets`.
+- The old `widget_test.dart` expected the dev gallery at boot; it now boots into splash and a second test opens the gallery by route.
+- Lose dialog title was white on cream: now red with a navy stroke.
+- Settings chevrons pointed left; flipped.
+- Dialog ribbons ("Daily reward", "Level complete!") showed Material's yellow error underline, because the ribbon sits outside the panel. `GameDialog` now sets `DefaultTextStyle` around the whole shell.
+
+## Verified (phase 3)
+- `flutter analyze` — No issues found.
+- `flutter test` — 105/105 passing, including 7 new page goldens and 18 layout runs.
+- Page goldens inspected by eye: home, level map, shop coins, settings, win, lose, daily reward.
+- Device pass on `emulator-5554` (1440x3120, density 560) in profile mode: splash → home → level map (scrolled to level 1) → daily reward dialog all render correctly, and the game screen shows the board, tray and boosters.
+
+### Performance (profile mode, same emulator, temporary `lib/perf_probe.dart`, deleted again)
+- The probe logs 64-frame windows: `fps` (frames / window span), mean `build` and `raster`.
+- Home idle (floating dice + logo sweep + PLAY pulse): 32–38 fps, build 2.3–3.1 ms, raster 12–16 ms.
+- Level map after three fast swipes: 30–37 fps, build 2.3–3.3 ms, raster 13–16 ms.
+- Game screen idle: 32–37 fps; tray tap plus four cell taps: 19–37 fps, raster up to 24.8 ms.
+- Daily reward dialog open/animated: 34 fps.
+- Cold start window (splash + first frames): 6.9 fps, raster 47 ms — startup only.
+- Reading: JS/build stays at 2–4 ms, raster is 12–16 ms, so build + raster lands just over the 16.6 ms vsync budget and the app falls to every second vsync (≈30 fps). It is raster-bound on this emulator's GLES path with the full-screen blurred background at native 1440x3120, not work-bound in the Dart code. The earlier 60 fps figure came from `/dev/game-preview`, which renders the game into a 360x640 box. A real device, or lowering the emulator resolution, is the next thing to measure.
+
+## Open items
+- Audio/haptics implementation (only the hook exists).
+- Lottie JSONs (slot reserved in `RewardDialog`).
+- Real drag-and-drop (`CellDropTarget`), real rules and level data, and the domain mapping of the view models.
+- `GameSlider` thumb and other kit goldens were regenerated after the `DefaultTextStyle` fix; no other visual changed.

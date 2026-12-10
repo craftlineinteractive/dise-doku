@@ -1,20 +1,43 @@
-# DiceDoku — asset organization task plan
+# DiceDoku — task plan (UI design system + shared kit)
 
-Scope: organization only. No game screens or gameplay logic. `row_assets/` is read-only (copy out, never modify).
+Scope: design system and shared UI kit only. No game logic, no real screens; the
+debug-only `/dev/ui-gallery` is the only screen.
 
 ## Steps
-1. **Inventory** — recursive scan of `row_assets`, per-pack file types/counts/sizes, read every license/readme → `docs/asset_inventory.md`.
-2. **Structure** — create `assets/{audio/{sfx,music,jingles},fonts,icons,images/reference,lottie,credits}`.
-3. **SFX** — 18 roles, 1 main pick + 2 alternates each, from interface-sounds / ui-audio / digital-audio / impact-sounds / casino-audio. Trim silence, normalise, WAV 16-bit 44.1 kHz mono, <100 KB each.
-4. **Jingles** — win / lose / level_start / reward from `kenney_music-jingles`.
-5. **Music** — max 3 loops from the SunixMuz casual/platformer pack, MP3 128 kbps, <3 MB each.
-6. **Fonts** — Fredoka 400/500/600/700 (+ variable) and Lilita One, with OFL texts.
-7. **Icons** — ~26 UI roles, white single-colour, SVG preferred.
-8. **Reference images** — 5 dice faces + 1 chip from `kenney_boardgame-pack`.
-9. **Manifest + credits** — `docs/asset_manifest.md`, `assets/credits/CREDITS.md`, license texts, `.gitignore` entry.
-10. **Flutter wiring** — `pubspec.yaml` assets + font families, `lib/core/constants/app_assets.dart`, existence unit test.
-11. **Verify** — `flutter pub get`, `flutter analyze`, `flutter test`, final report.
+1. **Onboard** — reuse `AppAssets` and the bundled Fredoka/Lilita One fonts; add `flutter_riverpod`, `go_router`, `flutter_animate`, `lottie`, `flutter_svg`, `equatable`.
+2. **Tokens** — colours, gradients, radii, spacing, shadows, durations, curves, text styles, theme (NoSplash, no Material page transitions).
+3. **Feedback hooks** — `UiFeedback` interface + `NoopUiFeedback` behind `uiFeedbackProvider`.
+4. **Background & layout** — animated sky with bokeh/dice silhouettes (lifecycle-paused), `GameScaffold`, `GameTopBar`.
+5. **Icons** — `AppIcon` over existing assets (SVG/PNG, tinted, 48 px PNG cap) + 6 code-drawn glyphs + fallback.
+6. **Buttons** — `PressableScale`/`PressableSink` mixins, `GameButton` (5 variants × 3 sizes + states + watch-ad), `IconGameButton`, `BoosterButton`.
+7. **Panels & popups** — `GamePanel` (light/dark/inset), painted `RibbonHeader`, `GameDialog`/`showGameDialog`, Confirm/Info/Reward/NoHearts dialogs, `GameBottomSheet`, queued `GameToast`.
+8. **Indicators/controls** — hearts (pulse/break), coins, stars, progress, badge, loader, switch, slider.
+9. **Routing** — `gamePage`/`gamePopPage`/`gameRoute`, placeholder router with `/` → `/dev/ui-gallery`.
+10. **Dev gallery** — every widget, variant, state, dialog/sheet/toast, text-scale slider 1.0–1.5.
+11. **Tests** — widget tests + goldens + feedback provider tests.
+12. **Verify** — `flutter pub get`, `flutter analyze`, `flutter test`, profile run.
 
-## Environment notes
-- `flutter` at `C:\flutter\bin\flutter` (not on PATH).
-- `ffmpeg` not installed on the machine; used a portable download in a temp dir (no system install).
+## Phase 2 — game visuals (done)
+13. **View models** — `DieVisual`, `ClueVisual`, `BoardCellVisual`, `BoardVisual`, `TrayVisual` in `lib/features/game/presentation/models`, plus `MockBoards` (4 boards) for the gallery and tests.
+14. **Dice** — `DiePainter` (cream face, lip, gloss, pip shading, 1 is red), `DiceWidget` with locked/decoy/ghost/dragging states, and the land/shake/poof/wiggle animations.
+15. **Cells and clues** — inset `BoardCell` with hover/invalid/hint glows; `ClueTile` + `AnimatedClueTile` (cross-fade, number tween, check pop, sparkle ring, hidden flip).
+16. **Board layout** — `BoardView` solves the cell size from the box, places cells and clue gutters, wraps the board in the inset `GamePanel`.
+17. **Tray, boosters, HUD** — `DiceTray`/`TraySlot` with ghost slots, `DiceFloatingGhost`, `BoosterBar`, `GameHud`.
+18. **Preview** — `/dev/game-preview`: board picker, 3 device sizes, text scale, throwaway `DemoBoardController` for tap-to-place.
+19. **Tests and verify** — pip unit test, layout, semantics, tray and 11 goldens; profile run.
+
+## Phase 3 — all pages (done)
+20. **Plan** — `docs/pages_plan.md`: routes, per-page sketches, providers, tests.
+21. **Routing** — `AppRoutes`, `AppNavigation`, `gameRoute(stateBuilder:)`, game-style `NotFoundPage`, all nine routes, splash as the initial route, dev routes behind `kDebugMode`.
+22. **Mock state** — `playerMock`, `settingsMock`, `shopCatalogMock`, `dailyRewardMock`, `levelsMock`, `gameScreenMock`, all in `features/<feature>/data/mock/`.
+23. **Pages** — splash (1.6 s + preload hook), home (PLAY pulse, floating dice, double-back exit), levels (chunked winding map, world gradients, node states), game shell (HUD, board demo, tray, boosters, tutorial, leave/restart confirm), settings, credits (tiny Markdown parser), shop (tabs + cards), daily reward calendar.
+24. **Flows** — win dialog (stars, moves vs par, coin count-up, confetti fallback), lose dialog (sad die, heart break, retry cost), booster-empty dialog, no-hearts dialog, reward dialog.
+25. **Polish** — shared `PageHeader`, `GameTabBar`, `StaggeredEntrance` (reduce motion honoured), `TutorialOverlay`, semantic labels and 48 px targets everywhere, tokens only.
+26. **Tests** — 9 page test files: navigation, home, levels, settings/credits, shop, game flows, 7 goldens, layout at 360x640 (±1.3x), 390x844, 430x932.
+27. **Verify** — `flutter pub get`, `flutter analyze`, `flutter test` (105/105), profile run on the emulator.
+
+## Constraints
+- Tokens only: no hard-coded colours, radii, sizes or durations in widgets.
+- One press animation, one panel look, one dialog shell (DRY).
+- Files stay around/under 300 lines; private parts split into `_parts` files.
+- Semantics + 48×48 touch targets on every interactive widget.
