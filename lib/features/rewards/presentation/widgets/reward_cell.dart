@@ -9,7 +9,10 @@ import '../../../../shared_widgets/icons/coin_shape.dart';
 import '../../data/mock/daily_reward_mock.dart';
 import 'chest_art.dart';
 
-/// One day in the 7-day calendar: claimed, today (glowing) or locked.
+/// One day in the 7-day calendar: claimed, today or locked.
+///
+/// Flat fills only. "Today" is the gold tile; the pulse only changes its
+/// scale, never a glow.
 class RewardCell extends StatelessWidget {
   const RewardCell({
     super.key,
@@ -21,7 +24,7 @@ class RewardCell extends StatelessWidget {
   final DailyRewardDay day;
   final double width;
 
-  /// 0..1 pulse for the "today" glow, shared by the dialog.
+  /// 0..1 pulse for the "today" tile, shared by the dialog.
   final Animation<double>? pulse;
 
   @override
@@ -31,31 +34,15 @@ class RewardCell extends StatelessWidget {
 
     Widget cell = Container(
       width: width,
-      height: 92,
+      height: 88,
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       decoration: BoxDecoration(
-        gradient: isClaimed
-            ? const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [AppColors.greenLight, AppColors.green],
-              )
+        color: isClaimed
+            ? AppColors.green
             : isToday
-                ? const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [AppColors.goldLight, AppColors.gold],
-                  )
-                : const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [AppColors.panelGrey, AppColors.cellGrey],
-                  ),
+                ? AppColors.gold
+                : AppColors.panelGrey,
         borderRadius: AppRadii.pillAll,
-        border: Border.all(
-          color: isToday ? AppColors.white : AppColors.white,
-          width: isToday ? 4 : 2,
-        ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -71,9 +58,15 @@ class RewardCell extends StatelessWidget {
             ),
           ),
           if (day.isChest)
-            const ChestArt(size: 40)
+            const ChestArt(size: 38)
           else
-            CoinShape(size: 30),
+            // Cream coins keep contrast on the green and gold tiles.
+            CoinShape(
+              size: 28,
+              color: isClaimed || isToday
+                  ? AppColors.cream
+                  : AppColors.gold,
+            ),
           Text(
             isClaimed ? '✓' : '${day.amount}',
             maxLines: 1,
@@ -91,7 +84,7 @@ class RewardCell extends StatelessWidget {
     if (day.state == RewardDayState.locked) {
       cell = Stack(
         children: [
-          Opacity(opacity: 0.75, child: cell),
+          Opacity(opacity: 0.8, child: cell),
           Positioned.fill(
             child: Center(
               child: Container(
@@ -115,22 +108,10 @@ class RewardCell extends StatelessWidget {
     if (isToday && pulse != null) {
       cell = AnimatedBuilder(
         animation: pulse!,
-        builder: (context, child) {
-          final glow = Curves.easeInOut.transform(pulse!.value);
-          return DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: AppRadii.pillAll,
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.gold.withValues(alpha: 0.35 + glow * 0.4),
-                  blurRadius: 10 + glow * 12,
-                  spreadRadius: 1 + glow * 2,
-                ),
-              ],
-            ),
-            child: child,
-          );
-        },
+        builder: (context, child) => Transform.scale(
+          scale: 1 + 0.03 * Curves.easeInOut.transform(pulse!.value),
+          child: child,
+        ),
         child: cell,
       );
     }

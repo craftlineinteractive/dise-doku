@@ -18,16 +18,16 @@ import '../../../../shared_widgets/indicators/coin_indicator.dart';
 import '../../../../shared_widgets/indicators/heart_indicator.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/motion/staggered_entrance.dart';
-import '../../../../shared_widgets/typography/outlined_text.dart';
 import '../../../game/presentation/widgets/dice_widget.dart';
 import '../../../rewards/data/mock/daily_reward_mock.dart';
 import '../../../rewards/presentation/dialogs/daily_reward_dialog.dart';
 import '../../../settings/data/mock/settings_mock.dart';
+import '../../../splash/presentation/widgets/game_logo.dart';
 import '../../data/mock/player_mock.dart';
 import '../widgets/home_round_action.dart';
-import '../../../splash/presentation/widgets/game_logo.dart';
 
-/// Home: wallet, hearts, logo, PLAY, secondary actions.
+/// Home: wallet, hearts, logo, PLAY, three secondary actions.
+/// Progression is linear, so PLAY always opens the current level.
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
 
@@ -68,11 +68,12 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   Widget build(BuildContext context) {
     final player = ref.watch(playerMockProvider);
+    final level = ref.watch(currentLevelProvider);
     final animate = !ref.watch(
       settingsMockProvider.select((s) => s.reduceMotion),
     );
-    final level = ref.watch(currentLevelProvider);
     final width = MediaQuery.sizeOf(context).width;
+    final logoHeight = (width * 0.40).clamp(132.0, 190.0);
 
     return PopScope(
       canPop: false,
@@ -106,17 +107,20 @@ class _HomePageState extends ConsumerState<HomePage> {
             StaggeredEntrance(
               index: 0,
               animate: animate,
-              child: SizedBox(
-                height: (width * 0.42).clamp(150.0, 210.0),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    _FloatingDice(animate: animate),
-                    GameLogo(
-                      width: (width * 0.78).clamp(230.0, 340.0),
-                      showDice: false,
-                    ),
-                  ],
+              // One boundary for the logo and its dice: a single layer.
+              child: RepaintBoundary(
+                child: SizedBox(
+                  height: logoHeight,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      _FloatingDice(animate: animate),
+                      GameLogo(
+                        width: (width * 0.76).clamp(220.0, 330.0),
+                        showDice: false,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -126,11 +130,8 @@ class _HomePageState extends ConsumerState<HomePage> {
               animate: animate,
               child: _PlayBlock(
                 level: level,
-                onPressed: () => _play(
-                  level,
-                  player.hearts,
-                  player.nextHeartText,
-                ),
+                onPressed: () =>
+                    _play(level, player.hearts, player.nextHeartText),
               ),
             ),
             const Spacer(flex: 1),
@@ -162,12 +163,6 @@ class _HomePageState extends ConsumerState<HomePage> {
               ),
             ),
             const Spacer(flex: 1),
-            Text(
-              'v1.0.0 · mock build',
-              style: AppTextStyles.caption.copyWith(
-                color: AppColors.navy.withValues(alpha: 0.5),
-              ),
-            ),
           ],
         ),
       ),
@@ -175,65 +170,43 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 }
 
-class _PlayBlock extends StatefulWidget {
-  const _PlayBlock({required this.level, required this.onPressed});
+class _PlayBlock extends StatelessWidget {
+  const _PlayBlock({
+    required this.level,
+    required this.onPressed,
+  });
 
   final int level;
   final VoidCallback onPressed;
 
   @override
-  State<_PlayBlock> createState() => _PlayBlockState();
-}
-
-class _PlayBlockState extends State<_PlayBlock>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2200),
-  )..repeat(reverse: true);
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    // No idle pulse on purpose: the button still bounces when pressed, and the
+    // only looping animation left on this screen is the three dice.
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        RepaintBoundary(
-          child: AnimatedBuilder(
-            animation: _controller,
-            builder: (context, child) {
-              final pulse = math.sin(_controller.value * math.pi) * 0.02;
-              return Transform.scale(scale: 1 + pulse, child: child);
-            },
-            child: SizedBox(
-              width: 240,
-              child: GameButton(
-                label: 'PLAY',
-                size: GameButtonSize.large,
-                expand: true,
-                onPressed: widget.onPressed,
-              ),
-            ),
+        SizedBox(
+          width: 240,
+          child: GameButton(
+            label: 'PLAY',
+            size: GameButtonSize.large,
+            expand: true,
+            onPressed: onPressed,
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        OutlinedText(
-          'Level ${widget.level}',
-          style: AppTextStyles.title.copyWith(color: AppColors.textLight),
-          strokeWidth: 3,
+        Text(
+          'Level $level',
           maxLines: 1,
+          style: AppTextStyles.title.copyWith(color: AppColors.navy),
         ),
       ],
     );
   }
 }
 
-/// Three decorative dice that bob in place. One controller, no per-die state.
+/// Three flat dice that bob in place. One controller, no per-die state.
 class _FloatingDice extends StatefulWidget {
   const _FloatingDice({required this.animate});
 
@@ -271,9 +244,9 @@ class _FloatingDiceState extends State<_FloatingDice>
     if (!widget.animate) return const SizedBox.shrink();
 
     const dice = [
-      (value: 2, align: Alignment(-1, -0.7), phase: 0.0, size: 40.0),
-      (value: 6, align: Alignment(1, -0.3), phase: 1.4, size: 34.0),
-      (value: 4, align: Alignment(0.7, 0.9), phase: 2.6, size: 30.0),
+      (value: 2, align: Alignment(-1, -0.75), phase: 0.0, size: 42.0),
+      (value: 6, align: Alignment(1, -0.35), phase: 1.4, size: 36.0),
+      (value: 4, align: Alignment(0.72, 0.85), phase: 2.6, size: 32.0),
     ];
 
     return RepaintBoundary(
@@ -290,8 +263,8 @@ class _FloatingDiceState extends State<_FloatingDice>
                     math.sin(_curve.value * math.pi * 2 + die.phase) * 8,
                   ),
                   child: Transform.rotate(
-                    angle: math.sin(_curve.value * math.pi * 2 + die.phase) *
-                        0.08,
+                    angle:
+                        math.sin(_curve.value * math.pi * 2 + die.phase) * 0.08,
                     child: DiceWidget(value: die.value, size: die.size),
                   ),
                 ),

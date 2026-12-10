@@ -35,7 +35,7 @@ class SettingsPage extends ConsumerWidget {
         onBack: () => context.backOrHome(),
       ),
       body: ListView(
-        padding: const EdgeInsets.only(top: AppSpacing.sm),
+        padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: AppSpacing.sm),
         children: [
           StaggeredEntrance(
             animate: animate,
@@ -168,7 +168,8 @@ class SettingsPage extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.md),
+          // Version label lives only here, just above the banner slot.
           Text(
             'DiceDoku v1.0.0 (mock)',
             textAlign: TextAlign.center,
@@ -176,7 +177,7 @@ class SettingsPage extends ConsumerWidget {
               color: AppColors.navy.withValues(alpha: 0.55),
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.sm),
         ],
       ),
     );

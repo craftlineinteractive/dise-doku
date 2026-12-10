@@ -9,7 +9,7 @@ import '../../../../shared_widgets/panels/game_panel.dart';
 import '../../data/mock/shop_catalog_mock.dart';
 import 'product_art.dart';
 
-/// One product row: art, title, subtitle, optional corner ribbon and the
+/// One product row: art, title, subtitle, optional flat corner badge and the
 /// price button. Reused by every shop tab.
 class ShopItemCard extends StatelessWidget {
   const ShopItemCard({super.key, required this.item, required this.onBuy});
@@ -88,14 +88,9 @@ class _Badge extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [AppColors.goldLight, AppColors.gold],
-        ),
+      decoration: const BoxDecoration(
+        color: AppColors.gold,
         borderRadius: AppRadii.pillAll,
-        border: Border.all(color: AppColors.white, width: 2),
       ),
       child: Text(
         text,

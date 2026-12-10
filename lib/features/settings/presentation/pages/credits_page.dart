@@ -10,7 +10,6 @@ import '../../../../shared_widgets/indicators/game_loader.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/layout/page_header.dart';
 import '../../../../shared_widgets/panels/game_panel.dart';
-import '../../../../shared_widgets/typography/outlined_text.dart';
 
 /// Credits page. Loads `assets/credits/CREDITS.md` and renders it with a tiny
 /// line parser: `#`, `##`, `-` and plain paragraphs.
@@ -80,14 +79,12 @@ class _ErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            OutlinedText(
+            Text(
               'Could not load credits',
-              style: AppTextStyles.sectionTitle.copyWith(
-                color: AppColors.textLight,
-              ),
-              strokeWidth: 3,
-              maxLines: 2,
               textAlign: TextAlign.center,
+              style: AppTextStyles.sectionTitle.copyWith(
+                color: AppColors.navy,
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
@@ -152,14 +149,10 @@ class _CreditsBody extends StatelessWidget {
           _BlockKind.title => Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.md),
               child: Center(
-                child: OutlinedText(
+                child: Text(
                   block.text,
-                  style: AppTextStyles.title.copyWith(
-                    color: AppColors.textLight,
-                  ),
-                  strokeWidth: 4,
-                  maxLines: 2,
                   textAlign: TextAlign.center,
+                  style: AppTextStyles.title.copyWith(color: AppColors.navy),
                 ),
               ),
             ),

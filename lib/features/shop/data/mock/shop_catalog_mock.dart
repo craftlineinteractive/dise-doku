@@ -43,7 +43,7 @@ class ShopItemVisual extends Equatable {
   final AppIconType icon;
   final ShopItemKind kind;
 
-  /// Ribbon text such as "BEST VALUE" or "-30%".
+  /// Corner badge text such as "BEST VALUE" or "-30%".
   final String? badge;
 
   @override

@@ -108,7 +108,6 @@ Future<void> showDailyRewardDialog(BuildContext context) {
   return showGameDialog<void>(
     context,
     title: 'Daily reward',
-    ribbonColor: AppColors.goldLip,
     child: const DailyRewardDialog(),
   );
 }

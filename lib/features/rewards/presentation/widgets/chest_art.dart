@@ -36,16 +36,9 @@ class _ChestPainter extends CustomPainter {
     );
 
     final wood = Paint()..color = const Color(0xFFB4703A);
-    final dark = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = s * 0.07
-      ..strokeJoin = StrokeJoin.round
-      ..color = AppColors.navy;
 
     canvas.drawRRect(lid, wood);
     canvas.drawRRect(body, wood);
-    canvas.drawRRect(lid, dark);
-    canvas.drawRRect(body, dark);
 
     // Gold bands.
     final band = Paint()..color = AppColors.gold;

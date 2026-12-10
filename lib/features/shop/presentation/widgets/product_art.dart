@@ -7,8 +7,8 @@ import '../../../../shared_widgets/icons/coin_shape.dart';
 import '../../../../shared_widgets/icons/heart_shape.dart';
 import '../../data/mock/shop_catalog_mock.dart';
 
-/// Product illustration, drawn in code: coin stack, booster icon, crossed-out
-/// ad icon or a heart with an infinity mark.
+/// Flat product illustration: coin stack, booster icon, crossed-out ad icon or
+/// a heart with an infinity mark. One solid fill per kind, no border.
 class ProductArt extends StatelessWidget {
   const ProductArt({super.key, required this.item, this.size = 76});
 
@@ -21,35 +21,18 @@ class ProductArt extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        gradient: _gradient,
+        color: _fill,
         borderRadius: BorderRadius.circular(size * 0.28),
-        border: Border.all(color: AppColors.white, width: 3),
       ),
       child: Center(child: _child(size)),
     );
   }
 
-  LinearGradient get _gradient => switch (item.kind) {
-        ShopItemKind.coinPack => const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.goldLight, AppColors.gold],
-          ),
-        ShopItemKind.boosterBundle => const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.blueLight, AppColors.blue],
-          ),
-        ShopItemKind.removeAds => const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.greenLight, AppColors.green],
-          ),
-        ShopItemKind.unlimitedHearts => const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.redLight, AppColors.red],
-          ),
+  Color get _fill => switch (item.kind) {
+        ShopItemKind.coinPack => AppColors.gold,
+        ShopItemKind.boosterBundle => AppColors.blue,
+        ShopItemKind.removeAds => AppColors.green,
+        ShopItemKind.unlimitedHearts => AppColors.red,
       };
 
   Widget _child(double size) {
@@ -61,16 +44,19 @@ class ProductArt extends StatelessWidget {
           child: Stack(
             alignment: Alignment.bottomCenter,
             children: [
-              Positioned(bottom: 0, child: CoinShape(size: size * 0.3)),
+              Positioned(
+                bottom: 0,
+                child: CoinShape(size: size * 0.3, color: AppColors.cream),
+              ),
               Positioned(
                 bottom: size * 0.11,
                 left: size * 0.02,
-                child: CoinShape(size: size * 0.28),
+                child: CoinShape(size: size * 0.28, color: AppColors.cream),
               ),
               Positioned(
                 bottom: size * 0.22,
                 right: size * 0.02,
-                child: CoinShape(size: size * 0.3),
+                child: CoinShape(size: size * 0.3, color: AppColors.cream),
               ),
             ],
           ),
@@ -87,10 +73,9 @@ class ProductArt extends StatelessWidget {
               child: Container(
                 width: size * 0.52,
                 height: size * 0.09,
-                decoration: BoxDecoration(
-                  color: AppColors.red,
+                decoration: const BoxDecoration(
+                  color: AppColors.cream,
                   borderRadius: AppRadii.pillAll,
-                  border: Border.all(color: AppColors.white, width: 2),
                 ),
               ),
             ),
@@ -102,19 +87,22 @@ class ProductArt extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             Container(
-              padding: const EdgeInsets.all(5),
+              width: size * 0.56,
+              height: size * 0.56,
               decoration: const BoxDecoration(
-                color: AppColors.white,
+                color: AppColors.cream,
                 shape: BoxShape.circle,
               ),
-              child: HeartShape(size: size * 0.32, filled: true),
+              child: Center(
+                child: HeartShape(size: size * 0.38, filled: true),
+              ),
             ),
             Positioned(
-              right: -size * 0.06,
+              right: -size * 0.04,
               bottom: size * 0.06,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: AppColors.navy,
                   borderRadius: AppRadii.pillAll,
                 ),
