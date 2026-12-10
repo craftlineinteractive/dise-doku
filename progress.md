@@ -95,6 +95,7 @@ Direction: simple, flat, 2D, game-like. Big rounded corners, Lilita One, saturat
 - **Game art.** Flat rounded die with flat pips (1 stays red), cells a clearly darker flat blue-grey, state shown by fill tint; clue tiles flat with flat check/cross badges and filled sparkle dots; flat board panel, tray, selected slot and moves pill.
 - **Pages.** Home has no version text and three actions (Reward with a red dot, Shop, No ads). Settings keeps the version label above the banner. Shop, daily reward, splash and the background are flat; the background no longer animates.
 - **Banner.** `BannerSlot` reserves 60 px at the bottom of every screen except splash, collapses to 0 when ads are disabled, and shows a debug placeholder. The AdMob hook is marked in the file.
+- **Layout at 360x640 with the 60 px banner:** the 4x4 game board solves to a 44 px cell (the minimum allowed is 24 px), and both result dialogs fit without scrolling.
 - **Dialogs.** Win: stars, moves/par/coins in one line, Next level, x2 coins, two icon buttons. Lose: die on a flat tile, hearts, Retry, +3 moves, Home icon. Both fit 360x640 without scrolling.
 
 ### Verified (phase 4)

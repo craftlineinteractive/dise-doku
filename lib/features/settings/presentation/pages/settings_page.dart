@@ -35,7 +35,7 @@ class SettingsPage extends ConsumerWidget {
         onBack: () => context.backOrHome(),
       ),
       body: ListView(
-        padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: AppSpacing.sm),
+        padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: AppSpacing.xl),
         children: [
           StaggeredEntrance(
             animate: animate,
