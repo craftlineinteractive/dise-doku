@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared_widgets/indicators/game_loader.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../widgets/game_logo.dart';
@@ -56,6 +55,8 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     final width = MediaQuery.sizeOf(context).width;
 
     return GameScaffold(
+      // The splash has no banner: the brand fills the screen.
+      showBanner: false,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
       body: Column(
         children: [
@@ -63,14 +64,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
           GameLogo(width: (width * 0.82).clamp(240.0, 360.0)),
           const Spacer(flex: 1),
           const GameLoader(size: 34, color: AppColors.navy),
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            'v1.0.0 · mock build',
-            style: AppTextStyles.caption.copyWith(
-              color: AppColors.navy.withValues(alpha: 0.6),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.xl),
         ],
       ),
     );

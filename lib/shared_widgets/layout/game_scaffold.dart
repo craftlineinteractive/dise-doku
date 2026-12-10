@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../ads/banner_slot.dart';
 import '../backgrounds/game_background.dart';
 
 /// Root layout for every game screen: sky background, safe areas, an optional
-/// top bar slot and an optional bottom slot. No AppBar, ever.
+/// top bar slot, the body, an optional bottom slot and the reserved banner
+/// area. No AppBar, ever.
 class GameScaffold extends StatelessWidget {
   const GameScaffold({
     super.key,
@@ -13,6 +15,7 @@ class GameScaffold extends StatelessWidget {
     this.topBar,
     this.bottom,
     this.floating,
+    this.showBanner = true,
     this.padding = const EdgeInsets.symmetric(
       horizontal: AppSpacing.lg,
       vertical: AppSpacing.sm,
@@ -23,6 +26,10 @@ class GameScaffold extends StatelessWidget {
   final Widget? topBar;
   final Widget? bottom;
   final Widget? floating;
+
+  /// The banner area is reserved on every screen except the splash.
+  final bool showBanner;
+
   final EdgeInsets padding;
 
   @override
@@ -49,6 +56,7 @@ class GameScaffold extends StatelessWidget {
                     ?topBar,
                     Expanded(child: body),
                     ?bottom,
+                    if (showBanner) const BannerSlot(),
                   ],
                 ),
               ),
