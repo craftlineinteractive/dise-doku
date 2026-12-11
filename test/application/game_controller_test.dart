@@ -239,6 +239,74 @@ void main() {
     expect(session.game!.isLost, isTrue);
   });
 
+  test('a hint points at an empty cell the tray can fill', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    expect(controller.useHint(), isTrue);
+
+    final session = container.read(gameControllerProvider);
+    final level = session.game!.level;
+    expect(session.hintCell, isNotNull);
+    expect(session.hintIsRemoval, isFalse);
+    expect(session.game!.dieAt(session.hintCell!), isNull);
+    expect(level.lockedDice.containsKey(session.hintCell), isFalse);
+    expect(level.isHole(session.hintCell!), isFalse);
+    expect(
+      session.game!.trayCount(DieValue(session.hintValue!)),
+      greaterThan(0),
+    );
+  });
+
+  test('a hint asks for a wrong die back on a dead end', () {
+    final container = containerFor(
+      levelFrom(
+        id: 'dead',
+        rows: const ['11', '33'],
+        clues: const [(ClueSide.left, 0)],
+      ),
+    );
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.three);
+    controller.tapCell(0, 0);
+    expect(controller.useHint(), isTrue);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.hintIsRemoval, isTrue);
+    expect(session.hintCell, const Position(0, 0));
+    expect(session.game!.dieAt(const Position(0, 0)), isNotNull);
+  });
+
+  test('a hint is refused after the level is over', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+    controller.debugSolve();
+
+    expect(controller.useHint(), isFalse);
+    expect(
+      container.read(gameControllerProvider).rejection,
+      RejectReason.noHintAvailable,
+    );
+  });
+
+  test('the hint clears when the player taps', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+    controller.useHint();
+
+    controller.selectTray(DieValue.one);
+    expect(container.read(gameControllerProvider).hintCell, isNull);
+  });
+
   test('restart returns to a fresh board of the same level', () {
     final container = containerFor();
     addTearDown(container.dispose);

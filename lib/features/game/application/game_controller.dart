@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_durations.dart';
+import '../../levels/domain/solver/hint_provider.dart';
 import '../data/level_repository.dart';
 import '../domain/domain.dart';
 
@@ -19,6 +20,7 @@ class GameSessionState extends Equatable {
     this.selectedIsDecoy = false,
     this.hintCell,
     this.hintValue,
+    this.hintIsRemoval = false,
     this.invalidCell,
     this.placedCell,
     this.landTrigger = 0,
@@ -40,6 +42,9 @@ class GameSessionState extends Equatable {
   /// Cell the last hint points at, with the value to place there.
   final Position? hintCell;
   final int? hintValue;
+
+  /// The hint asks for a die to come back, not for a placement.
+  final bool hintIsRemoval;
 
   /// Cell that refused the last action, until the shake ends.
   final Position? invalidCell;
@@ -63,6 +68,7 @@ class GameSessionState extends Equatable {
     bool clearSelection = false,
     Position? hintCell,
     int? hintValue,
+    bool? hintIsRemoval,
     bool clearHint = false,
     Position? invalidCell,
     bool clearInvalid = false,
@@ -84,6 +90,7 @@ class GameSessionState extends Equatable {
         : (selectedIsDecoy ?? this.selectedIsDecoy),
     hintCell: clearHint ? null : (hintCell ?? this.hintCell),
     hintValue: clearHint ? null : (hintValue ?? this.hintValue),
+    hintIsRemoval: clearHint ? false : (hintIsRemoval ?? this.hintIsRemoval),
     invalidCell: clearInvalid ? null : (invalidCell ?? this.invalidCell),
     placedCell: clearPlaced ? null : (placedCell ?? this.placedCell),
     landTrigger: landTrigger ?? this.landTrigger,
@@ -102,6 +109,7 @@ class GameSessionState extends Equatable {
     selectedIsDecoy,
     hintCell,
     hintValue,
+    hintIsRemoval,
     invalidCell,
     placedCell,
     landTrigger,
@@ -185,20 +193,34 @@ class GameController extends Notifier<GameSessionState> {
   // ---- Boosters -----------------------------------------------------------
 
   /// Returns true when the hint worked and the caller may spend a booster.
+  ///
+  /// The hint is solved from the live board, so it fits the dice the player
+  /// already placed. When the board is a dead end it asks for a wrong die back.
   bool useHint() {
     final game = state.game;
     if (game == null) return false;
-    final (_, result) = engine.hint(game);
-    if (result is Hinted) {
-      state = state.copyWith(
-        hintCell: result.position,
-        hintValue: result.value.value,
-        clearInvalid: true,
-      );
-      return true;
+    final suggestion = HintProvider.suggest(game);
+    switch (suggestion) {
+      case PlaceSuggestion(:final position, :final value):
+        state = state.copyWith(
+          hintCell: position,
+          hintValue: value,
+          hintIsRemoval: false,
+          clearInvalid: true,
+        );
+        return true;
+      case RemoveSuggestion(:final position):
+        state = state.copyWith(
+          hintCell: position,
+          hintValue: null,
+          hintIsRemoval: true,
+          clearInvalid: true,
+        );
+        return true;
+      case null:
+        _reject(null, RejectReason.noHintAvailable);
+        return false;
     }
-    _reject(null, _reasonOf(result));
-    return false;
   }
 
   bool useUndo() {

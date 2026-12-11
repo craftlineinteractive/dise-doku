@@ -113,11 +113,10 @@ class _GamePageState extends ConsumerState<GamePage> {
     if (!worked) return;
 
     ref.read(playerMockProvider.notifier).useBooster(kind);
-    showGameToast(
-      context,
-      '${kind.label} used',
-      tone: GameToastTone.success,
-    );
+    final message = kind == BoosterKind.hint && ref.read(gameControllerProvider).hintIsRemoval
+        ? 'Take this die back'
+        : '${kind.label} used';
+    showGameToast(context, message, tone: GameToastTone.success);
   }
 
   Future<void> _handleWin(GameSessionState session) async {
