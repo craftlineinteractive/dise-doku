@@ -7,13 +7,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../domain/level_fixtures.dart';
 
+/// A container on the hand-made samples, so these tests do not depend on the
+/// generator. The real app uses the generated repository.
 ProviderContainer containerFor([LevelDefinition? level]) {
   return ProviderContainer(
     overrides: [
-      if (level != null)
-        levelRepositoryProvider.overrideWithValue(
-          SampleLevelRepository([level]),
-        ),
+      levelRepositoryProvider.overrideWithValue(
+        SampleLevelRepository(level == null ? null : [level]),
+      ),
     ],
   );
 }

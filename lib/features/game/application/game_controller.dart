@@ -2,13 +2,14 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_durations.dart';
+import '../../levels/data/generated_level_repository.dart';
 import '../../levels/domain/solver/hint_provider.dart';
 import '../data/level_repository.dart';
 import '../domain/domain.dart';
 
 /// Where the current level comes from. Override it in tests.
 final Provider<LevelRepository> levelRepositoryProvider =
-    Provider<LevelRepository>((ref) => const SampleLevelRepository());
+    Provider<LevelRepository>((ref) => GeneratedLevelRepository());
 
 /// The game screen state: the real [GameState] plus UI-only fields.
 class GameSessionState extends Equatable {
@@ -132,13 +133,19 @@ class GameController extends Notifier<GameSessionState> {
 
   /// Loads [levelNumber] from the repository and starts it.
   void start(int levelNumber) {
-    final level = ref.read(levelRepositoryProvider).levelFor(levelNumber);
+    final repository = ref.read(levelRepositoryProvider);
+    final level = repository.levelFor(levelNumber);
     final game = engine.newGame(level);
     state = GameSessionState(
       levelNumber: levelNumber,
       game: game,
       clues: engine.evaluate(game),
     );
+    // Make the next levels while the player thinks, so Next level is instant.
+    final prewarmer = repository is LevelPrewarmer
+        ? repository as LevelPrewarmer
+        : null;
+    prewarmer?.prewarmFrom(levelNumber + 1, count: 3);
   }
 
   void restart() => start(state.levelNumber);

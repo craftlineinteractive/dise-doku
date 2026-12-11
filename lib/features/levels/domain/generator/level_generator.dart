@@ -304,13 +304,17 @@ class LevelGenerator {
       }
       if (candidates.isEmpty) return null;
 
+      // Compact wins, and a square-ish blob beats a long strip.
       var total = 0;
       final weights = <int>[];
       for (final candidate in candidates) {
         final touches = _touches(cells, candidate);
-        final weight = touches * touches * 6 + 2;
-        weights.add(weight);
-        total += weight;
+        final box = _boxWith(cells, candidate);
+        final skew = (box.$1 - box.$2).abs();
+        final weight = touches * 6 + 8 - skew * 6;
+        final safe = weight < 1 ? 1 : weight;
+        weights.add(safe);
+        total += safe;
       }
       var roll = rng.nextBelow(total);
       Position? pick;
@@ -412,6 +416,21 @@ class LevelGenerator {
     Position(position.row, position.col - 1),
     Position(position.row, position.col + 1),
   ];
+
+  /// The size of the bounding box of [cells] plus [candidate].
+  static (int, int) _boxWith(Set<Position> cells, Position candidate) {
+    var minRow = candidate.row;
+    var maxRow = candidate.row;
+    var minCol = candidate.col;
+    var maxCol = candidate.col;
+    for (final position in cells) {
+      if (position.row < minRow) minRow = position.row;
+      if (position.row > maxRow) maxRow = position.row;
+      if (position.col < minCol) minCol = position.col;
+      if (position.col > maxCol) maxCol = position.col;
+    }
+    return (maxRow - minRow + 1, maxCol - minCol + 1);
+  }
 
   static int _touches(Set<Position> cells, Position candidate) {
     var count = 0;

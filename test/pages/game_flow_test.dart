@@ -1,6 +1,5 @@
 import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/features/game/application/game_controller.dart';
-import 'package:disedoku/features/game/data/sample_levels.dart';
 import 'package:disedoku/features/game/domain/domain.dart';
 import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
 import 'package:disedoku/features/home/data/mock/player_mock.dart';
@@ -19,16 +18,18 @@ void main() {
       (tester) async {
     await pumpRoute(tester, AppRoutes.gameFor(7));
 
-    ProviderScope.containerOf(
+    final container = ProviderScope.containerOf(
       tester.element(find.byType(GameHud)),
-    ).read(gameControllerProvider.notifier).debugSolve();
+    );
+    final level = container.read(gameControllerProvider).game!.level;
+    container.read(gameControllerProvider.notifier).debugSolve();
     await pumpDialog(tester);
     await tester.pump(const Duration(milliseconds: 900));
 
     expect(find.text('Level complete!'), findsOneWidget);
     expect(find.text('Next level'), findsWidgets);
-    // Level 7 is sample 2: 20 dice placed, par 20.
-    expect(find.text('MOVES 20'), findsOneWidget);
+    // Every empty cell is filled, so the moves equal the level's par.
+    expect(find.text('MOVES ${level.parMoves}'), findsOneWidget);
 
     await tapLabel(tester, 'Next level');
     await tester.pump();
@@ -38,12 +39,12 @@ void main() {
     expect(find.text('MOVES'), findsOneWidget);
 
     // The next level really loads: fresh moves, its own board.
-    final container = ProviderScope.containerOf(
+    final next = ProviderScope.containerOf(
       tester.element(find.text('Level 8').first),
     );
-    final session = container.read(gameControllerProvider);
+    final session = next.read(gameControllerProvider);
     expect(session.levelNumber, 8);
-    expect(session.game!.level.id, SampleLevels.all[2].id);
+    expect(session.game!.level.id, isNot(level.id));
     expect(session.game!.movesUsed, 0);
   });
 

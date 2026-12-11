@@ -238,18 +238,24 @@ abstract final class DifficultyCurve {
     LevelTier.plateau => 5,
   };
 
-  /// The smallest box that fits [dice] dice with at most a quarter of the cells
-  /// left empty. Kept small on purpose: a sparse board reads as unfinished.
+  /// The most square box that fits [dice] dice with at most a quarter of the
+  /// cells left empty. A square board reads better than a long strip.
   static (int, int) _boxFor(int dice, int maxRows, int maxCols) {
     (int, int)? best;
+    var bestShort = 0;
     var bestArea = 1 << 30;
     for (var rows = 2; rows <= maxRows; rows++) {
       for (var cols = 2; cols <= maxCols; cols++) {
         final area = rows * cols;
         if (area < dice) continue;
         if (area - dice > (area / 4).ceil()) continue;
-        if (area < bestArea || (area == bestArea && rows <= cols)) {
+        final short = rows < cols ? rows : cols;
+        final better = short > bestShort ||
+            (short == bestShort && area < bestArea) ||
+            (short == bestShort && area == bestArea && rows <= cols);
+        if (best == null || better) {
           best = (rows, cols);
+          bestShort = short;
           bestArea = area;
         }
       }
