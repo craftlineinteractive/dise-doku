@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -54,6 +53,17 @@ class _GamePageState extends ConsumerState<GamePage> {
         setState(() => _tutorialActive = true);
       }
     });
+  }
+
+  @override
+  void didUpdateWidget(covariant GamePage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // "Next level" reuses this state with a new level number.
+    if (oldWidget.level != widget.level) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _controller.start(widget.level);
+      });
+    }
   }
 
   void _restart() => _controller.restart();
@@ -164,7 +174,8 @@ class _GamePageState extends ConsumerState<GamePage> {
     final player = ref.watch(playerMockProvider);
     final session = ref.watch(gameControllerProvider);
     final controller = _controller;
-    final game = session.game;
+    // The session may still hold the previous level for one frame.
+    final game = session.levelNumber == widget.level ? session.game : null;
 
     ref.listen<GameSessionState>(gameControllerProvider, (previous, next) {
       if (previous?.rejectionTrigger != next.rejectionTrigger) {
@@ -270,19 +281,8 @@ class _GamePageState extends ConsumerState<GamePage> {
                   ),
                 ],
               ),
-        floating: Stack(
-          children: [
-            if (kDebugMode)
-              Positioned(
-                right: 4,
-                top: 96,
-                child: _DebugButtons(
-                  onWin: controller.debugSolve,
-                  onLose: controller.debugExpendMoves,
-                ),
-              ),
-            if (_tutorialActive)
-              Positioned.fill(
+        floating: _tutorialActive
+            ? Positioned.fill(
                 child: TutorialOverlay(
                   steps: [
                     TutorialStep(
@@ -299,47 +299,10 @@ class _GamePageState extends ConsumerState<GamePage> {
                     setState(() => _tutorialActive = false);
                   },
                 ),
-              ),
-          ],
-        ),
+              )
+            : null,
       ),
     );
   }
 }
 
-class _DebugButtons extends StatelessWidget {
-  const _DebugButtons({required this.onWin, required this.onLose});
-
-  final VoidCallback onWin;
-  final VoidCallback onLose;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(
-          width: 104,
-          child: GameButton(
-            label: 'Force win',
-            size: GameButtonSize.small,
-            variant: GameButtonVariant.secondary,
-            expand: true,
-            onPressed: onWin,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        SizedBox(
-          width: 104,
-          child: GameButton(
-            label: 'Force lose',
-            size: GameButtonSize.small,
-            variant: GameButtonVariant.danger,
-            expand: true,
-            onPressed: onLose,
-          ),
-        ),
-      ],
-    );
-  }
-}

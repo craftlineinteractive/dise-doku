@@ -1,5 +1,8 @@
 import 'package:disedoku/core/routing/app_routes.dart';
+import 'package:disedoku/features/game/application/game_controller.dart';
+import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'pages_test_helpers.dart';
@@ -63,7 +66,9 @@ void main() {
 
   testWidgets('win dialog with 3 stars', (tester) async {
     await _pumpScene(tester, AppRoutes.gameFor(7));
-    await tester.tap(find.text('Force win').first);
+    ProviderScope.containerOf(
+      tester.element(find.byType(GameHud)),
+    ).read(gameControllerProvider.notifier).debugSolve();
     await pumpDialog(tester);
     await tester.pump(const Duration(milliseconds: 900));
     await _expectGolden(tester, 'win_dialog');
@@ -71,7 +76,9 @@ void main() {
 
   testWidgets('lose dialog', (tester) async {
     await _pumpScene(tester, AppRoutes.gameFor(7));
-    await tester.tap(find.text('Force lose').first);
+    ProviderScope.containerOf(
+      tester.element(find.byType(GameHud)),
+    ).read(gameControllerProvider.notifier).debugExpendMoves();
     await pumpDialog(tester);
     await _expectGolden(tester, 'lose_dialog');
   });

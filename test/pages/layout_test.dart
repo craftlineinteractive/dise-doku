@@ -1,5 +1,8 @@
 import 'package:disedoku/core/routing/app_routes.dart';
+import 'package:disedoku/features/game/application/game_controller.dart';
+import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'pages_test_helpers.dart';
@@ -51,7 +54,9 @@ void main() {
       (tester) async {
         await pumpRoute(tester, AppRoutes.gameFor(7), size: size);
 
-        await tester.tap(find.text('Force win').first);
+        ProviderScope.containerOf(
+          tester.element(find.byType(GameHud)),
+        ).read(gameControllerProvider.notifier).debugSolve();
         await pumpDialog(tester);
         await tester.pump(const Duration(milliseconds: 900));
         expect(find.text('Level complete!'), findsOne);

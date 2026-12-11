@@ -1,6 +1,8 @@
 import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/features/game/application/game_controller.dart';
+import 'package:disedoku/features/game/data/sample_levels.dart';
 import 'package:disedoku/features/game/domain/domain.dart';
+import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
 import 'package:disedoku/features/home/data/mock/player_mock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,10 +15,13 @@ Future<void> tapLabel(WidgetTester tester, String label) async {
 }
 
 void main() {
-  testWidgets('force win shows the level complete dialog', (tester) async {
+  testWidgets('solving the level shows the level complete dialog',
+      (tester) async {
     await pumpRoute(tester, AppRoutes.gameFor(7));
 
-    await tapLabel(tester, 'Force win');
+    ProviderScope.containerOf(
+      tester.element(find.byType(GameHud)),
+    ).read(gameControllerProvider.notifier).debugSolve();
     await pumpDialog(tester);
     await tester.pump(const Duration(milliseconds: 900));
 
@@ -31,12 +36,24 @@ void main() {
 
     expect(find.text('Level 8'), findsWidgets);
     expect(find.text('MOVES'), findsOneWidget);
+
+    // The next level really loads: fresh moves, its own board.
+    final container = ProviderScope.containerOf(
+      tester.element(find.text('Level 8').first),
+    );
+    final session = container.read(gameControllerProvider);
+    expect(session.levelNumber, 8);
+    expect(session.game!.level.id, SampleLevels.all[2].id);
+    expect(session.game!.movesUsed, 0);
   });
 
-  testWidgets('force lose shows the out-of-moves dialog', (tester) async {
+  testWidgets('spending every move shows the out-of-moves dialog',
+      (tester) async {
     await pumpRoute(tester, AppRoutes.gameFor(7));
 
-    await tapLabel(tester, 'Force lose');
+    ProviderScope.containerOf(
+      tester.element(find.byType(GameHud)),
+    ).read(gameControllerProvider.notifier).debugExpendMoves();
     await pumpDialog(tester);
 
     expect(find.text('Out of moves'), findsOneWidget);

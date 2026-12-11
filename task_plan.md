@@ -58,11 +58,11 @@ debug-only `/dev/ui-gallery` is the only screen.
 - One shadow: `AppShadows.overlay` for dialogs, sheets and the dragged die.
 - Titles are plain bold text; no ribbon, no diamond.
 
-## Phase 5 — real game rules engine (in progress)
+## Phase 5 — real game rules engine (done)
 36. **Plan and cleanup** — `docs/rules_engine_plan.md` (layers, class list, test list) and `docs/game_rules.md` (every rule and flag). Icons already carried a `viewBox` fix; the credits parser now drops rules, flattens table rows and strips inline markers.
 37. **Domain model** — `lib/features/game/domain/models`: `Position`, `DieValue`, `Cell`, `PlacedDie`, `ClueSide`/`LineConstraint`/`SumConstraint`/`Clue`, `TrayStack`, `RuleSet`, `LevelDefinition` (+`validate()`), `GameState`/`GameSnapshot`/`GameStatus`, `ClueStatus`, sealed `ActionResult`. Immutable, Equatable, JSON round trip.
 38. **Engine** — `GameEngine` (pure, returns `(GameState, ActionResult)`), `LineSums`, `LevelScore`. Never mutates, refuses actions after a win or a loss, win beats lose on the last move.
 39. **Sample levels** — `SampleLevels` (4x4, staggered 5x5, locked, hidden, decoys) with derivable targets and a `SampleLevelRepository` that cycles them.
-40. **Unit tests** — 136 pure-Dart tests, 90.8% line coverage of the domain folder.
+40. **Unit tests** — 136 pure-Dart tests, 90.6% line coverage of the domain folder (93.9% with the mapper and controller tests).
 41. **Connect the screen** — `GameStateMapper` and `GameController`; tap-only play, shake plus toast on a refusal, real win/lose dialogs and stars. `DemoBoardController` and `gameScreenMockProvider` deleted.
-42. **Verify** — analyze, full test suite, device pass on the five levels (win, lose, every booster), 360x640 check, screenshots.
+42. **Verify** — analyze clean, 303 tests pass, device pass on `emulator-5554`: all five sample levels won by tapping, a real loss, hint, undo, reveal and clear decoys, both result dialogs, and the game screen at 360x640 (the debug buttons were removed because they covered the board there).
