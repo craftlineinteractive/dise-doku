@@ -1,6 +1,9 @@
 /// The real game rules, in pure Dart. No Flutter, no Riverpod, no assets.
 library;
 
+export 'engine/game_engine.dart';
+export 'engine/level_score.dart';
+export 'engine/line_sums.dart';
 export 'models/action_result.dart';
 export 'models/cell.dart';
 export 'models/clue.dart';
