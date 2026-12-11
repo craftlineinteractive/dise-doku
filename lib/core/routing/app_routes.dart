@@ -8,6 +8,7 @@ abstract final class AppRoutes {
   static const String creditsPath = '/credits';
   static const String devGalleryPath = '/dev/ui-gallery';
   static const String gamePreviewPath = '/dev/game-preview';
+  static const String levelLabPath = '/dev/level-lab';
 
   static const String splash = 'splash';
   static const String home = 'home';
@@ -17,6 +18,7 @@ abstract final class AppRoutes {
   static const String credits = 'credits';
   static const String devGallery = 'devGallery';
   static const String gamePreview = 'gamePreview';
+  static const String levelLab = 'levelLab';
 
   /// `/game/7` for level 7.
   static String gameFor(int level) => '/game/$level';
