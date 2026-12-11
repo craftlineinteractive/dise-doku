@@ -62,7 +62,7 @@ class ClueTile extends StatelessWidget {
 
     final stateText = switch (state) {
       ClueState.matched => 'matched',
-      ClueState.mismatch => 'over target',
+      ClueState.mismatch => current > target ? 'over target' : 'under target',
       ClueState.hidden => 'hidden',
       ClueState.pending => 'not matched',
     };

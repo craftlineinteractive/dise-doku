@@ -124,7 +124,12 @@ class GameSessionState extends Equatable {
 /// Owns the running level. Tap only: pick a tray stack, tap an empty cell;
 /// tap a placed die to send it back. Every rule lives in [GameEngine].
 class GameController extends Notifier<GameSessionState> {
-  static const GameEngine engine = GameEngine();
+  /// The game screen runs with neutral under-target lines: a half-built line
+  /// stays calm, and only a line that went past its target turns red. The
+  /// engine default stays the strict one, see `docs/game_rules.md`.
+  static const GameEngine engine = GameEngine(
+    rules: RuleSet(underTargetShowsMismatch: false),
+  );
 
   @override
   GameSessionState build() => const GameSessionState();

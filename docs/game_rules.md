@@ -27,7 +27,9 @@ the rules the game ships with.
 - **Under-target lines.** By default a partly filled line below its target is a
   mismatch and turns red (`underTargetShowsMismatch = true`). With the flag
   off, only a line that went past its target turns red; an under-target line
-  stays neutral (pending) while the player builds the sum.
+  stays neutral (pending) while the player builds the sum. The game screen and
+  the level lab run with the flag off, so play stays calm; the engine default
+  is the strict one.
 
 ## Tray and dice
 

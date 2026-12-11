@@ -14,6 +14,8 @@ void main() {
     AppRoutes.homePath,
     '/game/7',
     '/game/1',
+    // The widest generated board: 3x4 with 10 dice, a hidden clue and decoys.
+    '/game/24',
     AppRoutes.settingsPath,
     AppRoutes.shopPath,
     AppRoutes.creditsPath,

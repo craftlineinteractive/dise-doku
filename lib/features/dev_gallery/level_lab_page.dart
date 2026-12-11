@@ -31,7 +31,10 @@ class LevelLabPage extends StatefulWidget {
 }
 
 class _LevelLabPageState extends State<LevelLabPage> {
-  static const GameEngine _engine = GameEngine();
+  /// The same rules as the game screen, so the lab shows what players see.
+  static const GameEngine _engine = GameEngine(
+    rules: RuleSet(underTargetShowsMismatch: false),
+  );
   static const LevelGenerator _generator = LevelGenerator();
 
   late final TextEditingController _field;
