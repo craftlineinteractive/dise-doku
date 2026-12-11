@@ -323,7 +323,15 @@ class GameEngine {
   ClueProgress _progressFor(GameState state, Clue clue) {
     final values = _lineValues(state, clue.side, clue.lineIndex);
     if (clue.constraint.isSatisfied(values)) return ClueProgress.matched;
-    return values.isEmpty ? ClueProgress.pending : ClueProgress.mismatch;
+    if (values.isEmpty) return ClueProgress.pending;
+
+    // Relaxed mode: only a line that went past its target is a problem.
+    if (!rules.underTargetShowsMismatch) {
+      final target = clue.target;
+      final sum = values.fold(0, (total, value) => total + value);
+      if (target != null && sum < target) return ClueProgress.pending;
+    }
+    return ClueProgress.mismatch;
   }
 
   /// The values that count in one line, empty cells left out.

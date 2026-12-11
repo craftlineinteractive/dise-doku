@@ -96,12 +96,58 @@ void main() {
       expect(engine.isLost(state), isFalse);
     });
 
+    test('an under-target line is red by default', () {
+      var state = engineDefault.newGame(simple2());
+      state = engineDefault
+          .placeFromTray(state, DieValue.one, const Position(0, 0))
+          .$1;
+      final clues = engineDefault.evaluate(state);
+      expect(clues.first.progress, ClueProgress.mismatch);
+      expect(RuleSet.standard.underTargetShowsMismatch, isTrue);
+    });
+
+    test('an under-target line stays neutral when the flag is off', () {
+      const engine = GameEngine(
+        rules: RuleSet(underTargetShowsMismatch: false),
+      );
+      var state = engine.newGame(simple2());
+      state =
+          engine.placeFromTray(state, DieValue.one, const Position(0, 0)).$1;
+
+      expect(
+        engine.evaluate(state).first.progress,
+        ClueProgress.pending,
+        reason: 'one of three is under target',
+      );
+    });
+
+    test('an over-target line stays red when the flag is off', () {
+      const engine = GameEngine(
+        rules: RuleSet(underTargetShowsMismatch: false),
+      );
+      // Row 0 targets 2 (1 + 1), and a 3 does not belong there.
+      final level = levelFrom(
+        id: 'over',
+        rows: const ['11', '33'],
+        clues: const [(ClueSide.left, 0)],
+      );
+      var state = engine.newGame(level);
+      state =
+          engine.placeFromTray(state, DieValue.three, const Position(0, 0)).$1;
+
+      final row = engine.evaluate(state).first;
+      expect(row.current, 3);
+      expect(row.target, 2);
+      expect(row.progress, ClueProgress.mismatch);
+    });
+
     test('the standard set is the default', () {
       expect(const GameEngine().rules, RuleSet.standard);
       expect(RuleSet.standard.undoRefundsMove, isTrue);
       expect(RuleSet.standard.removalCostsMove, isTrue);
       expect(RuleSet.standard.decoysCountInSums, isTrue);
       expect(RuleSet.standard.undoLimit, 200);
+      expect(RuleSet.standard.underTargetShowsMismatch, isTrue);
     });
 
     test('copyWith replaces single flags', () {

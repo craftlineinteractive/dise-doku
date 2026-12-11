@@ -24,6 +24,10 @@ the rules the game ships with.
   die is on the line but the constraint is not satisfied.
 - A clue can be **hidden**: the tile shows "?" until a reveal booster flips it.
   Matching always uses the real target.
+- **Under-target lines.** By default a partly filled line below its target is a
+  mismatch and turns red (`underTargetShowsMismatch = true`). With the flag
+  off, only a line that went past its target turns red; an under-target line
+  stays neutral (pending) while the player builds the sum.
 
 ## Tray and dice
 
@@ -75,7 +79,8 @@ each one is a single flag or a single line in the engine.
 1. Decoys count in the sum and must be cleared to win.
 2. Undo is refused after a win or a loss.
 3. A partly filled line that is under its target shows as **mismatch**, not
-   pending. The old mock showed it as pending.
+   pending. `RuleSet.underTargetShowsMismatch = false` flips this to neutral.
+   The old mock showed it as pending.
 4. Clear decoys and reveal cost no move, but an undo after them restores them.
 5. A hint never moves a wrong die; it only suggests empty cells.
 6. Stars compare moves used with par, where par is the number of dice the

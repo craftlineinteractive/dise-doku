@@ -13,6 +13,7 @@ class RuleSet extends Equatable {
     this.loseWhenMovesRunOut = true,
     this.revealAllHidden = false,
     this.undoLimit = 200,
+    this.underTargetShowsMismatch = true,
   });
 
   /// Placing a die from the tray costs one move.
@@ -42,6 +43,10 @@ class RuleSet extends Equatable {
   /// How many snapshots the undo history keeps.
   final int undoLimit;
 
+  /// A line below its target reads as mismatch. Off: only a line that went
+  /// over its target turns red, and an under-target line stays neutral.
+  final bool underTargetShowsMismatch;
+
   /// The rules the shipped game uses.
   static const RuleSet standard = RuleSet();
 
@@ -55,6 +60,7 @@ class RuleSet extends Equatable {
     bool? loseWhenMovesRunOut,
     bool? revealAllHidden,
     int? undoLimit,
+    bool? underTargetShowsMismatch,
   }) => RuleSet(
     placementCostsMove: placementCostsMove ?? this.placementCostsMove,
     moveCostsMove: moveCostsMove ?? this.moveCostsMove,
@@ -65,6 +71,8 @@ class RuleSet extends Equatable {
     loseWhenMovesRunOut: loseWhenMovesRunOut ?? this.loseWhenMovesRunOut,
     revealAllHidden: revealAllHidden ?? this.revealAllHidden,
     undoLimit: undoLimit ?? this.undoLimit,
+    underTargetShowsMismatch:
+        underTargetShowsMismatch ?? this.underTargetShowsMismatch,
   );
 
   @override
@@ -78,5 +86,6 @@ class RuleSet extends Equatable {
     loseWhenMovesRunOut,
     revealAllHidden,
     undoLimit,
+    underTargetShowsMismatch,
   ];
 }
