@@ -66,3 +66,14 @@ debug-only `/dev/ui-gallery` is the only screen.
 40. **Unit tests** — 136 pure-Dart tests, 90.6% line coverage of the domain folder (93.9% with the mapper and controller tests).
 41. **Connect the screen** — `GameStateMapper` and `GameController`; tap-only play, shake plus toast on a refusal, real win/lose dialogs and stars. `DemoBoardController` and `gameScreenMockProvider` deleted.
 42. **Verify** — analyze clean, 303 tests pass, device pass on `emulator-5554`: all five sample levels won by tapping, a real loss, hint, undo, reveal and clear decoys, both result dialogs, and the game screen at 360x640 (the debug buttons were removed because they covered the board there).
+
+## Phase 6 — level generator (in progress)
+43. **Plan** — `docs/level_generator_plan.md`: files, algorithm, difficulty table, solver, score and tests. `RuleSet.underTargetShowsMismatch` added (default on).
+44. **Difficulty curve** — `lib/features/levels/domain/difficulty_curve.dart`: `DifficultyCurve.paramsFor(n)` gives the box, dice, givens, hidden clues, decoys, weights, par and move limit. Four tiers, plateau after 21, a four level wave, no boss levels.
+45. **Generator** — deterministic xorshift32 seeded by level number, compact shape, derived clue sums, greedy givens, tray and decoys, star and move budget, validated and solver-checked, relaxed retries.
+46. **Solver** — backtracking with line-sum pruning, `countSolutions`, and difficulty scoring with an easy ceiling of 45.
+47. **Solver hints** — `HintProvider` solves from the live board and never points at an occupied or locked cell.
+48. **Repository** — `GeneratedLevelRepository` with a 50 level LRU cache, background prewarm of the next three levels, samples kept as the fallback.
+49. **Tests** — determinism, sweep of 1 to 2000, timing, hints, stars, move limits, and a `docs/level_table.md` report.
+50. **Level lab** — debug-only `/dev/level-lab`.
+51. **Verify** — analyze, tests, and a device pass over levels 1 to 12, 40, 100, 500 and 1000, with screenshots and 360x640.
