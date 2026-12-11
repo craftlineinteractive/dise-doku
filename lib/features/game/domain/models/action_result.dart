@@ -1,0 +1,161 @@
+import 'package:equatable/equatable.dart';
+
+import 'die_value.dart';
+import 'position.dart';
+
+/// Why the engine refused an action.
+enum RejectReason {
+  /// The position is outside the grid.
+  outOfBounds,
+
+  /// The position is a hole.
+  hole,
+
+  /// Another die is already there.
+  occupied,
+
+  /// A locked given is in the way.
+  lockedCell,
+
+  /// The die is a given and cannot move.
+  lockedDie,
+
+  /// There is no die to pick up.
+  emptyCell,
+
+  /// The move target is the cell the die is on.
+  sameCell,
+
+  /// The tray has no die of that face left.
+  noDiceLeft,
+
+  /// The move budget is spent.
+  outOfMoves,
+
+  /// The level is won or lost.
+  gameOver,
+
+  /// The undo history is empty.
+  nothingToUndo,
+
+  /// There is no decoy on the board or in the tray.
+  noDecoys,
+
+  /// Every clue is already visible.
+  nothingHidden,
+
+  /// No hidden clue has that id.
+  unknownClue,
+
+  /// No cell can be helped right now.
+  noHintAvailable,
+}
+
+extension RejectReasonText on RejectReason {
+  /// A short player-facing line, or null when the refusal is obvious.
+  String? get message => switch (this) {
+    RejectReason.outOfBounds => null,
+    RejectReason.hole => null,
+    RejectReason.occupied => null,
+    RejectReason.lockedCell => 'That die is locked',
+    RejectReason.lockedDie => 'That die is locked',
+    RejectReason.emptyCell => null,
+    RejectReason.sameCell => null,
+    RejectReason.noDiceLeft => 'No dice of that value left',
+    RejectReason.outOfMoves => 'No moves left',
+    RejectReason.gameOver => null,
+    RejectReason.nothingToUndo => 'Nothing to undo',
+    RejectReason.noDecoys => 'No decoys to clear',
+    RejectReason.nothingHidden => 'All clues are visible',
+    RejectReason.unknownClue => null,
+    RejectReason.noHintAvailable => 'No hint is possible right now',
+  };
+}
+
+/// What an engine action did.
+sealed class ActionResult extends Equatable {
+  const ActionResult();
+
+  @override
+  List<Object?> get props => const [];
+}
+
+final class Placed extends ActionResult {
+  const Placed(this.position, this.value, {this.isDecoy = false});
+
+  final Position position;
+  final DieValue value;
+  final bool isDecoy;
+
+  @override
+  List<Object?> get props => [position, value, isDecoy];
+}
+
+final class Moved extends ActionResult {
+  const Moved(this.from, this.to, this.value);
+
+  final Position from;
+  final Position to;
+  final DieValue value;
+
+  @override
+  List<Object?> get props => [from, to, value];
+}
+
+final class Removed extends ActionResult {
+  const Removed(this.position, this.value, {this.isDecoy = false});
+
+  final Position position;
+  final DieValue value;
+  final bool isDecoy;
+
+  @override
+  List<Object?> get props => [position, value, isDecoy];
+}
+
+final class Rejected extends ActionResult {
+  const Rejected(this.reason);
+
+  final RejectReason reason;
+
+  @override
+  List<Object?> get props => [reason];
+}
+
+final class Undone extends ActionResult {
+  const Undone({required this.movesRestored});
+
+  final int movesRestored;
+
+  @override
+  List<Object?> get props => [movesRestored];
+}
+
+final class Hinted extends ActionResult {
+  const Hinted(this.position, this.value);
+
+  final Position position;
+  final DieValue value;
+
+  @override
+  List<Object?> get props => [position, value];
+}
+
+final class Revealed extends ActionResult {
+  const Revealed(this.clueIds);
+
+  final List<String> clueIds;
+
+  @override
+  List<Object?> get props => [clueIds];
+}
+
+final class DecoysCleared extends ActionResult {
+  const DecoysCleared(this.count);
+
+  /// Dice removed from the board and the tray together.
+  final int count;
+
+  @override
+  List<Object?> get props => [count];
+}
