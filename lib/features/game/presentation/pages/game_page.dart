@@ -5,26 +5,28 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/routing/app_routes.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/dialogs/confirm_dialog.dart';
 import '../../../../shared_widgets/feedback/game_toast.dart';
+import '../../../../shared_widgets/indicators/game_loader.dart';
 import '../../../../shared_widgets/indicators/heart_indicator.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/overlays/tutorial_overlay.dart';
 import '../../../home/data/mock/player_mock.dart';
-import '../../data/mock/demo_board_controller.dart';
-import '../../data/mock/game_screen_mock.dart';
+import '../../application/game_controller.dart';
+import '../../application/game_state_mapper.dart';
+import '../../domain/domain.dart';
 import '../dialogs/booster_empty_dialog.dart';
 import '../dialogs/lose_dialog.dart';
 import '../dialogs/win_dialog.dart';
-import '../models/mock_boards.dart';
 import '../widgets/board_view.dart';
 import '../widgets/booster_bar.dart';
 import '../widgets/dice_tray.dart';
 import '../widgets/game_hud.dart';
 
-/// Game shell: HUD, board, tray and boosters with mock interactions only.
+/// The real game screen: HUD, board, tray and boosters on the rules engine.
 class GamePage extends ConsumerStatefulWidget {
   const GamePage({super.key, required this.level});
 
@@ -35,38 +37,26 @@ class GamePage extends ConsumerStatefulWidget {
 }
 
 class _GamePageState extends ConsumerState<GamePage> {
-  late final DemoBoardController _demo = DemoBoardController(
-    MockBoards.simple4x4(),
-    MockBoards.tray(),
-  );
-
   final GlobalKey _trayKey = GlobalKey(debugLabel: 'tutorial-tray');
   final GlobalKey _boosterKey = GlobalKey(debugLabel: 'tutorial-boosters');
   bool _tutorialActive = false;
 
+  GameController get _controller => ref.read(gameControllerProvider.notifier);
+
   @override
   void initState() {
     super.initState();
+    // Starting the level touches a provider, so it waits for the first frame.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ref.read(gameScreenMockProvider.notifier).start(widget.level);
-      final player = ref.read(playerMockProvider);
-      if (widget.level == 1 && !player.tutorialSeen) {
+      _controller.start(widget.level);
+      if (widget.level == 1 && !ref.read(playerMockProvider).tutorialSeen) {
         setState(() => _tutorialActive = true);
       }
     });
   }
 
-  @override
-  void dispose() {
-    _demo.dispose();
-    super.dispose();
-  }
-
-  void _restart() {
-    _demo.load(MockBoards.simple4x4(), MockBoards.tray());
-    ref.read(gameScreenMockProvider.notifier).start(widget.level);
-  }
+  void _restart() => _controller.restart();
 
   void _confirmLeave() {
     ConfirmDialog.show(
@@ -103,48 +93,56 @@ class _GamePageState extends ConsumerState<GamePage> {
       return;
     }
 
+    final controller = _controller;
+    final worked = switch (kind) {
+      BoosterKind.hint => controller.useHint(),
+      BoosterKind.undo => controller.useUndo(),
+      BoosterKind.clearDecoys => controller.useClearDecoys(),
+      BoosterKind.reveal => controller.useReveal(),
+    };
+    if (!worked) return;
+
     ref.read(playerMockProvider.notifier).useBooster(kind);
-    if (kind == BoosterKind.clearDecoys) _demo.clearDecoys();
-    if (kind == BoosterKind.reveal) _demo.revealHiddenClues();
     showGameToast(
       context,
-      '${kind.label} used (mock)',
+      '${kind.label} used',
       tone: GameToastTone.success,
     );
   }
 
-  Future<void> _handleWin(GameScreenState state) async {
-    final notifier = ref.read(gameScreenMockProvider.notifier);
-    notifier.setPhase(GamePhase.paused);
+  Future<void> _handleWin(GameSessionState session) async {
+    final game = session.game!;
+    final stars = LevelScore.stars(
+      movesUsed: game.movesUsed,
+      parMoves: game.level.parMoves,
+    );
+    final coins = LevelScore.coins(stars: stars);
+    ref
+        .read(playerMockProvider.notifier)
+        .recordStars(session.levelNumber, stars);
 
     await WinDialog.show(
       context,
-      level: state.level,
-      stars: state.stars,
-      moves: state.moves,
-      par: state.movesPar,
-      coins: state.coinReward,
+      level: session.levelNumber,
+      stars: stars,
+      moves: game.movesUsed,
+      par: game.level.parMoves,
+      coins: coins,
       onNext: () {
         ref
             .read(playerMockProvider.notifier)
-          ..addCoins(state.coinReward)
-          ..unlockNextLevel(state.level + 1);
-        context.pushReplacement(AppRoutes.gameFor(state.level + 1));
+          ..addCoins(coins)
+          ..unlockNextLevel(session.levelNumber + 1);
+        context.pushReplacement(AppRoutes.gameFor(session.levelNumber + 1));
       },
       onReplay: _restart,
       onHome: () => context.go(AppRoutes.homePath),
-      onDoubleCoins: () =>
-          showGameToast(context, 'Ad flow not connected yet'),
+      onDoubleCoins: () => showGameToast(context, 'Ad flow not connected yet'),
     );
-
-    if (mounted) notifier.setPhase(GamePhase.playing);
   }
 
-  Future<void> _handleLose(GameScreenState state) async {
-    final notifier = ref.read(gameScreenMockProvider.notifier);
-    notifier.setPhase(GamePhase.paused);
+  Future<void> _handleLose(GameSessionState session) async {
     final player = ref.read(playerMockProvider);
-
     await LoseDialog.show(
       context,
       hearts: player.hearts,
@@ -156,122 +154,155 @@ class _GamePageState extends ConsumerState<GamePage> {
       onWatchAd: () => showGameToast(context, 'Ad flow not connected yet'),
       onHome: () => context.go(AppRoutes.homePath),
     );
-
-    if (mounted) notifier.setPhase(GamePhase.playing);
   }
+
+  static (int, int)? _cell(Position? position) =>
+      position == null ? null : (position.row, position.col);
 
   @override
   Widget build(BuildContext context) {
     final player = ref.watch(playerMockProvider);
+    final session = ref.watch(gameControllerProvider);
+    final controller = _controller;
+    final game = session.game;
 
-    ref.listen<GameScreenState>(gameScreenMockProvider, (previous, next) {
-      if (next.phase == GamePhase.won) _handleWin(next);
-      if (next.phase == GamePhase.lost) _handleLose(next);
+    ref.listen<GameSessionState>(gameControllerProvider, (previous, next) {
+      if (previous?.rejectionTrigger != next.rejectionTrigger) {
+        final message = next.rejection?.message;
+        if (message != null && mounted) showGameToast(context, message);
+      }
+      // Only react to this route's level; the previous win may still be in
+      // the provider for one frame after a "Next level" replacement.
+      if (next.levelNumber != widget.level) return;
+      final before = previous?.game?.status;
+      final now = next.game?.status;
+      if (now == GameStatus.won && before != GameStatus.won) _handleWin(next);
+      if (now == GameStatus.lost && before != GameStatus.lost) _handleLose(next);
     });
+
+    final view = game == null
+        ? null
+        : GameStateMapper.map(
+            game,
+            session.clues,
+            hintCell: session.hintCell,
+          );
+
+    int? selectedIndex;
+    final selected = session.selectedValue;
+    if (view != null && selected != null) {
+      final index = view.tray.slots.indexWhere(
+        (slot) => slot.value == selected.value && slot.isDecoy == session.selectedIsDecoy,
+      );
+      if (index >= 0) selectedIndex = index;
+    }
 
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmLeave();
       },
-      child: ListenableBuilder(
-        listenable: _demo,
-        builder: (context, _) => GameScaffold(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: AppSpacing.xs,
+      child: GameScaffold(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.xs,
+        ),
+        topBar: GameHud(
+          title: 'Level ${widget.level}',
+          moves: game?.movesLeft ?? 0,
+          hearts: HeartIndicator(
+            count: player.hearts,
+            max: player.maxHearts,
+            size: 16,
           ),
-          topBar: GameHud(
-            title: 'Level ${widget.level}',
-            moves: _demo.moves,
-            hearts: HeartIndicator(
-              count: player.hearts,
-              max: player.maxHearts,
-              size: 16,
-            ),
-            onHome: _confirmLeave,
-            onRestart: _confirmRestart,
-          ),
-          body: _BoardArea(demo: _demo),
-          bottom: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              DiceTray(
-                tray: _demo.tray,
-                slotSize: 38,
-                selectedIndex: _demo.selectedSlot,
-                onSlotSelected: _demo.selectSlot,
+          onHome: _confirmLeave,
+          onRestart: _confirmRestart,
+        ),
+        body: view == null
+            ? const Center(
+                child: GameLoader(size: 36, color: AppColors.navy),
+              )
+            : BoardView(
+                board: view.board,
+                onCellTap: controller.tapCell,
+                landTrigger: session.landTrigger,
+                placedCell: _cell(session.placedCell),
+                invalidCell: _cell(session.invalidCell),
+                shakeTrigger: session.shakeTrigger,
+                revealTrigger: session.revealTrigger,
               ),
-              const SizedBox(height: AppSpacing.xs),
-              KeyedSubtree(
-                key: _boosterKey,
-                child: BoosterBar(
-                  hints: player.boosterCount(BoosterKind.hint),
-                  undos: player.boosterCount(BoosterKind.undo),
-                  clearDecoys: player.boosterCount(BoosterKind.clearDecoys),
-                  reveals: player.boosterCount(BoosterKind.reveal),
-                  buttonSize: 50,
-                  allowEmptyTaps: true,
-                  onHint: () => _useBooster(BoosterKind.hint),
-                  onUndo: () => _useBooster(BoosterKind.undo),
-                  onClearDecoys: () => _useBooster(BoosterKind.clearDecoys),
-                  onReveal: () => _useBooster(BoosterKind.reveal),
+        bottom: view == null
+            ? const SizedBox.shrink()
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  KeyedSubtree(
+                    key: _trayKey,
+                    child: DiceTray(
+                      tray: view.tray,
+                      slotSize: 38,
+                      selectedIndex: selectedIndex,
+                      onSlotSelected: (index) {
+                        final slot = view.tray.slots[index];
+                        if (slot.isUsedUp) return;
+                        controller.selectTray(
+                          DieValue(slot.value),
+                          isDecoy: slot.isDecoy,
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  KeyedSubtree(
+                    key: _boosterKey,
+                    child: BoosterBar(
+                      hints: player.boosterCount(BoosterKind.hint),
+                      undos: player.boosterCount(BoosterKind.undo),
+                      clearDecoys: player.boosterCount(BoosterKind.clearDecoys),
+                      reveals: player.boosterCount(BoosterKind.reveal),
+                      buttonSize: 50,
+                      allowEmptyTaps: true,
+                      onHint: () => _useBooster(BoosterKind.hint),
+                      onUndo: () => _useBooster(BoosterKind.undo),
+                      onClearDecoys: () => _useBooster(BoosterKind.clearDecoys),
+                      onReveal: () => _useBooster(BoosterKind.reveal),
+                    ),
+                  ),
+                ],
+              ),
+        floating: Stack(
+          children: [
+            if (kDebugMode)
+              Positioned(
+                right: 4,
+                top: 96,
+                child: _DebugButtons(
+                  onWin: controller.debugSolve,
+                  onLose: controller.debugExpendMoves,
                 ),
               ),
-            ],
-          ),
-          floating: Stack(
-            children: [
-              if (kDebugMode)
-                Positioned(
-                  right: 4,
-                  top: 96,
-                  child: _DebugButtons(
-                    onWin: ref.read(gameScreenMockProvider.notifier).forceWin,
-                    onLose: ref.read(gameScreenMockProvider.notifier).forceLose,
-                  ),
+            if (_tutorialActive)
+              Positioned.fill(
+                child: TutorialOverlay(
+                  steps: [
+                    TutorialStep(
+                      targetKey: _trayKey,
+                      text: 'Tap a die, then an empty cell to place it.',
+                    ),
+                    TutorialStep(
+                      targetKey: _boosterKey,
+                      text: 'Stuck? Boosters help you out of a corner.',
+                    ),
+                  ],
+                  onDone: () {
+                    ref.read(playerMockProvider.notifier).markTutorialSeen();
+                    setState(() => _tutorialActive = false);
+                  },
                 ),
-              if (_tutorialActive)
-                Positioned.fill(
-                  child: TutorialOverlay(
-                    steps: [
-                      TutorialStep(
-                        targetKey: _trayKey,
-                        text: 'Tap a die, then an empty cell to place it.',
-                      ),
-                      TutorialStep(
-                        targetKey: _boosterKey,
-                        text: 'Stuck? Boosters help you out of a corner.',
-                      ),
-                    ],
-                    onDone: () {
-                      ref.read(playerMockProvider.notifier).markTutorialSeen();
-                      setState(() => _tutorialActive = false);
-                    },
-                  ),
-                ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
-    );
-  }
-}
-
-class _BoardArea extends StatelessWidget {
-  const _BoardArea({required this.demo});
-
-  final DemoBoardController demo;
-
-  @override
-  Widget build(BuildContext context) {
-    return BoardView(
-      board: demo.board,
-      onCellTap: demo.placeAt,
-      landTrigger: demo.landTrigger,
-      placedCell: demo.placedCell,
-      invalidCell: demo.invalidCell,
-      revealTrigger: demo.revealTrigger,
     );
   }
 }

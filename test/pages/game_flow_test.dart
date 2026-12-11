@@ -1,4 +1,8 @@
 import 'package:disedoku/core/routing/app_routes.dart';
+import 'package:disedoku/features/game/application/game_controller.dart';
+import 'package:disedoku/features/game/domain/domain.dart';
+import 'package:disedoku/features/home/data/mock/player_mock.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'pages_test_helpers.dart';
@@ -18,7 +22,8 @@ void main() {
 
     expect(find.text('Level complete!'), findsOneWidget);
     expect(find.text('Next level'), findsWidgets);
-    expect(find.text('MOVES 24'), findsOneWidget);
+    // Level 7 is sample 2: 20 dice placed, par 20.
+    expect(find.text('MOVES 20'), findsOneWidget);
 
     await tapLabel(tester, 'Next level');
     await tester.pump();
@@ -67,21 +72,43 @@ void main() {
     expect(find.text('Leave level?'), findsOneWidget);
   });
 
-  testWidgets('booster with 0 left opens the empty dialog', (tester) async {
+  testWidgets('a booster is spent only when the action works', (tester) async {
     await pumpRoute(tester, AppRoutes.gameFor(7));
 
-    // The mock player has 1 reveal; spend it, then tap again.
-    await tapLabel(tester, 'Reveal');
+    // The mock player holds 1 hint; the engine has an empty cell to suggest.
+    await tapLabel(tester, 'Hint');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Reveal used (mock)'), findsOneWidget);
+    expect(find.text('Hint used'), findsOneWidget);
     await flushToasts(tester);
 
-    await tapLabel(tester, 'Reveal');
+    await tapLabel(tester, 'Hint');
     await pumpDialog(tester);
 
-    expect(find.text('No reveal left'), findsOneWidget);
+    expect(find.text('No hint left'), findsOneWidget);
     expect(find.text('Watch ad · +1'), findsWidgets);
+  });
+
+  testWidgets('a booster that cannot work is not spent', (tester) async {
+    await pumpRoute(tester, AppRoutes.gameFor(7));
+    final container = ProviderScope.containerOf(
+      tester.element(find.text('Reveal')),
+    );
+
+    // Sample 2 has no hidden clue, so reveal refuses and keeps the count.
+    await tapLabel(tester, 'Reveal');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+
+    final session = container.read(gameControllerProvider);
+    expect(session.rejection, RejectReason.nothingHidden);
+    expect(session.rejectionTrigger, 1);
+    expect(find.text('No reveal left'), findsNothing);
+    expect(
+      container.read(playerMockProvider).boosterCount(BoosterKind.reveal),
+      1,
+    );
+    await flushToasts(tester);
   });
 
   testWidgets('level 1 shows the tutorial once', (tester) async {

@@ -25,6 +25,7 @@ class BoardView extends StatefulWidget {
     this.landTrigger = 0,
     this.placedCell,
     this.invalidCell,
+    this.shakeTrigger = 0,
     this.revealTrigger = 0,
   });
 
@@ -38,6 +39,9 @@ class BoardView extends StatefulWidget {
   final int landTrigger;
   final (int row, int col)? placedCell;
   final (int row, int col)? invalidCell;
+
+  /// Bumped after a refused action; only [invalidCell] shakes.
+  final int shakeTrigger;
 
   /// Bump to make hidden clue tiles flip over.
   final int revealTrigger;
@@ -115,6 +119,9 @@ class _BoardViewState extends State<BoardView> {
                     );
                   },
                   invalidHighlight: widget.invalidCell == position,
+                  shakeTrigger: widget.invalidCell == position
+                      ? widget.shakeTrigger
+                      : 0,
                   landTrigger: widget.placedCell == position
                       ? widget.landTrigger
                       : 0,

@@ -1,0 +1,258 @@
+import 'package:disedoku/features/game/application/game_controller.dart';
+import 'package:disedoku/features/game/data/level_repository.dart';
+import 'package:disedoku/features/game/data/sample_levels.dart';
+import 'package:disedoku/features/game/domain/domain.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../domain/level_fixtures.dart';
+
+ProviderContainer containerFor([LevelDefinition? level]) {
+  return ProviderContainer(
+    overrides: [
+      if (level != null)
+        levelRepositoryProvider.overrideWithValue(
+          SampleLevelRepository([level]),
+        ),
+    ],
+  );
+}
+
+void main() {
+  test('nothing is loaded before start', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.isReady, isFalse);
+    expect(session.game, isNull);
+  });
+
+  test('start loads the level from the repository', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+
+    controller.start(1);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.levelNumber, 1);
+    expect(session.game?.level.id, SampleLevels.all.first.id);
+    expect(session.clues, hasLength(session.game!.level.clues.length));
+    expect(session.game!.movesUsed, 0);
+  });
+
+  test('tap a tray stack, then an empty cell', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.two);
+    expect(container.read(gameControllerProvider).selectedValue, DieValue.two);
+
+    controller.tapCell(0, 0);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.game!.dieAt(const Position(0, 0))?.value, DieValue.two);
+    expect(session.game!.movesUsed, 1);
+    expect(session.placedCell, const Position(0, 0));
+    expect(session.landTrigger, 1);
+    // Three 2s are still in the tray, so the stack stays selected.
+    expect(session.selectedValue, DieValue.two);
+  });
+
+  test('selecting the same stack twice clears the selection', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.two);
+    controller.selectTray(DieValue.two);
+
+    expect(container.read(gameControllerProvider).selectedValue, isNull);
+  });
+
+  test('an empty cell without a selection does nothing', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.tapCell(0, 0);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.game!.dice, isEmpty);
+    expect(session.game!.movesUsed, 0);
+    expect(session.rejectionTrigger, 0);
+  });
+
+  test('tapping a placed die sends it back to the tray', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.two);
+    controller.tapCell(0, 0);
+    controller.tapCell(0, 0);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.game!.dice, isEmpty);
+    expect(session.game!.trayCount(DieValue.two), 4);
+    expect(session.game!.movesUsed, 2);
+  });
+
+  test('a locked die refuses with a shake', () {
+    final container = containerFor(SampleLevels.all[2]);
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.tapCell(0, 0);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.rejection, RejectReason.lockedDie);
+    expect(session.invalidCell, const Position(0, 0));
+    expect(session.shakeTrigger, 1);
+  });
+
+  test('a hint marks a cell and costs nothing', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    expect(controller.useHint(), isTrue);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.hintCell, isNotNull);
+    expect(session.hintValue, isNotNull);
+    expect(session.game!.movesUsed, 0);
+    expect(session.game!.dice, isEmpty);
+  });
+
+  test('undo takes the last die back', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.two);
+    controller.tapCell(0, 0);
+    expect(controller.useUndo(), isTrue);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.game!.dice, isEmpty);
+    expect(session.game!.movesUsed, 0);
+    expect(session.game!.trayCount(DieValue.two), 4);
+  });
+
+  test('undo at the start is refused', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    expect(controller.useUndo(), isFalse);
+    expect(
+      container.read(gameControllerProvider).rejection,
+      RejectReason.nothingToUndo,
+    );
+  });
+
+  test('reveal flips a hidden clue and bumps the trigger', () {
+    final container = containerFor(SampleLevels.all[3]);
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    expect(controller.useReveal(), isTrue);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.game!.revealedClueIds, hasLength(1));
+    expect(session.revealTrigger, 1);
+  });
+
+  test('clear decoys empties the tray and the board', () {
+    final container = containerFor(SampleLevels.all[4]);
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.six, isDecoy: true);
+    controller.tapCell(0, 0);
+    expect(container.read(gameControllerProvider).game!.hasDecoys, isTrue);
+
+    expect(controller.useClearDecoys(), isTrue);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.game!.hasDecoys, isFalse);
+    expect(session.game!.dice, isEmpty);
+  });
+
+  test('a win ends the level and the caller can read the stars', () {
+    final container = containerFor(tinyWin());
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.three);
+    controller.tapCell(0, 0);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.game!.isWon, isTrue);
+    expect(session.game!.movesUsed, 1);
+    expect(
+      LevelScore.stars(
+        movesUsed: session.game!.movesUsed,
+        parMoves: session.game!.level.parMoves,
+      ),
+      3,
+    );
+  });
+
+  test('the debug solve ends a sample level', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.debugSolve();
+
+    final session = container.read(gameControllerProvider);
+    expect(session.game!.isWon, isTrue);
+    expect(session.clues.every((clue) => clue.isSatisfied), isTrue);
+  });
+
+  test('the debug move spender loses the level', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.debugExpendMoves();
+
+    final session = container.read(gameControllerProvider);
+    expect(session.game!.movesLeft, 0);
+    expect(session.game!.isLost, isTrue);
+  });
+
+  test('restart returns to a fresh board of the same level', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.two);
+    controller.tapCell(0, 0);
+    controller.restart();
+
+    final session = container.read(gameControllerProvider);
+    expect(session.game!.dice, isEmpty);
+    expect(session.game!.movesUsed, 0);
+    expect(session.levelNumber, 1);
+    expect(session.game!.status, GameStatus.playing);
+  });
+}

@@ -1,0 +1,386 @@
+import 'package:equatable/equatable.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/theme/app_durations.dart';
+import '../data/level_repository.dart';
+import '../domain/domain.dart';
+
+/// Where the current level comes from. Override it in tests.
+final Provider<LevelRepository> levelRepositoryProvider =
+    Provider<LevelRepository>((ref) => const SampleLevelRepository());
+
+/// The game screen state: the real [GameState] plus UI-only fields.
+class GameSessionState extends Equatable {
+  const GameSessionState({
+    this.levelNumber = 1,
+    this.game,
+    this.clues = const [],
+    this.selectedValue,
+    this.selectedIsDecoy = false,
+    this.hintCell,
+    this.hintValue,
+    this.invalidCell,
+    this.placedCell,
+    this.landTrigger = 0,
+    this.shakeTrigger = 0,
+    this.revealTrigger = 0,
+    this.rejection,
+    this.rejectionTrigger = 0,
+  });
+
+  final int levelNumber;
+
+  /// Null until [GameController.start] has run for this route.
+  final GameState? game;
+  final List<ClueStatus> clues;
+
+  final DieValue? selectedValue;
+  final bool selectedIsDecoy;
+
+  /// Cell the last hint points at, with the value to place there.
+  final Position? hintCell;
+  final int? hintValue;
+
+  /// Cell that refused the last action, until the shake ends.
+  final Position? invalidCell;
+  final Position? placedCell;
+  final int landTrigger;
+  final int shakeTrigger;
+  final int revealTrigger;
+
+  /// The last refusal, with a counter so the page can toast it once.
+  final RejectReason? rejection;
+  final int rejectionTrigger;
+
+  bool get isReady => game != null;
+
+  GameSessionState copyWith({
+    int? levelNumber,
+    GameState? game,
+    List<ClueStatus>? clues,
+    DieValue? selectedValue,
+    bool? selectedIsDecoy,
+    bool clearSelection = false,
+    Position? hintCell,
+    int? hintValue,
+    bool clearHint = false,
+    Position? invalidCell,
+    bool clearInvalid = false,
+    Position? placedCell,
+    bool clearPlaced = false,
+    int? landTrigger,
+    int? shakeTrigger,
+    int? revealTrigger,
+    RejectReason? rejection,
+    bool clearRejection = false,
+    int? rejectionTrigger,
+  }) => GameSessionState(
+    levelNumber: levelNumber ?? this.levelNumber,
+    game: game ?? this.game,
+    clues: clues ?? this.clues,
+    selectedValue: clearSelection ? null : (selectedValue ?? this.selectedValue),
+    selectedIsDecoy: clearSelection
+        ? false
+        : (selectedIsDecoy ?? this.selectedIsDecoy),
+    hintCell: clearHint ? null : (hintCell ?? this.hintCell),
+    hintValue: clearHint ? null : (hintValue ?? this.hintValue),
+    invalidCell: clearInvalid ? null : (invalidCell ?? this.invalidCell),
+    placedCell: clearPlaced ? null : (placedCell ?? this.placedCell),
+    landTrigger: landTrigger ?? this.landTrigger,
+    shakeTrigger: shakeTrigger ?? this.shakeTrigger,
+    revealTrigger: revealTrigger ?? this.revealTrigger,
+    rejection: clearRejection ? null : (rejection ?? this.rejection),
+    rejectionTrigger: rejectionTrigger ?? this.rejectionTrigger,
+  );
+
+  @override
+  List<Object?> get props => [
+    levelNumber,
+    game,
+    clues,
+    selectedValue,
+    selectedIsDecoy,
+    hintCell,
+    hintValue,
+    invalidCell,
+    placedCell,
+    landTrigger,
+    shakeTrigger,
+    revealTrigger,
+    rejection,
+    rejectionTrigger,
+  ];
+}
+
+/// Owns the running level. Tap only: pick a tray stack, tap an empty cell;
+/// tap a placed die to send it back. Every rule lives in [GameEngine].
+class GameController extends Notifier<GameSessionState> {
+  static const GameEngine engine = GameEngine();
+
+  @override
+  GameSessionState build() => const GameSessionState();
+
+  // ---- Lifecycle ----------------------------------------------------------
+
+  /// Loads [levelNumber] from the repository and starts it.
+  void start(int levelNumber) {
+    final level = ref.read(levelRepositoryProvider).levelFor(levelNumber);
+    final game = engine.newGame(level);
+    state = GameSessionState(
+      levelNumber: levelNumber,
+      game: game,
+      clues: engine.evaluate(game),
+    );
+  }
+
+  void restart() => start(state.levelNumber);
+
+  // ---- Taps ---------------------------------------------------------------
+
+  void selectTray(DieValue value, {bool isDecoy = false}) {
+    final game = state.game;
+    if (game == null) return;
+    if (state.selectedValue == value && state.selectedIsDecoy == isDecoy) {
+      state = state.copyWith(clearSelection: true);
+      return;
+    }
+    if (game.trayCount(value, isDecoy: isDecoy) <= 0) {
+      _reject(null, RejectReason.noDiceLeft);
+      return;
+    }
+    state = state.copyWith(
+      selectedValue: value,
+      selectedIsDecoy: isDecoy,
+      clearHint: true,
+    );
+  }
+
+  void tapCell(int row, int col) {
+    final game = state.game;
+    if (game == null) return;
+    final position = Position(row, col);
+    final die = game.dieAt(position);
+
+    if (die != null) {
+      if (die.isLocked) {
+        _reject(position, RejectReason.lockedDie);
+        return;
+      }
+      final (next, result) = engine.removeToTray(game, position);
+      _apply(next, result);
+      return;
+    }
+
+    final value = state.selectedValue;
+    if (value == null) return;
+    final (next, result) = engine.placeFromTray(
+      game,
+      value,
+      position,
+      isDecoy: state.selectedIsDecoy,
+    );
+    _apply(next, result);
+  }
+
+  // ---- Boosters -----------------------------------------------------------
+
+  /// Returns true when the hint worked and the caller may spend a booster.
+  bool useHint() {
+    final game = state.game;
+    if (game == null) return false;
+    final (_, result) = engine.hint(game);
+    if (result is Hinted) {
+      state = state.copyWith(
+        hintCell: result.position,
+        hintValue: result.value.value,
+        clearInvalid: true,
+      );
+      return true;
+    }
+    _reject(null, _reasonOf(result));
+    return false;
+  }
+
+  bool useUndo() {
+    final game = state.game;
+    if (game == null) return false;
+    final (next, result) = engine.undo(game);
+    if (result is Undone) {
+      state = state.copyWith(
+        game: next,
+        clues: engine.evaluate(next),
+        landTrigger: state.landTrigger + 1,
+        clearHint: true,
+        clearPlaced: true,
+        clearInvalid: true,
+      );
+      return true;
+    }
+    _reject(null, _reasonOf(result));
+    return false;
+  }
+
+  bool useClearDecoys() {
+    final game = state.game;
+    if (game == null) return false;
+    final (next, result) = engine.clearDecoys(game);
+    if (result is DecoysCleared) {
+      _apply(next, result);
+      return true;
+    }
+    _reject(null, _reasonOf(result));
+    return false;
+  }
+
+  bool useReveal() {
+    final game = state.game;
+    if (game == null) return false;
+    final (next, result) = engine.reveal(game);
+    if (result is Revealed) {
+      _apply(next, result);
+      return true;
+    }
+    _reject(null, _reasonOf(result));
+    return false;
+  }
+
+  // ---- Debug (debug builds only) -----------------------------------------
+
+  /// Plays the stored solution. Debug builds only.
+  void debugSolve() {
+    final start = state.game;
+    if (start == null) return;
+    var game = start;
+    for (final position in start.level.emptyPositions) {
+      if (game.isOver) break;
+      final (next, result) = engine.placeFromTray(
+        game,
+        DieValue(start.level.solutionValue(position)),
+        position,
+      );
+      if (result is Placed) game = next;
+    }
+    state = state.copyWith(
+      game: game,
+      clues: engine.evaluate(game),
+      landTrigger: state.landTrigger + 1,
+      clearPlaced: true,
+      clearInvalid: true,
+      clearHint: true,
+    );
+  }
+
+  /// Spends every move on legal taps. Debug builds only.
+  void debugExpendMoves() {
+    final start = state.game;
+    if (start == null) return;
+
+    Position? first;
+    Position? second;
+    for (final position in start.level.emptyPositions) {
+      if (first == null) {
+        first = position;
+        continue;
+      }
+      if (second == null) {
+        second = position;
+        break;
+      }
+    }
+    if (first == null || second == null) return;
+
+    DieValue? value;
+    var isDecoy = false;
+    for (final stack in start.tray) {
+      if (stack.count > 0) {
+        value = stack.value;
+        isDecoy = stack.isDecoy;
+        break;
+      }
+    }
+    if (value == null) return;
+
+    final (placed, result) = engine.placeFromTray(
+      start,
+      value,
+      first,
+      isDecoy: isDecoy,
+    );
+    if (result is! Placed) return;
+    var game = placed;
+
+    var from = first;
+    var to = second;
+    while (!game.isOver) {
+      final (moved, moveResult) = engine.moveDie(game, from, to);
+      if (moveResult is! Moved) break;
+      game = moved;
+      final swap = from;
+      from = to;
+      to = swap;
+    }
+
+    state = state.copyWith(
+      game: game,
+      clues: engine.evaluate(game),
+      clearPlaced: true,
+      clearInvalid: true,
+      clearHint: true,
+    );
+  }
+
+  // ---- Internals ----------------------------------------------------------
+
+  void _apply(GameState next, ActionResult result) {
+    if (result is Rejected) {
+      _reject(null, result.reason);
+      return;
+    }
+
+    final placed = result is Placed ? result.position : null;
+    final selected = state.selectedValue;
+    final keep =
+        selected != null &&
+        next.trayCount(selected, isDecoy: state.selectedIsDecoy) > 0;
+
+    state = state.copyWith(
+      game: next,
+      clues: engine.evaluate(next),
+      placedCell: placed,
+      clearPlaced: placed == null,
+      landTrigger: placed != null ? state.landTrigger + 1 : state.landTrigger,
+      clearInvalid: true,
+      clearHint: true,
+      selectedValue: keep ? selected : null,
+      clearSelection: !keep,
+      revealTrigger: result is Revealed
+          ? state.revealTrigger + 1
+          : state.revealTrigger,
+    );
+  }
+
+  void _reject(Position? cell, RejectReason reason) {
+    state = state.copyWith(
+      invalidCell: cell,
+      clearInvalid: cell == null,
+      shakeTrigger: state.shakeTrigger + 1,
+      rejection: reason,
+      rejectionTrigger: state.rejectionTrigger + 1,
+    );
+    if (cell == null) return;
+    final target = cell;
+    Future<void>.delayed(AppDurations.slow, () {
+      if (!ref.mounted) return;
+      if (state.invalidCell == target) {
+        state = state.copyWith(clearInvalid: true);
+      }
+    });
+  }
+
+  RejectReason _reasonOf(ActionResult result) =>
+      result is Rejected ? result.reason : RejectReason.gameOver;
+}
+
+final NotifierProvider<GameController, GameSessionState>
+    gameControllerProvider =
+    NotifierProvider<GameController, GameSessionState>(GameController.new);
