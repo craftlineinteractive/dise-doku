@@ -109,3 +109,11 @@ Direction: simple, flat, 2D, game-like. Big rounded corners, Lilita One, saturat
 ### Open items (phase 4)
 - Real-device fps pass (needs a phone on USB).
 - AdMob banner view, interstitial and rewarded hooks behind the reserved slot.
+
+## Rules engine (phase 5)
+- **Models** (`lib/features/game/domain/models`): immutable and Equatable, with `toJson`/`fromJson`. `DieValue` validates 1..6. `LevelDefinition.validate()` collects every problem (bad clue line, all-hole line, hole or locked clash, duplicate ids, tray too small for the solution, a solution that does not solve a clue, par above the move limit).
+- **Engine** (`lib/features/game/domain/engine`): `GameEngine` is pure and returns `(state, result)`; a rejected action returns the same state. `LineSums` sums rows and columns in one pass and updates only the changed lines. `LevelScore` gives stars from moves vs par.
+- **Rules**: `RuleSet` holds every switch (move costs, undo refund, locked movement, decoy sums, loss at zero moves, reveal-all, undo depth). Defaults ship.
+- **Levels**: five hand-made samples with targets and tray derived from the solution, plus `SampleLevelRepository`.
+- **Tests**: 136 pure-Dart tests in `test/domain`, coverage 695/765 lines (90.8%) of `game/domain` + `game/data`.
+- **Docs**: `docs/rules_engine_plan.md`, `docs/game_rules.md`.
