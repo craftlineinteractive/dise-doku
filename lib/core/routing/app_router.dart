@@ -14,10 +14,16 @@ import 'app_routes.dart';
 import 'game_page_transition.dart';
 import 'not_found_page.dart';
 
+/// Start the app on another route without a code change, for a device pass:
+/// `flutter run --dart-define=INITIAL_ROUTE=/dev/level-lab`.
+const String _initialRouteOverride = String.fromEnvironment('INITIAL_ROUTE');
+
 /// Whole app router. Every route uses the game page transition.
-GoRouter buildAppRouter({String initialLocation = AppRoutes.splashPath}) {
+GoRouter buildAppRouter({String? initialLocation}) {
+  final start = initialLocation ??
+      (_initialRouteOverride.isEmpty ? AppRoutes.splashPath : _initialRouteOverride);
   return GoRouter(
-    initialLocation: initialLocation,
+    initialLocation: start,
     errorBuilder: (context, state) =>
         NotFoundPage(location: state.uri.toString()),
     routes: [

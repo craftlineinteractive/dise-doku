@@ -67,7 +67,7 @@ debug-only `/dev/ui-gallery` is the only screen.
 41. **Connect the screen** — `GameStateMapper` and `GameController`; tap-only play, shake plus toast on a refusal, real win/lose dialogs and stars. `DemoBoardController` and `gameScreenMockProvider` deleted.
 42. **Verify** — analyze clean, 303 tests pass, device pass on `emulator-5554`: all five sample levels won by tapping, a real loss, hint, undo, reveal and clear decoys, both result dialogs, and the game screen at 360x640 (the debug buttons were removed because they covered the board there).
 
-## Phase 6 — level generator (in progress)
+## Phase 6 — level generator (done)
 43. **Plan** — `docs/level_generator_plan.md`: files, algorithm, difficulty table, solver, score and tests. `RuleSet.underTargetShowsMismatch` added (default on).
 44. **Difficulty curve** — `lib/features/levels/domain/difficulty_curve.dart`: `DifficultyCurve.paramsFor(n)` gives the box, dice, givens, hidden clues, decoys, weights, par and move limit. Four tiers, plateau after 21, a four level wave, no boss levels.
 45. **Generator** — deterministic xorshift32 seeded by level number, compact shape, derived clue sums, greedy givens, tray and decoys, star and move budget, validated and solver-checked, relaxed retries.
@@ -75,5 +75,6 @@ debug-only `/dev/ui-gallery` is the only screen.
 47. **Solver hints** — `HintProvider` solves from the live board and never points at an occupied or locked cell.
 48. **Repository** — `GeneratedLevelRepository` with a 50 level LRU cache, background prewarm of the next three levels, samples kept as the fallback.
 49. **Tests** — determinism, sweep of 1 to 2000, timing, hints, stars, move limits, and a `docs/level_table.md` report.
-50. **Level lab** — debug-only `/dev/level-lab`.
-51. **Verify** — analyze, tests, and a device pass over levels 1 to 12, 40, 100, 500 and 1000, with screenshots and 360x640.
+50. **Level lab** — debug-only `/dev/level-lab`, with a number field, the stats for the level, the board, solve and reset, and a button that opens the level in the game. `--dart-define=INITIAL_ROUTE=/dev/level-lab` starts the app there.
+51. **Calm clues** — the game screen and the lab run the engine with `underTargetShowsMismatch = false`, so a half-built line stays neutral and only a line past its target turns red. The engine default is still strict.
+52. **Verify** — analyze clean, 415 tests pass, sweep of 1 to 2000 stays far under the easy ceiling, and a device pass on `emulator-5554` (debug): levels 1 to 12, 40, 100, 500 and 1000 all won by tapping alone with no hints, the next level came up with no wait, the 3x3 board fits 360x640 with the banner slot, and the 3x4 board passes the layout test at 360x640, 390x844 and 430x932 at normal and 1.3x text.

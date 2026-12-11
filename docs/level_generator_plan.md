@@ -52,21 +52,36 @@ only as a test fixture and as the emergency fallback.
 
 ## Difficulty table (final numbers)
 
-| Levels | Box | Dice | Locked | Hidden | Decoys | Moves | Peak score |
+| Levels | Box | Dice | Locked | Hidden | Decoys | Moves | Score seen |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1-3 | 2x2 | 3-4 | 2-3 (67-75%) | 0 | 0 | `ceil(par*2)+4` | 12 |
-| 4-10 | 2x2-2x3 | 4-6 | 2-3 (40-50%) | 0 | 0 | `ceil(par*2)+4` | 22 |
-| 11-20 | 2x3-3x3 | 6-8 | 2-3 (29-38%) | 0-1 | 0-1 | `ceil(par*2)+4` | 32 |
-| 21+ | 3x3-3x4 | 7-10 | 2-3 (25-30%) | 0-1 | 0-2 | `ceil(par*1.7)+3` | 43 |
+| 1-3 | 2x2 | 3-4 | 2-3 (67-75%) | 0 | 0 | `ceil(par*2)+4` | 3-5 |
+| 4-10 | 2x2-3x3 | 4-6 | 2-3 (40-50%) | 0 | 0 | `ceil(par*2)+4` | 7-13 |
+| 11-20 | 3x3 | 6-8 | 2-3 (29-38%) | 0-1 | 0-1 | `ceil(par*2)+4` | 13-21 |
+| 21+ | 3x3-3x4 | 7-10 | 2-3 (25-35%) | 0-1 | 0-2 | `ceil(par*1.7)+3` | 15-32 |
+
+The score column is what `DifficultyScorer` gives those levels; the hard
+ceiling is 45 and nothing from 1 to 2000 came near it.
 
 The plateau repeats a four level wave (8, 7, 8, 10 dice), so it never gets
 harder, only a little different. No boss levels.
 
 **Grid note.** A 5x5 board with 10 dice has 15 holes, 60% of the box, and looks
 half empty. This generator keeps holes at or below a quarter of the box, so the
-widest plateau board is 3x4. If you want 5x5 boards later, the dice count must
-rise to 15 or more, or the hole rule must relax. The 5x5 and 6x5 caps in the
-brief are therefore never reached.
+widest board is 3x4 and the biggest board is 12 cells. The 4x4, 4x5, 5x5 and 6x5
+caps in the brief are therefore never reached. If you want wider boards later,
+either the dice count must rise (15 or more for a full 5x5) or the hole rule
+must relax to roughly 40%.
+
+**Timing.** A level takes about 50 us on average and 1.2 ms at worst for levels
+1 to 500 on a laptop, in the JIT. On the emulator after warm up it is 1.6 to 3
+ms; the very first level after a cold start takes 70 to 250 ms in a debug build
+because the Dart code is not compiled yet. That first call happens inside the
+lab or on the game screen behind the existing `GameLoader`.
+
+**Hint and clue colour.** The game screen runs the engine with
+`underTargetShowsMismatch = false`, so a half-built line stays neutral and only
+a line past its target turns red. A hint comes from the solver on the live
+board and asks for a wrong die back when the board is a dead end.
 
 ## Solver
 
@@ -81,7 +96,8 @@ order. Every node counts, and a stopwatch aborts at the budget.
 - `solveState(game)` starts from the board as the player left it, so a hint is
   always based on the real position.
 - Easy acceptance: one to twelve solutions, under 200 nodes up to level 20 and
-  under 2000 after, and at least one obvious first step.
+  under 2000 after, and at least one obvious first step. In the 1 to 2000 sweep
+  the deepest search needed 26 nodes and 2 solutions was the most seen.
 
 ## Score
 
