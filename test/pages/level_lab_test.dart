@@ -10,7 +10,7 @@ void main() {
 
     expect(find.text('Level lab'), findsOneWidget);
     expect(find.textContaining('Level 1'), findsWidgets);
-    expect(find.textContaining('dice 3'), findsOneWidget);
+    expect(find.textContaining('cells 3'), findsOneWidget);
     expect(find.textContaining('par 1'), findsOneWidget);
     expect(find.text('Solve for me'), findsOneWidget);
     expect(find.text('Play this level'), findsOneWidget);

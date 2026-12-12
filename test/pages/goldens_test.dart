@@ -75,7 +75,8 @@ void main() {
   });
 
   testWidgets('lose dialog', (tester) async {
-    await _pumpScene(tester, AppRoutes.gameFor(7));
+    // Level 13 is the first level with a move budget.
+    await _pumpScene(tester, AppRoutes.gameFor(13));
     ProviderScope.containerOf(
       tester.element(find.byType(GameHud)),
     ).read(gameControllerProvider.notifier).debugExpendMoves();

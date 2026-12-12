@@ -50,7 +50,8 @@ void main() {
 
   testWidgets('spending every move shows the out-of-moves dialog',
       (tester) async {
-    await pumpRoute(tester, AppRoutes.gameFor(7));
+    // Level 13 is the first level with a move budget.
+    await pumpRoute(tester, AppRoutes.gameFor(13));
 
     ProviderScope.containerOf(
       tester.element(find.byType(GameHud)),

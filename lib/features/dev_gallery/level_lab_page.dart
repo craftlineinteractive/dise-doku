@@ -104,7 +104,7 @@ class _LevelLabPageState extends State<LevelLabPage> {
     for (final position in positions) {
       if (game.dieAt(position) != null) continue;
       final value = game.level.solutionValue(position);
-      if (game.trayCount(DieValue(value)) <= 0) continue;
+      if (!game.trayCanPlace(DieValue(value))) continue;
       return (position, value);
     }
     return null;
@@ -143,12 +143,15 @@ class _LevelLabPageState extends State<LevelLabPage> {
           GamePanel(
             padding: const EdgeInsets.all(AppSpacing.sm),
             child: Text(
-              'Level $_number · ${level.rows}x${level.cols} · '
-              'dice ${level.playablePositions.length} · '
-              'locked ${level.lockedDice.length} · '
+              'Level $_number · section ${(_number - 1) ~/ 100 + 1} · '
+              '${level.rows}x${level.cols} · '
+              'cells ${level.playablePositions.length} · '
+              'filled ${level.parMoves + level.lockedDice.length} · '
               'hidden ${level.clues.where((c) => c.isHidden).length} · '
-              'decoys ${level.tray.where((s) => s.isDecoy).length}\n'
-              'par ${level.parMoves} · moves ${level.moveLimit} · '
+              'tags ${level.tags.isEmpty ? '-' : level.tags.join(',')} · '
+              'peak ${level.tags.contains('peak') ? 'yes' : 'no'}\n'
+              'par ${level.parMoves} · '
+              'moves ${level.moveLimit ?? 'unlimited'} · '
               'nodes ${_report.solverNodes} · '
               'solutions ${_report.solutionCount} · '
               'score ${_report.difficulty} · '

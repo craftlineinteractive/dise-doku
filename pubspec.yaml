@@ -35,6 +35,7 @@ flutter:
     - assets/icons/
     - assets/lottie/
     - assets/credits/
+    - assets/levels/
 
   fonts:
     - family: Fredoka

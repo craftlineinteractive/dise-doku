@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_durations.dart';
 import '../../levels/data/generated_level_repository.dart';
+import '../../levels/data/level_prewarmer.dart';
 import '../../levels/domain/solver/hint_provider.dart';
 import '../data/level_repository.dart';
 import '../domain/domain.dart';
@@ -164,7 +165,7 @@ class GameController extends Notifier<GameSessionState> {
       state = state.copyWith(clearSelection: true);
       return;
     }
-    if (game.trayCount(value, isDecoy: isDecoy) <= 0) {
+    if (!game.trayCanPlace(value, isDecoy: isDecoy)) {
       _reject(null, RejectReason.noDiceLeft);
       return;
     }
@@ -285,12 +286,14 @@ class GameController extends Notifier<GameSessionState> {
     final start = state.game;
     if (start == null) return;
     var game = start;
-    for (final position in start.level.emptyPositions) {
+    // Only the cells of the solution take a die; the rest stay empty (R1).
+    for (final entry in start.level.solution.entries) {
       if (game.isOver) break;
+      if (game.dieAt(entry.key) != null) continue;
       final (next, result) = engine.placeFromTray(
         game,
-        DieValue(start.level.solutionValue(position)),
-        position,
+        DieValue(entry.value),
+        entry.key,
       );
       if (result is Placed) game = next;
     }
@@ -326,7 +329,7 @@ class GameController extends Notifier<GameSessionState> {
     DieValue? value;
     var isDecoy = false;
     for (final stack in start.tray) {
-      if (stack.count > 0) {
+      if (stack.hasLeft) {
         value = stack.value;
         isDecoy = stack.isDecoy;
         break;
@@ -375,7 +378,7 @@ class GameController extends Notifier<GameSessionState> {
     final selected = state.selectedValue;
     final keep =
         selected != null &&
-        next.trayCount(selected, isDecoy: state.selectedIsDecoy) > 0;
+        next.trayCanPlace(selected, isDecoy: state.selectedIsDecoy);
 
     state = state.copyWith(
       game: next,

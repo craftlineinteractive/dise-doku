@@ -5,12 +5,7 @@ import 'dart:isolate';
 import '../../game/data/level_repository.dart';
 import '../../game/domain/domain.dart';
 import '../domain/generator/level_generator.dart';
-
-/// A repository that can prepare levels before they are asked for.
-abstract interface class LevelPrewarmer {
-  /// Starts building the next levels in the background.
-  void prewarmFrom(int levelNumber, {int count});
-}
+import 'level_prewarmer.dart';
 
 /// Levels 1 to N from the generator, kept in a small cache.
 ///
