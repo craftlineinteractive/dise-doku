@@ -200,7 +200,7 @@ void main() {
     controller.start(1);
 
     controller.selectTray(DieValue.three);
-    controller.tapCell(0, 0);
+    controller.tapCell(0, 1);
 
     final session = container.read(gameControllerProvider);
     expect(session.game!.isWon, isTrue);

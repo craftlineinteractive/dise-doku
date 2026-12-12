@@ -62,7 +62,7 @@ abstract final class HintProvider {
       final positions = solution.keys.toList()..sort();
       for (final position in positions) {
         final value = solution[position]!;
-        if (state.trayCount(DieValue(value)) <= 0) continue;
+        if (!state.trayCanPlace(DieValue(value))) continue;
         return PlaceSuggestion(position: position, value: value);
       }
     }
@@ -79,7 +79,7 @@ abstract final class HintProvider {
     for (final position in positions) {
       if (state.dieAt(position) != null) continue;
       final value = stored[position]!;
-      if (state.trayCount(DieValue(value)) <= 0) continue;
+      if (!state.trayCanPlace(DieValue(value))) continue;
       return PlaceSuggestion(position: position, value: value);
     }
     return null;

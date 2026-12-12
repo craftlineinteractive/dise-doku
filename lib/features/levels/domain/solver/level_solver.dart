@@ -9,7 +9,9 @@ class SolveResult {
     required this.timedOut,
   });
 
-  /// Empty when the board cannot be finished from the given position.
+  /// Empty when the board cannot be finished from the given position. A
+  /// solution holds only the cells the player must fill; the rest stay empty
+  /// (R1).
   final List<Map<Position, int>> solutions;
 
   /// How many placements the search tried.
@@ -26,6 +28,15 @@ class SolveResult {
 
   int get solutionCount => solutions.length;
 
+  /// The solution with the fewest placements, or null when there is none.
+  Map<Position, int>? get smallest {
+    Map<Position, int>? best;
+    for (final solution in solutions) {
+      if (best == null || solution.length < best.length) best = solution;
+    }
+    return best;
+  }
+
   @override
   String toString() =>
       'solutions ${solutions.length}, nodes $nodes, '
@@ -34,26 +45,34 @@ class SolveResult {
 
 /// Backtracking solver over the engine model.
 ///
-/// The variables are the empty playable cells. The tray gives the values that
-/// are still available. A clue line prunes the search as soon as its partial
-/// sum is over the target or cannot reach it with the largest dice left.
+/// The variables are the playable cells that hold no die yet. Each cell either
+/// gets a face from the palette or stays empty (R1, R2). A clued line is
+/// matched when the dice on it sum to its target; empty cells on a matched line
+/// are allowed. The search prunes as soon as a line is over its target or can
+/// no longer reach it with the biggest palette face.
+///
+/// The same face may be placed again when its stack is unlimited, so a line can
+/// need the same value many times.
 class LevelSolver {
   const LevelSolver({
     this.maxNodes = 20000,
-    this.budget = const Duration(milliseconds: 50),
+    this.budget = const Duration(milliseconds: 250),
   });
 
   /// A hard cap, so a pathological level cannot hang the caller.
   final int maxNodes;
 
-  /// The default time budget.
-  final Duration budget;
+  /// A time budget, or null to let [maxNodes] be the only limit. The
+  /// generator runs without a time limit so the same number always gives the
+  /// same level, whatever the machine is doing.
+  final Duration? budget;
 
   /// Solves [level] from its starting position.
   SolveResult solve(
     LevelDefinition level, {
     int limit = 1,
     Duration? budget,
+    int? maxPlacements,
   }) {
     final fixed = <Position, int>{
       for (final entry in level.lockedDice.entries)
@@ -62,9 +81,10 @@ class LevelSolver {
     return search(
       level,
       fixed: fixed,
-      available: _trayCounts(level.tray),
+      available: traySupply(level.tray),
       limit: limit,
       budget: budget,
+      maxPlacements: maxPlacements,
     );
   }
 
@@ -73,6 +93,7 @@ class LevelSolver {
     GameState state, {
     int limit = 1,
     Duration? budget,
+    int? maxPlacements,
   }) {
     final fixed = <Position, int>{
       for (final entry in state.dice.entries)
@@ -81,20 +102,22 @@ class LevelSolver {
     return search(
       state.level,
       fixed: fixed,
-      available: _trayCounts(state.tray),
+      available: traySupply(state.tray),
       limit: limit,
       budget: budget,
+      maxPlacements: maxPlacements,
     );
   }
 
   /// The core search. [fixed] holds the dice already on the board, [available]
-  /// the dice still in the tray per value.
+  /// how many dice of each face the tray can still give.
   SolveResult search(
     LevelDefinition level, {
     required Map<Position, int> fixed,
     required Map<int, int> available,
     int limit = 1,
     Duration? budget,
+    int? maxPlacements,
   }) {
     final watch = Stopwatch()..start();
     final deadline = budget ?? this.budget;
@@ -127,47 +150,42 @@ class LevelSolver {
       empties[i] = empty;
     }
 
-    final variables = <Position>[
+    final remaining = Map<int, int>.of(available);
+    final values = <int>[
+      for (final entry in remaining.entries)
+        if (entry.value > 0) entry.key,
+    ]..sort();
+    var maxFace = 0;
+    for (final value in values) {
+      if (value > maxFace) maxFace = value;
+    }
+
+    final open = <Position>{
       for (final position in level.playablePositions)
         if (!fixed.containsKey(position)) position,
-    ];
-
-    final remaining = Map<int, int>.of(available);
-    final values = remaining.keys.toList()..sort();
+    };
     final assigned = <Position, int>{};
     final solutions = <Map<Position, int>>[];
 
     var nodes = 0;
+    var placed = 0;
     var stop = false;
     var timedOut = false;
 
-    bool lineCanStillMatch(int clue) {
-      final target = level.clues[clue].target;
+    int? targetOf(int clue) => level.clues[clue].target;
+
+    /// True while the line can still reach its target with the palette.
+    bool lineCanReach(int clue) {
+      final target = targetOf(clue);
       if (target == null) return true;
       if (sums[clue] > target) return false;
-      final missing = empties[clue];
-      if (missing <= 0) return sums[clue] == target;
-      // The largest dice still in the tray are the most the line can gain.
-      var reach = 0;
-      var slots = missing;
-      for (var i = values.length - 1; i >= 0 && slots > 0; i--) {
-        final count = remaining[values[i]] ?? 0;
-        if (count <= 0) continue;
-        final take = count < slots ? count : slots;
-        reach += values[i] * take;
-        slots -= take;
-      }
-      return sums[clue] + reach >= target;
+      if (empties[clue] <= 0) return sums[clue] == target;
+      return sums[clue] + empties[clue] * maxFace >= target;
     }
-
-    List<int> lineValues(int clue) => [
-      for (final position in clueCells[clue])
-        fixed[position] ?? assigned[position]!,
-    ];
 
     void visit() {
       if (stop) return;
-      if (watch.elapsed > deadline) {
+      if (deadline != null && watch.elapsed > deadline) {
         stop = true;
         timedOut = true;
         return;
@@ -176,12 +194,14 @@ class LevelSolver {
         stop = true;
         return;
       }
+      for (var clue = 0; clue < sums.length; clue++) {
+        if (!lineCanReach(clue)) return;
+      }
 
-      // Most constrained cell first.
+      // Most constrained cell first: the one on the tightest open line.
       Position? next;
       var tightest = 1 << 30;
-      for (final position in variables) {
-        if (assigned.containsKey(position)) continue;
+      for (final position in open) {
         var lineCount = 1 << 30;
         for (final clue in cluesOfPosition[position] ?? const <int>[]) {
           if (empties[clue] < lineCount) lineCount = empties[clue];
@@ -191,47 +211,76 @@ class LevelSolver {
           next = position;
         }
       }
-
       if (next == null) {
-        for (var clue = 0; clue < level.clues.length; clue++) {
-          if (clueCells[clue].isEmpty) continue;
-          if (!level.clues[clue].constraint.isSatisfied(lineValues(clue))) {
-            return;
-          }
+        for (var clue = 0; clue < sums.length; clue++) {
+          if (targetOf(clue) != null && sums[clue] != targetOf(clue)) return;
         }
-        solutions.add(Map<Position, int>.of(assigned));
+        if (solutions.length < limit) {
+          solutions.add(Map<Position, int>.of(assigned));
+        }
         if (solutions.length >= limit) stop = true;
         return;
       }
 
+      open.remove(next);
       final touched = cluesOfPosition[next] ?? const <int>[];
-      for (final value in values) {
-        if ((remaining[value] ?? 0) <= 0) continue;
-        nodes++;
-        remaining[value] = remaining[value]! - 1;
-        assigned[next] = value;
+
+      // An empty cell is free, as long as no line still needs a die here.
+      var mustPlace = false;
+      for (final clue in touched) {
+        final target = targetOf(clue);
+        if (target == null) continue;
+        if (sums[clue] + (empties[clue] - 1) * maxFace < target) {
+          mustPlace = true;
+          break;
+        }
+      }
+      if (!mustPlace) {
         for (final clue in touched) {
-          sums[clue] += value;
           empties[clue]--;
         }
+        visit();
+        for (final clue in touched) {
+          empties[clue]++;
+        }
+        if (stop) {
+          open.add(next);
+          return;
+        }
+      }
 
+      for (final value in values) {
+        if ((remaining[value] ?? 0) <= 0) continue;
+        if (maxPlacements != null && placed + 1 > maxPlacements) break;
+        nodes++;
         var possible = true;
         for (final clue in touched) {
-          if (!lineCanStillMatch(clue)) {
+          final target = targetOf(clue);
+          if (target != null && sums[clue] + value > target) {
             possible = false;
             break;
           }
         }
-        if (possible) visit();
-
-        for (final clue in touched) {
-          sums[clue] -= value;
-          empties[clue]++;
+        if (possible) {
+          remaining[value] = remaining[value]! - 1;
+          placed++;
+          assigned[next] = value;
+          for (final clue in touched) {
+            sums[clue] += value;
+            empties[clue]--;
+          }
+          visit();
+          for (final clue in touched) {
+            sums[clue] -= value;
+            empties[clue]++;
+          }
+          assigned.remove(next);
+          placed--;
+          remaining[value] = remaining[value]! + 1;
         }
-        assigned.remove(next);
-        remaining[value] = remaining[value]! + 1;
-        if (stop) return;
+        if (stop) break;
       }
+      open.add(next);
     }
 
     visit();
@@ -244,14 +293,20 @@ class LevelSolver {
     );
   }
 
-  static Map<int, int> _trayCounts(List<TrayStack> tray) {
+  /// How many dice of each face the palette can give. An unlimited stack gets
+  /// [unlimitedSupply], big enough for any board this game makes.
+  static const int unlimitedSupply = 64;
+
+  /// The dice a palette can give, per face. Decoy stacks are left out.
+  static Map<int, int> traySupply(List<TrayStack> tray) {
     final counts = <int, int>{};
     for (final stack in tray) {
-      if (stack.isDecoy || stack.count <= 0) continue;
+      if (stack.isDecoy || !stack.hasLeft) continue;
+      final count = stack.count ?? unlimitedSupply;
       counts.update(
         stack.value.value,
-        (count) => count + stack.count,
-        ifAbsent: () => stack.count,
+        (existing) => existing + count,
+        ifAbsent: () => count,
       );
     }
     return counts;

@@ -23,7 +23,7 @@ void main() {
         expect(state.dieAt(place.position), isNull);
         expect(level.isHole(place.position), isFalse);
         expect(level.lockedDice.containsKey(place.position), isFalse);
-        expect(state.trayCount(DieValue(place.value)), greaterThan(0));
+        expect(state.trayCanPlace(DieValue(place.value)), isTrue);
       }
     });
 
@@ -64,7 +64,10 @@ void main() {
       for (final level in playableLevels()) {
         final result = _playWithHints(level);
         expect(result.isWon, isTrue, reason: level.id);
-        expect(result.movesUsed, lessThanOrEqualTo(level.moveLimit));
+        final limit = level.moveLimit;
+        if (limit != null) {
+          expect(result.movesUsed, lessThanOrEqualTo(limit));
+        }
       }
     });
 
@@ -100,7 +103,7 @@ void main() {
         // Place every tray die in the worst cell we can find: the first
         // empty one, in order.
         for (final value in [6, 5, 4, 3, 2, 1]) {
-          while (state.trayCount(DieValue(value)) > 0 && !state.isOver) {
+          while (state.trayCanPlace(DieValue(value)) && !state.isOver) {
             final free = state.level.emptyPositions.where(
               (position) => state.dieAt(position) == null,
             );
@@ -141,7 +144,7 @@ void main() {
       final level = generator.generate(2);
       var state = engine.newGame(level);
       for (final value in [1, 2, 3, 4, 5, 6]) {
-        while (state.trayCount(DieValue(value)) > 0 && !state.isOver) {
+        while (state.trayCanPlace(DieValue(value)) && !state.isOver) {
           final free = state.level.emptyPositions.where(
             (position) => state.dieAt(position) == null,
           );
@@ -197,7 +200,7 @@ DieValue _blockingValue(LevelDefinition level, GameState state) {
   final position = level.emptyPositions.first;
   final wanted = level.solutionValue(position);
   for (final stack in state.tray) {
-    if (stack.isDecoy || stack.count <= 0) continue;
+    if (stack.isDecoy || !stack.hasLeft) continue;
     if (stack.value.value != wanted) return stack.value;
   }
   return DieValue(wanted == 6 ? 5 : wanted + 1);

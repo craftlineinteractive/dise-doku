@@ -33,7 +33,7 @@ void main() {
           state = next;
         }
         expect(state.isWon, isTrue, reason: level.id);
-        expect(state.movesUsed, lessThanOrEqualTo(level.moveLimit));
+        expect(state.movesUsed, lessThanOrEqualTo(level.moveLimit!));
       }
     });
 
@@ -193,7 +193,11 @@ void main() {
     });
 
     test('more nodes score higher', () {
-      final level = SampleLevels.all.first;
+      final level = levelFrom(
+        id: 'small',
+        rows: const ['12'],
+        clues: const [(ClueSide.left, 0)],
+      );
       final low = DifficultyScorer.score(
         level: level,
         solverNodes: 1,
@@ -209,10 +213,10 @@ void main() {
 
     test('the search limits are documented', () {
       expect(DifficultyScorer.isEasySearch(150, 3), isTrue);
-      expect(DifficultyScorer.isEasySearch(300, 3), isFalse);
-      expect(DifficultyScorer.isEasySearch(1500, 40), isTrue);
-      expect(DifficultyScorer.isEasySearch(2500, 40), isFalse);
-      expect(DifficultyScorer.easyCeiling, 45);
+      expect(DifficultyScorer.isEasySearch(151, 3), isFalse);
+      expect(DifficultyScorer.isEasySearch(800, 40), isTrue);
+      expect(DifficultyScorer.isEasySearch(801, 40), isFalse);
+      expect(DifficultyScorer.easyCeiling, 35);
     });
   });
 }
