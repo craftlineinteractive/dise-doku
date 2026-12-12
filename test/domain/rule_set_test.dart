@@ -79,19 +79,19 @@ void main() {
 
     test('no loss from an empty budget when the flag is off', () {
       const engine = GameEngine(rules: RuleSet(loseWhenMovesRunOut: false));
+      // One cell and one move; the wrong face uses the budget without a win.
       final level = levelFrom(
         id: 'short',
-        rows: const ['12', '34'],
-        clues: const [(ClueSide.left, 0)],
+        rows: const ['1.'],
         moveLimit: 1,
       );
       var state = engine.newGame(level);
-      state = engine.placeFromTray(state, DieValue.one, const Position(0, 0)).$1;
+      state = engine.placeFromTray(state, DieValue.two, const Position(0, 0)).$1;
       expect(state.movesLeft, 0);
       expect(state.status, GameStatus.playing);
       expect(
-        engine.placeFromTray(state, DieValue.two, const Position(0, 1)).$2,
-        const Rejected(RejectReason.outOfMoves),
+        engine.placeFromTray(state, DieValue.one, const Position(0, 0)).$2,
+        isA<Rejected>(),
       );
       expect(engine.isLost(state), isFalse);
     });

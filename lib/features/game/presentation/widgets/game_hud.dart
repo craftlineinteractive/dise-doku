@@ -22,7 +22,9 @@ class GameHud extends StatelessWidget {
   });
 
   final String title;
-  final int moves;
+
+  /// Moves left, or null for a level with unlimited moves.
+  final int? moves;
 
   /// Optional heart indicator slot on the right.
   final Widget? hearts;
@@ -59,12 +61,14 @@ class GameHud extends StatelessWidget {
 class _MovesPill extends StatelessWidget {
   const _MovesPill({required this.moves});
 
-  final int moves;
+  /// Null means unlimited: the pill shows an infinity sign.
+  final int? moves;
 
   @override
   Widget build(BuildContext context) {
+    final label = moves == null ? 'unlimited moves' : '$moves moves';
     return Semantics(
-      label: '$moves moves',
+      label: label,
       child: ExcludeSemantics(
         child: Container(
           padding: const EdgeInsets.symmetric(
@@ -79,7 +83,7 @@ class _MovesPill extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                '$moves',
+                moves == null ? '∞' : '$moves',
                 maxLines: 1,
                 style: AppTextStyles.number.copyWith(
                   fontSize: 20,

@@ -78,3 +78,14 @@ debug-only `/dev/ui-gallery` is the only screen.
 50. **Level lab** — debug-only `/dev/level-lab`, with a number field, the stats for the level, the board, solve and reset, and a button that opens the level in the game. `--dart-define=INITIAL_ROUTE=/dev/level-lab` starts the app there.
 51. **Calm clues** — the game screen and the lab run the engine with `underTargetShowsMismatch = false`, so a half-built line stays neutral and only a line past its target turns red. The engine default is still strict.
 52. **Verify** — analyze clean, 415 tests pass, sweep of 1 to 2000 stays far under the easy ceiling, and a device pass on `emulator-5554` (debug): levels 1 to 12, 40, 100, 500 and 1000 all won by tapping alone with no hints, the next level came up with no wait, the 3x3 board fits 360x640 with the banner slot, and the 3x4 board passes the layout test at 360x640, 390x844 and 430x932 at normal and 1.3x text.
+
+## Phase 7 — level rules v2 (done)
+53. **Plan** — `docs/level_rules_v2_plan.md`: the six rules, the model changes, the wave, the JSON shape and the test list. `progress.md` and `docs/game_rules.md` follow.
+54. **Rules in the model** — empty boxes, a reusable palette (`count == null`), nullable `moveLimit`/`movesLeft`, the `∞` pill, palette-only tray, new star thresholds, R2/R5/R6 in `validate()`, `schemaVersion: 2`.
+55. **Solver** — the palette solver: a cell takes a face or stays empty, empty branches are free, `maxPlacements` caps a search at par, `smallest` returns the fewest dice.
+56. **Wave** — five level sawtooth, peaks above the four before them, 1x3 first level, unlimited moves 1 to 12, `par*2+5` then `par*1.8+3`, empty boxes, capped big faces, no decoys, hidden clues only from level 31.
+57. **Score** — 0 to 35, a peak above the four levels before it, checked over levels 1 to 2000.
+58. **Generator** — R5 coverage, palette values, palette tray, obvious first step, par-sized solution, node limits.
+59. **Sections and repository** — `tool/generate_levels.dart`, ten section files, `AssetLevelRepository` (isolate parse, cache of three, preload, fallback), the Riverpod wiring, `main` preload, lab section/tags/peak.
+60. **Tests** — new repository and section tests, curve/generator/solver/sweep/table tests rewritten for v2.
+61. **Verify** — analyze clean, full suite green, device pass on `emulator-5554`.

@@ -43,10 +43,10 @@ class GameEngine {
     final reason = _targetReject(state.level, state.dice, position);
     if (reason != null) return _reject(state, reason);
 
-    if (state.trayCount(value, isDecoy: isDecoy) <= 0) {
+    if (!state.trayCanPlace(value, isDecoy: isDecoy)) {
       return _reject(state, RejectReason.noDiceLeft);
     }
-    if (rules.placementCostsMove && state.movesLeft <= 0) {
+    if (rules.placementCostsMove && _isOutOfMoves(state)) {
       return _reject(state, RejectReason.outOfMoves);
     }
 
@@ -79,7 +79,7 @@ class GameEngine {
 
     final reason = _targetReject(state.level, state.dice, to);
     if (reason != null) return _reject(state, reason);
-    if (rules.moveCostsMove && state.movesLeft <= 0) {
+    if (rules.moveCostsMove && _isOutOfMoves(state)) {
       return _reject(state, RejectReason.outOfMoves);
     }
 
@@ -104,7 +104,7 @@ class GameEngine {
     if (die.isLocked && !rules.lockedDiceCanMove) {
       return _reject(state, RejectReason.lockedDie);
     }
-    if (rules.removalCostsMove && state.movesLeft <= 0) {
+    if (rules.removalCostsMove && _isOutOfMoves(state)) {
       return _reject(state, RejectReason.outOfMoves);
     }
 
@@ -155,7 +155,7 @@ class GameEngine {
       if (raw == null) continue;
       final value = DieValue(raw);
       if (state.dice.containsKey(position)) continue;
-      if (state.trayCount(value) <= 0) continue;
+      if (!state.trayCanPlace(value)) continue;
       return (state, Hinted(position, value));
     }
     return _reject(state, RejectReason.noHintAvailable);
@@ -176,7 +176,7 @@ class GameEngine {
         tray.add(stack);
         continue;
       }
-      removed += stack.count;
+      removed += stack.count ?? 0;
       tray.add(stack.withCount(0));
     }
     if (removed == 0) return _reject(state, RejectReason.noDecoys);
@@ -247,7 +247,14 @@ class GameEngine {
   bool isLost(GameState state) =>
       !_allMatched(state) &&
       rules.loseWhenMovesRunOut &&
-      state.movesLeft <= 0;
+      _isOutOfMoves(state);
+
+  /// True only when the level has a limit and it is used up. A level with
+  /// unlimited moves can never run out.
+  bool _isOutOfMoves(GameState state) {
+    final left = state.movesLeft;
+    return left != null && left <= 0;
+  }
 
   // ---- Internals ----------------------------------------------------------
 
@@ -300,7 +307,7 @@ class GameEngine {
     final GameStatus status;
     if (_allMatched(state)) {
       status = GameStatus.won;
-    } else if (rules.loseWhenMovesRunOut && state.movesLeft <= 0) {
+    } else if (rules.loseWhenMovesRunOut && _isOutOfMoves(state)) {
       status = GameStatus.lost;
     } else {
       status = GameStatus.playing;
@@ -357,7 +364,12 @@ class GameEngine {
     for (final stack in tray) {
       if (stack.value == value && stack.isDecoy == isDecoy) {
         found = true;
-        out.add(stack.withCount(stack.count + delta));
+        // An unlimited stack never changes: the die goes straight back.
+        out.add(
+          stack.isUnlimited
+              ? stack
+              : stack.withCount(stack.count! + delta),
+        );
       } else {
         out.add(stack);
       }

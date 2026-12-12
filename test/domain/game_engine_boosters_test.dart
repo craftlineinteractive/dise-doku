@@ -28,7 +28,7 @@ void main() {
       // The only 1 goes to the wrong cell.
       state = engine.placeFromTray(state, DieValue.one, const Position(1, 1)).$1;
       final (_, result) = engine.hint(state);
-      expect(result, const Hinted(Position(0, 1), DieValue.two));
+      expect(result, const Hinted(Position(0, 0), DieValue.one));
     });
 
     test('reports no hint when the tray is empty', () {

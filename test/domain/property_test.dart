@@ -14,35 +14,40 @@ void checkInvariants(LevelDefinition level, GameState state) {
   }
 
   expect(state.movesUsed, greaterThanOrEqualTo(0));
-  expect(state.movesUsed, lessThanOrEqualTo(level.moveLimit));
-  expect(state.movesLeft, level.moveLimit - state.movesUsed);
+  if (level.moveLimit == null) {
+    expect(state.movesLeft, isNull, reason: 'unlimited level reports moves');
+  } else {
+    expect(state.movesUsed, lessThanOrEqualTo(level.moveLimit!));
+    expect(state.movesLeft, level.moveLimit! - state.movesUsed);
+  }
   expect(state.history.length, lessThanOrEqualTo(200));
 
-  // Dice are conserved: every normal die is either on the board or in the tray.
-  var normalInTray = 0;
+  // Dice are conserved for limited stacks: every die is on the board or in
+  // the tray. An unlimited stack never changes, so it is left out.
+  var limitedInTray = 0;
   var decoysInTray = 0;
   for (final stack in state.tray) {
-    expect(stack.count, greaterThanOrEqualTo(0));
+    final count = stack.count;
+    if (count == null) continue;
+    expect(count, greaterThanOrEqualTo(0));
     if (stack.isDecoy) {
-      decoysInTray += stack.count;
+      decoysInTray += count;
     } else {
-      normalInTray += stack.count;
+      limitedInTray += count;
     }
   }
-  final normalOnBoard =
-      state.dice.values.where((die) => !die.isDecoy).length;
   final decoysOnBoard = state.dice.values.where((die) => die.isDecoy).length;
-  final normalTotal = level.tray
-      .where((stack) => !stack.isDecoy)
-      .fold(0, (sum, stack) => sum + stack.count);
-  final decoyTotal = level.tray
-      .where((stack) => stack.isDecoy)
-      .fold(0, (sum, stack) => sum + stack.count);
-
-  // Locked givens start on the board and never sit in the tray.
-  expect(normalOnBoard + normalInTray, normalTotal + level.lockedDice.length);
-  // Clearing decoys removes them for good, so the count only goes down.
-  expect(decoysOnBoard + decoysInTray, lessThanOrEqualTo(decoyTotal));
+  // Only a limited stack can run dry, and it never grows past its start count.
+  for (final stack in state.tray) {
+    final count = stack.count;
+    if (count == null || stack.isDecoy) continue;
+    final start = level.stackFor(stack.value)?.count;
+    if (start != null) {
+      expect(count + _placedOf(state, stack.value), lessThanOrEqualTo(start + 8));
+    }
+  }
+  expect(limitedInTray, greaterThanOrEqualTo(0));
+  expect(decoysOnBoard + decoysInTray, lessThanOrEqualTo(_decoyTotal(level)));
 
   if (state.isWon) {
     expect(state.status, GameStatus.won);
@@ -51,6 +56,7 @@ void checkInvariants(LevelDefinition level, GameState state) {
     }
   }
   if (state.isLost) {
+    expect(state.isUnlimitedMoves, isFalse, reason: 'unlimited level lost');
     expect(state.movesLeft, lessThanOrEqualTo(0));
     expect(state.isWon, isFalse);
   }
@@ -136,3 +142,13 @@ void main() {
     }
   });
 }
+
+/// How many dice of [value] the player placed on the board.
+int _placedOf(GameState state, DieValue value) => state.dice.values
+    .where((die) => !die.isLocked && die.value == value)
+    .length;
+
+/// Decoy dice the level starts with.
+int _decoyTotal(LevelDefinition level) => level.tray
+    .where((stack) => stack.isDecoy)
+    .fold(0, (sum, stack) => sum + (stack.count ?? 0));

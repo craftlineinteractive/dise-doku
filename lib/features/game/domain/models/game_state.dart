@@ -23,13 +23,27 @@ class GameSnapshot extends Equatable {
   final int movesUsed;
 
   Map<String, Object?> toJson() => {
-    'dice': [
-      for (final entry in dice.entries)
-        {'position': entry.key.toJson(), 'die': entry.value.toJson()},
-    ],
+    'dice': [for (final entry in dice.entries) _dieJson(entry.key, entry.value)],
     'tray': [for (final stack in tray) stack.toJson()],
     'movesUsed': movesUsed,
   };
+
+  static Map<String, Object?> _dieJson(Position position, PlacedDie die) => {
+    'r': position.row,
+    'c': position.col,
+    'v': die.value.value,
+    if (die.isLocked) 'l': true,
+    if (die.isDecoy) 'd': true,
+  };
+
+  static PlacedDie _dieFromJson(Map<String, Object?> json) => PlacedDie(
+    value: DieValue(json['v']! as int),
+    isLocked: json['l'] as bool? ?? false,
+    isDecoy: json['d'] as bool? ?? false,
+  );
+
+  static Position _positionFromJson(Map<String, Object?> json) =>
+      Position(json['r']! as int, json['c']! as int);
 
   factory GameSnapshot.fromJson(Map<String, Object?> json) {
     final diceEntries = (json['dice'] as List? ?? const []);
@@ -37,12 +51,8 @@ class GameSnapshot extends Equatable {
     return GameSnapshot(
       dice: {
         for (final entry in diceEntries)
-          Position.fromJson(
-            (entry as Map<String, Object?>)['position']!
-                as Map<String, Object?>,
-          ): PlacedDie.fromJson(
-            entry['die']! as Map<String, Object?>,
-          ),
+          _positionFromJson(entry as Map<String, Object?>):
+              _dieFromJson(entry),
       },
       tray: [
         for (final entry in trayEntries)
@@ -80,7 +90,15 @@ class GameState extends Equatable {
   final List<GameSnapshot> history;
   final GameStatus status;
 
-  int get movesLeft => level.moveLimit - movesUsed;
+  /// Moves left, or null when the level has no move limit.
+  int? get movesLeft {
+    final limit = level.moveLimit;
+    return limit == null ? null : limit - movesUsed;
+  }
+
+  /// True when the level has no move limit, so the player can never lose on
+  /// moves. The UI shows an infinity chip instead of a number.
+  bool get isUnlimitedMoves => level.moveLimit == null;
 
   bool get isOver => status != GameStatus.playing;
 
@@ -92,12 +110,25 @@ class GameState extends Equatable {
 
   PlacedDie? dieAt(Position position) => dice[position];
 
-  int trayCount(DieValue value, {bool isDecoy = false}) => tray
-      .where((stack) => stack.value == value && stack.isDecoy == isDecoy)
-      .fold(0, (sum, stack) => sum + stack.count);
+  /// Dice left of [value], or null when the palette stack is unlimited.
+  int? trayCount(DieValue value, {bool isDecoy = false}) {
+    for (final stack in tray) {
+      if (stack.value == value && stack.isDecoy == isDecoy) return stack.count;
+    }
+    return 0;
+  }
 
-  bool get hasDecoys => dice.values.any((die) => die.isDecoy) ||
-      tray.any((stack) => stack.isDecoy && stack.count > 0);
+  /// True when the palette holds [value] and a die of it is still available.
+  bool trayCanPlace(DieValue value, {bool isDecoy = false}) {
+    for (final stack in tray) {
+      if (stack.value == value && stack.isDecoy == isDecoy) return stack.hasLeft;
+    }
+    return false;
+  }
+
+  bool get hasDecoys =>
+      dice.values.any((die) => die.isDecoy) ||
+      tray.any((stack) => stack.isDecoy && stack.hasLeft);
 
   bool get hasHiddenClues => level.clues.any(
     (clue) => clue.isHidden && !revealedClueIds.contains(clue.id),
@@ -121,11 +152,9 @@ class GameState extends Equatable {
   );
 
   Map<String, Object?> toJson() => {
+    'schemaVersion': LevelDefinition.schemaVersion,
     'level': level.toJson(),
-    'dice': [
-      for (final entry in dice.entries)
-        {'position': entry.key.toJson(), 'die': entry.value.toJson()},
-    ],
+    'dice': [for (final entry in dice.entries) GameSnapshot._dieJson(entry.key, entry.value)],
     'tray': [for (final stack in tray) stack.toJson()],
     'movesUsed': movesUsed,
     'revealedClueIds': revealedClueIds.toList(),
@@ -134,6 +163,12 @@ class GameState extends Equatable {
   };
 
   factory GameState.fromJson(Map<String, Object?> json) {
+    final version = json['schemaVersion'] as int? ?? LevelDefinition.schemaVersion;
+    if (version != LevelDefinition.schemaVersion) {
+      throw FormatException(
+        'Game state schema $version, expected ${LevelDefinition.schemaVersion}',
+      );
+    }
     final diceEntries = (json['dice'] as List? ?? const []);
     final trayEntries = (json['tray'] as List? ?? const []);
     final historyEntries = (json['history'] as List? ?? const []);
@@ -148,10 +183,8 @@ class GameState extends Equatable {
       ),
       dice: {
         for (final entry in diceEntries)
-          Position.fromJson(
-            (entry as Map<String, Object?>)['position']!
-                as Map<String, Object?>,
-          ): PlacedDie.fromJson(entry['die']! as Map<String, Object?>),
+          GameSnapshot._positionFromJson(entry as Map<String, Object?>):
+              GameSnapshot._dieFromJson(entry),
       },
       tray: [
         for (final entry in trayEntries)

@@ -12,13 +12,16 @@ class TraySlotVisual extends Equatable {
 
   final int value;
 
-  /// How many dice of this face are left. 0 draws the faded ghost die.
-  final int count;
+  /// How many dice of this face are left, or null when the stack is unlimited.
+  /// An unlimited slot never fades and shows no count badge.
+  final int? count;
 
   /// A decoy stack: same face, drawn with the decoy marker.
   final bool isDecoy;
 
-  bool get isUsedUp => count <= 0;
+  bool get isUnlimited => count == null;
+
+  bool get isUsedUp => count != null && count! <= 0;
 
   DieVisual get die => DieVisual(
     value: value,

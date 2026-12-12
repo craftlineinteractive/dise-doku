@@ -9,12 +9,13 @@ void main() {
   group('evaluate', () {
     test('an empty line is pending', () {
       final clues = engine.evaluate(engine.newGame(simple2()));
-      expect(clues, hasLength(2));
+      expect(clues, hasLength(3));
       expect(clues.every((status) => status.progress == ClueProgress.pending),
           isTrue);
       expect(clues.every((status) => status.current == 0), isTrue);
       expect(clues.first.target, 3);
-      expect(clues.last.target, 4);
+      expect(clues[1].target, 4);
+      expect(clues.last.target, 7);
     });
 
     test('a partly filled wrong line is mismatch', () {
@@ -23,7 +24,8 @@ void main() {
       final clues = engine.evaluate(state);
       expect(clues.first.progress, ClueProgress.mismatch);
       expect(clues.first.current, 1);
-      expect(clues.last.progress, ClueProgress.mismatch);
+      // The second row has no die yet.
+      expect(clues.last.progress, ClueProgress.pending);
     });
 
     test('a full line is matched', () {
@@ -33,12 +35,16 @@ void main() {
       final clues = engine.evaluate(state);
       expect(clues.first.progress, ClueProgress.matched);
       expect(clues.first.isSatisfied, isTrue);
-      expect(clues.last.progress, ClueProgress.mismatch);
+      expect(clues[1].progress, ClueProgress.mismatch);
+      expect(clues.last.progress, ClueProgress.pending);
     });
 
     test('a hidden clue keeps its real matching', () {
       var state = engine.newGame(hiddenLevel());
-      expect(engine.evaluate(state).every((status) => status.isHidden), isTrue);
+      expect(
+        engine.evaluate(state).take(2).every((status) => status.isHidden),
+        isTrue,
+      );
 
       state = engine.placeFromTray(state, DieValue.one, const Position(0, 0)).$1;
       state = engine.placeFromTray(state, DieValue.two, const Position(0, 1)).$1;
@@ -103,20 +109,11 @@ void main() {
     });
 
     test('running out of moves loses', () {
-      final level = levelFrom(
-        id: 'short',
-        rows: const ['12', '34'],
-        clues: const [(ClueSide.left, 0), (ClueSide.top, 0)],
-        moveLimit: 2,
-      );
-      var state = engine.newGame(level);
-      expect(state.movesLeft, 2);
-
-      state = engine.placeFromTray(state, DieValue.one, const Position(0, 0)).$1;
+      // One move, and the only placement leaves the clue short.
+      var state = engine.newGame(tinyWin());
       expect(state.movesLeft, 1);
-      expect(state.status, GameStatus.playing);
 
-      state = engine.placeFromTray(state, DieValue.two, const Position(0, 1)).$1;
+      state = engine.placeFromTray(state, DieValue.four, const Position(0, 1)).$1;
       expect(state.movesLeft, 0);
       expect(state.status, GameStatus.lost);
       expect(engine.isLost(state), isTrue);
@@ -128,11 +125,38 @@ void main() {
       final (next, _) = engine.placeFromTray(
         state,
         DieValue.three,
-        const Position(0, 0),
+        const Position(0, 1),
       );
       expect(next.movesLeft, 0);
       expect(next.status, GameStatus.won);
       expect(engine.isWon(next), isTrue);
+    });
+
+    test('unlimited moves never run out and never lose', () {
+      final level = levelFrom(
+        id: 'endless',
+        rows: const ['12', '34'],
+        unlimited: true,
+      );
+      var state = engine.newGame(level);
+      expect(state.isUnlimitedMoves, isTrue);
+      expect(state.movesLeft, isNull);
+
+      for (var i = 0; i < 40 && !state.isOver; i++) {
+        final position = state.level.emptyPositions.firstWhere(
+          (p) => state.dieAt(p) == null,
+          orElse: () => state.level.playablePositions.first,
+        );
+        final value = state.dieAt(position) == null
+            ? state.tray.first.value
+            : state.tray.first.value;
+        final (next, _) = engine.placeFromTray(state, value, position);
+        state = next;
+        if (!state.isLost) continue;
+        fail('an unlimited level lost');
+      }
+      expect(state.movesUsed, greaterThan(0));
+      expect(state.isLost, isFalse);
     });
 
     test('a fresh level starts playing', () {

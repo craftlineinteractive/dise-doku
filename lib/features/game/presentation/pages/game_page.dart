@@ -219,7 +219,7 @@ class _GamePageState extends ConsumerState<GamePage> {
         ),
         topBar: GameHud(
           title: 'Level ${widget.level}',
-          moves: game?.movesLeft ?? 0,
+          moves: game?.movesLeft,
           hearts: HeartIndicator(
             count: player.hearts,
             max: player.maxHearts,

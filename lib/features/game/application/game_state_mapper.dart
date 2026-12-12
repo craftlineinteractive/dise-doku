@@ -17,7 +17,11 @@ class GameViewData {
 
   final BoardVisual board;
   final TrayVisual tray;
-  final int movesLeft;
+
+  /// Moves left, or null when the level has unlimited moves.
+  final int? movesLeft;
+
+  bool get isUnlimitedMoves => movesLeft == null;
 
   /// Booster-ready flags. The counts stay in the player mock.
   final bool canUndo;
@@ -80,15 +84,13 @@ abstract final class GameStateMapper {
 
   static TrayVisual _tray(GameState game) => TrayVisual(
     slots: List.unmodifiable([
-      for (final value in DieValue.all)
-        TraySlotVisual(value: value.value, count: game.trayCount(value)),
+      // Only the values the level needs: a small palette, not all six faces.
       for (final stack in game.tray)
-        if (stack.isDecoy && stack.count > 0)
-          TraySlotVisual(
-            value: stack.value.value,
-            count: stack.count,
-            isDecoy: true,
-          ),
+        TraySlotVisual(
+          value: stack.value.value,
+          count: stack.count,
+          isDecoy: stack.isDecoy,
+        ),
     ]),
   );
 

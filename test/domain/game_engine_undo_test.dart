@@ -24,7 +24,7 @@ void main() {
 
       expect(result, const Undone(movesRestored: 1));
       expect(next.dice, isEmpty);
-      expect(next.trayCount(DieValue.one), 1);
+      expect(next.trayCount(DieValue.one), 2);
       expect(next.movesUsed, 0);
       expect(next.history, isEmpty);
       expect(next.status, GameStatus.playing);
@@ -43,8 +43,8 @@ void main() {
       }
       expect(state.dice, isEmpty);
       expect(state.movesUsed, 0);
-      expect(state.trayCount(DieValue.one), 1);
-      expect(state.trayCount(DieValue.two), 1);
+      expect(state.trayCount(DieValue.one), 2);
+      expect(state.trayCount(DieValue.two), 2);
     });
 
     test('undo after a move brings the die back', () {
@@ -61,13 +61,13 @@ void main() {
 
     test('undo of a win returns to playing', () {
       var state = engine.newGame(tinyWin());
-      state = engine.placeFromTray(state, DieValue.three, const Position(0, 0)).$1;
+      state = engine.placeFromTray(state, DieValue.three, const Position(0, 1)).$1;
       expect(state.status, GameStatus.won);
 
       final (next, _) = engine.undo(state);
 
       expect(next.status, GameStatus.playing);
-      expect(next.dice, isEmpty);
+      expect(next.dice, hasLength(1));
       expect(next.movesLeft, 1);
     });
 

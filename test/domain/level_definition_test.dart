@@ -14,11 +14,25 @@ LevelDefinition base() => levelFrom(
 void main() {
   group('validate accepts good levels', () {
     test('the fixtures pass', () {
-      expect(base().validate, returnsNormally);
-      expect(simple2().validate, returnsNormally);
-      expect(lockedLevel().validate, returnsNormally);
-      expect(holey().validate, returnsNormally);
-      expect(decoyLevel().validate, returnsNormally);
+      // Rules v2 wants one spare die on a limited stack, so these fixtures keep
+      // one; the plain fixtures above use exact counts on purpose.
+      expect(
+        levelFrom(rows: const ['12', '34'], spare: 1).validate,
+        returnsNormally,
+      );
+      expect(
+        levelFrom(rows: const ['a2', '34'], spare: 1).validate,
+        returnsNormally,
+      );
+      expect(
+        levelFrom(rows: const ['.2', '34'], spare: 1).validate,
+        returnsNormally,
+      );
+      expect(
+        levelFrom(rows: const ['12', '34'], spare: 1, decoys: const {6: 2})
+            .validate,
+        returnsNormally,
+      );
     });
 
     test('every sample passes', () {
@@ -44,7 +58,7 @@ void main() {
       expect(level.isHole(const Position(0, 0)), isTrue);
       expect(level.isInside(const Position(2, 0)), isFalse);
       expect(level.solutionValue(const Position(0, 0)), 0);
-      expect(level.trayCount(DieValue.two), 1);
+      expect(level.trayCount(DieValue.two), 2);
     });
   });
 
@@ -216,21 +230,28 @@ void main() {
       );
     });
 
-    test('a solution that misses an empty cell', () {
+    test('a cell with no clue on either line (R5)', () {
       final level = LevelDefinition(
-        id: 'missing-cell',
-        rows: 1,
+        id: 'invisible-cell',
+        rows: 2,
         cols: 2,
-        clues: const [],
+        clues: const [
+          Clue(
+            id: 'row-0',
+            side: ClueSide.left,
+            lineIndex: 0,
+            constraint: SumConstraint(3),
+          ),
+        ],
         tray: const [
-          TrayStack(value: DieValue.one, count: 1),
-          TrayStack(value: DieValue.two, count: 1),
+          TrayStack(value: DieValue.one, count: 3),
+          TrayStack(value: DieValue.two, count: 3),
         ],
         moveLimit: 3,
-        parMoves: 2,
-        solution: {Position(0, 0): 1},
+        parMoves: 1,
+        solution: {Position(0, 0): 1, Position(0, 1): 2},
       );
-      expectError(level, 'no value for the empty cell');
+      expectError(level, 'sits on no clued line');
     });
 
     test('a solution value outside 1 to 6', () {
@@ -290,7 +311,7 @@ void main() {
         parMoves: 2,
         solution: {Position(0, 0): 1, Position(0, 1): 5},
       );
-      expectError(level, 'the tray has 0 dice of value 5');
+      expectError(level, 'which the tray cannot give');
     });
 
     test('par above the move limit', () {

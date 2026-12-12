@@ -24,75 +24,64 @@ abstract final class SampleLevels {
     return all[index < 0 ? index + all.length : index];
   }
 
-  /// 4x4, no holes, no givens: the tutorial level.
+  /// 3x3, small faces, no givens: the fallback tutorial level.
   static LevelDefinition _firstSteps() => _build(
     id: 'sample_1_first_steps',
-    rows: const ['2134', '4321', '1432', '3214'],
+    rows: const ['123', '231', '312'],
     clues: const [
       _ClueSpec(ClueSide.top, 0),
-      _ClueSpec(ClueSide.top, 1),
       _ClueSpec(ClueSide.left, 0),
-      _ClueSpec(ClueSide.right, 3),
-      _ClueSpec(ClueSide.bottom, 2),
+      _ClueSpec(ClueSide.right, 2),
+      _ClueSpec(ClueSide.bottom, 1),
     ],
   );
 
-  /// 5x5 with holes in the corners and the middle, like the reference art.
+  /// 3x3 with holes in the corners.
   static LevelDefinition _staggered() => _build(
     id: 'sample_2_staggered',
-    rows: const ['.123.', '45612', '34.56', '23451', '.612.'],
+    rows: const ['.12', '231', '23.'],
     clues: const [
       _ClueSpec(ClueSide.top, 1),
-      _ClueSpec(ClueSide.top, 3),
       _ClueSpec(ClueSide.left, 1),
-      _ClueSpec(ClueSide.left, 2),
       _ClueSpec(ClueSide.right, 0),
-      _ClueSpec(ClueSide.right, 4),
-      _ClueSpec(ClueSide.bottom, 2),
+      _ClueSpec(ClueSide.bottom, 1),
     ],
   );
 
-  /// 4x4 with two locked givens in the top row.
+  /// 3x3 with two locked givens in the top row.
   static LevelDefinition _locked() => _build(
     id: 'sample_3_locked',
-    rows: const ['ab34', '3412', '1234', '4321'],
+    rows: const ['ab3', '312', '123'],
     clues: const [
       _ClueSpec(ClueSide.top, 2),
-      _ClueSpec(ClueSide.top, 3),
       _ClueSpec(ClueSide.left, 0),
-      _ClueSpec(ClueSide.left, 2),
       _ClueSpec(ClueSide.right, 1),
       _ClueSpec(ClueSide.bottom, 0),
     ],
   );
 
-  /// 4x4 with two hidden clues.
+  /// 3x3 with a hidden clue.
   static LevelDefinition _hiddenClues() => _build(
     id: 'sample_4_hidden',
-    rows: const ['5634', '2145', '3452', '1236'],
+    rows: const ['412', '143', '321'],
     clues: const [
       _ClueSpec(ClueSide.top, 0),
-      _ClueSpec(ClueSide.top, 1),
       _ClueSpec(ClueSide.top, 2, hidden: true),
       _ClueSpec(ClueSide.left, 1),
-      _ClueSpec(ClueSide.left, 3, hidden: true),
       _ClueSpec(ClueSide.right, 2),
-      _ClueSpec(ClueSide.bottom, 3),
     ],
   );
 
-  /// 4x4 with decoy dice in the tray: three 5s and 6s that are not needed.
+  /// 3x3 with decoy dice in the tray: two sixes that are not needed.
   static LevelDefinition _decoys() => _build(
     id: 'sample_5_decoys',
-    rows: const ['1234', '2341', '3412', '4123'],
-    decoyDice: const {5: 2, 6: 1},
+    rows: const ['123', '312', '231'],
+    decoyDice: const {6: 2},
     clues: const [
       _ClueSpec(ClueSide.top, 0),
-      _ClueSpec(ClueSide.top, 2),
       _ClueSpec(ClueSide.left, 0),
-      _ClueSpec(ClueSide.left, 1),
-      _ClueSpec(ClueSide.right, 3),
-      _ClueSpec(ClueSide.bottom, 1),
+      _ClueSpec(ClueSide.right, 1),
+      _ClueSpec(ClueSide.bottom, 2),
     ],
   );
 }
@@ -154,9 +143,18 @@ LevelDefinition _build({
     }
   }
 
+  // Rules v2: a limited stack keeps one spare die on top of the solution, and
+  // the palette holds at least two faces.
+  final used = counts.keys.toList()..sort();
+  final palette = [...used];
+  if (palette.length < 2) {
+    palette.add(palette.isEmpty ? 1 : (palette.first == 6 ? 1 : palette.first + 1));
+    palette.sort();
+  }
+
   final tray = <TrayStack>[
-    for (final value in counts.keys.toList()..sort())
-      TrayStack(value: DieValue(value), count: counts[value]!),
+    for (final value in palette)
+      TrayStack(value: DieValue(value), count: (counts[value] ?? 0) + 1),
     for (final value in decoyDice.keys.toList()..sort())
       TrayStack(
         value: DieValue(value),
@@ -172,7 +170,7 @@ LevelDefinition _build({
     holes: holes,
     lockedDice: locked,
     clues: [
-      for (final spec in clues)
+      for (final spec in _withEveryLine(clues, rowCount, colCount, holes))
         Clue(
           id: '${spec.side.name}-${spec.lineIndex}',
           side: spec.side,
@@ -188,6 +186,47 @@ LevelDefinition _build({
     parMoves: solution.length,
     solution: solution,
   );
+}
+
+/// Rules v2: every playable cell must sit on a quoted line. Adds a clue for
+/// every row and column that has a cell but no clue of its own.
+List<_ClueSpec> _withEveryLine(
+  List<_ClueSpec> clues,
+  int rowCount,
+  int colCount,
+  Set<Position> holes,
+) {
+  final out = <_ClueSpec>[...clues];
+  final covered = <Position>{};
+  void cover() {
+    covered.clear();
+    for (final spec in out) {
+      final count = spec.side.isRow ? colCount : rowCount;
+      for (var i = 0; i < count; i++) {
+        final position = spec.side.isRow
+            ? Position(spec.lineIndex, i)
+            : Position(i, spec.lineIndex);
+        if (!holes.contains(position)) covered.add(position);
+      }
+    }
+  }
+
+  cover();
+  for (var row = 0; row < rowCount; row++) {
+    final line = [for (var col = 0; col < colCount; col++) Position(row, col)];
+    if (line.any((p) => !holes.contains(p) && !covered.contains(p))) {
+      out.add(_ClueSpec(ClueSide.left, row));
+      cover();
+    }
+  }
+  for (var col = 0; col < colCount; col++) {
+    final line = [for (var row = 0; row < rowCount; row++) Position(row, col)];
+    if (line.any((p) => !holes.contains(p) && !covered.contains(p))) {
+      out.add(_ClueSpec(ClueSide.top, col));
+      cover();
+    }
+  }
+  return out;
 }
 
 int _target(

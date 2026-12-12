@@ -29,7 +29,7 @@ void main() {
       }
 
       expect(state.isWon, isTrue);
-      expect(state.movesUsed, lessThanOrEqualTo(level.moveLimit));
+      expect(state.movesUsed, lessThanOrEqualTo(level.moveLimit!));
       expect(engine.evaluate(state).every((s) => s.isSatisfied), isTrue);
     });
   }

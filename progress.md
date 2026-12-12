@@ -133,3 +133,23 @@ Direction: simple, flat, 2D, game-like. Big rounded corners, Lilita One, saturat
 - **Dev lab**: `/dev/level-lab` (debug only) shows any level with its stats, solves it on the engine and opens it in the game. `flutter run --dart-define=INITIAL_ROUTE=/dev/level-lab` starts there.
 - **Tests**: `test/levels` covers determinism, the curve, the generator, the solver, hints, the repository, a 1 to 2000 sweep and `docs/level_table.md`.
 - **Device pass** (`emulator-5554`, debug, final build): levels 1 to 12, 40, 100, 500 and 1000 all won by tapping alone, at 0 hints; the largest generated board fits 360x640 with the banner slot reserved, and the win dialog appears on every level. Next level swapped boards with no loader in sight.
+
+## Level rules v2 (step 1)
+- **Plan**: `docs/level_rules_v2_plan.md` (six rules, model changes, wave, JSON, tests).
+- **Models**: `TrayStack.count` is now `int?` (`null` = unlimited palette stack); `LevelDefinition.moveLimit` is `int?` (`null` = unlimited moves); `GameState.movesLeft` is `int?` with an `isUnlimitedMoves` flag. Level and game state JSON carry `schemaVersion: 2` and use the short section keys (`v`/`n`, `r`/`c`/`v`, `par`, `moveLimit`). Version 1 is refused.
+- **Validate**: R2 (2 to 4 palette faces, a limited stack keeps one spare), R5 (every playable cell is on a quoted line), R6 (target at most 18 and between the locked sum and the reachable maximum), and `parMoves == solution.length`. Empty cells are allowed.
+- **Engine**: a win is still "every clue matched"; unlimited moves can never lose, unlimited stacks never decrement, undo and jammed trays still work.
+- **Stars**: 3 up to `par + 3`, 2 up to `ceil(par * 1.6) + 2`, else 1, for both move kinds.
+- **UI (minimal)**: the tray draws only the palette faces, an unlimited slot has no count badge and never fades, and the moves pill shows an infinity sign when the level has no limit.
+- **Samples and fixtures**: retuned to rules v2 (3x3 boards, small faces, auto-added clues so R5 holds).
+- **Tests**: 429 pass; `test/domain/rules_v2_test.dart` proves R1 to R3 (win with empty cells, win with unused tray dice, one value placed three times, unlimited moves never losing, limited decrement and undo).
+
+## Level rules v2 (steps 2 to 5)
+- **Solver**: `LevelSolver` now treats every empty cell as a variable that either takes a palette face or stays empty. Empty branches are free, placement branches are counted as nodes, and a line is pruned when it is over its target or can no longer reach it with the biggest face. `maxPlacements` caps a search at par; `SolveResult.smallest` returns the solution with the fewest dice.
+- **Curve**: a five level sawtooth. Levels 1 to 4 are easy, level 5 is a peak; every peak asks for one placement more than the four before it, up to five placements. Level 1 is a 1x3 row with one placement. Levels 1 to 12 have no move budget, later levels get `par*2+5` narrowing to `par*1.8+3`. Boards grow to 4x4 and then 5x5, empty boxes are common (at most 70% filled early, 55% later), givens are 50 to 60% early and 35 to 45% later, big faces are capped at one per level.
+- **Score**: `DifficultyScorer` is a 0 to 35 number; every level up to 2000 stays at or under the ceiling and every peak scores above the four levels before it.
+- **Generator**: builds a compact cell blob, picks the cells that hold a die so every cell sits on a clued line (R5), assigns palette values, locks the givens so one line needs a single placement, derives one clue per line that holds a die, writes the palette (unlimited to level 30, counted with a spare after), and accepts only levels the solver finishes under 150 nodes (1 to 30) or 800 nodes (later) with an obvious first step and a solution no bigger than par.
+- **Sections**: `tool/generate_levels.dart --sections 10` writes `assets/levels/section_001.json` to `section_010.json`, 100 levels each, about 61 KB per file. `AssetLevelRepository` reads a section on demand, parses it in a background isolate, keeps the three newest sections and falls back to the samples on a missing or corrupt file. `main` preloads section 1.
+- **Wiring**: `levelRepositoryProvider` now serves the asset repository; the lab shows the section, the tags and the peak flag.
+- **Tests**: new `test/levels/asset_repository_test.dart` (paths, cache of three, preload across a section edge, missing and corrupt files, fallback, real section parse under 40 ms). The curve, generator, solver, hint, sweep and table tests were rewritten for v2; the sweep runs levels 1 to 2000.
+

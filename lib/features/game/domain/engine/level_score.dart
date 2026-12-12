@@ -1,10 +1,14 @@
 /// Stars and coins for a finished level.
 abstract final class LevelScore {
-  /// 3 stars at par or better, 2 stars up to 25% over par, else 1 star.
+  /// 3 stars up to par plus three placements, 2 stars up to
+  /// `ceil(par * 1.6) + 2`, else 1 star.
+  ///
+  /// A level with unlimited moves uses the same thresholds, so the limit never
+  /// keeps anyone away from three stars.
   static int stars({required int movesUsed, required int parMoves}) {
-    if (parMoves <= 0) return 3;
-    if (movesUsed <= parMoves) return 3;
-    if (movesUsed <= (parMoves * 1.25).ceil()) return 2;
+    final par = parMoves < 0 ? 0 : parMoves;
+    if (movesUsed <= par + 3) return 3;
+    if (movesUsed <= (par * 1.6).ceil() + 2) return 2;
     return 1;
   }
 

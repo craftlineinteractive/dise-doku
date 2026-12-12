@@ -19,13 +19,13 @@ void main() {
 
       expect(result, const Placed(Position(0, 0), DieValue.one));
       expect(next.dieAt(const Position(0, 0))?.value, DieValue.one);
-      expect(next.trayCount(DieValue.one), 0);
+      expect(next.trayCount(DieValue.one), 1);
       expect(next.movesUsed, 1);
-      expect(next.movesLeft, level.moveLimit - 1);
+      expect(next.movesLeft, level.moveLimit! - 1);
       expect(next.history, hasLength(1));
       // The old state is untouched.
       expect(state.dieAt(const Position(0, 0)), isNull);
-      expect(state.trayCount(DieValue.one), 1);
+      expect(state.trayCount(DieValue.one), 2);
       expect(state.movesUsed, 0);
     });
 
@@ -33,9 +33,9 @@ void main() {
       var state = engine.newGame(simple2());
       state = engine.placeFromTray(state, DieValue.two, const Position(0, 1)).$1;
 
-      expect(state.trayCount(DieValue.one), 1);
-      expect(state.trayCount(DieValue.two), 0);
-      expect(state.trayCount(DieValue.three), 1);
+      expect(state.trayCount(DieValue.one), 2);
+      expect(state.trayCount(DieValue.two), 1);
+      expect(state.trayCount(DieValue.three), 2);
       expect(
         state.tray.map((stack) => stack.value),
         [DieValue.one, DieValue.two, DieValue.three, DieValue.four],
@@ -105,7 +105,7 @@ void main() {
       final (won, first) = engine.placeFromTray(
         engine.newGame(tinyWin()),
         DieValue.three,
-        const Position(0, 0),
+        const Position(0, 1),
       );
       expect(won.status, GameStatus.won);
       expect(first, isA<Placed>());
@@ -113,7 +113,7 @@ void main() {
       final (next, rejected) = engine.placeFromTray(
         won,
         DieValue.three,
-        const Position(0, 0),
+        const Position(0, 1),
       );
       expect(rejected, const Rejected(RejectReason.gameOver));
       expect(identical(next, won), isTrue);
@@ -123,16 +123,9 @@ void main() {
       var state = solve(engine, simple2());
       expect(state.isWon, isTrue);
 
-      final short = levelFrom(
-        id: 'short',
-        rows: const ['12', '34'],
-        clues: const [(ClueSide.left, 0), (ClueSide.top, 0)],
-        moveLimit: 2,
-      );
-      var lost = engine.newGame(short);
-      lost = engine.placeFromTray(lost, DieValue.one, const Position(0, 0)).$1;
-      expect(lost.status, GameStatus.playing);
-      lost = engine.placeFromTray(lost, DieValue.two, const Position(0, 1)).$1;
+      // A wrong placement on a one-move level uses the budget and loses.
+      var lost = engine.newGame(tinyWin());
+      lost = engine.placeFromTray(lost, DieValue.four, const Position(0, 1)).$1;
       expect(lost.status, GameStatus.lost);
       expect(lost.isWon, isFalse);
     });
@@ -179,7 +172,7 @@ void main() {
       expect(next.dieAt(const Position(0, 0)), isNull);
       expect(next.dieAt(const Position(1, 1))?.value, DieValue.one);
       expect(next.movesUsed, 2);
-      expect(next.trayCount(DieValue.one), 0);
+      expect(next.trayCount(DieValue.one), 1);
     });
 
     test('refuses an empty starting cell', () {
@@ -239,7 +232,7 @@ void main() {
 
       expect(result, const Removed(Position(1, 0), DieValue.three));
       expect(next.dieAt(const Position(1, 0)), isNull);
-      expect(next.trayCount(DieValue.three), 1);
+      expect(next.trayCount(DieValue.three), 2);
       expect(next.movesUsed, 2);
     });
 

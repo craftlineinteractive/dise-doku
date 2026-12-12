@@ -31,6 +31,34 @@ the rules the game ships with.
   the level lab run with the flag off, so play stays calm; the engine default
   is the strict one.
 
+## Level rules v2
+
+The second set of level rules changes how a board is shaped and what the tray
+holds. All six rules are data, not code paths: `RuleSet` and
+`LevelDefinition` decide them.
+
+- **R1 empty cells are normal.** A level is won the moment every clue is
+  matched. Cells may stay empty and tray dice may stay unused. The engine never
+  asks for a full board or an empty tray.
+- **R2 the tray is a palette.** The tray shows the 2 to 4 distinct faces a level
+  needs, not one die per placement. A stack with `count == null` is unlimited:
+  the same value can be placed many times. A limited stack holds at least the
+  solution's count plus one spare. Levels 1 to 30 only use unlimited stacks.
+- **R3 moves.** `LevelDefinition.moveLimit == null` means unlimited moves. The
+  game screen shows an infinity chip. A level with a limit may be lost when the
+  budget runs out; an unlimited level never is. `movesUsed` is still counted,
+  and the star thresholds are the same for both kinds.
+- **R4 decoys are retired.** New levels have no decoy stacks. The engine keeps
+  the decoy flag and the clear decoys booster, and the samples still use one so
+  the code stays tested.
+- **R5 coverage.** Every playable cell sits on a quoted row or a quoted column.
+  A cell with no clue on either line must be a hole.
+- **R6 reachable clues.** A target is at most 18 and lies between the locked sum
+  of its line and the locked sum plus the free cells times the biggest palette
+  face.
+
+Stars: 3 up to `par + 3` moves, 2 up to `ceil(par * 1.6) + 2`, else 1.
+
 ## Tray and dice
 
 - The tray holds counts per face: value 2 x3 means three dice showing 2.

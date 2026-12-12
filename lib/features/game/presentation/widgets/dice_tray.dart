@@ -72,9 +72,11 @@ class TraySlot extends StatelessWidget {
   final bool selected;
   final VoidCallback? onTap;
 
-  String get _semanticsLabel => slot.isUsedUp
-      ? 'Die ${slot.value}, none left'
-      : 'Die ${slot.value}, ${slot.count} left';
+  String get _semanticsLabel {
+    if (slot.isUsedUp) return 'Die ${slot.value}, none left';
+    if (slot.isUnlimited) return 'Die ${slot.value}, reusable';
+    return 'Die ${slot.value}, ${slot.count} left';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -109,12 +111,12 @@ class TraySlot extends StatelessWidget {
                     kind: slot.die.kind,
                   ),
                 ),
-                if (!slot.isUsedUp)
+                if (!slot.isUsedUp && !slot.isUnlimited)
                   Positioned(
                     right: 0,
                     bottom: 0,
                     child: CountBadge(
-                      count: slot.count,
+                      count: slot.count!,
                       tone: CountBadgeTone.dark,
                       minSize: size * BoardMetrics.trayBadgeRatio,
                     ),

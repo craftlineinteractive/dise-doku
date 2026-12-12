@@ -156,24 +156,26 @@ void main() {
   });
 
   group('LevelScore', () {
-    test('gives three stars at par or better', () {
+    test('gives three stars up to par plus three', () {
       expect(LevelScore.stars(movesUsed: 10, parMoves: 10), 3);
       expect(LevelScore.stars(movesUsed: 8, parMoves: 10), 3);
+      expect(LevelScore.stars(movesUsed: 13, parMoves: 10), 3);
     });
 
-    test('gives two stars up to 25% over par', () {
-      expect(LevelScore.stars(movesUsed: 12, parMoves: 10), 2);
-      expect(LevelScore.stars(movesUsed: 13, parMoves: 10), 3 - 1);
-      expect(LevelScore.stars(movesUsed: 11, parMoves: 10), 2);
+    test('gives two stars up to ceil(par * 1.6) + 2', () {
+      expect(LevelScore.stars(movesUsed: 14, parMoves: 10), 2);
+      expect(LevelScore.stars(movesUsed: 18, parMoves: 10), 2);
+      expect(LevelScore.stars(movesUsed: 6, parMoves: 2), 2);
     });
 
-    test('gives one star past 25%', () {
-      expect(LevelScore.stars(movesUsed: 14, parMoves: 10), 1);
+    test('gives one star past that', () {
+      expect(LevelScore.stars(movesUsed: 19, parMoves: 10), 1);
       expect(LevelScore.stars(movesUsed: 30, parMoves: 10), 1);
     });
 
     test('par of zero is always three stars', () {
-      expect(LevelScore.stars(movesUsed: 9, parMoves: 0), 3);
+      expect(LevelScore.stars(movesUsed: 3, parMoves: 0), 3);
+      expect(LevelScore.stars(movesUsed: 9, parMoves: 0), 1);
     });
 
     test('coins follow the stars', () {
