@@ -1,3 +1,5 @@
+import 'dart:math' show Random;
+
 import '../../../game/domain/domain.dart';
 import '../difficulty_curve.dart';
 import '../solver/difficulty_scorer.dart';
@@ -48,8 +50,17 @@ class GeneratedLevel {
 ///
 /// The same number always gives the same level: the seed is a hash of a fixed
 /// salt and the number, and the random source is [XorShift32].
+///
+/// A level is a small board with holes and empty cells. A few cells start with
+/// a locked die, the rest of the finished board is the stored solution, and the
+/// tray is a palette of 2 to 4 faces. Every level is checked by the solver
+/// before it is returned.
 class LevelGenerator {
-  const LevelGenerator({this.solver = const LevelSolver()});
+  /// The solver has no time limit here: the node cap bounds the search, so a
+  /// slow machine cannot change which level a number gives.
+  const LevelGenerator({
+    this.solver = const LevelSolver(budget: null, maxNodes: 20000),
+  });
 
   final LevelSolver solver;
 
@@ -62,8 +73,8 @@ class LevelGenerator {
   /// More solutions than this and the board feels random.
   static const int maxSolutions = 12;
 
-  /// No clue may ask for more than this.
-  static const int maxTarget = 18;
+  /// No clue may ask for more than this (R6).
+  static const int maxTarget = LevelDefinition.maxTarget;
 
   LevelDefinition generate(int levelNumber) =>
       generateWithReport(levelNumber).level;
@@ -89,23 +100,32 @@ class LevelGenerator {
           continue;
         }
 
-        final result = solver.solve(level, limit: maxSolutions + 1);
+        final result = solver.solve(
+          level,
+          limit: maxSolutions + 1,
+          maxPlacements: level.parMoves,
+        );
         if (!result.hasSolution) continue;
         if (!result.complete) continue;
         if (result.solutionCount > maxSolutions) continue;
+        final smallest = result.smallest;
+        if (smallest == null || smallest.length > level.parMoves) continue;
         if (!DifficultyScorer.isEasySearch(result.nodes, number)) continue;
         if (!hasObviousStep(level)) continue;
+
+        final difficulty = DifficultyScorer.score(
+          level: level,
+          solverNodes: result.nodes,
+          solutionCount: result.solutionCount,
+        );
+        if (difficulty > DifficultyScorer.easyCeiling) continue;
 
         return GeneratedLevel(
           level: level,
           attempts: attempts,
           solverNodes: result.nodes,
           solutionCount: result.solutionCount,
-          difficulty: DifficultyScorer.score(
-            level: level,
-            solverNodes: result.nodes,
-            solutionCount: result.solutionCount,
-          ),
+          difficulty: difficulty,
           elapsed: watch.elapsed,
           usedRelaxedParams: tier > 0,
         );
@@ -129,14 +149,14 @@ class LevelGenerator {
     return h & 0xFFFFFFFF;
   }
 
-  /// True when one line needs only one more die, so the player has an obvious
-  /// first move.
+  /// True when one clued line needs exactly one placement, so the player has an
+  /// obvious first move.
   static bool hasObviousStep(LevelDefinition level) {
     for (final clue in level.clues) {
       final cells = level.linePositions(clue.side, clue.lineIndex);
       var open = 0;
       for (final position in cells) {
-        if (!level.lockedDice.containsKey(position)) open++;
+        if (level.solution.containsKey(position)) open++;
       }
       if (open == 1) return true;
     }
@@ -154,11 +174,6 @@ class LevelGenerator {
     if (shape == null) return null;
 
     final cells = shape.cells.toList()..sort();
-    final values = _values(params, rng);
-    final solution = <Position, int>{
-      for (var i = 0; i < cells.length; i++) cells[i]: values[i],
-    };
-
     final rowLines = <int, List<Position>>{};
     final colLines = <int, List<Position>>{};
     for (final position in cells) {
@@ -167,12 +182,31 @@ class LevelGenerator {
     }
     final lines = [...rowLines.values, ...colLines.values];
 
+    final filled = _pickFilled(params, rng, cells, rowLines, colLines);
+    if (filled.length != params.filled) return null;
+
+    final filledCells = filled.toList()..sort();
+    final values = _values(params, rng, filledCells.length);
+    final board = <Position, int>{
+      for (var i = 0; i < filledCells.length; i++) filledCells[i]: values[i],
+    };
+
+    final locked = _pickLocked(params, rng, filledCells, lines, board);
+    if (locked.length != params.locked) return null;
+
+    final solution = <Position, int>{
+      for (final position in filledCells)
+        if (!locked.contains(position)) position: board[position]!,
+    };
+    if (solution.length != params.par) return null;
+
+    // A line with no die gets no clue; every cell is still covered by its
+    // other line, which _pickFilled made sure of.
     final clues = <Clue>[];
-    var allSixLines = 0;
     for (final entry in rowLines.entries) {
-      final target = _sum(solution, entry.value);
+      final target = _sum(board, entry.value);
+      if (target == 0) continue;
       if (target > maxTarget) return null;
-      if (target == 6 * entry.value.length) allSixLines++;
       clues.add(
         Clue(
           id: 'row-${entry.key}',
@@ -183,9 +217,9 @@ class LevelGenerator {
       );
     }
     for (final entry in colLines.entries) {
-      final target = _sum(solution, entry.value);
+      final target = _sum(board, entry.value);
+      if (target == 0) continue;
       if (target > maxTarget) return null;
-      if (target == 6 * entry.value.length) allSixLines++;
       clues.add(
         Clue(
           id: 'col-${entry.key}',
@@ -195,60 +229,39 @@ class LevelGenerator {
         ),
       );
     }
-    if (allSixLines > 1) return null;
 
-    final locked = _pickLocked(params, rng, cells, lines);
-    if (locked.length != params.locked) return null;
-
-    final hiddenCount = params.hiddenClues > 0 && clues.length >= 3
-        ? params.hiddenClues
-        : 0;
-    final finalClues = <Clue>[];
+    // At most one hidden clue, and only from level 31.
+    final hiddenCount = params.hiddenClues > 0 && clues.length >= 3 ? 1 : 0;
     var hiddenLeft = hiddenCount;
+    final finalClues = <Clue>[];
     for (final clue in clues) {
       final cellsInLine = clue.side.isRow
           ? rowLines[clue.lineIndex]!.length
           : colLines[clue.lineIndex]!.length;
       final hide = hiddenLeft > 0 && cellsInLine >= 2;
       if (hide) hiddenLeft--;
-      finalClues.add(
-        hide ? clue.copyWith(isHidden: true) : clue,
-      );
+      finalClues.add(hide ? clue.copyWith(isHidden: true) : clue);
     }
 
-    final trayCounts = <int, int>{};
-    for (final position in cells) {
-      if (locked.contains(position)) continue;
-      trayCounts.update(
-        solution[position]!,
-        (count) => count + 1,
-        ifAbsent: () => 1,
-      );
+    // The tray is a palette of the faces the player places, plus one spare face
+    // when the solution is too small to fill it. Levels 1 to 30 are unlimited;
+    // later stacks hold the solution count plus one spare die.
+    final used = <int, int>{};
+    for (final value in solution.values) {
+      used.update(value, (count) => count + 1, ifAbsent: () => 1);
     }
-
-    // A decoy is a face the solution does not use, so it can never help.
-    final unused = <int>[
-      for (var value = 1; value <= DieValue.max; value++)
-        if (!solution.containsValue(value)) value,
-    ];
-    final decoys = <TrayStack>[];
-    if (unused.isNotEmpty && params.decoys > 0) {
-      final take = params.decoys < unused.length
-          ? params.decoys
-          : unused.length;
-      for (var i = 0; i < take; i++) {
-        decoys.add(
-          TrayStack(
-            value: DieValue(unused[i]),
-            count: 1,
-            isDecoy: true,
-          ),
-        );
+    final trayValues = used.keys.toList()..sort();
+    if (trayValues.length < LevelDefinition.minPaletteValues) {
+      for (var value = 1; value <= params.maxValue; value++) {
+        if (!trayValues.contains(value)) {
+          trayValues.add(value);
+          break;
+        }
       }
+      trayValues.sort();
     }
 
-    final trayValues = trayCounts.keys.toList()..sort();
-    return LevelDefinition(
+    final level = LevelDefinition(
       id: 'generated_$levelNumber',
       rows: shape.rows,
       cols: shape.cols,
@@ -261,37 +274,132 @@ class LevelGenerator {
       lockedDice: {
         for (final position in locked)
           position: PlacedDie(
-            value: DieValue(solution[position]!),
+            value: DieValue(board[position]!),
             isLocked: true,
           ),
       },
       clues: finalClues,
       tray: [
         for (final value in trayValues)
-          TrayStack(value: DieValue(value), count: trayCounts[value]!),
-        ...decoys,
+          if (levelNumber <= 30)
+            TrayStack.unlimited(value: DieValue(value))
+          else
+            TrayStack(
+              value: DieValue(value),
+              count: (used[value] ?? 0) + 1,
+            ),
       ],
       moveLimit: params.moveLimit,
-      parMoves: params.par,
-      solution: {
-        for (final position in cells)
-          if (!locked.contains(position)) position: solution[position]!,
-      },
+      parMoves: solution.length,
+      solution: solution,
+      tags: [
+        if ((levelNumber - 1) % 5 == 4) 'peak',
+      ],
     );
+    return level;
   }
 
-  int _sum(Map<Position, int> solution, List<Position> cells) {
+  /// Picks the cells that hold a die, covering every playable cell by a clued
+  /// row or column (R5).
+  Set<Position> _pickFilled(
+    LevelParams params,
+    XorShift32 rng,
+    List<Position> cells,
+    Map<int, List<Position>> rowLines,
+    Map<int, List<Position>> colLines,
+  ) {
+    final pool = cells.toList()..shuffle(_Rng(rng));
+    final filled = <Position>{};
+    final linesOf = <Position, List<List<Position>>>{};
+    for (final position in cells) {
+      linesOf[position] = [
+        rowLines[position.row]!,
+        colLines[position.col]!,
+      ];
+    }
+
+    bool covered(Position position) => linesOf[position]!.any(
+      (line) => line.any(filled.contains),
+    );
+
+    while (cells.any((position) => !covered(position))) {
+      Position? best;
+      var bestCover = 0;
+      for (final position in pool) {
+        if (filled.contains(position)) continue;
+        final before = cells.where((cell) => !covered(cell)).length;
+        filled.add(position);
+        final after = cells.where((cell) => !covered(cell)).length;
+        filled.remove(position);
+        final cover = before - after;
+        if (cover > bestCover) {
+          bestCover = cover;
+          best = position;
+        }
+      }
+      if (best == null) return const {};
+      filled.add(best);
+      if (filled.length > params.filled) return const {};
+    }
+
+    while (filled.length < params.filled) {
+      final spare = [
+        for (final position in pool)
+          if (!filled.contains(position)) position,
+      ];
+      if (spare.isEmpty) return const {};
+      filled.add(spare[rng.nextBelow(spare.length)]);
+    }
+    return filled;
+  }
+
+  /// Givens that leave one line with a single placement, so the first move is
+  /// obvious.
+  Set<Position> _pickLocked(
+    LevelParams params,
+    XorShift32 rng,
+    List<Position> filledCells,
+    List<List<Position>> lines,
+    Map<Position, int> board,
+  ) {
+    final filledSet = filledCells.toSet();
+    final pairs = <List<Position>>[
+      for (final line in lines)
+        if (line.where(filledSet.contains).length == 2)
+          [
+            for (final position in line)
+              if (filledSet.contains(position)) position,
+          ],
+    ];
+    if (pairs.isEmpty) return const {};
+    pairs.shuffle(_Rng(rng));
+    final pair = pairs.first;
+    final locked = <Position>{pair[rng.nextBelow(2)]};
+
+    final rest = [
+      for (final position in filledCells)
+        if (!locked.contains(position) && position != pair[0] && position != pair[1])
+          position,
+    ]..shuffle(_Rng(rng));
+    for (final position in rest) {
+      if (locked.length >= params.locked) break;
+      locked.add(position);
+    }
+    return locked.length == params.locked ? locked : const {};
+  }
+
+  int _sum(Map<Position, int> board, List<Position> cells) {
     var total = 0;
     for (final position in cells) {
-      total += solution[position]!;
+      total += board[position] ?? 0;
     }
     return total;
   }
 
-  /// Grows a compact blob of exactly `params.dice` cells, then trims the grid
-  /// to the blob's bounding box.
+  /// Grows a compact blob of exactly `params.dice` cells inside the level box.
   _Shape? _growShape(LevelParams params, XorShift32 rng) {
-    final cells = <Position>{Position(params.rows ~/ 2, params.cols ~/ 2)};
+    final start = Position(params.rows ~/ 2, params.cols ~/ 2);
+    final cells = <Position>{start};
 
     while (cells.length < params.dice) {
       final candidates = <Position>[];
@@ -340,10 +448,7 @@ class LevelGenerator {
     }
     final rows = maxRow - minRow + 1;
     final cols = maxCol - minCol + 1;
-    if (rows < 2 || cols < 2) return null;
-
-    final area = rows * cols;
-    if (area - cells.length > (area / 4).ceil()) return null;
+    if (rows < 1 || cols < 1) return null;
 
     final shifted = <Position>{
       for (final position in cells)
@@ -352,62 +457,40 @@ class LevelGenerator {
     return _Shape(rows: rows, cols: cols, cells: shifted);
   }
 
-  List<int> _values(LevelParams params, XorShift32 rng) {
-    final values = <int>[
-      for (var i = 0; i < params.dice; i++)
-        rng.pickWeighted(params.valueWeights),
-    ];
-    // Keep big faces rare: at most one in four dice.
-    final cap = params.dice <= 4 ? 1 : (params.dice / 4).ceil();
-    var high = values.where((value) => value >= 5).length;
-    for (var i = 0; i < values.length && high > cap; i++) {
-      if (values[i] >= 5) {
-        values[i] = 1 + rng.nextBelow(params.maxValue >= 4 ? 4 : 3);
-        high--;
-      }
+  /// The faces the finished board uses: a palette of 2 to 4 small values, at
+  /// most one face above 4, and that only after level 10.
+  List<int> _values(LevelParams params, XorShift32 rng, int count) {
+    final paletteSize = count <= 3 ? 2 : (count <= 6 ? 3 : 4);
+    final palette = <int>{};
+    while (palette.length < paletteSize) {
+      palette.add(rng.pickWeighted(params.valueWeights));
     }
-    return values;
-  }
+    final values = <int>[];
+    while (values.length < count) {
+      values.add(
+        rng.pickWeighted([
+          for (var i = 0; i < params.valueWeights.length; i++)
+            palette.contains(i + 1) ? params.valueWeights[i] : 0,
+        ]),
+      );
+    }
 
-  /// Givens that leave at least one line with a single open cell, so the
-  /// player always has an obvious next step.
-  Set<Position> _pickLocked(
-    LevelParams params,
-    XorShift32 rng,
-    List<Position> cells,
-    List<List<Position>> lines,
-  ) {
-    final locked = <Position>{};
-    while (locked.length < params.locked) {
-      Position? best;
-      var bestScore = -1 << 30;
-      for (final cell in cells) {
-        if (locked.contains(cell)) continue;
-        var score = 0;
-        for (final line in lines) {
-          if (!line.contains(cell)) continue;
-          var open = 0;
-          for (final position in line) {
-            if (position != cell && !locked.contains(position)) open++;
-          }
-          if (open == 1) {
-            score += 6;
-          } else if (open == 0) {
-            score += 2;
-          } else if (open == 2) {
-            score += 1;
-          }
-        }
-        score = score * 100 + rng.nextBelow(100);
-        if (score > bestScore) {
-          bestScore = score;
-          best = cell;
-        }
+    // Keep big faces rare: one at most, and only after level 10.
+    final highAllowance = params.levelNumber >= 10 ? 1 : 0;
+    var high = 0;
+    for (var i = 0; i < values.length; i++) {
+      if (values[i] < 5) continue;
+      high++;
+      if (high > highAllowance) {
+        final small = [
+          for (final value in palette)
+            if (value <= 4) value,
+        ];
+        values[i] = small.isEmpty ? 1 : small[rng.nextBelow(small.length)];
       }
-      if (best == null) break;
-      locked.add(best);
     }
-    return locked;
+    values.shuffle(_Rng(rng));
+    return values;
   }
 
   static Iterable<Position> _neighbours(Position position) => [
@@ -439,6 +522,23 @@ class LevelGenerator {
     }
     return count;
   }
+}
+
+/// Lets [List.shuffle] use the level's own random source, so a level stays the
+/// same on every run.
+class _Rng implements Random {
+  const _Rng(this.source);
+
+  final XorShift32 source;
+
+  @override
+  bool nextBool() => source.nextBool();
+
+  @override
+  double nextDouble() => source.nextDouble();
+
+  @override
+  int nextInt(int max) => source.nextBelow(max);
 }
 
 /// A grown shape, already shifted so its bounding box starts at (0, 0).

@@ -24,6 +24,9 @@ class XorShift32 {
 
   bool nextBool() => (nextInt() & 1) == 1;
 
+  /// A number from 0 up to but not including 1, with 32 bits of resolution.
+  double nextDouble() => nextInt() / 4294967296.0;
+
   /// A one-based index into [weights], picked in proportion to the weights.
   /// Weights must be zero or more and at least one must be positive.
   int pickWeighted(List<int> weights) {

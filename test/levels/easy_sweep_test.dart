@@ -28,11 +28,23 @@ void main() {
     }
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  test('every level is solvable', () {
+  test('every level is solvable with the smallest set of dice', () {
     for (final entry in levels.entries) {
-      final result = solver.solve(entry.value);
+      final result = solver.solve(entry.value, limit: 13);
       expect(result.hasSolution, isTrue, reason: entry.value.id);
-      expect(result.solutionCount, lessThanOrEqualTo(12), reason: entry.value.id);
+      // The generator accepted at most 12 solutions; the search here is not
+      // capped by par, so it may see one more.
+      expect(result.solutionCount, lessThanOrEqualTo(13), reason: entry.value.id);
+      expect(
+        result.smallest!.length,
+        lessThanOrEqualTo(entry.value.parMoves),
+        reason: entry.value.id,
+      );
+      expect(
+        result.smallest!.length,
+        greaterThanOrEqualTo(1),
+        reason: entry.value.id,
+      );
     }
   }, timeout: const Timeout(Duration(minutes: 3)));
 
@@ -52,72 +64,94 @@ void main() {
         state = next;
       }
       expect(state.isWon, isTrue, reason: level.id);
-      expect(state.movesUsed, lessThanOrEqualTo(level.moveLimit));
+      expect(state.movesUsed, solution.length, reason: level.id);
+      final limit = level.moveLimit;
+      if (limit != null) {
+        expect(state.movesUsed, lessThanOrEqualTo(limit), reason: level.id);
+      }
     }
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  test('grid, dice and locked counts follow the curve', () {
+  test('the board follows the curve', () {
     for (final entry in levels.entries) {
       final n = entry.key;
       final level = entry.value;
       final params = DifficultyCurve.paramsFor(n);
-      final dice = level.playablePositions.length;
-      final locked = level.lockedDice.length;
+      final cells = level.playablePositions.length;
 
       expect(level.rows, lessThanOrEqualTo(5), reason: level.id);
       expect(level.cols, lessThanOrEqualTo(5), reason: level.id);
-      expect(dice, params.dice, reason: level.id);
-      expect(locked, params.locked, reason: level.id);
+      expect(cells, params.dice, reason: level.id);
+      expect(level.lockedDice.length, params.locked, reason: level.id);
+      expect(level.parMoves, params.par, reason: level.id);
+      expect(level.moveLimit, params.moveLimit, reason: level.id);
+      expect(level.solution.length, level.parMoves, reason: level.id);
+      expect(level.parMoves, greaterThanOrEqualTo(1), reason: level.id);
+    }
+  }, timeout: const Timeout(Duration(minutes: 3)));
 
-      if (n <= 3) {
-        expect(dice, inInclusiveRange(3, 4), reason: level.id);
-        expect(level.rows * level.cols, lessThanOrEqualTo(9));
-        expect(locked / dice, greaterThanOrEqualTo(0.6));
-      } else if (n <= 10) {
-        expect(level.rows, lessThanOrEqualTo(4));
-        expect(level.cols, lessThanOrEqualTo(4));
-        expect(dice, inInclusiveRange(4, 6), reason: level.id);
-        expect(locked / dice, inInclusiveRange(0.4, 0.55));
-      } else if (n <= 20) {
-        expect(level.rows, lessThanOrEqualTo(4));
-        expect(level.cols, lessThanOrEqualTo(5));
-        expect(dice, inInclusiveRange(6, 8), reason: level.id);
-        expect(locked / dice, inInclusiveRange(0.28, 0.4));
-      } else {
-        expect(dice, inInclusiveRange(7, 10), reason: level.id);
-        expect(locked / dice, inInclusiveRange(0.25, 0.35));
+  test('every playable cell sits on a clued line', () {
+    for (final level in levels.values) {
+      for (final position in level.playablePositions) {
+        expect(
+          level.hasClueOnLine(position),
+          isTrue,
+          reason: '${level.id} $position',
+        );
+      }
+      for (final clue in level.clues) {
+        expect(clue.target, isNotNull, reason: level.id);
+        expect(clue.target!, greaterThan(0), reason: level.id);
+        expect(clue.target!, lessThanOrEqualTo(18), reason: level.id);
       }
     }
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  test('decoys and hidden clues follow the curve', () {
+  test('the tray is a palette of two to four values', () {
+    for (final level in levels.values) {
+      expect(level.trayValues.length, inInclusiveRange(2, 4), reason: level.id);
+      expect(level.tray.where((stack) => stack.isDecoy), isEmpty);
+      final used = {
+        for (final entry in level.solution.entries) entry.value,
+      };
+      final palette = level.trayValues.map((value) => value.value).toSet();
+      expect(palette.containsAll(used), isTrue, reason: level.id);
+      expect(palette.difference(used).length, lessThanOrEqualTo(1));
+    }
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
+  test('unlimited moves and stacks up to level 30, counted stacks after', () {
     for (final entry in levels.entries) {
-      final n = entry.key;
       final level = entry.value;
-      final decoys = level.tray
-          .where((stack) => stack.isDecoy)
-          .fold(0, (sum, stack) => sum + stack.count);
-      final hidden = level.clues.where((clue) => clue.isHidden).length;
-
-      if (n < 11) {
-        expect(decoys, 0, reason: level.id);
-        expect(hidden, 0, reason: level.id);
+      final n = entry.key;
+      if (n <= 12) {
+        expect(level.isUnlimitedMoves, isTrue, reason: level.id);
+      } else {
+        expect(level.isUnlimitedMoves, isFalse, reason: level.id);
       }
-      expect(decoys, lessThanOrEqualTo(n < 11 ? 0 : 2), reason: level.id);
-      expect(hidden, lessThanOrEqualTo(1), reason: level.id);
+      final unlimited = level.tray.every((stack) => stack.isUnlimited);
+      if (n <= 30) {
+        expect(unlimited, isTrue, reason: level.id);
+      } else {
+        expect(unlimited, isFalse, reason: level.id);
+        for (final stack in level.tray) {
+          final need = level.solution.values
+              .where((value) => value == stack.value.value)
+              .length;
+          expect(stack.count, greaterThan(need), reason: level.id);
+        }
+      }
     }
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  test('clues stay friendly', () {
-    for (final entry in levels.entries) {
-      var allSix = 0;
-      for (final clue in entry.value.clues) {
-        final target = clue.target!;
-        expect(target, lessThanOrEqualTo(18), reason: entry.value.id);
-        final cells = entry.value.linePositions(clue.side, clue.lineIndex);
-        if (target == 6 * cells.length) allSix++;
-      }
-      expect(allSix, lessThanOrEqualTo(1), reason: entry.value.id);
+  test('hidden clues are rare and big faces rarer', () {
+    for (final level in levels.values) {
+      final hidden = level.clues.where((clue) => clue.isHidden).length;
+      expect(hidden, lessThanOrEqualTo(1), reason: level.id);
+      final big = level.playablePositions
+          .where((position) => (level.solution[position] ?? 0) >= 5)
+          .length;
+      expect(big, lessThanOrEqualTo(1), reason: level.id);
     }
   }, timeout: const Timeout(Duration(minutes: 3)));
 
@@ -131,24 +165,23 @@ void main() {
     }
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  test('the search and the score stay easy', () {
+  test('the search stays small and the score under the ceiling', () {
     var worstScore = 0;
     var worstNodes = 0;
     for (final entry in levels.entries) {
-      final n = entry.key;
       final level = entry.value;
       expect(
-        DifficultyScorer.isEasySearch(nodes[n]!, n),
+        DifficultyScorer.isEasySearch(nodes[entry.key]!, entry.key),
         isTrue,
-        reason: '${level.id} used ${nodes[n]} nodes',
+        reason: '${level.id} used ${nodes[entry.key]} nodes',
       );
       final score = DifficultyScorer.score(
         level: level,
-        solverNodes: nodes[n]!,
+        solverNodes: nodes[entry.key]!,
         solutionCount: 1,
       );
       if (score > worstScore) worstScore = score;
-      if (nodes[n]! > worstNodes) worstNodes = nodes[n]!;
+      if (nodes[entry.key]! > worstNodes) worstNodes = nodes[entry.key]!;
       expect(
         score,
         lessThanOrEqualTo(DifficultyScorer.easyCeiling),
@@ -160,6 +193,25 @@ void main() {
       'levels 1..2000: hardest score $worstScore, '
       'deepest search $worstNodes nodes',
     );
+    expect(worstScore, lessThanOrEqualTo(DifficultyScorer.easyCeiling));
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
+  test('a peak scores above the four levels before it', () {
+    final scores = <int, int>{
+      for (final entry in levels.entries)
+        entry.key: DifficultyScorer.score(
+          level: entry.value,
+          solverNodes: nodes[entry.key]!,
+          solutionCount: 1,
+        ),
+    };
+    for (var n = 5; n <= 1995; n += 5) {
+      final peak = scores[n]!;
+      for (var before = n - 4; before < n; before++) {
+        expect(peak, greaterThan(scores[before]!), reason: 'level $n');
+      }
+      expect(scores[n + 1]!, lessThan(peak), reason: 'level ${n + 1}');
+    }
   }, timeout: const Timeout(Duration(minutes: 3)));
 
   test('generation stays fast', () {

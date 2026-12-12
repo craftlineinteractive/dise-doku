@@ -11,10 +11,9 @@ const generator = LevelGenerator();
 const solver = LevelSolver();
 const engine = GameEngine();
 
+/// The die on a cell, or 0 for a cell that stays empty.
 int valueAt(LevelDefinition level, Position position) =>
-    level.solutionValue(position) != 0
-    ? level.solutionValue(position)
-    : level.lockedDice[position]!.value.value;
+    level.solution[position] ?? level.lockedDice[position]?.value.value ?? 0;
 
 bool touchesAnother(LevelDefinition level, Position position) {
   for (final (dr, dc) in const [(-1, 0), (1, 0), (0, -1), (0, 1)]) {
@@ -97,10 +96,12 @@ void main() {
       }
     });
 
-    test('the grid has two rows and two columns at least', () {
+    test('the grid stays inside 5x5', () {
       for (final level in levels.values) {
-        expect(level.rows, greaterThanOrEqualTo(2));
-        expect(level.cols, greaterThanOrEqualTo(2));
+        expect(level.rows, greaterThanOrEqualTo(1));
+        expect(level.cols, greaterThanOrEqualTo(1));
+        expect(level.rows, lessThanOrEqualTo(5));
+        expect(level.cols, lessThanOrEqualTo(5));
       }
     });
 
@@ -123,6 +124,7 @@ void main() {
         final rows = <int>{};
         final cols = <int>{};
         for (final position in level.playablePositions) {
+          if (valueAt(level, position) == 0) continue;
           rows.add(position.row);
           cols.add(position.col);
         }
@@ -130,6 +132,9 @@ void main() {
         final colClues = level.clues.where((c) => c.side.isColumn).length;
         expect(rowClues, rows.length, reason: level.id);
         expect(colClues, cols.length, reason: level.id);
+        for (final clue in level.clues) {
+          expect(clue.target, greaterThan(0), reason: '${level.id} ${clue.id}');
+        }
       }
     });
 
@@ -186,36 +191,34 @@ void main() {
   });
 
   group('tray, decoys and hidden clues', () {
-    test('the tray holds exactly the dice the solution needs', () {
+    test('the tray is a small palette of the values the solution uses', () {
       for (final level in levels.values) {
-        final needed = <int, int>{};
-        for (final position in level.emptyPositions) {
-          final value = level.solutionValue(position);
-          needed.update(value, (count) => count + 1, ifAbsent: () => 1);
+        final used = {
+          for (final position in level.solution.keys)
+            level.solutionValue(position),
+        };
+        // A palette holds every used value and at most one spare face.
+        final palette = level.trayValues.map((value) => value.value).toSet();
+        expect(palette.containsAll(used), isTrue, reason: '${level.id} palette');
+        expect(
+          palette.difference(used).length,
+          lessThanOrEqualTo(1),
+          reason: '${level.id} spare faces',
+        );
+        expect(level.trayValues.length, inInclusiveRange(2, 4));
+        expect(level.tray.where((stack) => stack.isDecoy), isEmpty);
+        // Every stack of the first thirty levels is unlimited and reusable.
+        if (int.parse(level.id.split('_').last) <= 30) {
+          expect(level.tray.every((stack) => stack.isUnlimited), isTrue);
         }
-        for (final value in needed.keys) {
-          expect(
-            level.trayCount(DieValue(value)),
-            needed[value],
-            reason: '${level.id} value $value',
-          );
-        }
-        final trayTotal = level.tray
-            .where((stack) => !stack.isDecoy)
-            .fold(0, (sum, stack) => sum + stack.count);
-        expect(trayTotal, level.emptyPositions.length);
       }
     });
 
-    test('a decoy is never a value the solution needs', () {
+    test('new levels carry no decoy at all', () {
       for (final level in levels.values) {
-        final used = {
-          for (final position in level.playablePositions)
-            valueAt(level, position),
-        };
-        for (final stack in level.tray.where((s) => s.isDecoy)) {
-          expect(used, isNot(contains(stack.value.value)), reason: level.id);
-        }
+        expect(level.tray.where((stack) => stack.isDecoy), isEmpty,
+            reason: level.id);
+        expect(level.tray.every((stack) => stack.hasLeft), isTrue);
       }
     });
 
@@ -225,7 +228,7 @@ void main() {
         final level = entry.value;
         final decoys = level.tray
             .where((stack) => stack.isDecoy)
-            .fold(0, (sum, stack) => sum + stack.count);
+            .fold(0, (sum, stack) => sum + (stack.count ?? 0));
         final hidden = level.clues.where((clue) => clue.isHidden).length;
         expect(decoys, lessThanOrEqualTo(params.decoys), reason: level.id);
         expect(
@@ -303,7 +306,10 @@ void main() {
           state = next;
         }
         expect(state.isWon, isTrue, reason: level.id);
-        expect(state.movesUsed, lessThanOrEqualTo(level.moveLimit));
+        final limit = level.moveLimit;
+        if (limit != null) {
+          expect(state.movesUsed, lessThanOrEqualTo(limit));
+        }
       }
     });
 

@@ -1,3 +1,5 @@
+import 'dart:math' show max;
+
 import 'package:disedoku/features/levels/domain/difficulty_curve.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -5,186 +7,180 @@ void main() {
   Iterable<LevelParams> levels(int from, int to) =>
       [for (var n = from; n <= to; n++) DifficultyCurve.paramsFor(n)];
 
-  group('level 1 to 3', () {
-    test('uses a 2x2 board and 3 to 4 dice', () {
-      for (final params in levels(1, 3)) {
-        expect(params.rows * params.cols, lessThanOrEqualTo(9));
-        expect(params.dice, inInclusiveRange(3, 4));
+  group('level 1', () {
+    test('is one short row of three cells with a single placement', () {
+      final params = DifficultyCurve.paramsFor(1);
+      expect(params.rows, 1);
+      expect(params.cols, 3);
+      expect(params.dice, 3);
+      expect(params.locked, 1);
+      expect(params.par, 1);
+      expect(params.moveLimit, isNull);
+    });
+  });
+
+  group('moves', () {
+    test('levels 1 to 12 have no move budget', () {
+      for (final params in levels(1, 12)) {
+        expect(params.isUnlimitedMoves, isTrue, reason: '${params.levelNumber}');
       }
     });
 
-    test('gives at least 60% of the dice as givens', () {
-      for (final params in levels(1, 3)) {
-        expect(params.lockedRatio, greaterThanOrEqualTo(0.6));
+    test('level 13 and up get a budget above par', () {
+      for (final params in levels(13, 2000)) {
+        expect(params.moveLimit, isNotNull, reason: '${params.levelNumber}');
+        expect(
+          params.moveLimit!,
+          greaterThan(params.par),
+          reason: '${params.levelNumber}',
+        );
       }
     });
 
-    test('has no decoys and no hidden clues', () {
-      for (final params in levels(1, 3)) {
-        expect(params.decoys, 0);
-        expect(params.hiddenClues, 0);
+    test('the budget tightens as levels go up', () {
+      final early = DifficultyCurve.paramsFor(14).moveLimit!;
+      final late = DifficultyCurve.paramsFor(1000).moveLimit!;
+      expect(late, lessThanOrEqualTo(early));
+    });
+  });
+
+  group('the sawtooth', () {
+    test('every fifth level is a peak above the four before it', () {
+      for (var n = 5; n <= 500; n += 5) {
+        final peak = DifficultyCurve.paramsFor(n).par;
+        final before = levels(n - 4, n - 1).map((p) => p.par).reduce(max);
+        expect(peak, greaterThan(before), reason: 'level $n');
       }
     });
 
-    test('starts with a single die to place', () {
-      for (final params in levels(1, 3)) {
-        expect(params.par, inInclusiveRange(1, 2));
+    test('the level after a peak drops back down', () {
+      for (var n = 5; n <= 500; n += 5) {
+        expect(
+          DifficultyCurve.paramsFor(n + 1).par,
+          lessThan(DifficultyCurve.paramsFor(n).par),
+          reason: 'level ${n + 1}',
+        );
+      }
+    });
+
+    test('no peak asks for more than five placements', () {
+      for (var n = 5; n <= 2000; n += 5) {
+        expect(
+          DifficultyCurve.paramsFor(n).par,
+          lessThanOrEqualTo(DifficultyCurve.maxPar),
+        );
+      }
+    });
+
+    test('normal levels use three or four placements after level 30', () {
+      for (var n = 31; n <= 2000; n++) {
+        if (n % 5 == 0) continue;
+        expect(DifficultyCurve.paramsFor(n).par, inInclusiveRange(3, 4));
       }
     });
   });
 
-  group('level 4 to 10', () {
-    test('stays inside 4x4 with 4 to 6 dice', () {
-      for (final params in levels(4, 10)) {
-        expect(params.rows, lessThanOrEqualTo(4));
-        expect(params.cols, lessThanOrEqualTo(4));
-        expect(params.dice, inInclusiveRange(4, 6));
-      }
-    });
-
-    test('locks 40 to 50% of the dice', () {
-      for (final params in levels(4, 10)) {
-        expect(params.lockedRatio, inInclusiveRange(0.4, 0.55));
-      }
-    });
-
-    test('has no decoys and no hidden clues yet', () {
-      for (final params in levels(4, 10)) {
-        expect(params.decoys, 0);
-        expect(params.hiddenClues, 0);
-      }
-    });
-  });
-
-  group('level 11 to 20', () {
-    test('uses 6 to 8 dice on a board no bigger than 4x5', () {
-      for (final params in levels(11, 20)) {
-        expect(params.dice, inInclusiveRange(6, 8));
-        expect(params.rows, lessThanOrEqualTo(4));
-        expect(params.cols, lessThanOrEqualTo(5));
-      }
-    });
-
-    test('locks 28 to 40% of the dice', () {
-      for (final params in levels(11, 20)) {
-        expect(params.lockedRatio, inInclusiveRange(0.28, 0.4));
-      }
-    });
-
-    test('allows one hidden clue and one decoy at most', () {
-      for (final params in levels(11, 20)) {
-        expect(params.hiddenClues, inInclusiveRange(0, 1));
-        expect(params.decoys, inInclusiveRange(0, 1));
-      }
-      expect(levels(11, 20).any((p) => p.hiddenClues == 1), isTrue);
-      expect(levels(11, 20).any((p) => p.decoys == 1), isTrue);
-    });
-  });
-
-  group('level 21 and up', () {
-    test('plateaus at 7 to 10 dice', () {
-      for (final params in levels(21, 400)) {
-        expect(params.dice, inInclusiveRange(7, 10));
+  group('the board', () {
+    test('holds the filled cells plus empty boxes', () {
+      for (final params in levels(1, 2000)) {
+        expect(params.dice, params.filled + params.emptyCells);
+        expect(params.emptyCells, greaterThan(0), reason: '${params.levelNumber}');
+        expect(params.holes, greaterThanOrEqualTo(0));
+        expect(params.rows, greaterThanOrEqualTo(1));
+        expect(params.cols, greaterThanOrEqualTo(1));
         expect(params.rows, lessThanOrEqualTo(5));
         expect(params.cols, lessThanOrEqualTo(5));
       }
     });
 
-    test('keeps 25 to 35% locked', () {
-      for (final params in levels(21, 400)) {
-        expect(params.lockedRatio, inInclusiveRange(0.25, 0.35));
-      }
-    });
-
-    test('allows one hidden clue and two decoys at most', () {
-      for (final params in levels(21, 400)) {
-        expect(params.hiddenClues, inInclusiveRange(0, 1));
-        expect(params.decoys, inInclusiveRange(0, 2));
-      }
-      expect(levels(21, 60).any((p) => p.decoys == 0), isTrue);
-      expect(levels(21, 60).any((p) => p.hiddenClues == 0), isTrue);
-    });
-
-    test('never gets harder after the plateau', () {
-      final reachable = levels(21, 500).map((p) => p.dice).toSet();
-      expect(reachable, everyElement(inInclusiveRange(7, 10)));
-      expect(reachable.length, greaterThanOrEqualTo(3), reason: 'the wave');
-    });
-
-    test('level 1000 looks like level 100', () {
-      final late = DifficultyCurve.paramsFor(1000);
-      final middle = DifficultyCurve.paramsFor(100);
-      expect(late.tier, middle.tier);
-      expect(late.dice, inInclusiveRange(7, 10));
-      expect(late.rows * late.cols, lessThanOrEqualTo(25));
-    });
-  });
-
-  group('budget', () {
-    test('par is dice minus givens', () {
-      for (final params in levels(1, 500)) {
-        expect(params.par, params.dice - params.locked);
-        expect(params.par, greaterThanOrEqualTo(1));
-      }
-    });
-
-    test('moves are generous up to level 20', () {
-      for (final params in levels(1, 20)) {
-        expect(params.moveLimit, (params.par * 2.0).ceil() + 4);
-        expect(params.moveLimit, greaterThan(params.par));
-      }
-    });
-
-    test('moves stay generous after level 20', () {
-      for (final params in levels(21, 500)) {
-        expect(params.moveLimit, (params.par * 1.7).ceil() + 3);
-        expect(params.moveLimit, greaterThan(params.par));
-      }
-    });
-  });
-
-  group('shape', () {
-    test('every box keeps holes at or below a quarter', () {
-      for (final params in levels(1, 500)) {
-        final area = params.rows * params.cols;
+    test('levels 1 to 4 keep filled cells at or under 70%', () {
+      for (final params in levels(1, 4)) {
         expect(
-          params.holes,
-          lessThanOrEqualTo((area / 4).ceil()),
-          reason: params.toString(),
+          params.filledRatio,
+          lessThanOrEqualTo(0.70),
+          reason: '${params.levelNumber}',
         );
       }
     });
 
-    test('every board has at least two rows and two columns', () {
-      for (final params in levels(1, 500)) {
-        expect(params.rows, greaterThanOrEqualTo(2));
-        expect(params.cols, greaterThanOrEqualTo(2));
+    test('level 31 and up keep filled cells at or under 55%', () {
+      for (final params in levels(31, 2000)) {
+        expect(
+          params.filledRatio,
+          lessThanOrEqualTo(0.55),
+          reason: '${params.levelNumber}',
+        );
       }
     });
 
-    test('is deterministic', () {
-      for (var n = 1; n <= 50; n++) {
-        expect(DifficultyCurve.paramsFor(n), DifficultyCurve.paramsFor(n));
+    test('givens are 50 to 60% of the filled cells up to level 30', () {
+      for (final params in levels(1, 30)) {
+        expect(
+          params.lockedRatio,
+          inInclusiveRange(0.49, 0.61),
+          reason: '${params.levelNumber}',
+        );
       }
-      expect(DifficultyCurve.paramsFor(0), DifficultyCurve.paramsFor(1));
+    });
+
+    test('givens are 35 to 45% of the filled cells later', () {
+      for (final params in levels(31, 2000)) {
+        expect(
+          params.lockedRatio,
+          inInclusiveRange(0.34, 0.46),
+          reason: '${params.levelNumber}',
+        );
+      }
+    });
+  });
+
+  group('clues and tray', () {
+    test('new levels carry no decoys', () {
+      for (final params in levels(1, 2000)) {
+        expect(params.decoys, 0);
+      }
+    });
+
+    test('a hidden clue appears only from level 31 and in one level of four',
+        () {
+      for (final params in levels(1, 30)) {
+        expect(params.hiddenClues, 0);
+      }
+      final hidden = [for (final params in levels(31, 60)) params.hiddenClues];
+      expect(hidden.reduce((a, b) => a + b), 8);
+      expect(hidden.every((value) => value <= 1), isTrue);
+    });
+
+    test('big faces are rare and only after level 10', () {
+      for (final params in levels(1, 10)) {
+        expect(params.maxValue, lessThanOrEqualTo(4));
+      }
+      expect(DifficultyCurve.paramsFor(100).maxValue, greaterThanOrEqualTo(5));
     });
   });
 
   group('relaxed params', () {
-    test('drop decoys and hidden clues and one die', () {
-      final params = DifficultyCurve.paramsFor(24);
+    test('drop the hidden clues and keep the par', () {
+      final params = DifficultyCurve.paramsFor(32);
       final relaxed = params.relaxed();
-      expect(relaxed.decoys, 0);
       expect(relaxed.hiddenClues, 0);
-      expect(relaxed.dice, lessThan(params.dice));
-      expect(relaxed.par, greaterThanOrEqualTo(1));
+      expect(relaxed.decoys, 0);
+      expect(relaxed.par, params.par);
       expect(relaxed.levelNumber, params.levelNumber);
+      expect(relaxed.dice, lessThanOrEqualTo(params.dice));
     });
 
-    test('never goes under three dice', () {
-      final params = DifficultyCurve.paramsFor(2).relaxed();
-      expect(params.dice, 3);
-      expect(params.par, greaterThanOrEqualTo(1));
+    test('never go under one placement and two cells', () {
+      final params = DifficultyCurve.paramsFor(1).relaxed();
+      expect(params.par, 1);
+      expect(params.dice, greaterThanOrEqualTo(2));
     });
+  });
+
+  test('is deterministic', () {
+    for (var n = 1; n <= 50; n++) {
+      expect(DifficultyCurve.paramsFor(n), DifficultyCurve.paramsFor(n));
+    }
+    expect(DifficultyCurve.paramsFor(0), DifficultyCurve.paramsFor(1));
   });
 }

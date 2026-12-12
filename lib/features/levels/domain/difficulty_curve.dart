@@ -3,26 +3,26 @@ import 'package:equatable/equatable.dart';
 /// Which part of the curve a level sits on. The game is casual, so no tier is
 /// hard; the tiers only describe how many dice and ideas a level uses.
 enum LevelTier {
-  /// Levels 1 to 3: a 2x2 board, 3 to 4 dice, most of them given.
+  /// Levels 1 to 12: one small board, one or two placements, unlimited moves.
   early,
 
-  /// Levels 4 to 10: 2x3 boards, 4 to 6 dice.
+  /// Levels 13 to 40: two to four placements, holes and empty boxes.
   simple,
 
-  /// Levels 11 to 20: 3x3 to 3x4 boards, 6 to 8 dice, the first hidden clue
-  /// and the first decoy.
+  /// Levels 41 to 200: the 5x5 board and the first hidden clues.
   growing,
 
-  /// Level 21 and up: the plateau. 7 to 10 dice, always easy.
+  /// Level 201 and up: the same gentle wave at the ceiling.
   plateau,
 }
 
-/// The shape of one level: board box, how many dice, how many are givens, and
-/// how many hidden clues and decoys the generator may add.
+/// The shape of one level: the board box, how many cells the board has, how
+/// many of them start filled, and how many the player must place.
 ///
-/// The generator fills a box of [rows] x [cols] with exactly [dice] cells, so
-/// `rows * cols - dice` cells are holes. The curve picks the box so that holes
-/// stay at or below a quarter of the box.
+/// The board holds [dice] playable cells inside a [rows] x [cols] box, so
+/// `rows * cols - dice` cells are holes. [filled] cells hold a die at the
+/// start: [locked] givens plus [par] placements. Every other playable cell
+/// stays empty (R1).
 class LevelParams extends Equatable {
   const LevelParams._({
     required this.levelNumber,
@@ -43,35 +43,47 @@ class LevelParams extends Equatable {
   final int rows;
   final int cols;
 
-  /// Dice in the solution, givens included.
+  /// Playable cells, holes left out.
   final int dice;
 
-  /// How many of [dice] start on the board as locked givens.
+  /// How many cells hold a die at the start.
+  int get filled => locked + par;
+
+  /// How many of [filled] start on the board as locked givens.
   final int locked;
 
-  /// At most one hidden clue, and only on some levels.
+  /// At most one hidden clue, and only from level 31.
   final int hiddenClues;
 
-  /// Decoy dice in the tray. A decoy is never needed for the solution.
+  /// Decoy dice in the tray. New levels have none (R4).
   final int decoys;
 
   /// Weight of each die face, index 0 is the face 1. A weight of 0 forbids it.
   final List<int> valueWeights;
 
-  /// Dice the player has to place.
+  /// The placements the level expects: the fewest dice that finish it.
   final int par;
 
-  final int moveLimit;
+  /// Null means unlimited moves.
+  final int? moveLimit;
 
   int get holes => rows * cols - dice;
 
-  double get lockedRatio => dice == 0 ? 0 : locked / dice;
+  /// Cells that stay empty at the start.
+  int get emptyCells => dice - filled;
+
+  double get lockedRatio => filled == 0 ? 0 : locked / filled;
+
+  double get filledRatio => dice == 0 ? 0 : filled / dice;
 
   /// The highest face the level may use.
   int get maxValue => valueWeights.lastIndexWhere((weight) => weight > 0) + 1;
 
+  /// True when the player has no move budget.
+  bool get isUnlimitedMoves => moveLimit == null;
+
   /// A simpler version of these params, for the generator's last attempts:
-  /// one die fewer, no decoys, no hidden clues.
+  /// one placement fewer, no hidden clues.
   LevelParams relaxed() => DifficultyCurve.relax(this);
 
   @override
@@ -92,99 +104,125 @@ class LevelParams extends Equatable {
   @override
   String toString() =>
       'level $levelNumber (${tier.name}) ${rows}x$cols, '
-      'dice $dice, locked $locked, par $par, moves $moveLimit, '
-      'hidden $hiddenClues, decoys $decoys';
+      'cells $dice, filled $filled, locked $locked, par $par, '
+      'moves ${moveLimit ?? 'any'}, hidden $hiddenClues';
 }
 
-/// The easy, slow, plateauing difficulty curve. Pure and deterministic: the
-/// same level number always gives the same [LevelParams].
+/// The easy, slow, sawtooth difficulty curve. Pure and deterministic: the same
+/// level number always gives the same [LevelParams].
+///
+/// Within every group of five levels, levels 1 to 4 are easy and level 5 is a
+/// small peak. Every peak is a little harder than the one before it, up to a
+/// global ceiling, and the level after a peak drops back down.
 abstract final class DifficultyCurve {
   /// The dice faces a casual player sees: small numbers first.
-  static const List<int> easyWeights = [4, 4, 3, 2, 1, 0];
-  static const List<int> growingWeights = [4, 4, 3, 3, 2, 1];
+  static const List<int> easyWeights = [5, 5, 4, 3, 0, 0];
+  static const List<int> growingWeights = [5, 5, 4, 4, 1, 0];
   static const List<int> plateauWeights = [5, 5, 4, 4, 2, 1];
+
+  /// The most placements any level asks for.
+  static const int maxPar = 5;
 
   static LevelParams paramsFor(int levelNumber) {
     final n = levelNumber < 1 ? 1 : levelNumber;
-    if (n <= 3) return _early(n);
-    if (n <= 10) return _simple(n);
-    if (n <= 20) return _growing(n);
-    return _plateau(n);
-  }
+    final group = (n - 1) ~/ 5;
+    final index = (n - 1) % 5;
+    final isPeak = index == 4;
 
-  // Levels 1 to 3: 3 or 4 dice, at least 60% of them given, one idea at a time.
-  static LevelParams _early(int n) {
-    final dice = n <= 2 ? 3 : 4;
-    final locked = n <= 2 ? 2 : 3;
+    // Level 1 is one short row: an easy welcome.
+    if (n == 1) {
+      return _paramsFor(
+        levelNumber: 1,
+        tier: LevelTier.early,
+        rows: 1,
+        cols: 3,
+        cells: 3,
+        locked: 1,
+        par: 1,
+        hiddenClues: 0,
+        valueWeights: easyWeights,
+      );
+    }
+
+    final par = isPeak ? _peakPar(group) : _normalPar(group, index);
+    final locked = _lockedFor(par, n);
+    final filled = par + locked;
+    // Empty boxes are common: only a part of the board holds a die.
+    final ratio = n <= 30 ? 0.68 : 0.55;
+    final empty = (filled * (1 - ratio) / ratio).ceil();
+    final maxSide = n <= 4 ? 3 : (n <= 40 ? 4 : 5);
+    final room = maxSide * maxSide;
+    var cells = filled + (empty < 1 ? 1 : empty);
+    if (cells > room) cells = room;
+    if (cells < filled + 1) cells = filled + 1;
+    final (rows, cols) = _boxFor(cells, maxSide);
+
     return _paramsFor(
       levelNumber: n,
-      tier: LevelTier.early,
-      dice: dice,
+      tier: _tierFor(n),
+      rows: rows,
+      cols: cols,
+      cells: cells,
       locked: locked,
-      hiddenClues: 0,
-      decoys: 0,
-      valueWeights: easyWeights,
+      par: par,
+      hiddenClues: n >= 31 && n % 4 == 0 ? 1 : 0,
+      valueWeights: _weightsFor(n),
     );
   }
 
-  // Levels 4 to 10: 4 to 6 dice, 40 to 50% given, still no decoys.
-  static LevelParams _simple(int n) {
-    final dice = _clamp(4 + (n - 4) ~/ 2, 4, 6);
-    final locked = switch (dice) { 4 => 2, 5 => 2, _ => 3 };
-    return _paramsFor(
-      levelNumber: n,
-      tier: LevelTier.simple,
-      dice: dice,
-      locked: locked,
-      hiddenClues: 0,
-      decoys: 0,
-      valueWeights: easyWeights,
-    );
+  /// The peak of a group: one placement more than the whole group before.
+  static int _peakPar(int group) {
+    final par = 3 + group;
+    return par > maxPar ? maxPar : par;
   }
 
-  // Levels 11 to 20: 6 to 8 dice, 30 to 40% given, then the first hidden clue
-  // and the first decoy, one at a time.
-  static LevelParams _growing(int n) {
-    final dice = _clamp(6 + (n - 11) ~/ 3, 6, 8);
-    final locked = switch (dice) { 6 => 2, 7 => 2, _ => 3 };
-    return _paramsFor(
-      levelNumber: n,
-      tier: LevelTier.growing,
-      dice: dice,
-      locked: locked,
-      hiddenClues: n >= 13 && n % 3 == 0 ? 1 : 0,
-      decoys: n >= 15 && n % 4 == 0 ? 1 : 0,
-      valueWeights: growingWeights,
-    );
+  /// A normal level of a group. Every value stays below the group's peak.
+  static int _normalPar(int group, int index) {
+    if (group == 0) return const [1, 2, 2, 2][index];
+    if (group == 1) return const [2, 3, 3, 3][index];
+    final par = 3 + (index % 2);
+    return par > maxPar ? maxPar : par;
   }
 
-  // Level 21 and up: the plateau. A four level wave: easy, easier, easy, a
-  // touch harder. Never harder than that.
-  static LevelParams _plateau(int n) {
-    final dice = switch ((n - 21) % 4) { 0 => 8, 1 => 7, 2 => 8, _ => 10 };
-    final locked = dice <= 8 ? 2 : 3;
-    return _paramsFor(
-      levelNumber: n,
-      tier: LevelTier.plateau,
-      dice: dice,
-      locked: locked,
-      hiddenClues: n % 3 == 0 ? 1 : 0,
-      decoys: n % 4 == 0 ? (n % 8 == 0 ? 2 : 1) : 0,
-      valueWeights: plateauWeights,
-    );
+  /// Givens are half of the filled cells early, a little fewer later.
+  static int _lockedFor(int par, int levelNumber) {
+    final ratio = levelNumber <= 30 ? 0.55 : 0.40;
+    final locked = (par * ratio / (1 - ratio)).round();
+    return locked < 1 ? 1 : locked;
   }
 
-  /// Drops a die, the decoys and the hidden clues from [params].
+  static LevelTier _tierFor(int n) {
+    if (n <= 12) return LevelTier.early;
+    if (n <= 40) return LevelTier.simple;
+    if (n <= 200) return LevelTier.growing;
+    return LevelTier.plateau;
+  }
+
+  static List<int> _weightsFor(int n) {
+    if (n <= 10) return easyWeights;
+    if (n <= 30) return growingWeights;
+    return plateauWeights;
+  }
+
+  /// Drops the hidden clues and one empty cell from [params]. The par stays:
+  /// a peak must keep its extra placement, or the wave would break.
   static LevelParams relax(LevelParams params) {
-    final fewer = params.dice > 3 ? params.dice - 1 : params.dice;
-    final keepLocked = params.locked < fewer ? params.locked : fewer - 1;
+    final cells = params.dice > params.filled + 1
+        ? params.dice - 1
+        : params.dice;
+    final (rows, cols) = _boxFor(
+      cells,
+      params.rows > params.cols ? params.rows : params.cols,
+    );
     return _paramsFor(
       levelNumber: params.levelNumber,
       tier: params.tier,
-      dice: fewer,
-      locked: keepLocked < 0 ? 0 : keepLocked,
+      rows: rows,
+      cols: cols,
+      cells: cells,
+      locked: params.locked,
+      par: params.par,
       hiddenClues: 0,
-      decoys: 0,
       valueWeights: params.valueWeights,
     );
   }
@@ -192,78 +230,60 @@ abstract final class DifficultyCurve {
   static LevelParams _paramsFor({
     required int levelNumber,
     required LevelTier tier,
-    required int dice,
+    required int rows,
+    required int cols,
+    required int cells,
     required int locked,
+    required int par,
     required int hiddenClues,
-    required int decoys,
     required List<int> valueWeights,
-  }) {
-    final (rows, cols) = _boxFor(dice, _maxRows(tier), _maxCols(tier));
-    final par = dice - locked;
-    return LevelParams._(
-      levelNumber: levelNumber,
-      tier: tier,
-      rows: rows,
-      cols: cols,
-      dice: dice,
-      locked: locked,
-      hiddenClues: hiddenClues,
-      decoys: decoys,
-      valueWeights: valueWeights,
-      par: par,
-      moveLimit: _moveLimit(par, levelNumber),
-    );
-  }
+  }) => LevelParams._(
+    levelNumber: levelNumber,
+    tier: tier,
+    rows: rows,
+    cols: cols,
+    dice: cells,
+    locked: locked,
+    hiddenClues: hiddenClues,
+    decoys: 0,
+    valueWeights: valueWeights,
+    par: par,
+    moveLimit: _moveLimit(par, levelNumber),
+  );
 
-  /// A generous budget: the player should almost never lose on moves.
-  static int _moveLimit(int par, int levelNumber) {
-    final safePar = par < 0 ? 0 : par;
-    final limit = levelNumber <= 20
-        ? (safePar * 2.0).ceil() + 4
-        : (safePar * 1.7).ceil() + 3;
+  /// Levels 1 to 12 have no move budget (R3). Later levels get a generous one
+  /// that tightens as the player learns.
+  static int? _moveLimit(int par, int levelNumber) {
+    if (levelNumber <= 12) return null;
+    final limit = levelNumber <= 30
+        ? par * 2 + 5
+        : levelNumber <= 200
+        ? (par * 1.9).ceil() + 4
+        : (par * 1.8).ceil() + 3;
     return limit < 1 ? 1 : limit;
   }
 
-  static int _maxRows(LevelTier tier) => switch (tier) {
-    LevelTier.early => 3,
-    LevelTier.simple => 4,
-    LevelTier.growing => 4,
-    LevelTier.plateau => 5,
-  };
-
-  static int _maxCols(LevelTier tier) => switch (tier) {
-    LevelTier.early => 3,
-    LevelTier.simple => 4,
-    LevelTier.growing => 5,
-    LevelTier.plateau => 5,
-  };
-
-  /// The most square box that fits [dice] dice with at most a quarter of the
-  /// cells left empty. A square board reads better than a long strip.
-  static (int, int) _boxFor(int dice, int maxRows, int maxCols) {
+  /// The smallest, most square box that holds [cells] cells in at most
+  /// [maxSide] rows and columns.
+  static (int, int) _boxFor(int cells, int maxSide) {
     (int, int)? best;
-    var bestShort = 0;
     var bestArea = 1 << 30;
-    for (var rows = 2; rows <= maxRows; rows++) {
-      for (var cols = 2; cols <= maxCols; cols++) {
+    var bestShort = 0;
+    for (var rows = 1; rows <= maxSide; rows++) {
+      for (var cols = 1; cols <= maxSide; cols++) {
         final area = rows * cols;
-        if (area < dice) continue;
-        if (area - dice > (area / 4).ceil()) continue;
+        if (area < cells) continue;
         final short = rows < cols ? rows : cols;
-        final better = short > bestShort ||
-            (short == bestShort && area < bestArea) ||
-            (short == bestShort && area == bestArea && rows <= cols);
+        final better = area < bestArea ||
+            (area == bestArea && short > bestShort) ||
+            (area == bestArea && short == bestShort && rows >= cols);
         if (best == null || better) {
           best = (rows, cols);
-          bestShort = short;
           bestArea = area;
+          bestShort = short;
         }
       }
     }
-    if (best != null) return best;
-    return dice <= 4 ? (2, 2) : (dice <= 6 ? (2, 3) : (3, 3));
+    return best ?? (maxSide, maxSide);
   }
-
-  static int _clamp(int value, int low, int high) =>
-      value < low ? low : (value > high ? high : value);
 }

@@ -22,7 +22,7 @@ void main() {
       ..writeln('${DifficultyScorer.easyCeiling}.')
       ..writeln()
       ..writeln(
-        '| Level | Tier | Grid | Dice | Locked | Hidden | Decoys | Par | Moves | Nodes | Solutions | Score |',
+        '| Level | Tier | Grid | Cells | Filled | Locked | Hidden | Par | Moves | Nodes | Solutions | Score |',
       )
       ..writeln('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
 
@@ -31,10 +31,8 @@ void main() {
       final report = generator.generateWithReport(n);
       final level = report.level;
       final params = DifficultyCurve.paramsFor(n);
-      final dice = level.playablePositions.length;
-      final decoys = level.tray
-          .where((stack) => stack.isDecoy)
-          .fold(0, (sum, stack) => sum + stack.count);
+      final cells = level.playablePositions.length;
+      final filled = level.parMoves + level.lockedDice.length;
       final hidden = level.clues.where((clue) => clue.isHidden).length;
       final solved = solver.solve(level, limit: 13);
       final score = DifficultyScorer.score(
@@ -46,8 +44,8 @@ void main() {
 
       buffer.writeln(
         '| $n | ${params.tier.name} | ${level.rows}x${level.cols} '
-        '| $dice | ${level.lockedDice.length} | $hidden | $decoys '
-        '| ${level.parMoves} | ${level.moveLimit} '
+        '| $cells | $filled | ${level.lockedDice.length} | $hidden '
+        '| ${level.parMoves} | ${level.moveLimit ?? 'any'} '
         '| ${solved.nodes} | ${solved.solutionCount} | $score |',
       );
     }
