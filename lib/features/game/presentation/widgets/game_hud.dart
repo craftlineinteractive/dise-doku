@@ -4,20 +4,23 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_durations.dart';
+import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared_widgets/buttons/icon_game_button.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
 import '../../../../shared_widgets/icons/heart_shape.dart';
-import '../../../../shared_widgets/layout/game_top_bar.dart';
 
-/// In-game HUD: home and restart on the left, the level title in the middle,
-/// the hearts chip and the moves chip on the right.
+/// In-game HUD.
 ///
-/// Both chips keep one fixed size, so nothing jumps when a count changes
-/// width. The title sits in its own layer, so it stays centred on the screen
-/// and not on the space the buttons leave over.
+/// First row: home and restart on the left, the level title centred on the
+/// screen, the moves chip on the right. Second row: the hearts pill, aligned
+/// with the home button.
+///
+/// The title sits in its own layer, so it stays centred on the screen and not
+/// on the space the buttons leave over. Both chips keep one fixed size, so
+/// nothing jumps when a count changes width.
 class GameHud extends StatelessWidget {
   const GameHud({
     super.key,
@@ -34,71 +37,97 @@ class GameHud extends StatelessWidget {
   /// Moves left, or null for a level with unlimited moves.
   final int? moves;
 
-  final int hearts;
+  /// Hearts left, or null when hearts are unlimited.
+  final int? hearts;
+
   final int maxHearts;
 
   final VoidCallback? onHome;
   final VoidCallback? onRestart;
 
-  /// Width the title keeps clear of the buttons and the chips.
+  static const double _controlSize = 44;
+
+  /// Width the title keeps clear of the buttons and the chip.
   static const double _titleGuard = 104;
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
+    final width = MediaQuery.sizeOf(context).width;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        GameTopBar(
-          leading: [
-            IconGameButton(
-              icon: AppIconType.home,
-              tooltip: 'Home',
-              size: 44,
-              onPressed: onHome ?? () {},
+        Stack(
+          children: [
+            Row(
+              children: [
+                IconGameButton(
+                  icon: AppIconType.home,
+                  tooltip: 'Home',
+                  size: _controlSize,
+                  softEdge: true,
+                  onPressed: onHome ?? () {},
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                IconGameButton(
+                  icon: AppIconType.restart,
+                  tooltip: 'Restart level',
+                  size: _controlSize,
+                  softEdge: true,
+                  onPressed: onRestart ?? () {},
+                ),
+                const Spacer(),
+                _MovesChip(
+                  moves: moves,
+                  width: width * 0.16,
+                  height: width * 0.11,
+                ),
+              ],
             ),
-            IconGameButton(
-              icon: AppIconType.restart,
-              tooltip: 'Restart level',
-              size: 44,
-              onPressed: onRestart ?? () {},
-            ),
-          ],
-          trailing: [
-            _HeartsChip(count: hearts, max: maxHearts),
-            _MovesChip(moves: moves),
-          ],
-        ),
-        Positioned(
-          top: 0,
-          bottom: AppSpacing.sm,
-          left: 0,
-          right: 0,
-          child: IgnorePointer(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: _titleGuard),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    style: AppTextStyles.title.copyWith(color: AppColors.navy),
+            Positioned(
+              top: 0,
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: IgnorePointer(
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: _titleGuard,
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        title,
+                        maxLines: 1,
+                        style: AppTextStyles.title.copyWith(
+                          color: AppColors.navy,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: _HeartsChip(count: hearts, max: maxHearts),
         ),
       ],
     );
   }
 }
 
-/// Heart plus the remaining count, in one fixed pill. The chip pops on change
-/// and keeps its width for one digit and for two.
+/// Heart plus the remaining count, in one fixed white pill. The chip pops on
+/// change and keeps its width for one digit and for two.
 class _HeartsChip extends StatefulWidget {
   const _HeartsChip({required this.count, required this.max});
 
-  final int count;
+  /// Null means hearts are unlimited.
+  final int? count;
   final int max;
 
   @override
@@ -126,16 +155,21 @@ class _HeartsChipState extends State<_HeartsChip>
 
   @override
   Widget build(BuildContext context) {
+    final isUnlimited = widget.count == null;
+    final label = isUnlimited
+        ? 'unlimited hearts'
+        : '${widget.count} of ${widget.max} hearts left';
+
     return Semantics(
-      label: '${widget.count} of ${widget.max} hearts left',
+      label: label,
       child: ExcludeSemantics(
         child: SizedBox(
           key: const ValueKey('hud-hearts'),
-          width: 64,
-          height: 44,
+          width: 62,
+          height: 30,
           child: DecoratedBox(
             decoration: const BoxDecoration(
-              color: AppColors.navy,
+              color: AppColors.white,
               borderRadius: AppRadii.pillAll,
             ),
             child: Center(
@@ -148,18 +182,28 @@ class _HeartsChipState extends State<_HeartsChip>
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    HeartShape(size: 16, filled: widget.count > 0),
+                    const HeartShape(size: 17),
                     const SizedBox(width: AppSpacing.xs),
-                    Text(
-                      '${widget.count}',
-                      maxLines: 1,
-                      style: AppTextStyles.number.copyWith(
-                        fontSize: 19,
-                        height: 1,
-                        color: AppColors.textLight,
-                        fontFeatures: const [FontFeature.tabularFigures()],
+                    if (isUnlimited)
+                      const SizedBox(
+                        key: ValueKey('hud-hearts-infinity'),
+                        width: 18,
+                        height: 11,
+                        child: CustomPaint(
+                          painter: _InfinityPainter(color: AppColors.navy),
+                        ),
+                      )
+                    else
+                      Text(
+                        '${widget.count}',
+                        maxLines: 1,
+                        style: AppTextStyles.number.copyWith(
+                          fontSize: 17,
+                          height: 1,
+                          color: AppColors.navy,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -171,13 +215,19 @@ class _HeartsChipState extends State<_HeartsChip>
   }
 }
 
-/// Number over the word MOVES, in one fixed pill. The number turns amber at
-/// three moves and red at none; an unlimited level draws an infinity sign in
-/// the same box, so the chip never changes size.
+/// Number over the word MOVES, in one wide fixed chip. The number turns amber
+/// at three moves and red at none; an unlimited level draws an infinity sign
+/// in the same box, so the chip never changes size.
 class _MovesChip extends StatelessWidget {
-  const _MovesChip({required this.moves});
+  const _MovesChip({
+    required this.moves,
+    required this.width,
+    required this.height,
+  });
 
   final int? moves;
+  final double width;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
@@ -196,25 +246,25 @@ class _MovesChip extends StatelessWidget {
       child: ExcludeSemantics(
         child: SizedBox(
           key: const ValueKey('hud-moves'),
-          width: 46,
-          height: 44,
+          width: width,
+          height: height,
           child: DecoratedBox(
-            decoration: const BoxDecoration(
-              color: AppColors.navy,
-              borderRadius: AppRadii.pillAll,
+            decoration: BoxDecoration(
+              color: GameColors.hudChip,
+              borderRadius: BorderRadius.circular(height * 0.28),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 SizedBox(
-                  height: 21,
+                  height: height * 0.5,
                   child: Center(
                     child: isUnlimited
-                        ? const SizedBox(
-                            key: ValueKey('hud-infinity'),
-                            width: 20,
-                            height: 12,
-                            child: CustomPaint(
+                        ? SizedBox(
+                            key: const ValueKey('hud-infinity'),
+                            width: width * 0.42,
+                            height: height * 0.28,
+                            child: const CustomPaint(
                               painter: _InfinityPainter(
                                 color: AppColors.textLight,
                               ),
@@ -227,7 +277,7 @@ class _MovesChip extends StatelessWidget {
                               '$value',
                               maxLines: 1,
                               style: AppTextStyles.number.copyWith(
-                                fontSize: 19,
+                                fontSize: height * 0.5,
                                 height: 1,
                                 color: numberColor,
                                 fontFeatures: const [
@@ -242,10 +292,10 @@ class _MovesChip extends StatelessWidget {
                   'MOVES',
                   maxLines: 1,
                   style: AppTextStyles.caption.copyWith(
-                    fontSize: 8,
+                    fontSize: height * 0.19,
                     height: 1.1,
-                    letterSpacing: 0.5,
-                    color: AppColors.textLight.withValues(alpha: 0.8),
+                    letterSpacing: 0.6,
+                    color: AppColors.textLight.withValues(alpha: 0.82),
                   ),
                 ),
               ],
@@ -267,7 +317,9 @@ class _InfinityPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final r = size.height * 0.36;
     final path = Path()
-      ..addOval(Rect.fromCircle(center: Offset(r * 1.12, size.height / 2), radius: r))
+      ..addOval(
+        Rect.fromCircle(center: Offset(r * 1.12, size.height / 2), radius: r),
+      )
       ..addOval(
         Rect.fromCircle(
           center: Offset(size.width - r * 1.12, size.height / 2),

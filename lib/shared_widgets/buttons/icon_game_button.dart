@@ -17,6 +17,7 @@ class IconGameButton extends ConsumerStatefulWidget {
     this.size = 52,
     this.tooltip,
     this.isDisabled = false,
+    this.softEdge = false,
   });
 
   final AppIconType icon;
@@ -24,6 +25,9 @@ class IconGameButton extends ConsumerStatefulWidget {
   final double size;
   final String? tooltip;
   final bool isDisabled;
+
+  /// A very soft bottom edge, so the button sits on a flat background.
+  final bool softEdge;
 
   @override
   ConsumerState<IconGameButton> createState() => _IconGameButtonState();
@@ -81,6 +85,15 @@ class _IconGameButtonState extends ConsumerState<IconGameButton>
                         ? fill
                         : Color.lerp(fill, AppColors.navy, 0.12) !,
                     borderRadius: AppRadii.iconButtonAll,
+                    boxShadow: widget.softEdge
+                        ? const [
+                            BoxShadow(
+                              color: Color(0x14141B34),
+                              blurRadius: 0,
+                              offset: Offset(0, 3),
+                            ),
+                          ]
+                        : null,
                   ),
                   child: child,
                 ),

@@ -212,3 +212,12 @@ Plan and findings: `docs/game_ui_fix_plan.md`. One commit per step.
 - Clue tiles: red `#E0463A` for every unmatched line (pending, under, over),
   green `#1F9D5B` with the white check badge when matched, grey `?` hidden.
   The cross badge and the navy pending tone are gone.
+
+## Game screen match, step A3 (top bar, moves chip, hearts row)
+
+- Top row: home and restart (cream squares, soft bottom edge), the title
+  centred on the screen, and one wide navy `#161D33` moves chip
+  (16% of the width by 11%, radius 28% of its height) with the number or the
+  infinity sign and the caption MOVES.
+- Hearts moved to their own row under the home button: a white pill with the
+  red heart and only the count (or the infinity sign when hearts are null).

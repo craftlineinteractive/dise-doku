@@ -19,6 +19,10 @@ abstract final class GameColors {
   static const Color dieGhostFill = Color(0x4DFFFFFF);
   static const Color dieGhostPip = Color(0x99707A90);
 
+  // ---- HUD ----------------------------------------------------------------
+  /// Dark navy of the moves chip.
+  static const Color hudChip = Color(0xFF161D33);
+
   // ---- Screen -------------------------------------------------------------
   /// The game screen background: one flat colour, no gradient, no shapes.
   static const Color screenFlat = Color(0xFFE9EDF3);

@@ -173,7 +173,8 @@ void main() {
           ],
         ),
       ),
-      surface: const Size(392, 320),
+      // Four HUDs: each is a top row plus the hearts row.
+      surface: const Size(392, 420),
     );
 
     await expectLater(
