@@ -96,11 +96,6 @@ class SettingsPage extends ConsumerWidget {
               child: Column(
                 children: [
                   SettingsRow(
-                    icon: AppIconType.trophy,
-                    label: 'Credits',
-                    onTap: () => context.goCredits(),
-                  ),
-                  SettingsRow(
                     icon: AppIconType.shop,
                     label: 'Restore purchases',
                     onTap: () => showGameToast(
