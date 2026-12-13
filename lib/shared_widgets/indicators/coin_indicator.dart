@@ -8,6 +8,7 @@ import '../../core/theme/app_durations.dart';
 import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../l10n/locale_override.dart';
 import '../icons/app_icon.dart';
 import '../icons/coin_shape.dart';
 
@@ -30,7 +31,7 @@ class CoinIndicator extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Semantics(
-          label: '$value coins',
+          label: context.l10n.coinsSemantics(value),
           child: ExcludeSemantics(
             child: Container(
               padding: const EdgeInsets.fromLTRB(
@@ -92,7 +93,7 @@ class _PlusButtonState extends ConsumerState<_PlusButton> {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Add coins',
+      label: context.l10n.addCoins,
       child: ExcludeSemantics(
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,

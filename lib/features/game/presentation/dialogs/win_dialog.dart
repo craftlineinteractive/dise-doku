@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_curves.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/buttons/icon_game_button.dart';
 import '../../../../shared_widgets/dialogs/game_dialog.dart';
@@ -54,7 +55,7 @@ class WinDialog extends StatelessWidget {
   }) {
     return showGameDialog<void>(
       context,
-      title: 'Level complete!',
+      title: context.l10n.dialogWinTitle,
       dismissible: false,
       showCloseButton: false,
       child: Builder(
@@ -105,9 +106,9 @@ class WinDialog extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _Stat(label: 'MOVES', value: '$moves'),
+              _Stat(label: context.l10n.winMoves, value: '$moves'),
               const SizedBox(width: AppSpacing.sm),
-              _Stat(label: 'PAR', value: '$par'),
+              _Stat(label: context.l10n.winPar, value: '$par'),
               const SizedBox(width: AppSpacing.md),
               const CoinShape(size: 20),
               const SizedBox(width: AppSpacing.xs),
@@ -128,18 +129,18 @@ class WinDialog extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.lg),
         GameButton(
-          label: 'Next level',
+          label: context.l10n.winNextLevel,
           expand: true,
           onPressed: onNext,
-          semanticLabel: 'Next level, level ${level + 1}',
+          semanticLabel: context.l10n.winNextLevelSemantics(level + 1),
         ),
         const SizedBox(height: AppSpacing.sm),
         GameButton(
-          label: 'x2 coins · Ad',
+          label: context.l10n.winDoubleCoins,
           icon: AppIconType.play,
           variant: GameButtonVariant.gold,
           expand: true,
-          semanticLabel: 'Double coins with a rewarded ad',
+          semanticLabel: context.l10n.winDoubleCoinsSemantics,
           onPressed: onDoubleCoins,
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -148,13 +149,13 @@ class WinDialog extends StatelessWidget {
           children: [
             IconGameButton(
               icon: AppIconType.restart,
-              tooltip: 'Replay',
+              tooltip: context.l10n.winReplay,
               onPressed: onReplay,
             ),
             const SizedBox(width: AppSpacing.md),
             IconGameButton(
               icon: AppIconType.home,
-              tooltip: 'Home',
+              tooltip: context.l10n.commonHome,
               onPressed: onHome,
             ),
           ],

@@ -106,7 +106,7 @@ void main() {
     await _show(tester, _hud(moves: null));
     expect(
       tester.getSemantics(find.byKey(const ValueKey('hud-moves'))).label,
-      'unlimited moves',
+      'Unlimited moves',
     );
     handle.dispose();
   });

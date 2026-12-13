@@ -2,6 +2,7 @@ import 'package:disedoku/core/routing/app_router.dart';
 import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/core/theme/app_text_styles.dart';
 import 'package:disedoku/core/theme/app_theme.dart';
+import 'package:disedoku/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:disedoku/shared_widgets/buttons/icon_game_button.dart';
@@ -20,6 +21,9 @@ Widget routerApp({
     child: MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
+      locale: const Locale('en'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: buildAppRouter(initialLocation: initialLocation),
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(

@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../l10n/locale_override.dart';
 import '../buttons/game_button.dart';
 import 'game_dialog.dart';
 
@@ -14,8 +15,8 @@ class ConfirmDialog extends StatelessWidget {
     required this.message,
     required this.onConfirm,
     this.onCancel,
-    this.confirmLabel = 'Yes',
-    this.cancelLabel = 'Cancel',
+    this.confirmLabel,
+    this.cancelLabel,
     this.confirmVariant = GameButtonVariant.primary,
   });
 
@@ -23,8 +24,8 @@ class ConfirmDialog extends StatelessWidget {
   final String message;
   final VoidCallback onConfirm;
   final VoidCallback? onCancel;
-  final String confirmLabel;
-  final String cancelLabel;
+  final String? confirmLabel;
+  final String? cancelLabel;
   final GameButtonVariant confirmVariant;
 
   static Future<void> show(
@@ -32,8 +33,8 @@ class ConfirmDialog extends StatelessWidget {
     required String title,
     required String message,
     required VoidCallback onConfirm,
-    String confirmLabel = 'Yes',
-    String cancelLabel = 'Cancel',
+    String? confirmLabel,
+    String? cancelLabel,
     bool dismissible = true,
     GameButtonVariant confirmVariant = GameButtonVariant.primary,
   }) {
@@ -73,7 +74,7 @@ class ConfirmDialog extends StatelessWidget {
           children: [
             Expanded(
               child: GameButton(
-                label: cancelLabel,
+                label: cancelLabel ?? context.l10n.commonCancel,
                 variant: GameButtonVariant.ghost,
                 expand: true,
                 onPressed: onCancel ?? () => Navigator.of(context).maybePop(),
@@ -82,7 +83,7 @@ class ConfirmDialog extends StatelessWidget {
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: GameButton(
-                label: confirmLabel,
+                label: confirmLabel ?? context.l10n.commonYes,
                 variant: confirmVariant,
                 expand: true,
                 onPressed: onConfirm,

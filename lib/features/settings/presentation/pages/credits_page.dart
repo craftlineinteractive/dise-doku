@@ -5,6 +5,7 @@ import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/indicators/game_loader.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
@@ -48,7 +49,7 @@ class _CreditsPageState extends State<CreditsPage> {
   Widget build(BuildContext context) {
     return GameScaffold(
       topBar: PageHeader(
-        title: 'Credits',
+        title: context.l10n.creditsTitle,
         onBack: () => context.backOrHome(),
       ),
       body: FutureBuilder<String>(
@@ -82,7 +83,7 @@ class _ErrorState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'Could not load credits',
+              context.l10n.creditsErrorTitle,
               textAlign: TextAlign.center,
               style: AppTextStyles.sectionTitle.copyWith(
                 color: AppColors.navy,
@@ -90,12 +91,16 @@ class _ErrorState extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
-              'The credits file is missing or unreadable.',
+              context.l10n.creditsErrorBody,
               textAlign: TextAlign.center,
               style: AppTextStyles.body,
             ),
             const SizedBox(height: AppSpacing.lg),
-            GameButton(label: 'Retry', expand: true, onPressed: onRetry),
+            GameButton(
+              label: context.l10n.commonRetry,
+              expand: true,
+              onPressed: onRetry,
+            ),
           ],
         ),
       ),

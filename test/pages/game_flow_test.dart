@@ -104,7 +104,7 @@ void main() {
     await tapLabel(tester, 'Hint');
     await pumpDialog(tester);
 
-    expect(find.text('No hint left'), findsOneWidget);
+    expect(find.text('No Hint left'), findsOneWidget);
     expect(find.text('Watch ad · +1'), findsWidgets);
   });
 

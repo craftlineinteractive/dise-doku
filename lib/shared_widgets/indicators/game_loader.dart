@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radii.dart';
+import '../../l10n/locale_override.dart';
 
 /// Three bouncing dice dots with a rounded-square silhouette.
 class GameLoader extends StatefulWidget {
@@ -38,7 +39,7 @@ class _GameLoaderState extends State<GameLoader>
     final dot = widget.size * 0.22;
 
     return Semantics(
-      label: 'Loading',
+      label: context.l10n.commonLoading,
       child: RepaintBoundary(
         child: SizedBox(
           width: dot * 5,

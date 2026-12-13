@@ -9,6 +9,7 @@ import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/buttons/icon_game_button.dart';
 import '../../../../shared_widgets/dialogs/no_hearts_dialog.dart';
@@ -48,7 +49,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     }
     _lastBackPress = now;
     if (!mounted) return;
-    showGameToast(context, 'Press back again to exit');
+    showGameToast(context, context.l10n.homeExitHint);
   }
 
   void _play(int level, int hearts, String nextHeartText) {
@@ -56,9 +57,11 @@ class _HomePageState extends ConsumerState<HomePage> {
       showNoHeartsDialog(
         context,
         hearts: hearts,
-        timerText: 'Next heart in $nextHeartText',
-        onWatchAd: () => showGameToast(context, 'Ad flow not connected yet'),
-        onRefill: () => showGameToast(context, 'Shop not connected yet'),
+        timerText: context.l10n.homeNextHeartIn(nextHeartText),
+        onWatchAd: () =>
+            showGameToast(context, context.l10n.toastAdNotConnected),
+        onRefill: () =>
+            showGameToast(context, context.l10n.toastShopNotConnected),
       );
       return;
     }
@@ -95,7 +98,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             const SizedBox(width: AppSpacing.sm),
             IconGameButton(
               icon: AppIconType.settings,
-              tooltip: 'Settings',
+              tooltip: context.l10n.homeSettings,
               size: 48,
               onPressed: () => context.goSettings(),
             ),
@@ -143,7 +146,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                 children: [
                   HomeRoundAction(
                     icon: AppIconType.gift,
-                    label: 'Reward',
+                    label: context.l10n.homeReward,
                     showDot: ref.watch(
                       dailyRewardMockProvider.select((s) => s.canClaim),
                     ),
@@ -151,12 +154,12 @@ class _HomePageState extends ConsumerState<HomePage> {
                   ),
                   HomeRoundAction(
                     icon: AppIconType.shop,
-                    label: 'Shop',
+                    label: context.l10n.homeShop,
                     onPressed: () => context.goShop(),
                   ),
                   HomeRoundAction(
                     icon: AppIconType.noAds,
-                    label: 'No ads',
+                    label: context.l10n.homeNoAds,
                     onPressed: () => context.goShop(),
                   ),
                 ],
@@ -189,7 +192,7 @@ class _PlayBlock extends StatelessWidget {
         SizedBox(
           width: 240,
           child: GameButton(
-            label: 'PLAY',
+            label: context.l10n.homePlay,
             size: GameButtonSize.large,
             expand: true,
             onPressed: onPressed,
@@ -197,7 +200,7 @@ class _PlayBlock extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          'Level $level',
+          context.l10n.commonLevelTitle(level),
           maxLines: 1,
           style: AppTextStyles.title.copyWith(color: AppColors.navy),
         ),

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/controls/game_tab_bar.dart';
 import '../../../../shared_widgets/feedback/game_toast.dart';
@@ -13,6 +14,7 @@ import '../../../../shared_widgets/motion/staggered_entrance.dart';
 import '../../../home/data/mock/player_mock.dart';
 import '../../../settings/data/mock/settings_mock.dart';
 import '../../data/mock/shop_catalog_mock.dart';
+import '../shop_copy.dart';
 import '../widgets/shop_item_card.dart';
 
 /// Shop: coin wallet, three tabs of product cards and a restore button.
@@ -34,26 +36,25 @@ class _ShopPageState extends ConsumerState<ShopPage> {
       settingsMockProvider.select((s) => s.reduceMotion),
     );
     final items = catalog.where((item) => _tab.contains(item.kind)).toList();
+    final l10n = context.l10n;
 
     return GameScaffold(
       topBar: PageHeader(
-        title: 'Shop',
+        title: l10n.shopTitle,
         onBack: () => context.backOrHome(),
         trailing: [
           CoinIndicator(
             value: player.coins,
             iconSize: 16,
-            onPlus: () => showGameToast(
-              context,
-              'Purchase flow not connected yet',
-            ),
+            onPlus: () =>
+                showGameToast(context, l10n.toastPurchaseNotConnected),
           ),
         ],
       ),
       body: Column(
         children: [
           GameTabBar(
-            labels: [for (final tab in ShopTab.values) tab.label],
+            labels: [for (final tab in ShopTab.values) shopTabLabel(l10n, tab)],
             selectedIndex: _tab.index,
             onSelected: (index) =>
                 setState(() => _tab = ShopTab.values[index]),
@@ -73,10 +74,8 @@ class _ShopPageState extends ConsumerState<ShopPage> {
                 animate: animate,
                 child: ShopItemCard(
                   item: items[index],
-                  onBuy: () => showGameToast(
-                    context,
-                    'Purchase flow not connected yet',
-                  ),
+                  onBuy: () =>
+                      showGameToast(context, l10n.toastPurchaseNotConnected),
                 ),
               ),
             ),
@@ -84,14 +83,12 @@ class _ShopPageState extends ConsumerState<ShopPage> {
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
             child: GameButton(
-              label: 'Restore purchases',
+              label: l10n.shopRestore,
               variant: GameButtonVariant.ghost,
               size: GameButtonSize.small,
               expand: true,
-              onPressed: () => showGameToast(
-                context,
-                'Store not connected yet',
-              ),
+              onPressed: () =>
+                  showGameToast(context, l10n.toastStoreNotConnected),
             ),
           ),
         ],

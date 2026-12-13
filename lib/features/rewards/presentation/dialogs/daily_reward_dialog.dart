@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/dialogs/game_dialog.dart';
 import '../../../../shared_widgets/dialogs/reward_dialog.dart';
@@ -55,7 +56,7 @@ class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
 
     RewardDialog.show(
       context,
-      title: 'Day ${today.day} reward',
+      title: context.l10n.rewardDayTitle(today.day),
       amount: '+$amount',
     );
   }
@@ -69,7 +70,7 @@ class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          'Come back every day for a bigger reward.',
+          context.l10n.rewardDailyIntro,
           textAlign: TextAlign.center,
           style: AppTextStyles.body.copyWith(
             color: AppColors.navy.withValues(alpha: 0.75),
@@ -92,7 +93,9 @@ class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
         ),
         const SizedBox(height: AppSpacing.lg),
         GameButton(
-          label: today == null ? 'Come back tomorrow' : 'Claim ${today.amount}',
+          label: today == null
+              ? context.l10n.rewardComeBack
+              : context.l10n.rewardClaim(today.amount),
           variant: GameButtonVariant.gold,
           expand: true,
           isDisabled: today == null,
@@ -107,7 +110,7 @@ class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
 Future<void> showDailyRewardDialog(BuildContext context) {
   return showGameDialog<void>(
     context,
-    title: 'Daily reward',
+    title: context.l10n.rewardDailyTitle,
     child: const DailyRewardDialog(),
   );
 }

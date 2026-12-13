@@ -7,6 +7,7 @@ import '../../core/theme/app_durations.dart';
 import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../l10n/locale_override.dart';
 import '../icons/heart_shape.dart';
 
 /// Lets the game trigger heart animations from outside (e.g. after a purchase
@@ -89,7 +90,7 @@ class _HeartIndicatorState extends State<HeartIndicator>
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '${widget.count} of ${widget.max} hearts',
+      label: context.l10n.gameHeartsLeft(widget.count, widget.max),
       child: ExcludeSemantics(
         child: Column(
           mainAxisSize: MainAxisSize.min,

@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
 import '../../../../shared_widgets/icons/coin_shape.dart';
 import '../../data/mock/daily_reward_mock.dart';
@@ -48,7 +49,7 @@ class RewardCell extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           Text(
-            'Day ${day.day}',
+            context.l10n.rewardDay(day.day),
             maxLines: 1,
             style: AppTextStyles.caption.copyWith(
               color: isClaimed || isToday
@@ -118,10 +119,10 @@ class RewardCell extends StatelessWidget {
 
     return Semantics(
       label: isClaimed
-          ? 'Day ${day.day}, claimed'
+          ? context.l10n.rewardDayClaimed(day.day)
           : isToday
-              ? 'Day ${day.day}, today, ${day.amount} coins'
-              : 'Day ${day.day}, locked',
+          ? context.l10n.rewardDayToday(day.day, day.amount)
+          : context.l10n.rewardDayLocked(day.day),
       child: ExcludeSemantics(child: cell),
     );
   }

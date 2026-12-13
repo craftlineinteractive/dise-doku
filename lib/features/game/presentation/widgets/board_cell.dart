@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/app_durations.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../../l10n/locale_override.dart';
 import '../models/board_visual.dart';
 import '../painters/cell_painter.dart';
 import 'dice_widget.dart';
@@ -68,14 +70,14 @@ class _BoardCellState extends State<BoardCell>
     super.dispose();
   }
 
-  String get _semanticsLabel {
+  String _semanticsLabel(AppLocalizations l10n) {
     final cell = widget.cell;
     final row = cell.row + 1;
     final col = cell.col + 1;
     final die = cell.die;
-    if (die == null) return 'Row $row, column $col, empty';
-    if (die.isLocked) return 'Row $row, column $col, die ${die.value}, locked';
-    return 'Row $row, column $col, die ${die.value}';
+    if (die == null) return l10n.boardCellEmpty(row, col);
+    if (die.isLocked) return l10n.boardCellDieLocked(row, col, die.value);
+    return l10n.boardCellDie(row, col, die.value);
   }
 
   @override
@@ -97,7 +99,7 @@ class _BoardCellState extends State<BoardCell>
     // The die fills its cell: same size, same radius, same origin.
 
     return Semantics(
-      label: _semanticsLabel,
+      label: _semanticsLabel(context.l10n),
       button: widget.onTap != null && (cell.isEmpty || die != null),
       child: ExcludeSemantics(
         child: MouseRegion(

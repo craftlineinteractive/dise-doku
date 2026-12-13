@@ -7,6 +7,7 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/backgrounds/flat_background.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/dialogs/confirm_dialog.dart';
@@ -18,6 +19,7 @@ import '../../../home/data/mock/player_mock.dart';
 import '../../application/game_controller.dart';
 import '../../application/game_state_mapper.dart';
 import '../../domain/domain.dart';
+import '../booster_names.dart';
 import '../dialogs/booster_empty_dialog.dart';
 import '../dialogs/lose_dialog.dart';
 import '../dialogs/win_dialog.dart';
@@ -73,9 +75,9 @@ class _GamePageState extends ConsumerState<GamePage> {
   void _confirmLeave() {
     ConfirmDialog.show(
       context,
-      title: 'Leave level?',
-      message: 'Your progress in this level will be lost.',
-      confirmLabel: 'Leave',
+      title: context.l10n.gameLeaveTitle,
+      message: context.l10n.gameLeaveBody,
+      confirmLabel: context.l10n.gameLeaveConfirm,
       confirmVariant: GameButtonVariant.danger,
       onConfirm: () {
         if (mounted) context.backOrHome();
@@ -86,9 +88,9 @@ class _GamePageState extends ConsumerState<GamePage> {
   void _confirmRestart() {
     ConfirmDialog.show(
       context,
-      title: 'Restart level?',
-      message: 'You will lose a heart. (Mock: no heart is spent.)',
-      confirmLabel: 'Restart',
+      title: context.l10n.gameRestartTitle,
+      message: context.l10n.gameRestartBody,
+      confirmLabel: context.l10n.gameRestartConfirm,
       onConfirm: _restart,
     );
   }
@@ -99,8 +101,10 @@ class _GamePageState extends ConsumerState<GamePage> {
       showBoosterEmptyDialog(
         context,
         kind: kind,
-        onWatchAd: () => showGameToast(context, 'Ad flow not connected yet'),
-        onBuy: () => showGameToast(context, 'Shop not connected yet'),
+        onWatchAd: () =>
+            showGameToast(context, context.l10n.toastAdNotConnected),
+        onBuy: () =>
+            showGameToast(context, context.l10n.toastShopNotConnected),
       );
       return;
     }
@@ -115,9 +119,12 @@ class _GamePageState extends ConsumerState<GamePage> {
     if (!worked) return;
 
     ref.read(playerMockProvider.notifier).useBooster(kind);
-    final message = kind == BoosterKind.hint && ref.read(gameControllerProvider).hintIsRemoval
-        ? 'Take this die back'
-        : '${kind.label} used';
+    final l10n = context.l10n;
+    final message =
+        kind == BoosterKind.hint &&
+            ref.read(gameControllerProvider).hintIsRemoval
+        ? l10n.gameHintTakeBack
+        : l10n.gameBoosterUsed(boosterName(l10n, kind));
     showGameToast(context, message, tone: GameToastTone.success);
   }
 
@@ -148,7 +155,8 @@ class _GamePageState extends ConsumerState<GamePage> {
       },
       onReplay: _restart,
       onHome: () => context.go(AppRoutes.homePath),
-      onDoubleCoins: () => showGameToast(context, 'Ad flow not connected yet'),
+      onDoubleCoins: () =>
+          showGameToast(context, context.l10n.toastAdNotConnected),
     );
   }
 
@@ -162,7 +170,8 @@ class _GamePageState extends ConsumerState<GamePage> {
         ref.read(playerMockProvider.notifier).loseHeart();
         _restart();
       },
-      onWatchAd: () => showGameToast(context, 'Ad flow not connected yet'),
+      onWatchAd: () =>
+          showGameToast(context, context.l10n.toastAdNotConnected),
       onHome: () => context.go(AppRoutes.homePath),
     );
   }
@@ -180,7 +189,7 @@ class _GamePageState extends ConsumerState<GamePage> {
 
     ref.listen<GameSessionState>(gameControllerProvider, (previous, next) {
       if (previous?.rejectionTrigger != next.rejectionTrigger) {
-        final message = next.rejection?.message;
+        final message = rejectionText(context.l10n, next.rejection);
         if (message != null && mounted) showGameToast(context, message);
       }
       // Only react to this route's level; the previous win may still be in
@@ -221,7 +230,7 @@ class _GamePageState extends ConsumerState<GamePage> {
           vertical: AppSpacing.xs,
         ),
         topBar: GameHud(
-          title: 'Level ${widget.level}',
+          title: context.l10n.commonLevelTitle(widget.level),
           moves: game?.movesLeft,
           hearts: player.hearts,
           maxHearts: player.maxHearts,
@@ -283,7 +292,7 @@ class _GamePageState extends ConsumerState<GamePage> {
                       level: widget.level,
                       onLocked: (unlockLevel) => showGameToast(
                         context,
-                        'Unlocks at level $unlockLevel',
+                        context.l10n.gameUnlocksAtLevel(unlockLevel),
                       ),
                       onHint: () => _useBooster(BoosterKind.hint),
                       onUndo: () => _useBooster(BoosterKind.undo),
@@ -301,11 +310,11 @@ class _GamePageState extends ConsumerState<GamePage> {
                   steps: [
                     TutorialStep(
                       targetKey: _trayKey,
-                      text: 'Tap a die, then an empty cell to place it.',
+                      text: context.l10n.gameTutorialPlace,
                     ),
                     TutorialStep(
                       targetKey: _boosterKey,
-                      text: 'Stuck? Boosters help you out of a corner.',
+                      text: context.l10n.gameTutorialBoosters,
                     ),
                   ],
                   onDone: () {

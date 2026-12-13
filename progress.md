@@ -262,3 +262,15 @@ Plan and findings: `docs/game_ui_fix_plan.md`. One commit per step.
 
 - `lib/l10n/language_catalog.dart`: 45 languages with the locale, the English
   name, the native name and the RTL flag. Native names are constants.
+
+## Languages, step B3 (strings in the ARB files)
+
+- Every user-visible string in `lib/features` and `lib/shared_widgets` now comes
+  from `lib/l10n/app_en.arb` through `context.l10n`; the debug dev gallery is
+  the only allow-listed English screen.
+- Mock data holds enums and numbers, not sentences: shop products carry a
+  `ShopItemCopy`, boosters carry `BoosterKind`, and refusals are translated
+  from `RejectReason` in the presentation layer.
+- `docs/translation_glossary.md` fixes one word per term.
+- `tool/check_l10n.dart` and `test/l10n/check_l10n_test.dart` fail on a
+  leftover literal, a changed placeholder or a plural without "other".

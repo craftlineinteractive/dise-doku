@@ -9,6 +9,7 @@ import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_shadows.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../l10n/locale_override.dart';
 import '../buttons/icon_game_button.dart';
 import '../icons/app_icon.dart';
 
@@ -71,7 +72,7 @@ class GameDialog extends StatelessWidget {
                       IconGameButton(
                         icon: AppIconType.close,
                         size: 40,
-                        tooltip: 'Close dialog',
+                        tooltip: context.l10n.closeDialog,
                         onPressed:
                             onClose ?? () => Navigator.of(context).maybePop(),
                       ),

@@ -94,17 +94,923 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
-  /// The app name. It stays the same in every language.
+  /// The app name. It is the same in every language.
   ///
   /// In en, this message translates to:
   /// **'DiceDoku'**
   String get appTitle;
 
-  /// Shown while a screen or a level is loading.
+  /// The no button of a confirm dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// Closes a dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// The yes button of a confirm dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get commonYes;
+
+  /// Confirms a reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get commonReset;
+
+  /// Tries to load a page again.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get commonRetry;
+
+  /// Back arrow tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get commonBack;
+
+  /// Home button tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get commonHome;
+
+  /// Moves to the next tutorial step.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get commonNext;
+
+  /// Closes the last tutorial step.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get commonGotIt;
+
+  /// Spoken while a screen loads.
   ///
   /// In en, this message translates to:
   /// **'Loading'**
   String get commonLoading;
+
+  /// Button that plays a rewarded ad.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch ad'**
+  String get commonWatchAd;
+
+  /// Dismisses an offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get commonNotNow;
+
+  /// The level title in the game HUD.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String commonLevelTitle(int level);
+
+  /// The big play button on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'PLAY'**
+  String get homePlay;
+
+  /// Home button that opens the daily reward.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward'**
+  String get homeReward;
+
+  /// Home button that opens the shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get homeShop;
+
+  /// Home button that opens the shop's remove ads item.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads'**
+  String get homeNoAds;
+
+  /// Settings button tooltip on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get homeSettings;
+
+  /// Countdown until the next heart comes back.
+  ///
+  /// In en, this message translates to:
+  /// **'Next heart in {time}'**
+  String homeNextHeartIn(String time);
+
+  /// Toast shown on the first back press on home.
+  ///
+  /// In en, this message translates to:
+  /// **'Press back again to exit'**
+  String get homeExitHint;
+
+  /// Settings page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// Music switch label.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get settingsMusic;
+
+  /// Sound effects switch label.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get settingsSfx;
+
+  /// Vibration switch label.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptics'**
+  String get settingsHaptics;
+
+  /// Vibration switch subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate on taps and matches'**
+  String get settingsHapticsSub;
+
+  /// Reduce motion switch label.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce motion'**
+  String get settingsReduceMotion;
+
+  /// Reduce motion switch subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip page entrance animations'**
+  String get settingsReduceMotionSub;
+
+  /// Restores store purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get settingsRestore;
+
+  /// Privacy policy row.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsPrivacy;
+
+  /// Privacy policy dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsPrivacyTitle;
+
+  /// Placeholder privacy text.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock policy text. The real policy page is added in a later step.'**
+  String get settingsPrivacyBody;
+
+  /// Terms of service row.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of service'**
+  String get settingsTerms;
+
+  /// Terms dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get settingsTermsTitle;
+
+  /// Placeholder terms text.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock terms text. The real terms page is added in a later step.'**
+  String get settingsTermsBody;
+
+  /// Opens the store rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the game'**
+  String get settingsRate;
+
+  /// Reset progress button.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset progress'**
+  String get settingsResetProgress;
+
+  /// Reset confirmation title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset progress?'**
+  String get settingsResetTitle;
+
+  /// Reset confirmation body.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock reset. All mock coins, hearts and stars return to the starting values.'**
+  String get settingsResetBody;
+
+  /// Opens the language picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// Version label at the bottom of settings.
+  ///
+  /// In en, this message translates to:
+  /// **'DiceDoku v1.0.0 (mock)'**
+  String get settingsVersion;
+
+  /// Credits page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get creditsTitle;
+
+  /// Shown when the credits file fails to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load credits'**
+  String get creditsErrorTitle;
+
+  /// Explains the credits load failure.
+  ///
+  /// In en, this message translates to:
+  /// **'The credits file is missing or unreadable.'**
+  String get creditsErrorBody;
+
+  /// Shop page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shopTitle;
+
+  /// Shop tab with coin packs.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins'**
+  String get shopTabCoins;
+
+  /// Shop tab with booster bundles.
+  ///
+  /// In en, this message translates to:
+  /// **'Boosters'**
+  String get shopTabBoosters;
+
+  /// Shop tab with remove ads and hearts.
+  ///
+  /// In en, this message translates to:
+  /// **'Special'**
+  String get shopTabSpecial;
+
+  /// Restore purchases button in the shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get shopRestore;
+
+  /// Corner badge on the best shop offer.
+  ///
+  /// In en, this message translates to:
+  /// **'BEST VALUE'**
+  String get shopBadgeBest;
+
+  /// Corner badge with a discount.
+  ///
+  /// In en, this message translates to:
+  /// **'-30%'**
+  String get shopBadgeDiscount;
+
+  /// Coin pack title.
+  ///
+  /// In en, this message translates to:
+  /// **'500 coins'**
+  String get shopCoins500Title;
+
+  /// Coin pack subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A small pouch'**
+  String get shopCoins500Sub;
+
+  /// Coin pack title.
+  ///
+  /// In en, this message translates to:
+  /// **'1,500 coins'**
+  String get shopCoins1500Title;
+
+  /// Coin pack subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plus 200 bonus'**
+  String get shopCoins1500Sub;
+
+  /// Coin pack title.
+  ///
+  /// In en, this message translates to:
+  /// **'4,000 coins'**
+  String get shopCoins4000Title;
+
+  /// Coin pack subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plus 800 bonus'**
+  String get shopCoins4000Sub;
+
+  /// Booster bundle title.
+  ///
+  /// In en, this message translates to:
+  /// **'5 hints'**
+  String get shopHintsTitle;
+
+  /// Booster bundle subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal a die'**
+  String get shopHintsSub;
+
+  /// Booster bundle title.
+  ///
+  /// In en, this message translates to:
+  /// **'3 clear decoys'**
+  String get shopClearTitle;
+
+  /// Booster bundle subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove wrong dice'**
+  String get shopClearSub;
+
+  /// Remove ads product title.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove ads'**
+  String get shopNoAdsTitle;
+
+  /// Remove ads product subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Play without breaks'**
+  String get shopNoAdsSub;
+
+  /// Hearts product title.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited hearts'**
+  String get shopHeartsTitle;
+
+  /// Hearts product subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days of retries'**
+  String get shopHeartsSub;
+
+  /// A price paid in coins.
+  ///
+  /// In en, this message translates to:
+  /// **'{coins} coins'**
+  String shopPriceCoins(int coins);
+
+  /// Daily reward dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reward'**
+  String get rewardDailyTitle;
+
+  /// Explains the daily reward.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back every day for a bigger reward.'**
+  String get rewardDailyIntro;
+
+  /// Title of the reward dialog after a claim.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} reward'**
+  String rewardDayTitle(int day);
+
+  /// Claims today's reward.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim {amount}'**
+  String rewardClaim(int amount);
+
+  /// Shown when today's reward is already claimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back tomorrow'**
+  String get rewardComeBack;
+
+  /// A day cell in the reward calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String rewardDay(int day);
+
+  /// Spoken claimed day cell.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}, claimed'**
+  String rewardDayClaimed(int day);
+
+  /// Spoken day cell for today.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}, today, {amount} coins'**
+  String rewardDayToday(int day, int amount);
+
+  /// Spoken locked day cell.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}, locked'**
+  String rewardDayLocked(int day);
+
+  /// Leaving the level confirmation title.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave level?'**
+  String get gameLeaveTitle;
+
+  /// Leaving the level confirmation body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress in this level will be lost.'**
+  String get gameLeaveBody;
+
+  /// Confirms leaving the level.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get gameLeaveConfirm;
+
+  /// Restart confirmation title.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart level?'**
+  String get gameRestartTitle;
+
+  /// Restart confirmation body.
+  ///
+  /// In en, this message translates to:
+  /// **'You will lose a heart. (Mock: no heart is spent.)'**
+  String get gameRestartBody;
+
+  /// Confirms a restart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get gameRestartConfirm;
+
+  /// Restart button tooltip in the HUD.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart level'**
+  String get gameRestartTooltip;
+
+  /// Small caption under the moves number.
+  ///
+  /// In en, this message translates to:
+  /// **'MOVES'**
+  String get gameMovesCaption;
+
+  /// Spoken moves count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} moves left'**
+  String gameMovesLeft(int count);
+
+  /// Spoken state of an unlimited level.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited moves'**
+  String get gameUnlimitedMoves;
+
+  /// Spoken hearts count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} hearts left'**
+  String gameHeartsLeft(int count, int max);
+
+  /// Spoken state when hearts are unlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited hearts'**
+  String get gameUnlimitedHearts;
+
+  /// Toast after tapping a locked booster.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks at level {level}'**
+  String gameUnlocksAtLevel(int level);
+
+  /// Toast after a booster worked.
+  ///
+  /// In en, this message translates to:
+  /// **'{booster} used'**
+  String gameBoosterUsed(String booster);
+
+  /// Hint that asks for a die back.
+  ///
+  /// In en, this message translates to:
+  /// **'Take this die back'**
+  String get gameHintTakeBack;
+
+  /// First tutorial step.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a die, then an empty cell to place it.'**
+  String get gameTutorialPlace;
+
+  /// Second tutorial step.
+  ///
+  /// In en, this message translates to:
+  /// **'Stuck? Boosters help you out of a corner.'**
+  String get gameTutorialBoosters;
+
+  /// Hint booster label.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get boosterHint;
+
+  /// Undo booster label.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get boosterUndo;
+
+  /// Clear decoys booster label.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Decoys'**
+  String get boosterClearDecoys;
+
+  /// Reveal booster label.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal'**
+  String get boosterReveal;
+
+  /// Badge on a locked booster, for example Lv12.
+  ///
+  /// In en, this message translates to:
+  /// **'Lv{level}'**
+  String boosterLockBadge(int level);
+
+  /// Win dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Level complete!'**
+  String get dialogWinTitle;
+
+  /// Lose dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of moves'**
+  String get dialogLoseTitle;
+
+  /// No hearts dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of hearts'**
+  String get dialogNoHeartsTitle;
+
+  /// Title when a booster has no uses left.
+  ///
+  /// In en, this message translates to:
+  /// **'No {booster} left'**
+  String dialogBoosterEmptyTitle(String booster);
+
+  /// Body when a booster has no uses left.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no {booster} left.'**
+  String dialogBoosterEmptyBody(String booster);
+
+  /// Stat label in the win dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'MOVES'**
+  String get winMoves;
+
+  /// Stat label for the par moves.
+  ///
+  /// In en, this message translates to:
+  /// **'PAR'**
+  String get winPar;
+
+  /// Goes to the next level.
+  ///
+  /// In en, this message translates to:
+  /// **'Next level'**
+  String get winNextLevel;
+
+  /// Spoken label of the next level button.
+  ///
+  /// In en, this message translates to:
+  /// **'Next level, level {level}'**
+  String winNextLevelSemantics(int level);
+
+  /// Rewarded ad for double coins.
+  ///
+  /// In en, this message translates to:
+  /// **'x2 coins · Ad'**
+  String get winDoubleCoins;
+
+  /// Spoken label of the double coins button.
+  ///
+  /// In en, this message translates to:
+  /// **'Double coins with a rewarded ad'**
+  String get winDoubleCoinsSemantics;
+
+  /// Replay button tooltip in the win dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get winReplay;
+
+  /// Retry button in the lose dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry · 1 heart'**
+  String get loseRetry;
+
+  /// Extra moves button in the lose dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'+3 moves · Watch ad'**
+  String get loseExtraMoves;
+
+  /// Spoken label of the extra moves button.
+  ///
+  /// In en, this message translates to:
+  /// **'Get three extra moves with a rewarded ad'**
+  String get loseExtraMovesSemantics;
+
+  /// Watch an ad for one more booster.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch ad · +1'**
+  String get buttonWatchAdPlusOne;
+
+  /// Buy a booster with coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy · {coins} coins'**
+  String buttonBuyCoins(int coins);
+
+  /// Countdown in the no hearts dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Next heart in {time}'**
+  String noHeartsNextIn(String time);
+
+  /// Refill hearts with coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Refill · {cost}'**
+  String noHeartsRefill(int cost);
+
+  /// Fallback countdown text.
+  ///
+  /// In en, this message translates to:
+  /// **'Next heart in 12:00'**
+  String get noHeartsDefaultTimer;
+
+  /// Refused action: locked die.
+  ///
+  /// In en, this message translates to:
+  /// **'That die is locked'**
+  String get rejectLocked;
+
+  /// Refused action: no die of that value.
+  ///
+  /// In en, this message translates to:
+  /// **'No dice of that value left'**
+  String get rejectNoDice;
+
+  /// Refused action: out of moves.
+  ///
+  /// In en, this message translates to:
+  /// **'No moves left'**
+  String get rejectNoMoves;
+
+  /// Refused action: nothing to undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to undo'**
+  String get rejectNothingToUndo;
+
+  /// Refused action: no decoys.
+  ///
+  /// In en, this message translates to:
+  /// **'No decoys to clear'**
+  String get rejectNoDecoys;
+
+  /// Refused action: reveal with no hidden clue.
+  ///
+  /// In en, this message translates to:
+  /// **'All clues are visible'**
+  String get rejectAllCluesVisible;
+
+  /// Refused action: no hint found.
+  ///
+  /// In en, this message translates to:
+  /// **'No hint available'**
+  String get rejectNoHint;
+
+  /// Placeholder toast for ad buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad flow not connected yet'**
+  String get toastAdNotConnected;
+
+  /// Placeholder toast for shop buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop not connected yet'**
+  String get toastShopNotConnected;
+
+  /// Placeholder toast for store calls.
+  ///
+  /// In en, this message translates to:
+  /// **'Store not connected yet'**
+  String get toastStoreNotConnected;
+
+  /// Placeholder toast for a purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase flow not connected yet'**
+  String get toastPurchaseNotConnected;
+
+  /// Placeholder toast for the rating row.
+  ///
+  /// In en, this message translates to:
+  /// **'Store rating is not connected yet'**
+  String get toastRatingNotConnected;
+
+  /// Toast after the mock reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock progress reset'**
+  String get toastMockReset;
+
+  /// Spoken die.
+  ///
+  /// In en, this message translates to:
+  /// **'Die {value}'**
+  String dieNormal(int value);
+
+  /// Spoken locked die.
+  ///
+  /// In en, this message translates to:
+  /// **'Die {value}, locked'**
+  String dieLocked(int value);
+
+  /// Spoken decoy die.
+  ///
+  /// In en, this message translates to:
+  /// **'Decoy die {value}'**
+  String dieDecoy(int value);
+
+  /// Spoken used-up tray die.
+  ///
+  /// In en, this message translates to:
+  /// **'Die {value}, used up'**
+  String dieUsedUp(int value);
+
+  /// Spoken tray die with its count.
+  ///
+  /// In en, this message translates to:
+  /// **'Die {value}, {count} left'**
+  String trayDieLeft(int value, int count);
+
+  /// Spoken reusable tray die.
+  ///
+  /// In en, this message translates to:
+  /// **'Die {value}, reusable'**
+  String trayDieReusable(int value);
+
+  /// Spoken empty board cell.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, column {column}, empty'**
+  String boardCellEmpty(int row, int column);
+
+  /// Spoken board cell with a die.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, column {column}, die {value}'**
+  String boardCellDie(int row, int column, int value);
+
+  /// Spoken board cell with a locked die.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, column {column}, die {value}, locked'**
+  String boardCellDieLocked(int row, int column, int value);
+
+  /// Spoken row clue that is not matched.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, target {target}, current {current}, not matched'**
+  String clueRowNotMatched(int row, int target, int current);
+
+  /// Spoken row clue that is matched.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, target {target}, current {current}, matched'**
+  String clueRowMatched(int row, int target, int current);
+
+  /// Spoken row clue past its target.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, target {target}, current {current}, over target'**
+  String clueRowOver(int row, int target, int current);
+
+  /// Spoken row clue under its target.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, target {target}, current {current}, under target'**
+  String clueRowUnder(int row, int target, int current);
+
+  /// Spoken hidden row clue.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, hidden clue'**
+  String clueRowHidden(int row);
+
+  /// Spoken column clue that is not matched.
+  ///
+  /// In en, this message translates to:
+  /// **'Column {column}, target {target}, current {current}, not matched'**
+  String clueColumnNotMatched(int column, int target, int current);
+
+  /// Spoken column clue that is matched.
+  ///
+  /// In en, this message translates to:
+  /// **'Column {column}, target {target}, current {current}, matched'**
+  String clueColumnMatched(int column, int target, int current);
+
+  /// Spoken column clue past its target.
+  ///
+  /// In en, this message translates to:
+  /// **'Column {column}, target {target}, current {current}, over target'**
+  String clueColumnOver(int column, int target, int current);
+
+  /// Spoken column clue under its target.
+  ///
+  /// In en, this message translates to:
+  /// **'Column {column}, target {target}, current {current}, under target'**
+  String clueColumnUnder(int column, int target, int current);
+
+  /// Spoken hidden column clue.
+  ///
+  /// In en, this message translates to:
+  /// **'Column {column}, hidden clue'**
+  String clueColumnHidden(int column);
+
+  /// Spoken star rating.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of {max} stars'**
+  String starsSemantics(int value, int max);
+
+  /// Spoken coin count.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} coins'**
+  String coinsSemantics(int value);
+
+  /// Button that opens the shop to buy coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Add coins'**
+  String get addCoins;
+
+  /// Close button tooltip on dialogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Close dialog'**
+  String get closeDialog;
 }
 
 class _AppLocalizationsDelegate

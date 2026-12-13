@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/buttons/icon_game_button.dart';
 import '../../../../shared_widgets/dialogs/game_dialog.dart';
@@ -37,7 +38,7 @@ class LoseDialog extends StatefulWidget {
   }) {
     return showGameDialog<void>(
       context,
-      title: 'Out of moves',
+      title: context.l10n.dialogLoseTitle,
       dismissible: false,
       showCloseButton: false,
       child: Builder(
@@ -108,27 +109,27 @@ class _LoseDialogState extends State<LoseDialog> {
           max: widget.maxHearts,
           controller: _hearts,
           size: 22,
-          timerText: 'Next heart in 12:34',
+          timerText: context.l10n.homeNextHeartIn('12:34'),
         ),
         const SizedBox(height: AppSpacing.lg),
         GameButton(
-          label: 'Retry · 1 heart',
+          label: context.l10n.loseRetry,
           expand: true,
           onPressed: widget.onRetry,
         ),
         const SizedBox(height: AppSpacing.sm),
         GameButton(
-          label: '+3 moves · Watch ad',
+          label: context.l10n.loseExtraMoves,
           icon: AppIconType.play,
           variant: GameButtonVariant.gold,
           expand: true,
-          semanticLabel: 'Get three extra moves with a rewarded ad',
+          semanticLabel: context.l10n.loseExtraMovesSemantics,
           onPressed: widget.onWatchAd,
         ),
         const SizedBox(height: AppSpacing.sm),
         IconGameButton(
           icon: AppIconType.home,
-          tooltip: 'Home',
+          tooltip: context.l10n.commonHome,
           onPressed: widget.onHome ?? () => Navigator.of(context).maybePop(),
         ),
       ],

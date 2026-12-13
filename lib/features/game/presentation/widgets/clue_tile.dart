@@ -4,9 +4,10 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/app_durations.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../../l10n/locale_override.dart';
 import '../models/clue_visual.dart';
 import '../painters/board_metrics.dart';
-import '../painters/cell_painter.dart' show clueSideLabel;
 import '../painters/clue_style.dart';
 import '../painters/dice_fx_painter.dart';
 
@@ -54,19 +55,32 @@ class ClueTile extends StatelessWidget {
 
   ClueStyle get _style => style ?? clueStyleFor(state);
 
-  String get _semanticsLabel {
-    final where = side == null || lineIndex == null
-        ? ''
-        : '${clueSideLabel(side!)} ${lineIndex! + 1}, ';
-
-    final stateText = switch (state) {
-      ClueState.matched => 'matched',
-      ClueState.mismatch => current > target ? 'over target' : 'under target',
-      ClueState.hidden => 'hidden',
-      ClueState.pending => 'not matched',
-    };
-    final currentText = state == ClueState.hidden ? '' : ', current $current';
-    return '${where}target $target$currentText, $stateText';
+  /// The spoken line: row or column, the numbers and the state, in the
+  /// current language.
+  String _semanticsLabel(AppLocalizations l10n) {
+    final number = (lineIndex ?? 0) + 1;
+    final isRow = side == ClueSide.left || side == ClueSide.right;
+    switch (state) {
+      case ClueState.hidden:
+        return isRow ? l10n.clueRowHidden(number) : l10n.clueColumnHidden(number);
+      case ClueState.matched:
+        return isRow
+            ? l10n.clueRowMatched(number, target, current)
+            : l10n.clueColumnMatched(number, target, current);
+      case ClueState.mismatch:
+        if (current > target) {
+          return isRow
+              ? l10n.clueRowOver(number, target, current)
+              : l10n.clueColumnOver(number, target, current);
+        }
+        return isRow
+            ? l10n.clueRowUnder(number, target, current)
+            : l10n.clueColumnUnder(number, target, current);
+      case ClueState.pending:
+        return isRow
+            ? l10n.clueRowNotMatched(number, target, current)
+            : l10n.clueColumnNotMatched(number, target, current);
+    }
   }
 
   @override
@@ -137,7 +151,7 @@ class ClueTile extends StatelessWidget {
     }
 
     return Semantics(
-      label: _semanticsLabel,
+      label: _semanticsLabel(context.l10n),
       child: ExcludeSemantics(child: tile),
     );
   }

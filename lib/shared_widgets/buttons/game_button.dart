@@ -6,6 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../l10n/locale_override.dart';
 import '../icons/app_icon.dart';
 import '../typography/outlined_text.dart';
 import 'pressable.dart';
@@ -46,6 +47,7 @@ class GameButton extends ConsumerStatefulWidget {
     this.isDisabled = false,
     this.expand = false,
     this.semanticLabel,
+    this.isWatchAd = false,
   });
 
   /// "Watch ad" convenience variant for the rewarded-ad flow.
@@ -56,10 +58,11 @@ class GameButton extends ConsumerStatefulWidget {
     this.size = GameButtonSize.medium,
     this.expand = false,
     this.isLoading = false,
-  }) : label = 'Watch ad',
+  }) : label = '',
        icon = AppIconType.play,
        isDisabled = false,
-       semanticLabel = 'Watch a rewarded ad';
+       semanticLabel = null,
+       isWatchAd = true;
 
   final String label;
   final VoidCallback? onPressed;
@@ -70,6 +73,9 @@ class GameButton extends ConsumerStatefulWidget {
   final bool isDisabled;
   final bool expand;
   final String? semanticLabel;
+
+  /// The "Watch ad" label comes from the translations, not the caller.
+  final bool isWatchAd;
 
   @override
   ConsumerState<GameButton> createState() => _GameButtonState();
@@ -101,11 +107,12 @@ class _GameButtonState extends ConsumerState<GameButton>
   @override
   Widget build(BuildContext context) {
     final palette = _paletteFor(widget.variant, !_enabled);
+    final label = widget.isWatchAd ? context.l10n.commonWatchAd : widget.label;
 
     return Semantics(
       button: true,
       enabled: _enabled,
-      label: widget.semanticLabel ?? widget.label,
+      label: widget.semanticLabel ?? label,
       child: ExcludeSemantics(
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -136,7 +143,7 @@ class _GameButtonState extends ConsumerState<GameButton>
                 child: _ButtonFace(
                   palette: palette,
                   size: widget.size,
-                  label: widget.label,
+                  label: label,
                   icon: widget.icon,
                   isLoading: widget.isLoading,
                   expand: widget.expand,

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_curves.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../l10n/locale_override.dart';
 
 /// 0–3 flat stars. Earned stars pop in one after another.
 class StarRating extends StatefulWidget {
@@ -47,7 +48,7 @@ class _StarRatingState extends State<StarRating>
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '${widget.value} of ${widget.max} stars',
+      label: context.l10n.starsSemantics(widget.value, widget.max),
       child: ExcludeSemantics(
         child: Row(
           mainAxisSize: MainAxisSize.min,

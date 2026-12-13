@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/app_shadows.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../../l10n/locale_override.dart';
 import '../models/die_visual.dart';
 import '../painters/board_metrics.dart';
 import '../painters/die_painter.dart';
@@ -49,11 +51,11 @@ class DiceWidget extends StatelessWidget {
 
   final String? semanticLabel;
 
-  String get _defaultLabel => switch (kind) {
-    DieKind.locked => 'Die $value, locked',
-    DieKind.decoy => 'Decoy die $value',
-    DieKind.ghost => 'Die $value, used up',
-    DieKind.normal => 'Die $value',
+  String _defaultLabel(AppLocalizations l10n) => switch (kind) {
+    DieKind.locked => l10n.dieLocked(value),
+    DieKind.decoy => l10n.dieDecoy(value),
+    DieKind.ghost => l10n.dieUsedUp(value),
+    DieKind.normal => l10n.dieNormal(value),
   };
 
   @override
@@ -123,7 +125,7 @@ class DiceWidget extends StatelessWidget {
     die = DiceWiggle(active: wiggle, child: die);
 
     return Semantics(
-      label: semanticLabel ?? _defaultLabel,
+      label: semanticLabel ?? _defaultLabel(context.l10n),
       image: true,
       child: ExcludeSemantics(
         child: SizedBox.square(

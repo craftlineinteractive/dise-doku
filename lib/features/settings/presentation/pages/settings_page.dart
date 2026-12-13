@@ -5,6 +5,7 @@ import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/controls/game_switch.dart';
 import '../../../../shared_widgets/dialogs/confirm_dialog.dart';
@@ -28,10 +29,11 @@ class SettingsPage extends ConsumerWidget {
     final settings = ref.watch(settingsMockProvider);
     final controller = ref.read(settingsMockProvider.notifier);
     final animate = !settings.reduceMotion;
+    final l10n = context.l10n;
 
     return GameScaffold(
       topBar: PageHeader(
-        title: 'Settings',
+        title: l10n.settingsTitle,
         onBack: () => context.backOrHome(),
       ),
       body: ListView(
@@ -46,10 +48,10 @@ class SettingsPage extends ConsumerWidget {
                     icon: settings.music
                         ? AppIconType.musicOn
                         : AppIconType.musicOff,
-                    label: 'Music',
+                    label: l10n.settingsMusic,
                     trailing: GameSwitch(
                       value: settings.music,
-                      label: 'Music',
+                      label: l10n.settingsMusic,
                       onChanged: controller.setMusic,
                     ),
                   ),
@@ -57,30 +59,30 @@ class SettingsPage extends ConsumerWidget {
                     icon: settings.sfx
                         ? AppIconType.soundOn
                         : AppIconType.soundOff,
-                    label: 'Sound effects',
+                    label: l10n.settingsSfx,
                     trailing: GameSwitch(
                       value: settings.sfx,
-                      label: 'Sound effects',
+                      label: l10n.settingsSfx,
                       onChanged: controller.setSfx,
                     ),
                   ),
                   SettingsRow(
                     icon: AppIconType.vibration,
-                    label: 'Haptics',
-                    subtitle: 'Vibrate on taps and matches',
+                    label: l10n.settingsHaptics,
+                    subtitle: l10n.settingsHapticsSub,
                     trailing: GameSwitch(
                       value: settings.haptics,
-                      label: 'Haptics',
+                      label: l10n.settingsHaptics,
                       onChanged: controller.setHaptics,
                     ),
                   ),
                   SettingsRow(
                     icon: AppIconType.eye,
-                    label: 'Reduce motion',
-                    subtitle: 'Skip page entrance animations',
+                    label: l10n.settingsReduceMotion,
+                    subtitle: l10n.settingsReduceMotionSub,
                     trailing: GameSwitch(
                       value: settings.reduceMotion,
-                      label: 'Reduce motion',
+                      label: l10n.settingsReduceMotion,
                       onChanged: controller.setReduceMotion,
                     ),
                   ),
@@ -97,40 +99,36 @@ class SettingsPage extends ConsumerWidget {
                 children: [
                   SettingsRow(
                     icon: AppIconType.shop,
-                    label: 'Restore purchases',
+                    label: l10n.settingsRestore,
                     onTap: () => showGameToast(
                       context,
-                      'Store not connected yet',
+                      l10n.toastStoreNotConnected,
                     ),
                   ),
                   SettingsRow(
                     icon: AppIconType.info,
-                    label: 'Privacy policy',
+                    label: l10n.settingsPrivacy,
                     onTap: () => InfoDialog.show(
                       context,
-                      title: 'Privacy',
-                      message:
-                          'Mock policy text. The real policy page is added in '
-                          'a later step.',
+                      title: l10n.settingsPrivacyTitle,
+                      message: l10n.settingsPrivacyBody,
                     ),
                   ),
                   SettingsRow(
                     icon: AppIconType.info,
-                    label: 'Terms of service',
+                    label: l10n.settingsTerms,
                     onTap: () => InfoDialog.show(
                       context,
-                      title: 'Terms',
-                      message:
-                          'Mock terms text. The real terms page is added in a '
-                          'later step.',
+                      title: l10n.settingsTermsTitle,
+                      message: l10n.settingsTermsBody,
                     ),
                   ),
                   SettingsRow(
                     icon: AppIconType.coinOrStar,
-                    label: 'Rate the game',
+                    label: l10n.settingsRate,
                     onTap: () => showGameToast(
                       context,
-                      'Store rating is not connected yet',
+                      l10n.toastRatingNotConnected,
                     ),
                   ),
                 ],
@@ -142,21 +140,20 @@ class SettingsPage extends ConsumerWidget {
             index: 2,
             animate: animate,
             child: GameButton(
-              label: 'Reset progress',
+              label: l10n.settingsResetProgress,
               variant: GameButtonVariant.danger,
               expand: true,
               onPressed: () => ConfirmDialog.show(
                 context,
-                title: 'Reset progress?',
-                message: 'Mock reset. All mock coins, hearts and stars return '
-                    'to the starting values.',
-                confirmLabel: 'Reset',
+                title: l10n.settingsResetTitle,
+                message: l10n.settingsResetBody,
+                confirmLabel: l10n.commonReset,
                 confirmVariant: GameButtonVariant.danger,
                 onConfirm: () {
                   ref.read(playerMockProvider.notifier).reset();
                   showGameToast(
                     context,
-                    'Mock progress reset',
+                    l10n.toastMockReset,
                     tone: GameToastTone.info,
                   );
                 },
@@ -166,7 +163,7 @@ class SettingsPage extends ConsumerWidget {
           const SizedBox(height: AppSpacing.md),
           // Version label lives only here, just above the banner slot.
           Text(
-            'DiceDoku v1.0.0 (mock)',
+            l10n.settingsVersion,
             textAlign: TextAlign.center,
             style: AppTextStyles.caption.copyWith(
               color: AppColors.navy.withValues(alpha: 0.55),

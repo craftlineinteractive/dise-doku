@@ -4,6 +4,7 @@ import 'package:disedoku/core/feedback/ui_feedback.dart';
 import 'package:disedoku/core/feedback/ui_feedback_provider.dart';
 import 'package:disedoku/core/theme/app_text_styles.dart';
 import 'package:disedoku/core/theme/app_theme.dart';
+import 'package:disedoku/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -53,6 +54,9 @@ Widget testApp(
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
+      locale: const Locale('en'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       // MaterialApp's own DefaultTextStyle is an error style (red monospace
       // with a yellow double underline) for text outside a Material, so give
       // every test the game's body style instead.

@@ -7,6 +7,8 @@ import '../../../../core/theme/app_durations.dart';
 import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/indicators/count_badge.dart';
 import '../models/tray_visual.dart';
 import '../painters/board_metrics.dart';
@@ -95,10 +97,10 @@ class TraySlot extends StatelessWidget {
   final bool selected;
   final VoidCallback? onTap;
 
-  String get _semanticsLabel {
-    if (slot.isUsedUp) return 'Die ${slot.value}, none left';
-    if (slot.isUnlimited) return 'Die ${slot.value}, reusable';
-    return 'Die ${slot.value}, ${slot.count} left';
+  String _semanticsLabel(AppLocalizations l10n) {
+    if (slot.isUsedUp) return l10n.dieUsedUp(slot.value);
+    if (slot.isUnlimited) return l10n.trayDieReusable(slot.value);
+    return l10n.trayDieLeft(slot.value, slot.count!);
   }
 
   @override
@@ -106,7 +108,7 @@ class TraySlot extends StatelessWidget {
     final box = size * BoardMetrics.traySlotRatio;
 
     return Semantics(
-      label: _semanticsLabel,
+      label: _semanticsLabel(context.l10n),
       button: onTap != null,
       selected: selected,
       child: ExcludeSemantics(

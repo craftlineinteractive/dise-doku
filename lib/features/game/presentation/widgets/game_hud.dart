@@ -8,6 +8,7 @@ import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/icon_game_button.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
 import '../../../../shared_widgets/icons/heart_shape.dart';
@@ -24,7 +25,7 @@ import '../../../../shared_widgets/icons/heart_shape.dart';
 class GameHud extends StatelessWidget {
   const GameHud({
     super.key,
-    this.title = 'Level 7',
+    required this.title,
     this.moves = 24,
     this.hearts = 3,
     this.maxHearts = 5,
@@ -63,7 +64,7 @@ class GameHud extends StatelessWidget {
               children: [
                 IconGameButton(
                   icon: AppIconType.home,
-                  tooltip: 'Home',
+                  tooltip: context.l10n.commonHome,
                   size: _controlSize,
                   softEdge: true,
                   onPressed: onHome ?? () {},
@@ -71,7 +72,7 @@ class GameHud extends StatelessWidget {
                 const SizedBox(width: AppSpacing.sm),
                 IconGameButton(
                   icon: AppIconType.restart,
-                  tooltip: 'Restart level',
+                  tooltip: context.l10n.gameRestartTooltip,
                   size: _controlSize,
                   softEdge: true,
                   onPressed: onRestart ?? () {},
@@ -157,8 +158,8 @@ class _HeartsChipState extends State<_HeartsChip>
   Widget build(BuildContext context) {
     final isUnlimited = widget.count == null;
     final label = isUnlimited
-        ? 'unlimited hearts'
-        : '${widget.count} of ${widget.max} hearts left';
+        ? context.l10n.gameUnlimitedHearts
+        : context.l10n.gameHeartsLeft(widget.count!, widget.max);
 
     return Semantics(
       label: label,
@@ -242,7 +243,9 @@ class _MovesChip extends StatelessWidget {
         : AppColors.textLight;
 
     return Semantics(
-      label: isUnlimited ? 'unlimited moves' : '$remaining moves left',
+      label: isUnlimited
+          ? context.l10n.gameUnlimitedMoves
+          : context.l10n.gameMovesLeft(remaining),
       child: ExcludeSemantics(
         child: SizedBox(
           key: const ValueKey('hud-moves'),
@@ -289,7 +292,7 @@ class _MovesChip extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'MOVES',
+                  context.l10n.gameMovesCaption,
                   maxLines: 1,
                   style: AppTextStyles.caption.copyWith(
                     fontSize: height * 0.19,

@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../l10n/locale_override.dart';
 import '../buttons/game_button.dart';
 import '../icons/app_icon.dart';
 import '../icons/heart_shape.dart';
@@ -12,7 +13,7 @@ import 'game_dialog.dart';
 class NoHeartsDialog extends StatelessWidget {
   const NoHeartsDialog({
     super.key,
-    required this.title,
+    this.title,
     this.hearts = 0,
     this.maxHearts = 5,
     this.timerText,
@@ -22,7 +23,7 @@ class NoHeartsDialog extends StatelessWidget {
     this.refillCost = 50,
   });
 
-  final String title;
+  final String? title;
   final int hearts;
   final int maxHearts;
   final String? timerText;
@@ -51,7 +52,7 @@ class NoHeartsDialog extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         Text(
-          timerText ?? 'Next heart in 12:00',
+          timerText ?? context.l10n.noHeartsDefaultTimer,
           style: AppTextStyles.body.copyWith(
             fontWeight: FontWeight.w700,
             color: AppColors.navy,
@@ -64,7 +65,7 @@ class NoHeartsDialog extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         GameButton(
-          label: 'Refill · $refillCost',
+          label: context.l10n.noHeartsRefill(refillCost),
           icon: AppIconType.coinOrStar,
           variant: GameButtonVariant.primary,
           expand: true,
@@ -72,7 +73,7 @@ class NoHeartsDialog extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         GameButton(
-          label: 'Not now',
+          label: context.l10n.commonNotNow,
           variant: GameButtonVariant.ghost,
           expand: true,
           onPressed: onClose ?? () => Navigator.of(context).maybePop(),
@@ -85,7 +86,7 @@ class NoHeartsDialog extends StatelessWidget {
 /// Convenience launcher for [NoHeartsDialog].
 Future<void> showNoHeartsDialog(
   BuildContext context, {
-  String title = 'Out of hearts',
+  String? title,
   int hearts = 0,
   int maxHearts = 5,
   String? timerText,
@@ -93,11 +94,12 @@ Future<void> showNoHeartsDialog(
   VoidCallback? onRefill,
   int refillCost = 50,
 }) {
+  final heading = title ?? context.l10n.dialogNoHeartsTitle;
   return showGameDialog<void>(
     context,
-    title: title,
+    title: heading,
     child: NoHeartsDialog(
-      title: title,
+      title: heading,
       hearts: hearts,
       maxHearts: maxHearts,
       timerText: timerText,

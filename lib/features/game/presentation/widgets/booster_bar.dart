@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../shared_widgets/buttons/booster_button.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../../l10n/locale_override.dart';
 import '../../../home/data/mock/player_mock.dart';
 import '../../application/booster_unlock_config.dart';
 
@@ -49,36 +51,41 @@ class BoosterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SafeArea(
       top: false,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           _booster(
+            l10n: l10n,
             kind: BoosterKind.hint,
             icon: AppIconType.hintBulb,
-            label: 'Hint',
+            label: l10n.boosterHint,
             count: hints,
             onPressed: onHint,
           ),
           _booster(
+            l10n: l10n,
             kind: BoosterKind.undo,
             icon: AppIconType.undo,
-            label: 'Undo',
+            label: l10n.boosterUndo,
             count: undos,
             onPressed: onUndo,
           ),
           _booster(
+            l10n: l10n,
             kind: BoosterKind.clearDecoys,
             icon: AppIconType.trash,
-            label: 'Clear Decoys',
+            label: l10n.boosterClearDecoys,
             count: clearDecoys,
             onPressed: onClearDecoys,
           ),
           _booster(
+            l10n: l10n,
             kind: BoosterKind.reveal,
             icon: AppIconType.eye,
-            label: 'Reveal',
+            label: l10n.boosterReveal,
             count: reveals,
             onPressed: onReveal,
           ),
@@ -88,6 +95,7 @@ class BoosterBar extends StatelessWidget {
   }
 
   Widget _booster({
+    required AppLocalizations l10n,
     required BoosterKind kind,
     required AppIconType icon,
     required String label,
@@ -102,7 +110,9 @@ class BoosterBar extends StatelessWidget {
       count: count,
       size: buttonSize,
       allowEmpty: allowEmptyTaps,
-      lockLabel: locked ? BoosterUnlockConfig.badgeLabel(kind) : null,
+      lockLabel: locked
+          ? l10n.boosterLockBadge(BoosterUnlockConfig.levelFor(kind))
+          : null,
       onLockedTap: () => onLocked?.call(BoosterUnlockConfig.levelFor(kind)),
       onPressed: allowEmptyTaps || count > 0 ? (onPressed ?? () {}) : null,
     );

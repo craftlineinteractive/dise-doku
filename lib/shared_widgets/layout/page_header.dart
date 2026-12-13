@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../l10n/locale_override.dart';
 import '../buttons/icon_game_button.dart';
 import '../icons/app_icon.dart';
 
@@ -28,7 +29,7 @@ class PageHeader extends StatelessWidget {
         children: [
           IconGameButton(
             icon: AppIconType.arrowBack,
-            tooltip: 'Back',
+            tooltip: context.l10n.commonBack,
             size: 48,
             onPressed: onBack,
           ),
