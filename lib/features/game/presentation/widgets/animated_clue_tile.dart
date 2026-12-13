@@ -2,8 +2,10 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/app_curves.dart';
 import '../../../../core/theme/app_durations.dart';
+import '../../../../core/theme/line_color_palette.dart';
 import '../models/clue_visual.dart';
 import '../painters/clue_style.dart';
+import '../painters/line_colors.dart';
 import 'clue_tile.dart';
 
 /// Animates a [ClueTile] between states: colour cross-fade, number tween,
@@ -38,17 +40,25 @@ class _AnimatedClueTileState extends State<AnimatedClueTile>
   late int _fromCurrent;
   late int _toCurrent;
   bool _flipping = false;
+  bool _shaking = false;
 
   @override
   void initState() {
     super.initState();
-    _fromStyle = _toStyle = clueStyleFor(widget.clue.state);
+    _fromStyle = _toStyle = clueStyleFor(widget.clue.state, _tone);
     _fromCurrent = _toCurrent = widget.clue.current;
   }
 
+  LineColorTone get _tone =>
+      LineColors.forClue(widget.clue.side, widget.clue.lineIndex);
+
   void _onStatus(AnimationStatus status) {
-    if (status == AnimationStatus.completed && _flipping) {
-      setState(() => _flipping = false);
+    if (status != AnimationStatus.completed) return;
+    if (_flipping || _shaking) {
+      setState(() {
+        _flipping = false;
+        _shaking = false;
+      });
     }
   }
 
@@ -69,10 +79,11 @@ class _AnimatedClueTileState extends State<AnimatedClueTile>
     if (old.state != next.state || old.current != next.current) {
       _fromStyle = _controller.isAnimating
           ? lerpClueStyle(_fromStyle, _toStyle, _controller.value)
-          : clueStyleFor(old.state);
+          : clueStyleFor(old.state, _tone);
       _fromCurrent = old.current;
-      _toStyle = clueStyleFor(next.state);
+      _toStyle = clueStyleFor(next.state, _tone);
       _toCurrent = next.current;
+      _shaking = next.state == ClueState.mismatch;
       _controller.forward(from: 0);
     }
   }
@@ -115,6 +126,7 @@ class _AnimatedClueTileState extends State<AnimatedClueTile>
             badgeScale: badgeScale,
             sparkle: sparkle,
             flip: _flipping ? t : 0,
+            shake: _shaking ? t : 0,
           );
         },
       ),

@@ -16,8 +16,11 @@ class BoardCell extends StatefulWidget {
     this.onTap,
     this.onHoverChanged,
     this.invalidHighlight = false,
+    this.lifted = false,
     this.landTrigger = 0,
     this.shakeTrigger = 0,
+    this.rowTint,
+    this.columnColor,
   });
 
   final BoardCellVisual cell;
@@ -28,8 +31,17 @@ class BoardCell extends StatefulWidget {
   /// Red glow when a die may not be dropped here.
   final bool invalidHighlight;
 
+  /// The player picked this cell's die up, ready to move it.
+  final bool lifted;
+
   final int landTrigger;
   final int shakeTrigger;
+
+  /// Soft fill of the row clue that watches this cell, or null.
+  final Color? rowTint;
+
+  /// Colour of the column clue that watches this cell, drawn as a top bar.
+  final Color? columnColor;
 
   @override
   State<BoardCell> createState() => _BoardCellState();
@@ -91,11 +103,11 @@ class _BoardCellState extends State<BoardCell>
     );
 
     final die = cell.die;
-    final dieSize = widget.size * (1 - BoardMetrics.gapRatio * 0.6);
+    final dieSize = widget.size * (1 - 2 * BoardMetrics.dieInsetRatio);
 
     return Semantics(
       label: _semanticsLabel,
-      button: cell.isEmpty && widget.onTap != null,
+      button: widget.onTap != null && (cell.isEmpty || die != null),
       child: ExcludeSemantics(
         child: MouseRegion(
           cursor: cell.isEmpty ? SystemMouseCursors.click : MouseCursor.defer,
@@ -118,6 +130,8 @@ class _BoardCellState extends State<BoardCell>
                           painter: CellPainter(
                             state: state,
                             pulse: pulseWave(_hintController.value),
+                            fill: widget.rowTint,
+                            bar: widget.columnColor,
                           ),
                         ),
                       ),
@@ -128,6 +142,7 @@ class _BoardCellState extends State<BoardCell>
                       value: die.value,
                       size: dieSize,
                       kind: die.kind,
+                      lifted: widget.lifted,
                       landTrigger: widget.landTrigger,
                       shakeTrigger: widget.shakeTrigger,
                     ),

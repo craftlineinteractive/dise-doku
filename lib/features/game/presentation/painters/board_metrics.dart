@@ -17,7 +17,10 @@ abstract final class BoardMetrics {
   static const double panelBorder = 0;
 
   /// Hard limit so a 3x3 board does not become gigantic on a tablet.
-  static const double maxCellSize = 92;
+  static const double maxCellSize = 78;
+
+  /// Shrinks the solved cell so the board does not fill the whole width.
+  static const double cellScale = 0.88;
 
   /// Smallest cell the layout will draw; below this a 7x7 board is too dense.
   static const double minCellSize = 24;
@@ -27,6 +30,15 @@ abstract final class BoardMetrics {
 
   /// How much of the state colour a cell takes when highlighted.
   static const double cellTintRatio = 0.5;
+
+  /// Small column-colour bar on the top edge of a cell.
+  static const double cellBarWidthRatio = 0.46;
+  static const double cellBarHeightRatio = 0.11;
+  static const double cellBarTopRatio = 0.14;
+
+  /// Space between a cell edge and the die that sits in it. Two of these make
+  /// the die 82% of the cell, so the gap reads on a phone.
+  static const double dieInsetRatio = 0.09;
 
   // ---- Die ---------------------------------------------------------------
   static const double dieRadiusRatio = 0.26;
@@ -47,6 +59,9 @@ abstract final class BoardMetrics {
   static const double trayBadgeRatio = 0.34;
   static const double dragLiftRatio = 1.12;
   static const double dragTiltRadians = 0.07;
+
+  /// Scale of a die the player picked up on the board or in the tray.
+  static const double liftedScale = 1.14;
   static const double ghostScale = 1.35;
 
   // ---- Motion ------------------------------------------------------------

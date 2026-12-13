@@ -34,11 +34,8 @@ abstract final class GameColors {
   /// Navy used by the lock badge.
   static const Color cluePending = Color(0xFF5D6987);
 
-  /// An unmatched number tile: red until the line is correct.
-  static const Color clueUnmatched = AppColors.red;
+  /// A hidden number tile: grey, with a dot of its line colour.
   static const Color clueHidden = Color(0xFF9CA6B9);
-  static const Color clueMatched = AppColors.green;
-  static const Color clueMismatch = AppColors.red;
 
   static const Color badgeFace = Color(0xFFFFFFFF);
   static const Color badgeCheck = Color(0xFF1E9E5A);

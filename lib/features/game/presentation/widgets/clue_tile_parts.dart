@@ -55,12 +55,14 @@ class _ClueNumbers extends StatelessWidget {
   }
 }
 
-/// Hidden clue: a "?" with a slow shimmer band across the face.
+/// Hidden clue: a "?" with a slow shimmer band across the face, and a small
+/// dot in the colour of the line it hides.
 class _HiddenFace extends StatefulWidget {
-  const _HiddenFace({required this.size, required this.color});
+  const _HiddenFace({required this.size, required this.color, this.dot});
 
   final double size;
   final Color color;
+  final Color? dot;
 
   @override
   State<_HiddenFace> createState() => _HiddenFaceState();
@@ -88,6 +90,20 @@ class _HiddenFaceState extends State<_HiddenFace>
           alignment: Alignment.center,
           children: [
             child!,
+            if (widget.dot != null)
+              Positioned(
+                top: widget.size * 0.12,
+                left: widget.size * 0.12,
+                child: SizedBox.square(
+                  dimension: widget.size * 0.16,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: widget.dot,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+              ),
             Positioned.fill(
               child: IgnorePointer(
                 child: ClipRRect(
