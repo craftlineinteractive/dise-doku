@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "appTitle": "DiceDoku",
+  "@appTitle": {
+    "description": "The app name. It stays the same in every language."
+  },
+  "commonLoading": "Loading",
+  "@commonLoading": {
+    "description": "Shown while a screen or a level is loading."
+  }
+}

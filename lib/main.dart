@@ -5,6 +5,9 @@ import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/game/application/game_controller.dart';
 import 'features/levels/data/asset_level_repository.dart';
+import 'l10n/app_localizations.dart';
+import 'l10n/locale_override.dart';
+import 'l10n/locale_resolution.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,16 +23,20 @@ Future<void> main() async {
   );
 }
 
-class DiceDokuApp extends StatelessWidget {
+class DiceDokuApp extends ConsumerWidget {
   const DiceDokuApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       title: 'DiceDoku',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
       routerConfig: buildAppRouter(),
+      locale: ref.watch(localeOverrideProvider),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localeResolutionCallback: resolveAppLocale,
       builder: (context, child) {
         // Keep the kit's layouts usable whatever the OS text scale is.
         return MediaQuery.withClampedTextScaling(

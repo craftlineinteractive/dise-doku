@@ -49,3 +49,6 @@ row_assets/
 
 # Golden failure artifacts
 test/**/failures/
+
+# gen-l10n report
+l10n_untranslated.json

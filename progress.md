@@ -245,3 +245,20 @@ Plan and findings: `docs/game_ui_fix_plan.md`. One commit per step.
 - Device pass on `emulator-5554` at its normal size: levels 1, 5, 9 and 24.
   Side-by-side images against the target are in `docs/reference/`.
 - Remaining differences are listed in `docs/game_screen_match_plan.md`.
+
+## Languages, step B1 (gen-l10n setup)
+
+- `flutter_localizations`, `intl`, `flutter: generate: true`, `l10n.yaml`
+  (arb-dir `lib/l10n`, template `app_en.arb`, class `AppLocalizations`,
+  nullable getter off, output next to the ARB files).
+- `MaterialApp.router` takes the delegates, the supported locales and
+  `resolveAppLocale`: saved choice first, then an exact script match, then an
+  exact country match (pt-BR and pt-PT stay apart), then the Chinese family,
+  then the bare language, then English.
+- `localeOverrideProvider` holds the player's choice; `context.l10n` is the
+  shorthand for the current translations.
+
+## Languages, step B2 (language catalog)
+
+- `lib/l10n/language_catalog.dart`: 45 languages with the locale, the English
+  name, the native name and the RTL flag. Native names are constants.
