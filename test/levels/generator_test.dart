@@ -207,9 +207,14 @@ void main() {
         );
         expect(level.trayValues.length, inInclusiveRange(2, 4));
         expect(level.tray.where((stack) => stack.isDecoy), isEmpty);
-        // Every stack of the first thirty levels is unlimited and reusable.
-        if (int.parse(level.id.split('_').last) <= 30) {
-          expect(level.tray.every((stack) => stack.isUnlimited), isTrue);
+        // Every stack is counted: it holds exactly the dice the solution needs
+        // of that face. A spare face is allowed one die.
+        for (final stack in level.tray) {
+          final need = level.solution.values
+              .where((value) => value == stack.value.value)
+              .length;
+          expect(stack.isUnlimited, isFalse, reason: level.id);
+          expect(stack.count, need == 0 ? 1 : need, reason: level.id);
         }
       }
     });

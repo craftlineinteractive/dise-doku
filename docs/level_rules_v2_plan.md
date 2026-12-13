@@ -10,7 +10,7 @@ level sawtooth, and levels live in JSON section files under `assets/levels/`.
 | Rule | Meaning |
 | --- | --- |
 | R1 empty cells | A level is won when every clue is matched. Cells may stay empty and tray dice may stay unused. |
-| R2 tray palette | The tray shows only the 2 to 4 distinct values the level needs. `count == null` means unlimited; a number means that many left, always at least the solution needs plus one spare. Levels 1 to 30 only use unlimited stacks. |
+| R2 tray palette | The tray shows only the 2 to 4 distinct values the level needs. `count == null` means unlimited, which old files may still use; a number means that many left, exactly as many as the solution needs of that face. Every new level writes counted stacks. |
 | R3 moves | `LevelDefinition.moveLimit == null` means unlimited moves. Levels 1 to 12 are unlimited; later levels get `par * 2 + 5`, tightening to `par * 1.8 + 3`. `movesUsed` is still counted for stars. |
 | R4 decoys | New levels have no decoys. The engine keeps the decoy code and the clear decoys booster. |
 | R5 coverage | Every non-hole cell sits on a quoted row or a quoted column. A cell with no clue on either line must be a hole. |

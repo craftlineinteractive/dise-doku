@@ -20,6 +20,7 @@ class GameSessionState extends Equatable {
     this.clues = const [],
     this.selectedValue,
     this.selectedIsDecoy = false,
+    this.heldCell,
     this.hintCell,
     this.hintValue,
     this.hintIsRemoval = false,
@@ -40,6 +41,9 @@ class GameSessionState extends Equatable {
 
   final DieValue? selectedValue;
   final bool selectedIsDecoy;
+
+  /// Die the player picked up on the board; the next empty cell moves it.
+  final Position? heldCell;
 
   /// Cell the last hint points at, with the value to place there.
   final Position? hintCell;
@@ -68,6 +72,8 @@ class GameSessionState extends Equatable {
     DieValue? selectedValue,
     bool? selectedIsDecoy,
     bool clearSelection = false,
+    Position? heldCell,
+    bool clearHeld = false,
     Position? hintCell,
     int? hintValue,
     bool? hintIsRemoval,
@@ -90,6 +96,7 @@ class GameSessionState extends Equatable {
     selectedIsDecoy: clearSelection
         ? false
         : (selectedIsDecoy ?? this.selectedIsDecoy),
+    heldCell: clearHeld ? null : (heldCell ?? this.heldCell),
     hintCell: clearHint ? null : (hintCell ?? this.hintCell),
     hintValue: clearHint ? null : (hintValue ?? this.hintValue),
     hintIsRemoval: clearHint ? false : (hintIsRemoval ?? this.hintIsRemoval),
@@ -109,6 +116,7 @@ class GameSessionState extends Equatable {
     clues,
     selectedValue,
     selectedIsDecoy,
+    heldCell,
     hintCell,
     hintValue,
     hintIsRemoval,
@@ -123,7 +131,8 @@ class GameSessionState extends Equatable {
 }
 
 /// Owns the running level. Tap only: pick a tray stack, tap an empty cell;
-/// tap a placed die to send it back. Every rule lives in [GameEngine].
+/// tap a placed die to pick it up and tap a new cell to move it. Every rule
+/// lives in [GameEngine].
 class GameController extends Notifier<GameSessionState> {
   /// The game screen runs with neutral under-target lines: a half-built line
   /// stays calm, and only a line that went past its target turns red. The
@@ -172,6 +181,7 @@ class GameController extends Notifier<GameSessionState> {
     state = state.copyWith(
       selectedValue: value,
       selectedIsDecoy: isDecoy,
+      clearHeld: true,
       clearHint: true,
     );
   }
@@ -187,7 +197,26 @@ class GameController extends Notifier<GameSessionState> {
         _reject(position, RejectReason.lockedDie);
         return;
       }
-      final (next, result) = engine.removeToTray(game, position);
+      // A second tap on the die the player holds puts it back in the tray.
+      if (state.heldCell == position) {
+        final (next, result) = engine.removeToTray(game, position);
+        _apply(next, result);
+        return;
+      }
+      // First tap picks the die up; it grows until it is placed again.
+      state = state.copyWith(
+        heldCell: position,
+        clearSelection: true,
+        clearHint: true,
+        clearInvalid: true,
+        clearPlaced: true,
+      );
+      return;
+    }
+
+    final held = state.heldCell;
+    if (held != null) {
+      final (next, result) = engine.moveDie(game, held, position);
       _apply(next, result);
       return;
     }
@@ -374,7 +403,11 @@ class GameController extends Notifier<GameSessionState> {
       return;
     }
 
-    final placed = result is Placed ? result.position : null;
+    final placed = switch (result) {
+      Placed(:final position) => position,
+      Moved(:final to) => to,
+      _ => null,
+    };
     final selected = state.selectedValue;
     final keep =
         selected != null &&
@@ -390,6 +423,7 @@ class GameController extends Notifier<GameSessionState> {
       clearHint: true,
       selectedValue: keep ? selected : null,
       clearSelection: !keep,
+      clearHeld: true,
       revealTrigger: result is Revealed
           ? state.revealTrigger + 1
           : state.revealTrigger,

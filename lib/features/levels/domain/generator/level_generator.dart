@@ -244,8 +244,8 @@ class LevelGenerator {
     }
 
     // The tray is a palette of the faces the player places, plus one spare face
-    // when the solution is too small to fill it. Levels 1 to 30 are unlimited;
-    // later stacks hold the solution count plus one spare die.
+    // when the solution is too small to fill it. Every stack is counted: it
+    // holds exactly the number of dice the solution needs of that face.
     final used = <int, int>{};
     for (final value in solution.values) {
       used.update(value, (count) => count + 1, ifAbsent: () => 1);
@@ -281,13 +281,10 @@ class LevelGenerator {
       clues: finalClues,
       tray: [
         for (final value in trayValues)
-          if (levelNumber <= 30)
-            TrayStack.unlimited(value: DieValue(value))
-          else
-            TrayStack(
-              value: DieValue(value),
-              count: (used[value] ?? 0) + 1,
-            ),
+          TrayStack(
+            value: DieValue(value),
+            count: used[value] ?? 1,
+          ),
       ],
       moveLimit: params.moveLimit,
       parMoves: solution.length,

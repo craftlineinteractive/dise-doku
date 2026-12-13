@@ -255,7 +255,7 @@ void main() {
       expect(limited.level.moveLimit, 6);
     });
 
-    test('a limited stack must keep one spare die for the solution', () {
+    test('a limited stack must hold the dice the solution needs', () {
       final short = LevelDefinition(
         id: 'short',
         rows: 1,
@@ -269,7 +269,7 @@ void main() {
           ),
         ],
         tray: const [
-          TrayStack(value: DieValue.one, count: 1),
+          TrayStack(value: DieValue.one, count: 0),
           TrayStack(value: DieValue.two, count: 3),
         ],
         moveLimit: null,

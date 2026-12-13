@@ -120,7 +120,7 @@ void main() {
     }
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  test('unlimited moves and stacks up to level 30, counted stacks after', () {
+  test('unlimited moves up to level 12, counted stacks everywhere', () {
     for (final entry in levels.entries) {
       final level = entry.value;
       final n = entry.key;
@@ -129,17 +129,12 @@ void main() {
       } else {
         expect(level.isUnlimitedMoves, isFalse, reason: level.id);
       }
-      final unlimited = level.tray.every((stack) => stack.isUnlimited);
-      if (n <= 30) {
-        expect(unlimited, isTrue, reason: level.id);
-      } else {
-        expect(unlimited, isFalse, reason: level.id);
-        for (final stack in level.tray) {
-          final need = level.solution.values
-              .where((value) => value == stack.value.value)
-              .length;
-          expect(stack.count, greaterThan(need), reason: level.id);
-        }
+      for (final stack in level.tray) {
+        final need = level.solution.values
+            .where((value) => value == stack.value.value)
+            .length;
+        expect(stack.isUnlimited, isFalse, reason: level.id);
+        expect(stack.count, need == 0 ? 1 : need, reason: level.id);
       }
     }
   }, timeout: const Timeout(Duration(minutes: 3)));

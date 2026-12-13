@@ -82,9 +82,12 @@ abstract final class GameStateMapper {
     );
   }
 
+  /// Every stack of the level keeps its slot, in palette order. A stack with
+  /// no dice left stays on the tray as a faded die and no count: the player
+  /// can send a placed die back, and the slot fills up again. Hiding a slot
+  /// would move the other dice under the finger, so nothing is hidden.
   static TrayVisual _tray(GameState game) => TrayVisual(
     slots: List.unmodifiable([
-      // Only the values the level needs: a small palette, not all six faces.
       for (final stack in game.tray)
         TraySlotVisual(
           value: stack.value.value,

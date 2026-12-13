@@ -22,4 +22,22 @@ abstract final class AppShadows {
       offset: Offset(0, 8),
     ),
   ];
+
+  /// Short, firm shadow under a die the player picked up.
+  static const List<BoxShadow> lifted = [
+    BoxShadow(
+      color: AppColors.shadowHard,
+      blurRadius: 8,
+      offset: Offset(0, 4),
+    ),
+  ];
+
+  /// The contact shadow that makes a die sit above a sunken cell.
+  static const List<BoxShadow> die = [
+    BoxShadow(
+      color: AppColors.shadowHard,
+      blurRadius: 4,
+      offset: Offset(0, 2),
+    ),
+  ];
 }

@@ -206,7 +206,8 @@ class LevelDefinition extends Equatable {
       }
     }
 
-    // R2: the tray is a small palette, and a limited stack has a spare die.
+    // R2: the tray is a small palette, and a limited stack holds at least the
+    // dice the solution needs.
     final seenStacks = <String>{};
     for (final stack in tray) {
       final key = '${stack.value.value}-${stack.isDecoy}';
@@ -316,12 +317,12 @@ class LevelDefinition extends Equatable {
         final needed = entry.value;
         final stack = stackFor(DieValue(entry.key));
         final available = stack?.count;
-        // Unlimited stacks always cover the solution; a limited stack keeps a
-        // spare die on top of what the solution needs.
-        if (available != null && available < needed + 1) {
+        // Unlimited stacks always cover the solution; a limited stack must
+        // hold every die the solution needs.
+        if (available != null && available < needed) {
           errors.add(
             'the tray has $available dice of value ${entry.key}, '
-            'but the solution needs $needed plus one spare',
+            'but the solution needs $needed',
           );
         }
       }

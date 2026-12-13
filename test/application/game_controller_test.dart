@@ -59,7 +59,7 @@ void main() {
     expect(session.game!.movesUsed, 1);
     expect(session.placedCell, const Position(0, 0));
     expect(session.landTrigger, 1);
-    // Three 2s are still in the tray, so the stack stays selected.
+    // Two 2s are still in the tray, so the stack stays selected.
     expect(session.selectedValue, DieValue.two);
   });
 
@@ -89,7 +89,7 @@ void main() {
     expect(session.rejectionTrigger, 0);
   });
 
-  test('tapping a placed die sends it back to the tray', () {
+  test('tapping a placed die picks it up, not removes it', () {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
@@ -100,8 +100,47 @@ void main() {
     controller.tapCell(0, 0);
 
     final session = container.read(gameControllerProvider);
+    expect(session.heldCell, const Position(0, 0));
+    expect(session.selectedValue, isNull);
+    expect(session.game!.dieAt(const Position(0, 0)), isNotNull);
+    expect(session.game!.movesUsed, 1);
+  });
+
+  test('a picked up die moves to the next empty cell', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.two);
+    controller.tapCell(0, 0);
+    controller.tapCell(0, 0);
+    controller.tapCell(0, 2);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.heldCell, isNull);
+    expect(session.game!.dieAt(const Position(0, 0)), isNull);
+    expect(session.game!.dieAt(const Position(0, 2))?.value, DieValue.two);
+    expect(session.placedCell, const Position(0, 2));
+    expect(session.landTrigger, 2);
+    expect(session.game!.movesUsed, 2);
+  });
+
+  test('tapping a picked up die again returns it to the tray', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.two);
+    controller.tapCell(0, 0);
+    controller.tapCell(0, 0);
+    controller.tapCell(0, 0);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.heldCell, isNull);
     expect(session.game!.dice, isEmpty);
-    expect(session.game!.trayCount(DieValue.two), 4);
+    expect(session.game!.trayCount(DieValue.two), 3);
     expect(session.game!.movesUsed, 2);
   });
 
@@ -147,7 +186,7 @@ void main() {
     final session = container.read(gameControllerProvider);
     expect(session.game!.dice, isEmpty);
     expect(session.game!.movesUsed, 0);
-    expect(session.game!.trayCount(DieValue.two), 4);
+    expect(session.game!.trayCount(DieValue.two), 3);
   });
 
   test('undo at the start is refused', () {

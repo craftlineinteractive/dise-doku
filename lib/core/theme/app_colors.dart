@@ -45,6 +45,9 @@ abstract final class AppColors {
   /// The one soft shadow: dialogs, bottom sheets and the dragged die.
   static const Color shadowSoft = Color(0x1F141B34);
 
+  /// A firmer shadow: dice and the sunken board cells.
+  static const Color shadowHard = Color(0x40141B34);
+
   /// Plain dim colour behind dialogs and sheets. No blur.
   static const Color barrier = Color(0x99141B34);
 }

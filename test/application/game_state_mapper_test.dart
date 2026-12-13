@@ -141,7 +141,25 @@ void main() {
       expect(view.tray.slots.every((slot) => !slot.isUsedUp), isTrue);
     });
 
-    test('a used stack becomes a ghost', () {
+    test('a stack stays when the level no longer needs its face', () {
+      var game = engine.newGame(SampleLevels.all[0]);
+      // Sample 1 is the 3x3 123 / 231 / 312: fill every cell that wants a 1,
+      // and the 1 stack has no work left.
+      for (final position in const [
+        Position(0, 0),
+        Position(1, 2),
+        Position(2, 1),
+      ]) {
+        game = engine.placeFromTray(game, DieValue.one, position).$1;
+      }
+
+      final slots = mapOf(game).tray.slots;
+      expect(slots.map((slot) => slot.value), contains(1));
+      expect(slots.firstWhere((slot) => slot.value == 1).isUsedUp, isTrue);
+      expect(slots.map((slot) => slot.value), contains(2));
+    });
+
+    test('a used stack stays as a faded die', () {
       final level = LevelDefinition(
         id: 'dry',
         rows: 1,
@@ -171,10 +189,14 @@ void main() {
           TrayStack(value: DieValue.two, count: 4),
         ],
       );
-      final slot = mapOf(game).tray.slots.first;
-      expect(slot.count, 0);
-      expect(slot.isUsedUp, isTrue);
-      expect(slot.die.kind, DieKind.ghost);
+      final slots = mapOf(game).tray.slots;
+      expect(slots, hasLength(2));
+      expect(slots.first.value, 1);
+      expect(slots.first.isUsedUp, isTrue);
+      expect(slots.first.die.kind, DieKind.ghost);
+      expect(slots.first.count, 0);
+      expect(slots.last.value, 2);
+      expect(slots.last.isUsedUp, isFalse);
     });
 
     test('an unlimited stack never fades and shows no count', () {

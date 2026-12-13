@@ -43,7 +43,8 @@ holds. All six rules are data, not code paths: `RuleSet` and
 - **R2 the tray is a palette.** The tray shows the 2 to 4 distinct faces a level
   needs, not one die per placement. A stack with `count == null` is unlimited:
   the same value can be placed many times. A limited stack holds at least the
-  solution's count plus one spare. Levels 1 to 30 only use unlimited stacks.
+  solution's count. An unlimited stack is still read from old files, but no
+  new level writes one.
 - **R3 moves.** `LevelDefinition.moveLimit == null` means unlimited moves. The
   game screen shows an infinity chip. A level with a limit may be lost when the
   budget runs out; an unlimited level never is. `movesUsed` is still counted,
@@ -62,6 +63,9 @@ Stars: 3 up to `par + 3` moves, 2 up to `ceil(par * 1.6) + 2`, else 1.
 ## Tray and dice
 
 - The tray holds counts per face: value 2 x3 means three dice showing 2.
+- A face whose dice are all placed keeps its slot: it shows a faded die and no
+  count. Nothing is hidden or removed, because a placed die can come back and
+  the slot fills up again. The other dice never move under the finger.
 - **Decoy** dice are extra tray dice flagged as decoys. A decoy can be placed
   and counts in the sum like any die. "Clear decoys" removes every decoy from
   the tray and the board.

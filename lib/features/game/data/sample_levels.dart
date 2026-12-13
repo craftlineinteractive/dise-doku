@@ -143,8 +143,8 @@ LevelDefinition _build({
     }
   }
 
-  // Rules v2: a limited stack keeps one spare die on top of the solution, and
-  // the palette holds at least two faces.
+  // Rules v2: every stack holds exactly the dice the solution needs of that
+  // face, and the palette holds at least two faces.
   final used = counts.keys.toList()..sort();
   final palette = [...used];
   if (palette.length < 2) {
@@ -154,7 +154,7 @@ LevelDefinition _build({
 
   final tray = <TrayStack>[
     for (final value in palette)
-      TrayStack(value: DieValue(value), count: (counts[value] ?? 0) + 1),
+      TrayStack(value: DieValue(value), count: counts[value] ?? 1),
     for (final value in decoyDice.keys.toList()..sort())
       TrayStack(
         value: DieValue(value),
