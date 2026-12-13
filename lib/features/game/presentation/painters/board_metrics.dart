@@ -28,7 +28,9 @@ abstract final class BoardMetrics {
   /// Same share as [cellRadiusRatio]: the die and its cell share one radius.
   static const double dieRadiusRatio = cellRadiusRatio;
   static const double dieMarginRatio = 0.06;
-  static const double pipRadiusRatio = 0.082;
+  /// Pip radius: a pip is about 19% of the die across, so it stays bold
+  /// enough to read on a 36 dp cell.
+  static const double pipRadiusRatio = 0.095;
   static const double lockBadgeRatio = 0.36;
   static const double decoyMarkerRatio = 0.32;
 

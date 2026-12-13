@@ -12,9 +12,6 @@ enum ClueBadge {
   /// White badge with a green check: matched.
   check,
 
-  /// White badge with a red cross: mismatch.
-  cross,
-
   /// No number at all, a "?" instead.
   question,
 }
@@ -34,8 +31,9 @@ class ClueStyle {
   bool get isHidden => badge == ClueBadge.question;
 }
 
-/// One style per state: pending is navy-grey (untouched, not wrong), matched
-/// is green, mismatch is the only red tile, hidden is grey with a "?".
+/// One style per state: every line that is not matched is red (untouched,
+/// under target or over target), a matched line is green with a check badge,
+/// and a hidden clue is grey with a "?".
 ClueStyle clueStyleFor(ClueState state) => switch (state) {
   ClueState.pending => const ClueStyle(
     fill: GameColors.cluePending,
@@ -49,7 +47,7 @@ ClueStyle clueStyleFor(ClueState state) => switch (state) {
   ),
   ClueState.mismatch => const ClueStyle(
     fill: GameColors.clueMismatch,
-    badge: ClueBadge.cross,
+    badge: ClueBadge.none,
     textColor: AppColors.textLight,
   ),
   ClueState.hidden => const ClueStyle(

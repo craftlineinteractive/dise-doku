@@ -74,11 +74,12 @@ class DiePainter extends CustomPainter {
     final radius = Radius.circular(BoardMetrics.dieRadius(s));
     final body = RRect.fromRectAndRadius(rect, radius);
 
+    // A locked die keeps the normal face: only the corner badge tells the
+    // states apart, so colour is not the only signal.
     _fill.color = switch (kind) {
-      DieKind.locked => GameColors.dieLockedFace,
       DieKind.decoy => GameColors.dieDecoyFace,
       DieKind.ghost => GameColors.dieGhostFill,
-      DieKind.normal => GameColors.dieFace,
+      DieKind.locked || DieKind.normal => GameColors.dieFace,
     };
     canvas.drawRRect(body, _fill);
 
@@ -89,9 +90,9 @@ class DiePainter extends CustomPainter {
     final margin = s * BoardMetrics.dieMarginRatio;
     final radius = s * BoardMetrics.pipRadiusRatio;
     final color = switch (kind) {
-      DieKind.locked => GameColors.dieLockedPip,
       DieKind.decoy => GameColors.dieDecoyPip,
       DieKind.ghost => GameColors.dieGhostPip,
+      DieKind.locked => value == 1 ? GameColors.diePipRed : GameColors.diePip,
       DieKind.normal => value == 1 ? GameColors.diePipRed : GameColors.diePip,
     };
 

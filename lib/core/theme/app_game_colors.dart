@@ -8,12 +8,10 @@ import 'app_colors.dart';
 /// [AppColors].
 abstract final class GameColors {
   // ---- Dice ---------------------------------------------------------------
-  static const Color dieFace = Color(0xFFFFFBF0);
-  static const Color diePip = Color(0xFF1A1A22);
+  /// Warm white face, the same for a normal die and a locked one.
+  static const Color dieFace = Color(0xFFFFFDF4);
+  static const Color diePip = Color(0xFF161D33);
   static const Color diePipRed = Color(0xFFD8342A);
-
-  static const Color dieLockedFace = Color(0xFFDCD8CC);
-  static const Color dieLockedPip = Color(0xFF6C6A62);
 
   static const Color dieDecoyFace = Color(0xFFFFE3B8);
   static const Color dieDecoyPip = Color(0xFF7A4A12);
@@ -35,14 +33,13 @@ abstract final class GameColors {
 
 
   // ---- Clue tiles ---------------------------------------------------------
-  /// Navy used by the lock badge.
-  static const Color cluePending = Color(0xFF5D6987);
+  /// Every clue that is not matched is red: untouched, under or over target.
+  static const Color cluePending = Color(0xFFE0463A);
 
-  /// An unmatched number tile: red until the line is correct.
-  static const Color clueUnmatched = AppColors.red;
+  static const Color clueUnmatched = cluePending;
   static const Color clueHidden = Color(0xFF9CA6B9);
-  static const Color clueMatched = AppColors.green;
-  static const Color clueMismatch = AppColors.red;
+  static const Color clueMatched = Color(0xFF1F9D5B);
+  static const Color clueMismatch = cluePending;
 
   static const Color badgeFace = Color(0xFFFFFFFF);
   static const Color badgeCheck = Color(0xFF1E9E5A);

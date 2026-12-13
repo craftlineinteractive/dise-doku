@@ -73,7 +73,7 @@ class SparklePainter extends CustomPainter {
   bool shouldRepaint(SparklePainter old) => old.progress != progress;
 }
 
-/// Flat corner badge for a clue tile: check or cross.
+/// Flat corner badge for a clue tile: a white circle with a green check.
 class ClueBadgePainter extends CustomPainter {
   const ClueBadgePainter(this.badge, this.progress);
 
@@ -104,28 +104,13 @@ class ClueBadgePainter extends CustomPainter {
       ..strokeWidth = s * 0.15
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
-      ..color = badge == ClueBadge.check
-          ? GameColors.badgeCheck
-          : GameColors.badgeCross;
+      ..color = GameColors.badgeCheck;
 
-    if (badge == ClueBadge.check) {
-      final path = Path()
-        ..moveTo(center.dx - s * 0.22, center.dy)
-        ..lineTo(center.dx - s * 0.05, center.dy + s * 0.17)
-        ..lineTo(center.dx + s * 0.24, center.dy - s * 0.18);
-      canvas.drawPath(path, mark);
-    } else {
-      canvas.drawLine(
-        center + const Offset(-1, -1) * (s * 0.19),
-        center + const Offset(1, 1) * (s * 0.19),
-        mark,
-      );
-      canvas.drawLine(
-        center + Offset(s * 0.19, -s * 0.19),
-        center + Offset(-s * 0.19, s * 0.19),
-        mark,
-      );
-    }
+    final path = Path()
+      ..moveTo(center.dx - s * 0.22, center.dy)
+      ..lineTo(center.dx - s * 0.05, center.dy + s * 0.17)
+      ..lineTo(center.dx + s * 0.24, center.dy - s * 0.18);
+    canvas.drawPath(path, mark);
   }
 
   @override
@@ -153,7 +138,7 @@ class LockBadgePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = s * 0.11
       ..strokeCap = StrokeCap.round
-      ..color = GameColors.cluePending;
+      ..color = GameColors.diePip;
     canvas.drawArc(
       Rect.fromCenter(
         center: center.translate(0, -s * 0.08),
@@ -175,7 +160,7 @@ class LockBadgePainter extends CustomPainter {
         ),
         Radius.circular(s * 0.07),
       ),
-      Paint()..color = GameColors.cluePending,
+      Paint()..color = GameColors.diePip,
     );
   }
 

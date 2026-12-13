@@ -16,9 +16,8 @@ part 'clue_tile_parts.dart';
 
 /// A flat clue square that sits beside a row or column.
 ///
-/// Pending is navy-grey (untouched), matched is green with a check badge,
-/// mismatch is the only red tile and carries a cross, hidden is grey with a
-/// "?". Nothing depends on colour alone.
+/// Every unmatched line is red, a matched line is green with a check badge and
+/// a hidden clue is grey with a "?". Nothing depends on colour alone.
 class ClueTile extends StatelessWidget {
   const ClueTile({
     super.key,
@@ -121,15 +120,6 @@ class ClueTile extends StatelessWidget {
                   dimension: s * BoardMetrics.clueBadgeRatio,
                   child: CustomPaint(painter: ClueBadgePainter(style.badge, 1)),
                 ),
-              ),
-            ),
-          if (style.badge == ClueBadge.cross)
-            Positioned(
-              top: -s * 0.07,
-              right: -s * 0.07,
-              child: SizedBox.square(
-                dimension: s * BoardMetrics.clueBadgeRatio,
-                child: CustomPaint(painter: ClueBadgePainter(style.badge, 1)),
               ),
             ),
         ],

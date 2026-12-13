@@ -203,3 +203,12 @@ Plan and findings: `docs/game_ui_fix_plan.md`. One commit per step.
 - Cells are one flat `#C9D2DE`; radius 22% of the cell, gap 12%.
 - Home and the daily reward dialogs changed by 1 px on the die corners only,
   because the die radius follows the new cell radius token.
+
+## Game screen match, step A2 (dice and clue tiles)
+
+- Dice face `#FFFDF4`, pips navy `#161D33` at 19% of the die (radius 9.5%),
+  red pip for 1. A locked die uses the same face and pips as a normal one; the
+  white circle lock badge at the top-right tells them apart.
+- Clue tiles: red `#E0463A` for every unmatched line (pending, under, over),
+  green `#1F9D5B` with the white check badge when matched, grey `?` hidden.
+  The cross badge and the navy pending tone are gone.
