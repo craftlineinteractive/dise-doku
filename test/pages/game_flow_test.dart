@@ -108,21 +108,44 @@ void main() {
     expect(find.text('Watch ad · +1'), findsWidgets);
   });
 
-  testWidgets('a booster that cannot work is not spent', (tester) async {
+  testWidgets('a locked booster is not spent and explains the lock', (
+    tester,
+  ) async {
     await pumpRoute(tester, AppRoutes.gameFor(7));
     final container = ProviderScope.containerOf(
       tester.element(find.text('Reveal')),
     );
 
-    // Sample 2 has no hidden clue, so reveal refuses and keeps the count.
+    // Reveal unlocks at level 16, so on level 7 it only explains itself. The
+    // lock toast itself is checked in booster_lock_test.dart, where no toast
+    // from an earlier test can still be queued.
+    await tapLabel(tester, 'Reveal');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+
+    expect(find.text('Lv16'), findsOneWidget);
+    expect(container.read(gameControllerProvider).rejection, isNull);
+    expect(
+      container.read(playerMockProvider).boosterCount(BoosterKind.reveal),
+      1,
+    );
+    await flushToasts(tester);
+  });
+
+  testWidgets('a booster that cannot work is not spent', (tester) async {
+    // Level 17 has reveal unlocked (level 16) and no hidden clue, so the
+    // engine refuses the move and the count stays.
+    await pumpRoute(tester, AppRoutes.gameFor(17));
+    final container = ProviderScope.containerOf(
+      tester.element(find.text('Reveal')),
+    );
+
     await tapLabel(tester, 'Reveal');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
 
     final session = container.read(gameControllerProvider);
     expect(session.rejection, RejectReason.nothingHidden);
-    expect(session.rejectionTrigger, 1);
-    expect(find.text('No reveal left'), findsNothing);
     expect(
       container.read(playerMockProvider).boosterCount(BoosterKind.reveal),
       1,

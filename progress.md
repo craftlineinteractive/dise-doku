@@ -221,3 +221,17 @@ Plan and findings: `docs/game_ui_fix_plan.md`. One commit per step.
   infinity sign and the caption MOVES.
 - Hearts moved to their own row under the home button: a white pill with the
   red heart and only the count (or the infinity sign when hearts are null).
+
+## Game screen match, step A4 (tray, boosters and banner)
+
+- The tray is a flat panel with the board panel colour and radius, so its left
+  and right edges line up with the board panel. Dice sit space-evenly and
+  shrink a little when six no longer fit; the tap box stays at least 48 dp.
+- All four boosters always show: Hint, Undo, Clear Decoys and Reveal. A
+  booster above the player's level is dimmed and shows a grey "Lv12" / "Lv16"
+  pill instead of a count; a tap shows "Unlocks at level N". Unlock levels live
+  in `BoosterUnlockConfig` (1, 1, 12, 16) and are presentation only.
+- The banner slot is full width, square and flush with the side and bottom
+  edges, on white, for every screen.
+- Gaps: 16 dp from the hearts row to the panel, 16 dp from the panel to the
+  tray, 16 dp from the tray to the boosters, 12 dp above the banner.

@@ -232,16 +232,19 @@ class _GamePageState extends ConsumerState<GamePage> {
             ? const Center(
                 child: GameLoader(size: 36, color: AppColors.navy),
               )
-            : BoardPanel(
-                child: BoardView(
-                  board: view.board,
-                  onCellTap: controller.tapCell,
-                  landTrigger: session.landTrigger,
-                  placedCell: _cell(session.placedCell),
-                  heldCell: _cell(session.heldCell),
-                  invalidCell: _cell(session.invalidCell),
-                  shakeTrigger: session.shakeTrigger,
-                  revealTrigger: session.revealTrigger,
+            : Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.lg),
+                child: BoardPanel(
+                  child: BoardView(
+                    board: view.board,
+                    onCellTap: controller.tapCell,
+                    landTrigger: session.landTrigger,
+                    placedCell: _cell(session.placedCell),
+                    heldCell: _cell(session.heldCell),
+                    invalidCell: _cell(session.invalidCell),
+                    shakeTrigger: session.shakeTrigger,
+                    revealTrigger: session.revealTrigger,
+                  ),
                 ),
               ),
         bottom: view == null
@@ -249,6 +252,7 @@ class _GamePageState extends ConsumerState<GamePage> {
             : Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  const SizedBox(height: AppSpacing.lg),
                   KeyedSubtree(
                     key: _trayKey,
                     child: DiceTray(
@@ -276,7 +280,11 @@ class _GamePageState extends ConsumerState<GamePage> {
                       reveals: player.boosterCount(BoosterKind.reveal),
                       buttonSize: 50,
                       allowEmptyTaps: true,
-                      showClear: view.hasDecoys,
+                      level: widget.level,
+                      onLocked: (unlockLevel) => showGameToast(
+                        context,
+                        'Unlocks at level $unlockLevel',
+                      ),
                       onHint: () => _useBooster(BoosterKind.hint),
                       onUndo: () => _useBooster(BoosterKind.undo),
                       onClearDecoys: () => _useBooster(BoosterKind.clearDecoys),

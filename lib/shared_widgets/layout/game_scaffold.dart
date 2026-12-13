@@ -53,16 +53,24 @@ class GameScaffold extends StatelessWidget {
               duration: const Duration(milliseconds: 160),
               curve: Curves.easeOut,
               padding: EdgeInsets.only(bottom: viewInsets.bottom),
-              child: Padding(
-                padding: padding,
-                child: Column(
-                  children: [
-                    ?topBar,
-                    Expanded(child: body),
-                    ?bottom,
-                    if (showBanner) const BannerSlot(),
-                  ],
-                ),
+              // The banner sits outside the page padding: the real ad is
+              // edge to edge, so the slot is flush left, right and bottom.
+              child: Column(
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: padding,
+                      child: Column(
+                        children: [
+                          ?topBar,
+                          Expanded(child: body),
+                          ?bottom,
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (showBanner) const BannerSlot(),
+                ],
               ),
             ),
           ),

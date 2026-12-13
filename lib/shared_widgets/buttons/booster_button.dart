@@ -11,6 +11,10 @@ import '../indicators/count_badge.dart';
 import 'pressable.dart';
 
 /// Booster tile: flat rounded face with an icon, a count badge and a label.
+///
+/// A locked tile shows a grey "Lv12" style pill instead of a count, keeps the
+/// icon and label dimmed, and still takes a tap so the screen can explain when
+/// the booster unlocks.
 class BoosterButton extends ConsumerStatefulWidget {
   const BoosterButton({
     super.key,
@@ -20,6 +24,8 @@ class BoosterButton extends ConsumerStatefulWidget {
     required this.onPressed,
     this.size = 56,
     this.allowEmpty = false,
+    this.lockLabel,
+    this.onLockedTap,
   });
 
   final AppIconType icon;
@@ -31,6 +37,12 @@ class BoosterButton extends ConsumerStatefulWidget {
   /// When true the button stays tappable at 0, so the screen can offer a
   /// refill instead of showing a dead control.
   final bool allowEmpty;
+
+  /// For example "Lv12". Non-null draws the locked look.
+  final String? lockLabel;
+
+  /// Fired instead of [onPressed] while the booster is locked.
+  final VoidCallback? onLockedTap;
 
   @override
   ConsumerState<BoosterButton> createState() => _BoosterButtonState();
@@ -50,29 +62,48 @@ class _BoosterButtonState extends ConsumerState<BoosterButton>
     super.dispose();
   }
 
+  bool get _locked => widget.lockLabel != null;
+
   bool get _enabled =>
-      (widget.count > 0 || widget.allowEmpty) && widget.onPressed != null;
+      !_locked && (widget.count > 0 || widget.allowEmpty) &&
+      widget.onPressed != null;
+
+  bool get _tappable => _locked || _enabled;
 
   void _handleTap() {
-    if (!_enabled) return;
+    if (!_tappable) return;
     ref.read(uiFeedbackProvider).tap();
+    if (_locked) {
+      widget.onLockedTap?.call();
+      return;
+    }
     widget.onPressed?.call();
   }
 
   @override
   Widget build(BuildContext context) {
-    final fill = _enabled ? AppColors.cream : AppColors.cellGrey;
+    final fill = _locked
+        ? AppColors.cellGrey.withValues(alpha: 0.55)
+        : _enabled
+        ? AppColors.cream
+        : AppColors.cellGrey;
+    final inkColor = _locked || !_enabled
+        ? AppColors.disabled
+        : AppColors.navy;
+    final semanticsLabel = _locked
+        ? '${widget.label}, ${widget.lockLabel}'
+        : '${widget.label}, ${widget.count} left';
 
     return Semantics(
       button: true,
-      enabled: _enabled,
-      label: '${widget.label}, ${widget.count} left',
+      enabled: _tappable,
+      label: semanticsLabel,
       child: ExcludeSemantics(
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTapDown: _enabled ? (_) => pressDown() : null,
-          onTapUp: _enabled ? (_) => pressUp() : null,
-          onTapCancel: _enabled ? pressCancel : null,
+          onTapDown: _tappable ? (_) => pressDown() : null,
+          onTapUp: _tappable ? (_) => pressUp() : null,
+          onTapCancel: _tappable ? pressCancel : null,
           onTap: _handleTap,
           child: ConstrainedBox(
             constraints: const BoxConstraints(
@@ -109,8 +140,7 @@ class _BoosterButtonState extends ConsumerState<BoosterButton>
                             child: AppIcon(
                               widget.icon,
                               size: widget.size * 0.44,
-                              color:
-                                  _enabled ? AppColors.navy : AppColors.disabled,
+                              color: inkColor,
                             ),
                           ),
                         ),
@@ -118,10 +148,12 @@ class _BoosterButtonState extends ConsumerState<BoosterButton>
                       Positioned(
                         right: -6,
                         top: -6,
-                        child: Opacity(
-                          opacity: _enabled ? 1 : 0.45,
-                          child: CountBadge(count: widget.count),
-                        ),
+                        child: _locked
+                            ? _LockPill(label: widget.lockLabel!)
+                            : Opacity(
+                                opacity: _enabled ? 1 : 0.45,
+                                child: CountBadge(count: widget.count),
+                              ),
                       ),
                     ],
                   ),
@@ -132,16 +164,42 @@ class _BoosterButtonState extends ConsumerState<BoosterButton>
                   child: Text(
                     widget.label,
                     textAlign: TextAlign.center,
-                    maxLines: 1,
+                    // "Clear Decoys" takes two lines; other labels take one.
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.caption.copyWith(
-                      color: _enabled ? AppColors.navy : AppColors.disabled,
-                    ),
+                    style: AppTextStyles.caption.copyWith(color: inkColor),
                   ),
                 ),
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The grey pill that replaces the count on a locked booster.
+class _LockPill extends StatelessWidget {
+  const _LockPill({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: AppColors.navy.withValues(alpha: 0.55),
+        borderRadius: AppRadii.badgeAll,
+      ),
+      child: Text(
+        label,
+        maxLines: 1,
+        style: AppTextStyles.caption.copyWith(
+          fontSize: 10,
+          height: 1.1,
+          color: AppColors.textLight,
         ),
       ),
     );

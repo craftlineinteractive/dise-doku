@@ -2,8 +2,14 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../shared_widgets/buttons/booster_button.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
+import '../../../home/data/mock/player_mock.dart';
+import '../../application/booster_unlock_config.dart';
 
-/// The four in-game boosters, evenly spaced and safe-area aware.
+/// The four in-game boosters, always in one evenly spaced row.
+///
+/// A booster the player has not unlocked yet keeps its place, shows a "Lv12"
+/// style badge and a dimmed label, and fires [onLocked] with the unlock level
+/// so the screen can explain it. The lock is presentation only.
 class BoosterBar extends StatelessWidget {
   const BoosterBar({
     super.key,
@@ -15,14 +21,14 @@ class BoosterBar extends StatelessWidget {
     this.onUndo,
     this.onClearDecoys,
     this.onReveal,
+    this.onLocked,
     this.buttonSize = 54,
     this.allowEmptyTaps = false,
-    this.showClear = true,
+    this.level = 1,
   });
 
   /// When true a booster with 0 left still fires its callback, so the screen
   /// can open the "no boosters left" dialog instead of a dead button.
-
   final int hints;
   final int undos;
   final int clearDecoys;
@@ -31,12 +37,15 @@ class BoosterBar extends StatelessWidget {
   final VoidCallback? onUndo;
   final VoidCallback? onClearDecoys;
   final VoidCallback? onReveal;
+
+  /// Called with the unlock level when a locked booster is tapped.
+  final ValueChanged<int>? onLocked;
+
   final double buttonSize;
   final bool allowEmptyTaps;
 
-  /// False on a level with no decoys: a dead Clear button is not shown, and
-  /// the other three re-centre.
-  final bool showClear;
+  /// The level the player is on; decides which boosters are locked.
+  final int level;
 
   @override
   Widget build(BuildContext context) {
@@ -45,45 +54,57 @@ class BoosterBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          BoosterButton(
+          _booster(
+            kind: BoosterKind.hint,
             icon: AppIconType.hintBulb,
             label: 'Hint',
             count: hints,
-            size: buttonSize,
-            allowEmpty: allowEmptyTaps,
-            onPressed: allowEmptyTaps || hints > 0 ? (onHint ?? () {}) : null,
+            onPressed: onHint,
           ),
-          BoosterButton(
+          _booster(
+            kind: BoosterKind.undo,
             icon: AppIconType.undo,
             label: 'Undo',
             count: undos,
-            size: buttonSize,
-            allowEmpty: allowEmptyTaps,
-            onPressed: allowEmptyTaps || undos > 0 ? (onUndo ?? () {}) : null,
+            onPressed: onUndo,
           ),
-          if (showClear)
-            BoosterButton(
-              icon: AppIconType.trash,
-              label: 'Clear',
-              count: clearDecoys,
-              size: buttonSize,
-              allowEmpty: allowEmptyTaps,
-              onPressed: allowEmptyTaps || clearDecoys > 0
-                  ? (onClearDecoys ?? () {})
-                  : null,
-            ),
-          BoosterButton(
+          _booster(
+            kind: BoosterKind.clearDecoys,
+            icon: AppIconType.trash,
+            label: 'Clear Decoys',
+            count: clearDecoys,
+            onPressed: onClearDecoys,
+          ),
+          _booster(
+            kind: BoosterKind.reveal,
             icon: AppIconType.eye,
             label: 'Reveal',
             count: reveals,
-            size: buttonSize,
-            allowEmpty: allowEmptyTaps,
-            onPressed: allowEmptyTaps || reveals > 0
-                ? (onReveal ?? () {})
-                : null,
+            onPressed: onReveal,
           ),
         ],
       ),
+    );
+  }
+
+  Widget _booster({
+    required BoosterKind kind,
+    required AppIconType icon,
+    required String label,
+    required int count,
+    required VoidCallback? onPressed,
+  }) {
+    final locked = BoosterUnlockConfig.isLocked(kind, level);
+
+    return BoosterButton(
+      icon: icon,
+      label: label,
+      count: count,
+      size: buttonSize,
+      allowEmpty: allowEmptyTaps,
+      lockLabel: locked ? BoosterUnlockConfig.badgeLabel(kind) : null,
+      onLockedTap: () => onLocked?.call(BoosterUnlockConfig.levelFor(kind)),
+      onPressed: allowEmptyTaps || count > 0 ? (onPressed ?? () {}) : null,
     );
   }
 }

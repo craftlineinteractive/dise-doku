@@ -30,31 +30,31 @@ class BannerSlot extends ConsumerWidget {
 
     if (!enabled) return const SizedBox(width: double.infinity, height: 0);
 
+    // The real banner is edge to edge, so the slot is too: full width, flush
+    // with the screen sides and the bottom inset, square corners.
     return SizedBox(
       width: double.infinity,
       height: height,
-      child: kDebugMode
-          ? const _BannerPlaceholder()
-          // Release: reserved empty space until the AdMob banner ships.
-          // AD HOOK: replace this box with the platform banner view.
-          : const SizedBox.expand(),
+      child: ColoredBox(
+        color: AppColors.white,
+        child: kDebugMode
+            ? const _BannerPlaceholder()
+            // Release: reserved empty space until the AdMob banner ships.
+            // AD HOOK: replace this box with the platform banner view.
+            : const SizedBox.expand(),
+      ),
     );
   }
 }
 
-/// Debug-only stand-in: a flat light-grey block with a label.
+/// Debug-only stand-in: a plain light box with a label.
 class _BannerPlaceholder extends StatelessWidget {
   const _BannerPlaceholder();
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Center(
       key: const ValueKey('banner-slot-placeholder'),
-      decoration: BoxDecoration(
-        color: AppColors.navy.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      alignment: Alignment.center,
       child: Text(
         'Banner ad',
         style: AppTextStyles.caption.copyWith(

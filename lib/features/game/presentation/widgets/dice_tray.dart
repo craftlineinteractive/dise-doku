@@ -1,19 +1,24 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_durations.dart';
+import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_radii.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../shared_widgets/indicators/count_badge.dart';
-import '../../../../shared_widgets/panels/game_panel.dart';
 import '../models/tray_visual.dart';
 import '../painters/board_metrics.dart';
 import 'dice_widget.dart';
 
 /// Flat tray of available dice.
 ///
-/// Slots wrap onto a second row when six do not fit, so a narrow phone keeps
-/// every die reachable. The selected die sits on a flat accent fill, so the
-/// pick shows without moving the tray.
+/// The panel uses the board panel colour and radius, and the game page gives
+/// it the same side margins, so both panels line up. Dice sit evenly across
+/// the width; when six no longer fit the dice get smaller instead of wrapping.
+/// The selected die sits on a flat accent fill, so the pick shows without
+/// moving the tray.
 class DiceTray extends StatelessWidget {
   const DiceTray({
     super.key,
@@ -24,36 +29,53 @@ class DiceTray extends StatelessWidget {
   });
 
   final TrayVisual tray;
+
+  /// Largest die size the tray may use; it shrinks to fit many dice.
   final double slotSize;
+
   final int? selectedIndex;
   final ValueChanged<int>? onSlotSelected;
 
   @override
   Widget build(BuildContext context) {
-    final gap = slotSize * 0.24;
+    final count = math.max(tray.slots.length, 1);
 
-    return GamePanel(
-      variant: GamePanelVariant.inset,
-      radius: AppRadii.tray,
-      padding: EdgeInsets.symmetric(
-        horizontal: slotSize * 0.3,
-        vertical: slotSize * 0.24,
-      ),
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        spacing: gap,
-        runSpacing: gap * 0.6,
-        children: [
-          for (var i = 0; i < tray.slots.length; i++)
-            TraySlot(
-              key: ValueKey<String>('tray-slot-$i'),
-              slot: tray.slots[i],
-              size: slotSize,
-              selected: selectedIndex == i,
-              onTap: onSlotSelected == null ? null : () => onSlotSelected!(i),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final padding = slotSize * 0.34;
+        final available = constraints.maxWidth - padding * 2;
+        // Every slot box is 1.18 dice wide; keep a sliver of air between them.
+        final size = math.min(slotSize, available / (count * 1.3));
+        final die = math.max(size, AppSpacing.minTouchTarget / 1.18);
+
+        return DecoratedBox(
+          decoration: const BoxDecoration(
+            color: GameColors.boardPanel,
+            borderRadius: AppRadii.panelAll,
+          ),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: padding,
+              vertical: slotSize * 0.3,
             ),
-        ],
-      ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                for (var i = 0; i < tray.slots.length; i++)
+                  TraySlot(
+                    key: ValueKey<String>('tray-slot-$i'),
+                    slot: tray.slots[i],
+                    size: die,
+                    selected: selectedIndex == i,
+                    onTap: onSlotSelected == null
+                        ? null
+                        : () => onSlotSelected!(i),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
