@@ -1,4 +1,5 @@
 import 'package:disedoku/features/game/presentation/models/mock_boards.dart';
+import 'package:disedoku/features/game/presentation/painters/board_metrics.dart';
 import 'package:disedoku/features/game/presentation/widgets/board_cell.dart';
 import 'package:disedoku/features/game/presentation/widgets/board_view.dart';
 import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
@@ -11,14 +12,13 @@ Future<void> _pumpBoard(
   WidgetTester tester, {
   required int rows,
   required int cols,
+  Size size = const Size(360, 640),
   double textScale = 1.0,
 }) async {
-  useSurface(tester, const Size(360, 640));
+  useSurface(tester, size);
   await tester.pumpWidget(
     scaledApp(
-      BoardView(
-        board: MockBoards.uniform(rows: rows, cols: cols),
-      ),
+      BoardView(board: MockBoards.uniform(rows: rows, cols: cols)),
       textScale: textScale,
     ),
   );
@@ -26,33 +26,58 @@ Future<void> _pumpBoard(
 }
 
 void main() {
-  final cases = [(rows: 3, cols: 3), (rows: 7, cols: 7)];
+  const sizes = [Size(360, 640), Size(390, 844), Size(430, 932)];
+  const boxes = [
+    (rows: 3, cols: 3),
+    (rows: 3, cols: 4),
+    (rows: 4, cols: 4),
+    (rows: 5, cols: 5),
+    (rows: 7, cols: 7),
+  ];
 
-  for (final board in cases) {
-    for (final scale in const [1.0, 1.3]) {
-      testWidgets(
-        '${board.rows}x${board.cols} board fits 360x640 at ${scale}x text',
-        (tester) async {
-          await _pumpBoard(
-            tester,
-            rows: board.rows,
-            cols: board.cols,
-            textScale: scale,
-          );
+  for (final size in sizes) {
+    for (final box in boxes) {
+      for (final scale in const [1.0, 1.3]) {
+        testWidgets(
+          '${box.rows}x${box.cols} board fits ${size.width.toInt()}x'
+          '${size.height.toInt()} at ${scale}x text',
+          (tester) async {
+            await _pumpBoard(
+              tester,
+              rows: box.rows,
+              cols: box.cols,
+              size: size,
+              textScale: scale,
+            );
 
-          expect(tester.takeException(), isNull);
+            expect(tester.takeException(), isNull);
 
-          final cells = tester.widgetList<BoardCell>(find.byType(BoardCell));
-          expect(cells, isNotEmpty);
+            final cells = find.byType(BoardCell);
+            expect(cells.evaluate(), isNotEmpty);
 
-          final firstSize = tester.getSize(find.byType(BoardCell).first);
-          expect(firstSize.width, moreOrLessEquals(firstSize.height));
+            final first = tester.getSize(cells.first);
+            expect(first.width, moreOrLessEquals(first.height));
+            expect(
+              first.width,
+              greaterThanOrEqualTo(BoardMetrics.minCellSize),
+            );
+            expect(first.width, lessThanOrEqualTo(BoardMetrics.maxCellSize));
 
-          final boardSize = tester.getSize(find.byType(BoardView));
-          expect(boardSize.width, lessThanOrEqualTo(360));
-          expect(boardSize.height, lessThanOrEqualTo(640));
-        },
-      );
+            // The whole board, clues included, stays inside the surface.
+            final board = tester.getRect(find.byType(BoardView));
+            expect(board.width, lessThanOrEqualTo(size.width));
+            expect(board.height, lessThanOrEqualTo(size.height));
+
+            for (var i = 0; i < cells.evaluate().length; i++) {
+              final rect = tester.getRect(cells.at(i));
+              expect(rect.left, greaterThanOrEqualTo(board.left - 0.5));
+              expect(rect.top, greaterThanOrEqualTo(board.top - 0.5));
+              expect(rect.right, lessThanOrEqualTo(board.right + 0.5));
+              expect(rect.bottom, lessThanOrEqualTo(board.bottom + 0.5));
+            }
+          },
+        );
+      }
     }
   }
 

@@ -8,6 +8,7 @@ import 'package:disedoku/features/game/presentation/widgets/board_view.dart';
 import 'package:disedoku/features/game/presentation/widgets/clue_tile.dart';
 import 'package:disedoku/features/game/presentation/widgets/dice_tray.dart';
 import 'package:disedoku/features/game/presentation/widgets/dice_widget.dart';
+import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -153,6 +154,33 @@ void main() {
       );
     });
   }
+
+  testWidgets('hud chips', (tester) async {
+    await _pumpGolden(
+      tester,
+      const SizedBox(
+        width: 360,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            GameHud(title: 'Level 5', moves: null, hearts: 3, maxHearts: 5),
+            SizedBox(height: 8),
+            GameHud(title: 'Level 12', moves: 24, hearts: 2, maxHearts: 5),
+            SizedBox(height: 8),
+            GameHud(title: 'Level 40', moves: 3, hearts: 1, maxHearts: 5),
+            SizedBox(height: 8),
+            GameHud(title: 'Level 99', moves: 0, hearts: 0, maxHearts: 5),
+          ],
+        ),
+      ),
+      surface: const Size(392, 320),
+    );
+
+    await expectLater(
+      find.byKey(gameGoldenKey),
+      matchesGoldenFile('goldens/hud_chips.png'),
+    );
+  });
 
   testWidgets('tray with ghost slots', (tester) async {
     await _pumpGolden(

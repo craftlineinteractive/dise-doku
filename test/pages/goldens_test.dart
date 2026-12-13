@@ -64,6 +64,13 @@ void main() {
     await _expectGolden(tester, 'settings');
   });
 
+  for (final level in const [2, 5]) {
+    testWidgets('game level $level', (tester) async {
+      await _pumpScene(tester, AppRoutes.gameFor(level));
+      await _expectGolden(tester, 'game_level$level');
+    });
+  }
+
   testWidgets('win dialog with 3 stars', (tester) async {
     await _pumpScene(tester, AppRoutes.gameFor(7));
     ProviderScope.containerOf(
