@@ -89,3 +89,13 @@ debug-only `/dev/ui-gallery` is the only screen.
 59. **Sections and repository** — `tool/generate_levels.dart`, ten section files, `AssetLevelRepository` (isolate parse, cache of three, preload, fallback), the Riverpod wiring, `main` preload, lab section/tags/peak.
 60. **Tests** — new repository and section tests, curve/generator/solver/sweep/table tests rewritten for v2.
 61. **Verify** — analyze clean, full suite green, device pass on `emulator-5554`.
+
+## Phase 8 — game screen UI fix pass (done)
+62. **Plan** — `docs/game_ui_fix_plan.md`: 20 things seen on the device and the seven-step fix list.
+63. **Only playable cells** — `CellPainter` is one flat rounded fill (no shadow, no rim, no gradient); a cell with no clue on its row or column draws nothing; the shadow tokens are gone.
+64. **Per-line colours** — `LineColorPalette` (blue, amber, purple for rows; teal, pink, orange for columns) and `LineColors` pick one hue per line, never shared by a neighbour. A clue wears its line's strong tone, a cell takes its row's soft tint plus a bar of its column colour, and status rides on the badge: check, cross with a shake, and a hidden tile with a colour dot.
+65. **Sizing and die fit** — `BoardSizing.cellFor` = `available / max(rows + gutter, cols + gutter)`, clamped to 36..64 and snapped to the device pixel grid. A die is drawn at the cell's exact size, radius and origin (`tight`), so no grey ring is left around it.
+66. **Top bar** — home and restart on the left, a screen-centred title, and two fixed chips: heart with count, and the number over MOVES (amber at three, red at none, a code-drawn infinity sign when the level has no limit). The old moves pill is deleted.
+67. **Bottom stack** — 16 dp tray to boosters and 12 dp boosters to banner, tray dice at a 48 dp target, a flat accent fill on the selected slot, and no Clear button on a level with no decoys.
+68. **Tests** — boards 3x3 to 7x7 at three sizes and two text scales, the cell solver and its snapping, die rect equals cell rect, HUD chip size/colour/label tests, and new goldens for the chip states and levels 2 and 5.
+69. **Verify** — analyze clean, 520 tests pass, device checks at 360x640 and 430x932.

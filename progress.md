@@ -153,3 +153,33 @@ Direction: simple, flat, 2D, game-like. Big rounded corners, Lilita One, saturat
 - **Wiring**: `levelRepositoryProvider` now serves the asset repository; the lab shows the section, the tags and the peak flag.
 - **Tests**: new `test/levels/asset_repository_test.dart` (paths, cache of three, preload across a section edge, missing and corrupt files, fallback, real section parse under 40 ms). The curve, generator, solver, hint, sweep and table tests were rewritten for v2; the sweep runs levels 1 to 2000.
 
+
+## Game UI fix pass (phase 8)
+
+Plan and findings: `docs/game_ui_fix_plan.md`. One commit per step.
+
+- **Cells** (`8c216d8`): a cell is one flat rounded fill; the inner shadow, the top gradient and the shadow tokens are gone. A cell with no clue on its row or column is not built at all, so holes and dead cells show only the sky.
+- **Line colours** (`2e6dabd`): `lib/core/theme/line_color_palette.dart` holds six flat hues (rows: blue, amber, purple; columns: teal, pink, orange) with a soft tint and an AA text tone each. `LineColors` gives every clue the colour of its own line; neighbouring clues always differ in hue or lightness. A cell takes its row tint plus a small bar of its column colour. Status is on the badge only: check, cross plus a shake, and a grey hidden tile with a dot of its line colour. A deuteranopia matrix render of the board was checked by eye: no two neighbouring clues read alike.
+- **Sizing** (`ecc06fd`): `BoardSizing.cellFor` solves `available / max(rows + gutter, cols + gutter)`, clamps to 36..64 dp and snaps to the device pixel grid; the gap snaps too. A board die is drawn at exactly the cell size, radius and origin (`DiceWidget.tight`), so it fills its cell with no grey ring.
+- **Top bar** (`ed215bd`): home and restart on the left, a title centred on the screen (its own layer, so the button widths do not shift it), and two fixed chips on the right. The hearts chip shows the heart and the count only, pops on change and keeps one width for one or two digits. The moves chip shows the number over MOVES with tabular figures and a count tween, turns amber at three moves and red at none, and draws a code-drawn infinity sign in the same box when the level has no limit. The old `_MovesPill` is deleted.
+- **Bottom stack** (`1763ab7`): 16 dp from tray to boosters, 12 dp from boosters to the banner, tray dice at a 48 dp target, a flat accent fill on the selected slot instead of a lift, and Clear is hidden on a level with no decoys.
+
+### Fixed while testing
+- The hearts chip overflowed by 1 px with a two-digit count; it is 64 dp wide now.
+- The section files in the working tree had been pretty-printed (one was 275 KB), which broke the byte and size tests. Regenerating with `tool/generate_levels.dart --sections 10` restored the compact files.
+
+### Verified (phase 8)
+- `flutter analyze` — No issues found.
+- `flutter test` — 520 pass, including the new board matrix (3x3 to 7x7 at 360x640, 390x844, 430x932, 1.0x and 1.3x text), the sizing and snapping unit tests, the die-equals-cell test, the HUD chip tests and the new goldens.
+- Device (`emulator-5554`, debug, 360x640 and 430x932): levels 5, 13 and 24 plus a 430-wide check. Flat cells, coloured clues, bigger centred board, exact die fit, fixed chips with the infinity sign, bigger tray dice and no dead Clear button all seen on the screen.
+- Not checked on a physical phone; the tap flows are covered by tests only, because `adb shell input tap` does not register on this emulator.
+
+## Tray slots stay visible (phase 8 follow-up)
+
+- A face whose dice are all on the board keeps its slot in the tray: it shows a
+  faded die and no count. The mapper no longer hides used-up stacks or faces
+  that have no empty cell left. Nothing moves under the finger, and a placed
+  die that comes back fills its slot again.
+- The rule is written in `docs/game_rules.md`; `game_state_mapper_test.dart`
+  covers a used-up slot and a face the board no longer needs.
+- The hearts chip is 64 dp wide, so two digits no longer overflow by one pixel.
