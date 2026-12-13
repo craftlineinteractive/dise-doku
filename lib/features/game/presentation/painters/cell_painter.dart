@@ -10,10 +10,10 @@ import 'board_metrics.dart';
 /// What a board cell should look like right now.
 enum CellVisualState { empty, highlighted, invalidHighlight, hint, occupied }
 
-/// Paints the flat cell: one rounded fill, no inner shadow, no ring.
+/// Paints a cell as one flat rounded fill: no border, no rim, no shadow.
 ///
-/// State is shown with fill colour only: green tint for a valid drop, red tint
-/// for an invalid one, a pulsing gold tint for a hint.
+/// State is shown with fill colour only: a green tint for a valid drop, a red
+/// tint for an invalid one, a pulsing gold tint for a hint.
 class CellPainter extends CustomPainter {
   CellPainter({required this.state, this.pulse = 0});
 

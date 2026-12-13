@@ -22,14 +22,20 @@ abstract final class GameColors {
   static const Color dieGhostPip = Color(0x99707A90);
 
   // ---- Board cells --------------------------------------------------------
-  /// Clearly darker than the die face, so a die always reads on a cell.
-  static const Color cellFlat = Color(0xFF8794AC);
+  /// Light grey cell, like the reference: one flat fill.
+  static const Color cellFlat = Color(0xFFC9D1DE);
+
   static const Color cellHighlightGreen = Color(0xFF3FCB84);
   static const Color cellHighlightRed = Color(0xFFF2705F);
   static const Color cellHintGold = Color(0xFFFFD969);
 
+
   // ---- Clue tiles ---------------------------------------------------------
+  /// Navy used by the lock badge.
   static const Color cluePending = Color(0xFF5D6987);
+
+  /// An unmatched number tile: red until the line is correct.
+  static const Color clueUnmatched = AppColors.red;
   static const Color clueHidden = Color(0xFF9CA6B9);
   static const Color clueMatched = AppColors.green;
   static const Color clueMismatch = AppColors.red;
@@ -43,5 +49,4 @@ abstract final class GameColors {
   static const Color boardPanel = Color(0xFFDCE2EC);
   static const Color trayPanel = Color(0xFFCBD3E1);
   static const Color traySlot = Color(0xFFDCE2EC);
-  static const Color traySelected = AppColors.gold;
 }

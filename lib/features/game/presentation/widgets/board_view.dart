@@ -2,8 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../../../../core/theme/app_radii.dart';
-import '../../../../shared_widgets/panels/game_panel.dart';
 import '../models/board_visual.dart';
 import '../models/clue_visual.dart';
 import '../painters/board_metrics.dart';
@@ -24,6 +22,7 @@ class BoardView extends StatefulWidget {
     this.onCellHovered,
     this.landTrigger = 0,
     this.placedCell,
+    this.heldCell,
     this.invalidCell,
     this.shakeTrigger = 0,
     this.revealTrigger = 0,
@@ -38,6 +37,10 @@ class BoardView extends StatefulWidget {
   /// Bumped after a placement; only [placedCell] plays the land animation.
   final int landTrigger;
   final (int row, int col)? placedCell;
+
+  /// Die the player picked up to move; it grows and casts a shadow.
+  final (int row, int col)? heldCell;
+
   final (int row, int col)? invalidCell;
 
   /// Bumped after a refused action; only [invalidCell] shakes.
@@ -88,8 +91,25 @@ class _BoardViewState extends State<BoardView> {
 
         final children = <Widget>[];
 
+        // A cell draws only when a clue is on its row or its column. Every
+        // other slot stays empty, so holes and dead cells show only the sky.
+        final cluedRows = <int>{};
+        final cluedCols = <int>{};
+        for (final clue in board.clues) {
+          switch (clue.side) {
+            case ClueSide.left || ClueSide.right:
+              cluedRows.add(clue.lineIndex);
+            case ClueSide.top || ClueSide.bottom:
+              cluedCols.add(clue.lineIndex);
+          }
+        }
+
         for (final cellVisual in board.cells) {
           if (cellVisual.isHole) continue;
+          final isPlayable =
+              cluedRows.contains(cellVisual.row) ||
+              cluedCols.contains(cellVisual.col);
+          if (!isPlayable && cellVisual.die == null) continue;
           final position = (cellVisual.row, cellVisual.col);
           children.add(
             Positioned(
@@ -119,6 +139,7 @@ class _BoardViewState extends State<BoardView> {
                     );
                   },
                   invalidHighlight: widget.invalidCell == position,
+                  lifted: widget.heldCell == position,
                   shakeTrigger: widget.invalidCell == position
                       ? widget.shakeTrigger
                       : 0,
@@ -170,11 +191,10 @@ class _BoardViewState extends State<BoardView> {
           );
         }
 
+        // No panel fill behind the cells: the sky shows through the gaps.
         return Center(
           child: RepaintBoundary(
-            child: GamePanel(
-              variant: GamePanelVariant.inset,
-              radius: AppRadii.dialog,
+            child: Padding(
               padding: EdgeInsets.all(pad),
               child: SizedBox(
                 width: contentWidth,
@@ -190,8 +210,8 @@ class _BoardViewState extends State<BoardView> {
 
   /// Largest square cell that still fits, in logical pixels.
   double _fitCell(double maxWidth, double maxHeight, int columns, int rows) {
-    // Small safety margin so the outer tiles never touch the panel edge.
-    const chrome = 12.0;
+    // Small safety margin so the outer tiles never touch the screen edge.
+    const chrome = 24.0;
     final columnUnits =
         columns +
         BoardMetrics.gapRatio * (columns - 1) +
@@ -204,6 +224,7 @@ class _BoardViewState extends State<BoardView> {
     final byWidth = (maxWidth - chrome) / columnUnits;
     final byHeight = (maxHeight - chrome) / rowUnits;
 
-    return math.min(math.min(byWidth, byHeight), BoardMetrics.maxCellSize);
+    return math.min(math.min(byWidth, byHeight), BoardMetrics.maxCellSize) *
+        BoardMetrics.cellScale;
   }
 }
