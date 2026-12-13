@@ -17,6 +17,7 @@ class BoosterBar extends StatelessWidget {
     this.onReveal,
     this.buttonSize = 54,
     this.allowEmptyTaps = false,
+    this.showClear = true,
   });
 
   /// When true a booster with 0 left still fires its callback, so the screen
@@ -32,6 +33,10 @@ class BoosterBar extends StatelessWidget {
   final VoidCallback? onReveal;
   final double buttonSize;
   final bool allowEmptyTaps;
+
+  /// False on a level with no decoys: a dead Clear button is not shown, and
+  /// the other three re-centre.
+  final bool showClear;
 
   @override
   Widget build(BuildContext context) {
@@ -56,16 +61,17 @@ class BoosterBar extends StatelessWidget {
             allowEmpty: allowEmptyTaps,
             onPressed: allowEmptyTaps || undos > 0 ? (onUndo ?? () {}) : null,
           ),
-          BoosterButton(
-            icon: AppIconType.trash,
-            label: 'Clear',
-            count: clearDecoys,
-            size: buttonSize,
-            allowEmpty: allowEmptyTaps,
-            onPressed: allowEmptyTaps || clearDecoys > 0
-                ? (onClearDecoys ?? () {})
-                : null,
-          ),
+          if (showClear)
+            BoosterButton(
+              icon: AppIconType.trash,
+              label: 'Clear',
+              count: clearDecoys,
+              size: buttonSize,
+              allowEmpty: allowEmptyTaps,
+              onPressed: allowEmptyTaps || clearDecoys > 0
+                  ? (onClearDecoys ?? () {})
+                  : null,
+            ),
           BoosterButton(
             icon: AppIconType.eye,
             label: 'Reveal',

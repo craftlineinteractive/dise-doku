@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_durations.dart';
-import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../shared_widgets/indicators/count_badge.dart';
 import '../../../../shared_widgets/panels/game_panel.dart';
@@ -12,7 +12,8 @@ import 'dice_widget.dart';
 /// Flat tray of available dice.
 ///
 /// Slots wrap onto a second row when six do not fit, so a narrow phone keeps
-/// every die reachable. The selected slot gets a flat gold fill.
+/// every die reachable. The selected die sits on a flat accent fill, so the
+/// pick shows without moving the tray.
 class DiceTray extends StatelessWidget {
   const DiceTray({
     super.key,
@@ -57,7 +58,7 @@ class DiceTray extends StatelessWidget {
   }
 }
 
-/// One tray slot: a die, a count badge and a flat gold fill when selected.
+/// One tray slot: a die, a count badge and a lift when selected.
 class TraySlot extends StatelessWidget {
   const TraySlot({
     super.key,
@@ -99,10 +100,10 @@ class TraySlot extends StatelessWidget {
                 AnimatedContainer(
                   duration: AppDurations.fast,
                   decoration: BoxDecoration(
-                    color: selected
-                        ? GameColors.traySelected
-                        : const Color(0x00000000),
                     borderRadius: AppRadii.iconButtonAll,
+                    color: selected
+                        ? AppColors.blue.withValues(alpha: 0.2)
+                        : AppColors.transparent,
                   ),
                   padding: EdgeInsets.all(size * 0.04),
                   child: DiceWidget(

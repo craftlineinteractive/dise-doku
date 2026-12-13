@@ -247,7 +247,7 @@ class _GamePageState extends ConsumerState<GamePage> {
                     key: _trayKey,
                     child: DiceTray(
                       tray: view.tray,
-                      slotSize: 38,
+                      slotSize: 48,
                       selectedIndex: selectedIndex,
                       onSlotSelected: (index) {
                         final slot = view.tray.slots[index];
@@ -259,7 +259,8 @@ class _GamePageState extends ConsumerState<GamePage> {
                       },
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.md),
+                  // Breathing room between the tray and the boosters.
+                  const SizedBox(height: AppSpacing.lg),
                   KeyedSubtree(
                     key: _boosterKey,
                     child: BoosterBar(
@@ -269,6 +270,7 @@ class _GamePageState extends ConsumerState<GamePage> {
                       reveals: player.boosterCount(BoosterKind.reveal),
                       buttonSize: 50,
                       allowEmptyTaps: true,
+                      showClear: view.hasDecoys,
                       onHint: () => _useBooster(BoosterKind.hint),
                       onUndo: () => _useBooster(BoosterKind.undo),
                       onClearDecoys: () => _useBooster(BoosterKind.clearDecoys),
@@ -276,7 +278,7 @@ class _GamePageState extends ConsumerState<GamePage> {
                     ),
                   ),
                   // Breathing room between the booster row and the banner.
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.md),
                 ],
               ),
         floating: _tutorialActive
