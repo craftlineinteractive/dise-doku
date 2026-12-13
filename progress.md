@@ -235,3 +235,13 @@ Plan and findings: `docs/game_ui_fix_plan.md`. One commit per step.
   edges, on white, for every screen.
 - Gaps: 16 dp from the hearts row to the panel, 16 dp from the panel to the
   tray, 16 dp from the tray to the boosters, 12 dp above the banner.
+
+## Game screen match, step A5 (tests and device check)
+
+- New tests: `test/game/screen_match_test.dart` (no cross badge, locked die
+  shares the normal face, board and tray share their edges) and
+  `test/pages/booster_lock_test.dart` (Lv12 / Lv16 badges, "Unlocks at
+  level 16" toast, no booster spent).
+- Device pass on `emulator-5554` at its normal size: levels 1, 5, 9 and 24.
+  Side-by-side images against the target are in `docs/reference/`.
+- Remaining differences are listed in `docs/game_screen_match_plan.md`.

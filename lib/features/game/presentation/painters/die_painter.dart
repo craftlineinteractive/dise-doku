@@ -50,6 +50,14 @@ abstract final class DiePips {
   };
 }
 
+/// The face colour of a die. A locked die keeps the normal face: only the
+/// corner badge tells the states apart, so colour is not the only signal.
+Color dieFaceColorFor(DieKind kind) => switch (kind) {
+  DieKind.decoy => GameColors.dieDecoyFace,
+  DieKind.ghost => GameColors.dieGhostFill,
+  DieKind.locked || DieKind.normal => GameColors.dieFace,
+};
+
 /// Paints one flat 2D die: a rounded square with plain pips.
 ///
 /// No lip, no edge, no gloss, no inner shadow. A die has to read on the board,
@@ -74,13 +82,7 @@ class DiePainter extends CustomPainter {
     final radius = Radius.circular(BoardMetrics.dieRadius(s));
     final body = RRect.fromRectAndRadius(rect, radius);
 
-    // A locked die keeps the normal face: only the corner badge tells the
-    // states apart, so colour is not the only signal.
-    _fill.color = switch (kind) {
-      DieKind.decoy => GameColors.dieDecoyFace,
-      DieKind.ghost => GameColors.dieGhostFill,
-      DieKind.locked || DieKind.normal => GameColors.dieFace,
-    };
+    _fill.color = dieFaceColorFor(kind);
     canvas.drawRRect(body, _fill);
 
     _paintPips(canvas, rect, s);

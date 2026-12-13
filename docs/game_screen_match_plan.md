@@ -38,3 +38,26 @@ target on the emulator after each step.
 - `lib/features/game/presentation/widgets/dice_tray.dart`, `booster_bar.dart` - panel look, four boosters
 - `lib/features/game/application/booster_unlock_config.dart` - new, lock levels
 - `test/game/*`, `test/pages/game_flow_test.dart`, goldens - look and layout checks
+
+## Result on the device (levels 1, 5, 9, 24)
+
+Side-by-side images: `docs/reference/compare_level1.png`, `compare_level5.png`,
+`compare_level9.png`, `compare_level24.png` (target on the left).
+Captured on `emulator-5554` at its normal size (1440x3120, 560 dpi).
+
+What matches: flat `#E9EDF3` background, board panel, one cell fill, red and
+green clue tiles with the check badge only, warm white dice with big navy pips,
+locked dice with the corner lock badge, wide navy moves chip with infinity,
+hearts pill on its own row, tray panel lined up with the board panel, four
+boosters with Lv12 / Lv16 badges, flush banner.
+
+Still different, and why:
+1. The cells, dice and clue tiles are flat; the target has a very soft darker
+   bottom edge. The task list allows "at most" that shade, so it is not added.
+2. The hearts pill shows the mock value (3); the target shows the infinity
+   sign. Unlimited hearts is already supported (`hearts: null`), the player
+   mock still has a finite count.
+3. The banner is the debug placeholder, not a real ad.
+4. The board data is the generated level, so level 9 is not the target's 4x4
+   sample board. Each level keeps its own layout.
+5. The device screenshot keeps the Android status bar and gesture bar.
