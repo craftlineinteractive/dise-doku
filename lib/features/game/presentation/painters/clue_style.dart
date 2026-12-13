@@ -2,7 +2,6 @@ import 'package:flutter/painting.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_game_colors.dart';
-import '../../../../core/theme/line_color_palette.dart';
 import '../models/clue_visual.dart';
 
 /// Which corner badge a clue tile shows.
@@ -26,44 +25,37 @@ class ClueStyle {
     required this.fill,
     required this.badge,
     required this.textColor,
-    this.dot,
   });
 
   final Color fill;
   final ClueBadge badge;
   final Color textColor;
 
-  /// Line colour, shown as a small dot on a hidden tile.
-  final Color? dot;
-
   bool get isHidden => badge == ClueBadge.question;
 }
 
-/// One style per state: the tile always wears the colour of its own line, so
-/// the player can follow a line. Status rides on the badge only: a check for
-/// a matched line, a cross for a line past its target. Hidden stays grey, with
-/// a dot of its line colour.
-ClueStyle clueStyleFor(ClueState state, LineColorTone tone) => switch (state) {
-  ClueState.pending => ClueStyle(
-    fill: tone.strong,
+/// One style per state: pending is navy-grey (untouched, not wrong), matched
+/// is green, mismatch is the only red tile, hidden is grey with a "?".
+ClueStyle clueStyleFor(ClueState state) => switch (state) {
+  ClueState.pending => const ClueStyle(
+    fill: GameColors.cluePending,
     badge: ClueBadge.none,
-    textColor: tone.onStrong,
+    textColor: AppColors.textLight,
   ),
-  ClueState.matched => ClueStyle(
-    fill: tone.strong,
+  ClueState.matched => const ClueStyle(
+    fill: GameColors.clueMatched,
     badge: ClueBadge.check,
-    textColor: tone.onStrong,
+    textColor: AppColors.textLight,
   ),
-  ClueState.mismatch => ClueStyle(
-    fill: tone.strong,
+  ClueState.mismatch => const ClueStyle(
+    fill: GameColors.clueMismatch,
     badge: ClueBadge.cross,
-    textColor: tone.onStrong,
+    textColor: AppColors.textLight,
   ),
-  ClueState.hidden => ClueStyle(
+  ClueState.hidden => const ClueStyle(
     fill: GameColors.clueHidden,
     badge: ClueBadge.question,
     textColor: AppColors.textLight,
-    dot: tone.strong,
   ),
 };
 
@@ -75,6 +67,5 @@ ClueStyle lerpClueStyle(ClueStyle a, ClueStyle b, double t) {
     fill: Color.lerp(a.fill, b.fill, t)!,
     badge: t < 0.5 ? a.badge : b.badge,
     textColor: Color.lerp(a.textColor, b.textColor, t)!,
-    dot: t < 0.5 ? a.dot : b.dot,
   );
 }

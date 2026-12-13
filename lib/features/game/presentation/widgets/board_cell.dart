@@ -18,8 +18,6 @@ class BoardCell extends StatefulWidget {
     this.lifted = false,
     this.landTrigger = 0,
     this.shakeTrigger = 0,
-    this.rowTint,
-    this.columnColor,
   });
 
   final BoardCellVisual cell;
@@ -35,12 +33,6 @@ class BoardCell extends StatefulWidget {
 
   final int landTrigger;
   final int shakeTrigger;
-
-  /// Soft fill of the row clue that watches this cell, or null.
-  final Color? rowTint;
-
-  /// Colour of the column clue that watches this cell, drawn as a top bar.
-  final Color? columnColor;
 
   @override
   State<BoardCell> createState() => _BoardCellState();
@@ -129,8 +121,6 @@ class _BoardCellState extends State<BoardCell>
                           painter: CellPainter(
                             state: state,
                             pulse: pulseWave(_hintController.value),
-                            fill: widget.rowTint,
-                            bar: widget.columnColor,
                           ),
                         ),
                       ),

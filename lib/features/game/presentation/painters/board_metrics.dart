@@ -24,11 +24,6 @@ abstract final class BoardMetrics {
   /// How much of the state colour a cell takes when highlighted.
   static const double cellTintRatio = 0.5;
 
-  /// Small column-colour bar on the top edge of a cell.
-  static const double cellBarWidthRatio = 0.46;
-  static const double cellBarHeightRatio = 0.11;
-  static const double cellBarTopRatio = 0.14;
-
   // ---- Die ---------------------------------------------------------------
   /// Same share as [cellRadiusRatio]: the die and its cell share one radius.
   static const double dieRadiusRatio = cellRadiusRatio;

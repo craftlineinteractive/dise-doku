@@ -135,3 +135,9 @@ Screenshots: `/tmp/step0_l1_360.png`, `/tmp/step0_l5_360.png`,
 
 - Screenshots of levels 1, 2, 5, 13, a 4x4 and a 5x5 at 360x640 and 430x932,
   plus a zoomed crop of a die on a cell.
+
+## Step 2 was reverted
+
+The per-line colours from step 2 are gone, at the owner's request: cells are
+plain grey, clue tiles use the earlier navy/green/red look, and the palette,
+the assignment and their test are deleted. The rest of the pass stays.

@@ -183,3 +183,14 @@ Plan and findings: `docs/game_ui_fix_plan.md`. One commit per step.
 - The rule is written in `docs/game_rules.md`; `game_state_mapper_test.dart`
   covers a used-up slot and a face the board no longer needs.
 - The hearts chip is 64 dp wide, so two digits no longer overflow by one pixel.
+
+## Per-line colours removed (phase 8 follow-up)
+
+- At the user's request the six line colours and the cell tints are gone. Cells
+  are one plain grey again, a clue tile is navy (pending), green (matched) or
+  red (past target), and the hidden tile is grey with a "?". `line_color_palette.dart`,
+  `line_colors.dart` and their test are deleted; the board, clue and page
+  goldens are regenerated.
+- Kept from the pass: flat cells, only playable cells drawn, the sizing solver
+  with the exact die fit, the top bar with fixed chips, the bottom spacing and
+  the faded tray slots.

@@ -4,7 +4,6 @@ import '../models/board_visual.dart';
 import '../models/clue_visual.dart';
 import '../painters/board_metrics.dart';
 import '../painters/board_sizing.dart';
-import '../painters/line_colors.dart';
 import 'board_cell.dart';
 import 'cell_drop_target.dart';
 import 'clue_tile.dart';
@@ -117,12 +116,6 @@ class _BoardViewState extends State<BoardView> {
               cluedCols.contains(cellVisual.col);
           if (!isPlayable && cellVisual.die == null) continue;
           final position = (cellVisual.row, cellVisual.col);
-          final rowTone = cluedRows.contains(cellVisual.row)
-              ? LineColors.row(cellVisual.row)
-              : null;
-          final columnTone = cluedCols.contains(cellVisual.col)
-              ? LineColors.column(cellVisual.col)
-              : null;
           children.add(
             Positioned(
               key: ValueKey<String>('cell-${cellVisual.row}-${cellVisual.col}'),
@@ -139,8 +132,6 @@ class _BoardViewState extends State<BoardView> {
                         cellVisual.isHighlighted || _hovered == position,
                   ),
                   size: cell,
-                  rowTint: rowTone?.soft,
-                  columnColor: columnTone?.strong,
                   onTap: widget.onCellTap == null
                       ? null
                       : () => widget.onCellTap!(cellVisual.row, cellVisual.col),

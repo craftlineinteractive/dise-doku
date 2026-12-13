@@ -9,9 +9,6 @@ import '../painters/board_metrics.dart';
 import '../painters/cell_painter.dart' show clueSideLabel;
 import '../painters/clue_style.dart';
 import '../painters/dice_fx_painter.dart';
-import '../painters/line_colors.dart';
-
-import '../../../../core/theme/line_color_palette.dart';
 
 export 'animated_clue_tile.dart' show AnimatedClueTile;
 
@@ -19,11 +16,9 @@ part 'clue_tile_parts.dart';
 
 /// A flat clue square that sits beside a row or column.
 ///
-/// The tile always wears the colour of its own line, so a row or a column is
-/// easy to follow on the board. Status rides on the badge: a check for a
-/// matched line, a cross (plus a shake) for a line past its target. A hidden
-/// tile is grey, with a dot of its line colour. Nothing depends on colour
-/// alone: the number gives the target.
+/// Pending is navy-grey (untouched), matched is green with a check badge,
+/// mismatch is the only red tile and carries a cross, hidden is grey with a
+/// "?". Nothing depends on colour alone.
 class ClueTile extends StatelessWidget {
   const ClueTile({
     super.key,
@@ -37,7 +32,6 @@ class ClueTile extends StatelessWidget {
     this.badgeScale = 1,
     this.sparkle = 1,
     this.flip = 0,
-    this.shake = 0,
   });
 
   final int target;
@@ -59,14 +53,7 @@ class ClueTile extends StatelessWidget {
   /// 0..1 half-turn used to reveal a hidden tile.
   final double flip;
 
-  /// 0..1 one-shot wiggle after the line went past its target.
-  final double shake;
-
-  LineColorTone get _tone => side == null || lineIndex == null
-      ? LineColors.row(0)
-      : LineColors.forClue(side!, lineIndex!);
-
-  ClueStyle get _style => style ?? clueStyleFor(state, _tone);
+  ClueStyle get _style => style ?? clueStyleFor(state);
 
   String get _semanticsLabel {
     final where = side == null || lineIndex == null
@@ -90,7 +77,7 @@ class ClueTile extends StatelessWidget {
     final radius = BorderRadius.circular(BoardMetrics.clueRadius(s));
 
     Widget content = style.isHidden
-        ? _HiddenFace(size: s, color: style.textColor, dot: style.dot)
+        ? _HiddenFace(size: s, color: style.textColor)
         : _ClueNumbers(
             target: target,
             current: current,
@@ -157,11 +144,6 @@ class ClueTile extends StatelessWidget {
           ..rotateY(flip * math.pi),
         child: tile,
       );
-    }
-
-    if (shake > 0) {
-      final dx = math.sin(shake * math.pi * 6) * (1 - shake) * s * 0.05;
-      tile = Transform.translate(offset: Offset(dx, 0), child: tile);
     }
 
     return Semantics(
