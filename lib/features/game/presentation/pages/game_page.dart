@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../shared_widgets/backgrounds/flat_background.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/dialogs/confirm_dialog.dart';
 import '../../../../shared_widgets/feedback/game_toast.dart';
@@ -19,6 +21,7 @@ import '../../domain/domain.dart';
 import '../dialogs/booster_empty_dialog.dart';
 import '../dialogs/lose_dialog.dart';
 import '../dialogs/win_dialog.dart';
+import '../widgets/board_panel.dart';
 import '../widgets/board_view.dart';
 import '../widgets/booster_bar.dart';
 import '../widgets/dice_tray.dart';
@@ -212,6 +215,7 @@ class _GamePageState extends ConsumerState<GamePage> {
         if (!didPop) _confirmLeave();
       },
       child: GameScaffold(
+        background: const FlatBackground(color: GameColors.screenFlat),
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
           vertical: AppSpacing.xs,
@@ -228,15 +232,17 @@ class _GamePageState extends ConsumerState<GamePage> {
             ? const Center(
                 child: GameLoader(size: 36, color: AppColors.navy),
               )
-            : BoardView(
-                board: view.board,
-                onCellTap: controller.tapCell,
-                landTrigger: session.landTrigger,
-                placedCell: _cell(session.placedCell),
-                heldCell: _cell(session.heldCell),
-                invalidCell: _cell(session.invalidCell),
-                shakeTrigger: session.shakeTrigger,
-                revealTrigger: session.revealTrigger,
+            : BoardPanel(
+                child: BoardView(
+                  board: view.board,
+                  onCellTap: controller.tapCell,
+                  landTrigger: session.landTrigger,
+                  placedCell: _cell(session.placedCell),
+                  heldCell: _cell(session.heldCell),
+                  invalidCell: _cell(session.invalidCell),
+                  shakeTrigger: session.shakeTrigger,
+                  revealTrigger: session.revealTrigger,
+                ),
               ),
         bottom: view == null
             ? const SizedBox.shrink()

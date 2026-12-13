@@ -99,3 +99,12 @@ debug-only `/dev/ui-gallery` is the only screen.
 67. **Bottom stack** — 16 dp tray to boosters and 12 dp boosters to banner, tray dice at a 48 dp target, a flat accent fill on the selected slot, and no Clear button on a level with no decoys.
 68. **Tests** — boards 3x3 to 7x7 at three sizes and two text scales, the cell solver and its snapping, die rect equals cell rect, HUD chip size/colour/label tests, and new goldens for the chip states and levels 2 and 5.
 69. **Verify** — analyze clean, 520 tests pass, device checks at 360x640 and 430x932.
+
+## Game screen match (target screenshot)
+
+- A0 plan: `docs/game_screen_match_plan.md` (done)
+- A1 flat background + board panel (done)
+- A2 dice and clue tiles (todo)
+- A3 top bar, moves chip, hearts row (todo)
+- A4 tray, boosters, banner (todo)
+- A5 tests and device check (todo)

@@ -7,7 +7,7 @@ import '../../../../core/theme/app_radii.dart';
 abstract final class BoardMetrics {
   // ---- Grid ---------------------------------------------------------------
   /// Space between two cells, as a share of the cell size.
-  static const double gapRatio = 0.16;
+  static const double gapRatio = 0.12;
 
   /// Safety margin between the board and the screen edge.
   static const double boardEdgeInset = 4;
@@ -19,7 +19,7 @@ abstract final class BoardMetrics {
   static const double minCellSize = 36;
 
   // ---- Cell --------------------------------------------------------------
-  static const double cellRadiusRatio = 0.28;
+  static const double cellRadiusRatio = 0.22;
 
   /// How much of the state colour a cell takes when highlighted.
   static const double cellTintRatio = 0.5;

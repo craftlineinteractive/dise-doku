@@ -20,12 +20,16 @@ class GameScaffold extends StatelessWidget {
       horizontal: AppSpacing.lg,
       vertical: AppSpacing.sm,
     ),
+    this.background = const GameBackground(),
   });
 
   final Widget body;
   final Widget? topBar;
   final Widget? bottom;
   final Widget? floating;
+
+  /// Full-screen backdrop. The game screen passes a flat one.
+  final Widget background;
 
   /// The banner area is reserved on every screen except the splash.
   final bool showBanner;
@@ -43,7 +47,7 @@ class GameScaffold extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const GameBackground(),
+          background,
           SafeArea(
             child: AnimatedPadding(
               duration: const Duration(milliseconds: 160),

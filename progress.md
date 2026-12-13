@@ -194,3 +194,12 @@ Plan and findings: `docs/game_ui_fix_plan.md`. One commit per step.
 - Kept from the pass: flat cells, only playable cells drawn, the sizing solver
   with the exact die fit, the top bar with fixed chips, the bottom spacing and
   the faded tray slots.
+
+## Game screen match, step A1 (flat background and board panel)
+
+- The game screen uses `FlatBackground` (`#E9EDF3`): no gradient, no circles.
+- `BoardPanel` is a `#DCE3EC` slab, radius 28, no border, no shadow. It fills
+  the space between the top bar and the tray and centres the board.
+- Cells are one flat `#C9D2DE`; radius 22% of the cell, gap 12%.
+- Home and the daily reward dialogs changed by 1 px on the die corners only,
+  because the die radius follows the new cell radius token.
