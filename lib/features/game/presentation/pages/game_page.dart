@@ -10,7 +10,6 @@ import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/dialogs/confirm_dialog.dart';
 import '../../../../shared_widgets/feedback/game_toast.dart';
 import '../../../../shared_widgets/indicators/game_loader.dart';
-import '../../../../shared_widgets/indicators/heart_indicator.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/overlays/tutorial_overlay.dart';
 import '../../../home/data/mock/player_mock.dart';
@@ -220,11 +219,8 @@ class _GamePageState extends ConsumerState<GamePage> {
         topBar: GameHud(
           title: 'Level ${widget.level}',
           moves: game?.movesLeft,
-          hearts: HeartIndicator(
-            count: player.hearts,
-            max: player.maxHearts,
-            size: 16,
-          ),
+          hearts: player.hearts,
+          maxHearts: player.maxHearts,
           onHome: _confirmLeave,
           onRestart: _confirmRestart,
         ),
@@ -237,6 +233,7 @@ class _GamePageState extends ConsumerState<GamePage> {
                 onCellTap: controller.tapCell,
                 landTrigger: session.landTrigger,
                 placedCell: _cell(session.placedCell),
+                heldCell: _cell(session.heldCell),
                 invalidCell: _cell(session.invalidCell),
                 shakeTrigger: session.shakeTrigger,
                 revealTrigger: session.revealTrigger,
@@ -262,7 +259,7 @@ class _GamePageState extends ConsumerState<GamePage> {
                       },
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.xs),
+                  const SizedBox(height: AppSpacing.md),
                   KeyedSubtree(
                     key: _boosterKey,
                     child: BoosterBar(
@@ -278,6 +275,8 @@ class _GamePageState extends ConsumerState<GamePage> {
                       onReveal: () => _useBooster(BoosterKind.reveal),
                     ),
                   ),
+                  // Breathing room between the booster row and the banner.
+                  const SizedBox(height: AppSpacing.lg),
                 ],
               ),
         floating: _tutorialActive

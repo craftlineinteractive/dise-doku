@@ -2,7 +2,6 @@ import 'package:disedoku/features/game/presentation/models/mock_boards.dart';
 import 'package:disedoku/features/game/presentation/widgets/board_cell.dart';
 import 'package:disedoku/features/game/presentation/widgets/board_view.dart';
 import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
-import 'package:disedoku/shared_widgets/indicators/heart_indicator.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -61,11 +60,7 @@ void main() {
     useSurface(tester, const Size(360, 640));
     await tester.pumpWidget(
       scaledApp(
-        const GameHud(
-          title: 'Level 7',
-          moves: 17,
-          hearts: HeartIndicator(count: 4, max: 5, size: 16),
-        ),
+        const GameHud(title: 'Level 7', moves: 17, hearts: 4, maxHearts: 5),
       ),
     );
     await tester.pump();

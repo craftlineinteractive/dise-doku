@@ -5,7 +5,6 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radii.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../../shared_widgets/indicators/heart_indicator.dart';
 import '../../../shared_widgets/layout/game_scaffold.dart';
 import '../../game/application/game_controller.dart';
 import '../../game/application/game_state_mapper.dart';
@@ -132,7 +131,8 @@ class _PreviewGame extends ConsumerWidget {
       topBar: GameHud(
         title: 'Level ${session.levelNumber}',
         moves: view.movesLeft,
-        hearts: const HeartIndicator(count: 4, max: 5, size: 16),
+        hearts: 4,
+        maxHearts: 5,
         onHome: () {},
         onRestart: controller.restart,
       ),
