@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/theme/app_durations.dart';
 import '../models/board_visual.dart';
-import '../painters/board_metrics.dart';
 import '../painters/cell_painter.dart';
 import 'dice_widget.dart';
 
@@ -103,7 +102,7 @@ class _BoardCellState extends State<BoardCell>
     );
 
     final die = cell.die;
-    final dieSize = widget.size * (1 - 2 * BoardMetrics.dieInsetRatio);
+    // The die fills its cell: same size, same radius, same origin.
 
     return Semantics(
       label: _semanticsLabel,
@@ -140,7 +139,8 @@ class _BoardCellState extends State<BoardCell>
                   if (die != null)
                     DiceWidget(
                       value: die.value,
-                      size: dieSize,
+                      size: widget.size,
+                      tight: true,
                       kind: die.kind,
                       lifted: widget.lifted,
                       landTrigger: widget.landTrigger,

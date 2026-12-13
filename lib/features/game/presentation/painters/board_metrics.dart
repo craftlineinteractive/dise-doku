@@ -9,21 +9,14 @@ abstract final class BoardMetrics {
   /// Space between two cells, as a share of the cell size.
   static const double gapRatio = 0.16;
 
-  /// Padding between the board panel edge and the first cell.
-  static const double boardPaddingRatio = 0.22;
+  /// Safety margin between the board and the screen edge.
+  static const double boardEdgeInset = 4;
 
-  /// Extra width the board solver keeps for the panel. There is no border any
-  /// more, so this is only a safety margin.
-  static const double panelBorder = 0;
+  /// Hard limit so a 1x3 board does not become gigantic on a tablet.
+  static const double maxCellSize = 64;
 
-  /// Hard limit so a 3x3 board does not become gigantic on a tablet.
-  static const double maxCellSize = 78;
-
-  /// Shrinks the solved cell so the board does not fill the whole width.
-  static const double cellScale = 0.88;
-
-  /// Smallest cell the layout will draw; below this a 7x7 board is too dense.
-  static const double minCellSize = 24;
+  /// Smallest cell the layout will draw; below this a 5x5 board is too dense.
+  static const double minCellSize = 36;
 
   // ---- Cell --------------------------------------------------------------
   static const double cellRadiusRatio = 0.28;
@@ -36,12 +29,9 @@ abstract final class BoardMetrics {
   static const double cellBarHeightRatio = 0.11;
   static const double cellBarTopRatio = 0.14;
 
-  /// Space between a cell edge and the die that sits in it. Two of these make
-  /// the die 82% of the cell, so the gap reads on a phone.
-  static const double dieInsetRatio = 0.09;
-
   // ---- Die ---------------------------------------------------------------
-  static const double dieRadiusRatio = 0.26;
+  /// Same share as [cellRadiusRatio]: the die and its cell share one radius.
+  static const double dieRadiusRatio = cellRadiusRatio;
   static const double dieMarginRatio = 0.06;
   static const double pipRadiusRatio = 0.082;
   static const double lockBadgeRatio = 0.36;
@@ -73,8 +63,9 @@ abstract final class BoardMetrics {
   static double cellRadius(double cellSize) =>
       math.min(AppRadii.cell, cellSize * cellRadiusRatio);
 
-  /// Radius for a die face at [size].
-  static double dieRadius(double size) => size * dieRadiusRatio;
+  /// Radius for a die face at [size], capped by the same token as a cell.
+  static double dieRadius(double size) =>
+      math.min(AppRadii.cell, size * dieRadiusRatio);
 
   /// Radius for a clue tile at [size].
   static double clueRadius(double size) => size * clueRadiusRatio;

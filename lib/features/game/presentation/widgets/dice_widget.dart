@@ -20,10 +20,12 @@ class DiceWidget extends StatelessWidget {
     required this.size,
     this.kind = DieKind.normal,
     this.dragging = false,
+    this.lifted = false,
     this.landTrigger = 0,
     this.shakeTrigger = 0,
     this.poofTrigger = 0,
     this.wiggle = false,
+    this.tight = false,
     this.semanticLabel,
   });
 
@@ -31,10 +33,20 @@ class DiceWidget extends StatelessWidget {
   final double size;
   final DieKind kind;
   final bool dragging;
+
+  /// The player picked this die up (from the tray or the board): it grows a
+  /// little and casts a shadow, so the pick is visible without a tint.
+  final bool lifted;
+
   final int landTrigger;
   final int shakeTrigger;
   final int poofTrigger;
   final bool wiggle;
+
+  /// Draw the die alone, exactly [size] square, with no box or shadow: a die
+  /// on the board fills its cell and never peeks into the gap.
+  final bool tight;
+
   final String? semanticLabel;
 
   String get _defaultLabel => switch (kind) {
@@ -52,8 +64,14 @@ class DiceWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(
             BoardMetrics.dieRadius(size),
           ),
-          // Only the lifted die casts a shadow; a resting die is flat.
-          boxShadow: dragging ? AppShadows.drag : null,
+          // A resting die keeps a soft contact shadow; a held one floats.
+          boxShadow: dragging
+              ? AppShadows.drag
+              : lifted
+              ? AppShadows.lifted
+              : tight
+              ? null
+              : AppShadows.die,
         ),
         child: SizedBox.square(
           dimension: size,
@@ -95,6 +113,8 @@ class DiceWidget extends StatelessWidget {
         angle: BoardMetrics.dragTiltRadians,
         child: Transform.scale(scale: BoardMetrics.dragLiftRatio, child: die),
       );
+    } else if (lifted) {
+      die = Transform.scale(scale: BoardMetrics.liftedScale, child: die);
     }
 
     die = DicePoof(trigger: poofTrigger, size: size, child: die);
@@ -107,7 +127,7 @@ class DiceWidget extends StatelessWidget {
       image: true,
       child: ExcludeSemantics(
         child: SizedBox.square(
-          dimension: size * BoardMetrics.traySlotRatio,
+          dimension: tight ? size : size * BoardMetrics.traySlotRatio,
           child: Center(child: die),
         ),
       ),

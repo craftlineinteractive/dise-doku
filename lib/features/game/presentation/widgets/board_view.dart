@@ -1,10 +1,9 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 
 import '../models/board_visual.dart';
 import '../models/clue_visual.dart';
 import '../painters/board_metrics.dart';
+import '../painters/board_sizing.dart';
 import '../painters/line_colors.dart';
 import 'board_cell.dart';
 import 'cell_drop_target.dart';
@@ -78,9 +77,15 @@ class _BoardViewState extends State<BoardView> {
             ? constraints.maxHeight
             : maxWidth;
 
-        final cell = _fitCell(maxWidth, maxHeight, columns, rows);
-        final gap = cell * BoardMetrics.gapRatio;
-        final pad = cell * BoardMetrics.boardPaddingRatio;
+        final dpr = MediaQuery.devicePixelRatioOf(context);
+        final cell = BoardSizing.cellFor(
+          width: maxWidth,
+          height: maxHeight,
+          rows: rows,
+          cols: columns,
+          devicePixelRatio: dpr,
+        );
+        final gap = BoardSizing.snap(cell * BoardMetrics.gapRatio, dpr);
         final colOffset = hasLeft ? 1 : 0;
         final rowOffset = hasTop ? 1 : 0;
 
@@ -204,7 +209,7 @@ class _BoardViewState extends State<BoardView> {
         return Center(
           child: RepaintBoundary(
             child: Padding(
-              padding: EdgeInsets.all(pad),
+              padding: const EdgeInsets.all(BoardMetrics.boardEdgeInset),
               child: SizedBox(
                 width: contentWidth,
                 height: contentHeight,
@@ -215,25 +220,5 @@ class _BoardViewState extends State<BoardView> {
         );
       },
     );
-  }
-
-  /// Largest square cell that still fits, in logical pixels.
-  double _fitCell(double maxWidth, double maxHeight, int columns, int rows) {
-    // Small safety margin so the outer tiles never touch the screen edge.
-    const chrome = 24.0;
-    final columnUnits =
-        columns +
-        BoardMetrics.gapRatio * (columns - 1) +
-        2 * BoardMetrics.boardPaddingRatio;
-    final rowUnits =
-        rows +
-        BoardMetrics.gapRatio * (rows - 1) +
-        2 * BoardMetrics.boardPaddingRatio;
-
-    final byWidth = (maxWidth - chrome) / columnUnits;
-    final byHeight = (maxHeight - chrome) / rowUnits;
-
-    return math.min(math.min(byWidth, byHeight), BoardMetrics.maxCellSize) *
-        BoardMetrics.cellScale;
   }
 }
