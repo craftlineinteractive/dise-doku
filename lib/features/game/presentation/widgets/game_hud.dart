@@ -130,7 +130,8 @@ class _HeartsChipState extends State<_HeartsChip>
       label: '${widget.count} of ${widget.max} hearts left',
       child: ExcludeSemantics(
         child: SizedBox(
-          width: 58,
+          key: const ValueKey('hud-hearts'),
+          width: 64,
           height: 44,
           child: DecoratedBox(
             decoration: const BoxDecoration(
@@ -194,6 +195,7 @@ class _MovesChip extends StatelessWidget {
       label: isUnlimited ? 'unlimited moves' : '$remaining moves left',
       child: ExcludeSemantics(
         child: SizedBox(
+          key: const ValueKey('hud-moves'),
           width: 46,
           height: 44,
           child: DecoratedBox(
@@ -209,6 +211,7 @@ class _MovesChip extends StatelessWidget {
                   child: Center(
                     child: isUnlimited
                         ? const SizedBox(
+                            key: ValueKey('hud-infinity'),
                             width: 20,
                             height: 12,
                             child: CustomPaint(
