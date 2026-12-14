@@ -33,7 +33,7 @@ class _FakeBundle extends CachingAssetBundle {
 String _section(int section, {int perSection = 4}) {
   final first = (section - 1) * perSection + 1;
   return jsonEncode({
-    'schemaVersion': 2,
+    'schemaVersion': LevelDefinition.schemaVersion,
     'section': section,
     'firstLevel': first,
     'lastLevel': first + perSection - 1,

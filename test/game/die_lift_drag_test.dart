@@ -190,22 +190,35 @@ void main() {
   });
 
   testWidgets('a locked die cannot be dragged', (tester) async {
-    await pumpRoute(tester, AppRoutes.gameFor(7));
-
-    final locked = Position(1, 1);
-    final session = _session(tester);
-    expect(session.game!.dieAt(locked)?.isLocked, isTrue);
-    final target = _firstEmptyCell(tester)!;
+    // Most levels have no locked die, so look through the first levels.
+    Position? locked;
+    (int, int)? target;
+    for (var level = 1; level <= 30; level++) {
+      await pumpRoute(tester, AppRoutes.gameFor(level));
+      final session = _session(tester);
+      final entry = session.game!.dice.entries
+          .where((entry) => entry.value.isLocked)
+          .firstOrNull;
+      if (entry == null) continue;
+      final empty = _firstEmptyCell(tester);
+      if (empty == null) continue;
+      locked = entry.key;
+      target = empty;
+      break;
+    }
+    expect(locked, isNotNull, reason: 'no level in 1 to 30 has a locked die');
+    expect(target, isNotNull);
+    final movesBefore = _session(tester).game!.movesUsed;
 
     await _drag(
       tester,
-      tester.getCenter(_cellKey(locked.row, locked.col)),
-      tester.getCenter(_cellKey(target.$1, target.$2)),
+      tester.getCenter(_cellKey(locked!.row, locked.col)),
+      tester.getCenter(_cellKey(target!.$1, target.$2)),
     );
 
     expect(_session(tester).game!.dieAt(locked), isNotNull);
     expect(_session(tester).game!.dieAt(Position(target.$1, target.$2)), isNull);
-    expect(_session(tester).game!.movesUsed, 0);
+    expect(_session(tester).game!.movesUsed, movesBefore);
   });
 
   testWidgets('a drag does not leave a floating die behind', (tester) async {

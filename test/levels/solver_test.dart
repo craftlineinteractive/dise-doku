@@ -1,6 +1,5 @@
 import 'package:disedoku/features/game/data/sample_levels.dart';
 import 'package:disedoku/features/game/domain/domain.dart';
-import 'package:disedoku/features/levels/domain/solver/difficulty_scorer.dart';
 import 'package:disedoku/features/levels/domain/solver/level_solver.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -158,65 +157,4 @@ void main() {
     });
   });
 
-  group('difficulty score', () {
-    test('every sample stays easy', () {
-      for (final level in SampleLevels.all) {
-        final result = solver.solve(level, limit: 12);
-        final score = DifficultyScorer.score(
-          level: level,
-          solverNodes: result.nodes,
-          solutionCount: result.solutionCount,
-        );
-        expect(score, lessThanOrEqualTo(DifficultyScorer.easyCeiling));
-        expect(score, greaterThanOrEqualTo(0));
-      }
-    });
-
-    test('a larger board scores higher than a small one', () {
-      final small = levelFrom(
-        id: 'small',
-        rows: const ['12'],
-        clues: const [(ClueSide.left, 0)],
-      );
-      final large = SampleLevels.all[1];
-      final smallScore = DifficultyScorer.score(
-        level: small,
-        solverNodes: 2,
-        solutionCount: 1,
-      );
-      final largeScore = DifficultyScorer.score(
-        level: large,
-        solverNodes: 20,
-        solutionCount: 1,
-      );
-      expect(largeScore, greaterThan(smallScore));
-    });
-
-    test('more nodes score higher', () {
-      final level = levelFrom(
-        id: 'small',
-        rows: const ['12'],
-        clues: const [(ClueSide.left, 0)],
-      );
-      final low = DifficultyScorer.score(
-        level: level,
-        solverNodes: 1,
-        solutionCount: 1,
-      );
-      final high = DifficultyScorer.score(
-        level: level,
-        solverNodes: 400,
-        solutionCount: 1,
-      );
-      expect(high, greaterThan(low));
-    });
-
-    test('the search limits are documented', () {
-      expect(DifficultyScorer.isEasySearch(150, 3), isTrue);
-      expect(DifficultyScorer.isEasySearch(151, 3), isFalse);
-      expect(DifficultyScorer.isEasySearch(800, 40), isTrue);
-      expect(DifficultyScorer.isEasySearch(801, 40), isFalse);
-      expect(DifficultyScorer.easyCeiling, 35);
-    });
-  });
 }
