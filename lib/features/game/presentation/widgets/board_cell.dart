@@ -19,6 +19,10 @@ class BoardCell extends StatefulWidget {
     this.onHoverChanged,
     this.invalidHighlight = false,
     this.lifted = false,
+    this.hideDie = false,
+    this.onDiePanStart,
+    this.onDiePanUpdate,
+    this.onDiePanEnd,
     this.landTrigger = 0,
     this.shakeTrigger = 0,
   });
@@ -33,6 +37,14 @@ class BoardCell extends StatefulWidget {
 
   /// The player picked this cell's die up, ready to move it.
   final bool lifted;
+
+  /// The die is under the finger in the drag layer, so the well shows empty.
+  final bool hideDie;
+
+  /// A pan started on the die: the drag layer takes it from here.
+  final void Function(Offset global)? onDiePanStart;
+  final void Function(Offset global)? onDiePanUpdate;
+  final VoidCallback? onDiePanEnd;
 
   final int landTrigger;
   final int shakeTrigger;
@@ -112,6 +124,15 @@ class _BoardCellState extends State<BoardCell>
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: widget.onTap,
+            onPanStart: widget.onDiePanStart == null
+                ? null
+                : (details) => widget.onDiePanStart!(details.globalPosition),
+            onPanUpdate: widget.onDiePanUpdate == null
+                ? null
+                : (details) => widget.onDiePanUpdate!(details.globalPosition),
+            onPanEnd: widget.onDiePanEnd == null
+                ? null
+                : (_) => widget.onDiePanEnd!(),
             child: SizedBox.square(
               dimension: widget.size,
               child: Stack(
@@ -133,8 +154,8 @@ class _BoardCellState extends State<BoardCell>
                     ),
                   ),
                   // A lifted die leaves its well: the floor shows until the
-                  // die is placed again.
-                  if (die != null)
+                  // die is placed again. A dragged die shows only the well.
+                  if (die != null && !widget.hideDie)
                     LiftedDie(
                       value: die.value,
                       size: dieSize,

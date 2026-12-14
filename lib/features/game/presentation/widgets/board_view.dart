@@ -5,6 +5,7 @@ import '../models/clue_visual.dart';
 import '../painters/board_metrics.dart';
 import '../painters/board_sizing.dart';
 import 'board_cell.dart';
+import 'board_geometry.dart';
 import 'cell_drop_target.dart';
 import 'clue_tile.dart';
 
@@ -25,6 +26,12 @@ class BoardView extends StatefulWidget {
     this.invalidCell,
     this.shakeTrigger = 0,
     this.revealTrigger = 0,
+    this.onGeometry,
+    this.onCellDragStart,
+    this.onCellDragUpdate,
+    this.onCellDragEnd,
+    this.dragPoint,
+    this.draggedOutCell,
   });
 
   final BoardVisual board;
@@ -48,12 +55,27 @@ class BoardView extends StatefulWidget {
   /// Bump to make hidden clue tiles flip over.
   final int revealTrigger;
 
+  /// Reports where the cells sit, once per layout, for the drag layer.
+  final void Function(BoardGeometry geometry)? onGeometry;
+
+  /// A pan started on a board die. The page owns the floating die.
+  final void Function(int row, int col, Offset global)? onCellDragStart;
+  final void Function(Offset global)? onCellDragUpdate;
+  final VoidCallback? onCellDragEnd;
+
+  /// The finger during a drag, in global coordinates.
+  final Offset? dragPoint;
+
+  /// Cell whose die is under the finger; it shows an empty well.
+  final (int, int)? draggedOutCell;
+
   @override
   State<BoardView> createState() => _BoardViewState();
 }
 
 class _BoardViewState extends State<BoardView> {
   (int, int)? _hovered;
+  final GlobalKey _contentKey = GlobalKey(debugLabel: 'board-content');
 
   @override
   Widget build(BuildContext context) {
@@ -109,6 +131,55 @@ class _BoardViewState extends State<BoardView> {
           }
         }
 
+        // The drag layer needs the real cell positions: report them once the
+        // board is laid out.
+        final onGeometry = widget.onGeometry;
+        if (onGeometry != null) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            final box = _contentKey.currentContext?.findRenderObject();
+            if (box is! RenderBox || !box.hasSize) return;
+            onGeometry(
+              BoardGeometry(
+                origin: box.localToGlobal(Offset.zero),
+                cell: cell,
+                gap: gap,
+                rowOffset: rowOffset,
+                colOffset: colOffset,
+                rows: board.rows,
+                cols: board.cols,
+              ),
+            );
+          });
+        }
+
+        // A die under the finger tints the cell it hovers.
+        (int, int)? dragCell;
+        var dragCellValid = false;
+        final dragPoint = widget.dragPoint;
+        if (dragPoint != null) {
+          final box = _contentKey.currentContext?.findRenderObject();
+          if (box is RenderBox) {
+            final local = box.globalToLocal(dragPoint);
+            final col = (local.dx / (cell + gap)).floor() - colOffset;
+            final row = (local.dy / (cell + gap)).floor() - rowOffset;
+            if (row >= 0 && row < board.rows && col >= 0 && col < board.cols) {
+              final rect = Rect.fromLTWH(
+                x(col + colOffset),
+                y(row + rowOffset),
+                cell,
+                cell,
+              );
+              final visual = board.cellAt(row, col);
+              final playable =
+                  cluedRows.contains(row) || cluedCols.contains(col);
+              if (rect.contains(local) && !visual.isHole && playable) {
+                dragCell = (row, col);
+                dragCellValid = visual.die == null;
+              }
+            }
+          }
+        }
+
         for (final cellVisual in board.cells) {
           if (cellVisual.isHole) continue;
           final isPlayable =
@@ -129,7 +200,9 @@ class _BoardViewState extends State<BoardView> {
                 child: BoardCell(
                   cell: cellVisual.copyWith(
                     isHighlighted:
-                        cellVisual.isHighlighted || _hovered == position,
+                        cellVisual.isHighlighted ||
+                        _hovered == position ||
+                        (dragCell == position && dragCellValid),
                   ),
                   size: cell,
                   onTap: widget.onCellTap == null
@@ -143,8 +216,23 @@ class _BoardViewState extends State<BoardView> {
                       hovered,
                     );
                   },
-                  invalidHighlight: widget.invalidCell == position,
+                  invalidHighlight:
+                      widget.invalidCell == position ||
+                      (dragCell == position && !dragCellValid),
                   lifted: widget.heldCell == position,
+                  hideDie: widget.draggedOutCell == position,
+                  onDiePanStart:
+                      widget.onCellDragStart == null ||
+                          cellVisual.die == null ||
+                          cellVisual.die!.isLocked
+                      ? null
+                                                : (global) => widget.onCellDragStart!(
+                              cellVisual.row,
+                              cellVisual.col,
+                              global,
+                            ),
+                  onDiePanUpdate: widget.onCellDragUpdate,
+                  onDiePanEnd: widget.onCellDragEnd,
                   shakeTrigger: widget.invalidCell == position
                       ? widget.shakeTrigger
                       : 0,
@@ -202,6 +290,7 @@ class _BoardViewState extends State<BoardView> {
             child: Padding(
               padding: const EdgeInsets.all(BoardMetrics.boardEdgeInset),
               child: SizedBox(
+                key: _contentKey,
                 width: contentWidth,
                 height: contentHeight,
                 child: Stack(clipBehavior: Clip.none, children: children),

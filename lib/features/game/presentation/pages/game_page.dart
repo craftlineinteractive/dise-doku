@@ -23,11 +23,16 @@ import '../booster_names.dart';
 import '../dialogs/booster_empty_dialog.dart';
 import '../dialogs/lose_dialog.dart';
 import '../dialogs/win_dialog.dart';
+import '../models/die_drag.dart';
+import '../models/die_visual.dart';
+import '../painters/board_metrics.dart';
+import '../widgets/board_geometry.dart';
 import '../widgets/board_panel.dart';
 import '../widgets/board_view.dart';
 import '../widgets/booster_bar.dart';
 import '../widgets/dice_tray.dart';
 import '../widgets/game_hud.dart';
+import '../widgets/lifted_die.dart';
 
 /// The real game screen: HUD, board, tray and boosters on the rules engine.
 class GamePage extends ConsumerStatefulWidget {
@@ -39,16 +44,24 @@ class GamePage extends ConsumerStatefulWidget {
   ConsumerState<GamePage> createState() => _GamePageState();
 }
 
-class _GamePageState extends ConsumerState<GamePage> {
+class _GamePageState extends ConsumerState<GamePage>
+    with WidgetsBindingObserver {
   final GlobalKey _trayKey = GlobalKey(debugLabel: 'tutorial-tray');
   final GlobalKey _boosterKey = GlobalKey(debugLabel: 'tutorial-boosters');
   bool _tutorialActive = false;
+
+  /// Where the board cells sit, reported by [BoardView] after a layout.
+  BoardGeometry? _geometry;
+
+  /// The one die a finger carries, if any.
+  DieDrag? _drag;
 
   GameController get _controller => ref.read(gameControllerProvider.notifier);
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // Starting the level touches a provider, so it waits for the first frame.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -57,6 +70,126 @@ class _GamePageState extends ConsumerState<GamePage> {
         setState(() => _tutorialActive = true);
       }
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // A paused app never leaves a die in the air.
+    if (state != AppLifecycleState.resumed) _cancelDrag();
+  }
+
+  // ---- Drag ---------------------------------------------------------------
+
+  void _reportGeometry(BoardGeometry geometry) => _geometry = geometry;
+
+  void _startDrag({
+    required int value,
+    required DieKind kind,
+    required double size,
+    required Offset at,
+    Position? from,
+    int? trayIndex,
+  }) {
+    if (ref.read(gameControllerProvider).game == null) return;
+    setState(() {
+      _drag = DieDrag(
+        value: value,
+        kind: kind,
+        size: size,
+        position: at,
+        from: from,
+        trayIndex: trayIndex,
+      );
+    });
+  }
+
+  void _startBoardDrag(int row, int col, Offset global) {
+    final game = ref.read(gameControllerProvider).game;
+    if (game == null) return;
+    final die = game.dieAt(Position(row, col));
+    if (die == null || die.isLocked) return;
+    final cell = _geometry?.cell ?? 48;
+    _startDrag(
+      value: die.value.value,
+      kind: die.isDecoy ? DieKind.decoy : DieKind.normal,
+      size: BoardMetrics.dieInCell(cell),
+      at: global,
+      from: Position(row, col),
+    );
+  }
+
+  void _startTrayDrag(int index, Offset global) {
+    final session = ref.read(gameControllerProvider);
+    final game = session.game;
+    if (game == null) return;
+    final slots = GameStateMapper.map(
+      game,
+      session.clues,
+      hintCell: session.hintCell,
+    ).tray.slots;
+    if (index < 0 || index >= slots.length) return;
+    final slot = slots[index];
+    if (slot.isUsedUp) return;
+    setState(() {
+      _drag = DieDrag(
+        value: slot.value,
+        kind: slot.die.kind,
+        size: 48,
+        position: global,
+        trayIndex: index,
+      );
+    });
+  }
+
+  void _moveDrag(Offset at) {
+    final drag = _drag;
+    if (drag == null) return;
+    setState(() => drag.position = at);
+  }
+
+  bool _overTray(Offset point) {
+    final box = _trayKey.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return false;
+    return (box.localToGlobal(Offset.zero) & box.size).contains(point);
+  }
+
+  /// The finger lifted: place, move, return to the tray, or let the die fall
+  /// back into its own well.
+  void _endDrag() {
+    final drag = _drag;
+    if (drag == null) return;
+    final controller = _controller;
+    final cell = _geometry?.cellAt(drag.position);
+    final from = drag.from;
+
+    if (from != null && _overTray(drag.position)) {
+      controller.removeAt(from);
+    } else if (cell != null) {
+      final target = Position(cell.$1, cell.$2);
+      if (from != null) {
+        controller.moveTo(from, target);
+      } else {
+        controller.placeAt(
+          DieValue(drag.value),
+          target,
+          isDecoy: drag.kind == DieKind.decoy,
+        );
+      }
+    }
+    _controller.clearLift();
+    setState(() => _drag = null);
+  }
+
+  void _cancelDrag() {
+    if (_drag == null) return;
+    _controller.clearLift();
+    setState(() => _drag = null);
   }
 
   @override
@@ -70,7 +203,10 @@ class _GamePageState extends ConsumerState<GamePage> {
     }
   }
 
-  void _restart() => _controller.restart();
+  void _restart() {
+    _cancelDrag();
+    _controller.restart();
+  }
 
   void _confirmLeave() {
     ConfirmDialog.show(
@@ -253,6 +389,14 @@ class _GamePageState extends ConsumerState<GamePage> {
                     invalidCell: _cell(session.invalidCell),
                     shakeTrigger: session.shakeTrigger,
                     revealTrigger: session.revealTrigger,
+                    onGeometry: _reportGeometry,
+                    onCellDragStart: _startBoardDrag,
+                    onCellDragUpdate: _moveDrag,
+                    onCellDragEnd: _endDrag,
+                    dragPoint: _drag?.position,
+                    draggedOutCell: _drag?.from == null
+                        ? null
+                        : (_drag!.from!.row, _drag!.from!.col),
                   ),
                 ),
               ),
@@ -268,6 +412,9 @@ class _GamePageState extends ConsumerState<GamePage> {
                       tray: view.tray,
                       slotSize: 48,
                       selectedIndex: selectedIndex,
+                      onSlotDragStart: _startTrayDrag,
+                      onSlotDragUpdate: _moveDrag,
+                      onSlotDragEnd: _endDrag,
                       onSlotSelected: (index) {
                         final slot = view.tray.slots[index];
                         if (slot.isUsedUp) return;
@@ -323,7 +470,34 @@ class _GamePageState extends ConsumerState<GamePage> {
                   },
                 ),
               )
-            : null,
+            : _dragFloating(),
+      ),
+    );
+  }
+
+  /// The die under the finger: full lift, its own shadow, above everything.
+  Widget? _dragFloating() {
+    final drag = _drag;
+    if (drag == null) return null;
+    final size = drag.size;
+    return IgnorePointer(
+      child: Stack(
+        children: [
+          Positioned(
+            key: const ValueKey<String>('drag-ghost'),
+            left: drag.position.dx - size / 2,
+            top: drag.position.dy - size * (0.5 + BoardMetrics.fingerLiftRatio),
+            width: size,
+            height: size,
+            child: LiftedDie(
+              value: drag.value,
+              size: size,
+              kind: drag.kind,
+              fixedLift: 1,
+              showShadow: false,
+            ),
+          ),
+        ],
       ),
     );
   }

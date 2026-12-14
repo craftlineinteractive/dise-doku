@@ -239,6 +239,37 @@ class GameController extends Notifier<GameSessionState> {
     state = state.copyWith(clearHeld: true);
   }
 
+  // ---- Drag drops ---------------------------------------------------------
+
+  /// A tray die is dropped on [at]. The engine decides if it may land.
+  void placeAt(DieValue value, Position at, {bool isDecoy = false}) {
+    final game = state.game;
+    if (game == null) return;
+    final (next, result) = engine.placeFromTray(
+      game,
+      value,
+      at,
+      isDecoy: isDecoy,
+    );
+    _apply(next, result);
+  }
+
+  /// A board die is dropped on [to].
+  void moveTo(Position from, Position to) {
+    final game = state.game;
+    if (game == null) return;
+    final (next, result) = engine.moveDie(game, from, to);
+    _apply(next, result);
+  }
+
+  /// A board die is dropped on the tray.
+  void removeAt(Position at) {
+    final game = state.game;
+    if (game == null || game.dieAt(at) == null) return;
+    final (next, result) = engine.removeToTray(game, at);
+    _apply(next, result);
+  }
+
   // ---- Boosters -----------------------------------------------------------
 
   /// Returns true when the hint worked and the caller may spend a booster.

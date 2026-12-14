@@ -26,6 +26,9 @@ class DiceTray extends StatelessWidget {
     required this.slotSize,
     this.selectedIndex,
     this.onSlotSelected,
+    this.onSlotDragStart,
+    this.onSlotDragUpdate,
+    this.onSlotDragEnd,
   });
 
   final TrayVisual tray;
@@ -35,6 +38,11 @@ class DiceTray extends StatelessWidget {
 
   final int? selectedIndex;
   final ValueChanged<int>? onSlotSelected;
+
+  /// A pan started on a tray die: the drag layer takes it from here.
+  final void Function(int index, Offset global)? onSlotDragStart;
+  final void Function(Offset global)? onSlotDragUpdate;
+  final VoidCallback? onSlotDragEnd;
 
   @override
   Widget build(BuildContext context) {
@@ -70,6 +78,11 @@ class DiceTray extends StatelessWidget {
                     onTap: onSlotSelected == null
                         ? null
                         : () => onSlotSelected!(i),
+                    onDragStart: onSlotDragStart == null
+                        ? null
+                        : (global) => onSlotDragStart!(i, global),
+                    onDragUpdate: onSlotDragUpdate,
+                    onDragEnd: onSlotDragEnd,
                   ),
               ],
             ),
@@ -89,12 +102,18 @@ class TraySlot extends StatelessWidget {
     required this.size,
     this.selected = false,
     this.onTap,
+    this.onDragStart,
+    this.onDragUpdate,
+    this.onDragEnd,
   });
 
   final TraySlotVisual slot;
   final double size;
   final bool selected;
   final VoidCallback? onTap;
+  final void Function(Offset global)? onDragStart;
+  final void Function(Offset global)? onDragUpdate;
+  final VoidCallback? onDragEnd;
 
   String _semanticsLabel(AppLocalizations l10n) {
     if (slot.isUsedUp) return l10n.dieUsedUp(slot.value);
@@ -114,6 +133,13 @@ class TraySlot extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
+          onPanStart: onDragStart == null
+              ? null
+              : (details) => onDragStart!(details.globalPosition),
+          onPanUpdate: onDragUpdate == null
+              ? null
+              : (details) => onDragUpdate!(details.globalPosition),
+          onPanEnd: onDragEnd == null ? null : (_) => onDragEnd!(),
           child: SizedBox.square(
             dimension: box,
             child: Stack(
