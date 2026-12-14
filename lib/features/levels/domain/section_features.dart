@@ -61,6 +61,21 @@ abstract final class SectionFeatureConfig {
     return featuresForSection(section);
   }
 
+  /// How many levels after its unlock level a feature keeps its NEW chip.
+  static const int newChipLevels = 3;
+
+  /// True while [feature] counts as new on [levelNumber]: its unlock level
+  /// and the next two levels. Derived from the level number only.
+  static bool isNewAt(SectionFeature feature, int levelNumber) =>
+      levelNumber >= feature.unlockLevel &&
+      levelNumber < feature.unlockLevel + newChipLevels;
+
+  /// The features that show a NEW chip on [levelNumber], in config order.
+  static List<SectionFeature> newAt(int levelNumber) => [
+    for (final feature in shownForLevel(levelNumber))
+      if (isNewAt(feature, levelNumber)) feature,
+  ];
+
   /// The implemented features of [levelNumber] that are unlocked.
   static List<SectionFeature> shownForLevel(
     int levelNumber, {

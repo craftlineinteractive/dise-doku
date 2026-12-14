@@ -587,4 +587,26 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get closeDialog => 'Sulje valintaikkuna';
+
+  @override
+  String get featureNew => 'NEW';
+
+  @override
+  String get featureLimitedMoves => 'Limited moves';
+
+  @override
+  String get featureDecoys => 'Decoys';
+
+  @override
+  String get featureChest => 'Chest';
+
+  @override
+  String get featureClearDecoys => 'Clear Decoys';
+
+  @override
+  String get featureReveal => 'Reveal';
+
+  @override
+  String get gameClearDecoysTutorial =>
+      'Clear Decoys removes the wrong dice. Try it now, it is free.';
 }

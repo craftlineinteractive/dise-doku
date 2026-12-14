@@ -31,6 +31,7 @@ class GameHud extends StatelessWidget {
     this.maxHearts = 5,
     this.onHome,
     this.onRestart,
+    this.features,
   });
 
   final String title;
@@ -45,6 +46,9 @@ class GameHud extends StatelessWidget {
 
   final VoidCallback? onHome;
   final VoidCallback? onRestart;
+
+  /// The NEW feature chips, in a centered row directly under the hearts.
+  final Widget? features;
 
   static const double _controlSize = 44;
 
@@ -117,6 +121,10 @@ class GameHud extends StatelessWidget {
           alignment: AlignmentDirectional.centerStart,
           child: _HeartsChip(count: hearts, max: maxHearts),
         ),
+        if (features != null) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Center(child: features),
+        ],
       ],
     );
   }

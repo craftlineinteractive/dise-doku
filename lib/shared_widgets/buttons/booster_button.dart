@@ -7,6 +7,7 @@ import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../l10n/locale_override.dart';
+import '../../features/game/presentation/widgets/new_feature_chip.dart';
 import '../icons/app_icon.dart';
 import '../indicators/count_badge.dart';
 import 'pressable.dart';
@@ -28,6 +29,7 @@ class BoosterButton extends ConsumerStatefulWidget {
     this.lockLabel,
     this.onLockedTap,
     this.freeUse = false,
+    this.showNew = false,
   });
 
   final AppIconType icon;
@@ -49,6 +51,10 @@ class BoosterButton extends ConsumerStatefulWidget {
   /// True while this booster costs nothing (the free first use of a level).
   /// It draws a small dot so the player knows the use is free.
   final bool freeUse;
+
+  /// True on the three levels where this feature is new: the yellow NEW
+  /// capsule takes the corner instead of the count badge.
+  final bool showNew;
 
   @override
   ConsumerState<BoosterButton> createState() => _BoosterButtonState();
@@ -170,8 +176,10 @@ class _BoosterButtonState extends ConsumerState<BoosterButton>
                       Positioned(
                         right: -6,
                         top: -6,
-                        child: _locked
+                                                  child: _locked
                             ? _LockPill(label: widget.lockLabel!)
+                            : widget.showNew
+                            ? const NewBadge(fontSize: 8)
                             : Opacity(
                                 opacity: _enabled ? 1 : 0.45,
                                 child: CountBadge(count: widget.count),

@@ -415,5 +415,20 @@
   "addCoins": "Add coins",
   "@addCoins": {"description": "Button that opens the shop to buy coins."},
   "closeDialog": "Close dialog",
-  "@closeDialog": {"description": "Close button tooltip on dialogs."}
+  "@closeDialog": {"description": "Close button tooltip on dialogs."},
+
+  "featureNew": "NEW",
+  "@featureNew": {"description": "Small capsule on a new feature chip."},
+  "featureLimitedMoves": "Limited moves",
+  "@featureLimitedMoves": {"description": "Name of the limited moves feature."},
+  "featureDecoys": "Decoys",
+  "@featureDecoys": {"description": "Name of the decoy dice feature."},
+  "featureChest": "Chest",
+  "@featureChest": {"description": "Name of the chest feature."},
+  "featureClearDecoys": "Clear Decoys",
+  "@featureClearDecoys": {"description": "Name of the clear decoys feature."},
+  "featureReveal": "Reveal",
+  "@featureReveal": {"description": "Name of the reveal feature."},
+  "gameClearDecoysTutorial": "Clear Decoys removes the wrong dice. Try it now, it is free.",
+  "@gameClearDecoysTutorial": {"description": "Speech bubble of the forced level 12 tutorial."}
 }

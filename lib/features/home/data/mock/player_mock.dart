@@ -27,6 +27,7 @@ class PlayerState extends Equatable {
     required this.starsByLevel,
     required this.boosters,
     required this.tutorialSeen,
+    this.clearDecoysTutorialSeen = false,
   });
 
   /// MOCK starting state: level 7, 3 of 5 hearts, 240 coins.
@@ -45,6 +46,7 @@ class PlayerState extends Equatable {
           BoosterKind.reveal: 1,
         },
         tutorialSeen: false,
+        clearDecoysTutorialSeen: false,
       );
 
   final int coins;
@@ -56,6 +58,9 @@ class PlayerState extends Equatable {
   final Map<int, int> starsByLevel;
   final Map<BoosterKind, int> boosters;
   final bool tutorialSeen;
+
+  /// True once the forced Clear Decoys tutorial of level 12 was completed.
+  final bool clearDecoysTutorialSeen;
 
   bool get isOutOfHearts => hearts <= 0;
 
@@ -73,6 +78,7 @@ class PlayerState extends Equatable {
     Map<int, int>? starsByLevel,
     Map<BoosterKind, int>? boosters,
     bool? tutorialSeen,
+    bool? clearDecoysTutorialSeen,
   }) =>
       PlayerState(
         coins: coins ?? this.coins,
@@ -84,6 +90,8 @@ class PlayerState extends Equatable {
         starsByLevel: starsByLevel ?? this.starsByLevel,
         boosters: boosters ?? this.boosters,
         tutorialSeen: tutorialSeen ?? this.tutorialSeen,
+        clearDecoysTutorialSeen:
+            clearDecoysTutorialSeen ?? this.clearDecoysTutorialSeen,
       );
 
   @override
@@ -97,6 +105,7 @@ class PlayerState extends Equatable {
         starsByLevel,
         boosters,
         tutorialSeen,
+        clearDecoysTutorialSeen,
       ];
 }
 
@@ -142,6 +151,9 @@ class PlayerMock extends Notifier<PlayerState> {
   }
 
   void markTutorialSeen() => state = state.copyWith(tutorialSeen: true);
+
+  void markClearDecoysTutorialSeen() =>
+      state = state.copyWith(clearDecoysTutorialSeen: true);
 
   void unlockNextLevel(int level) {
     if (level <= state.highestUnlocked) return;

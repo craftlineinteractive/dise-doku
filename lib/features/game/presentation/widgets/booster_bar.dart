@@ -5,6 +5,7 @@ import '../../../../shared_widgets/icons/app_icon.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/locale_override.dart';
 import '../../../home/data/mock/player_mock.dart';
+import '../../../levels/domain/section_features.dart';
 import '../../application/booster_unlock_config.dart';
 
 /// The four in-game boosters, always in one evenly spaced row.
@@ -29,6 +30,7 @@ class BoosterBar extends StatelessWidget {
     this.level = 1,
     this.freeHint = false,
     this.freeClearDecoys = false,
+    this.clearDecoysKey,
   });
 
   /// When true a booster with 0 left still fires its callback, so the screen
@@ -56,6 +58,9 @@ class BoosterBar extends StatelessWidget {
 
   /// True while the free first Clear Decoys of the level is still unused.
   final bool freeClearDecoys;
+
+  /// Marks the Clear Decoys button for the level 12 tutorial spotlight.
+  final Key? clearDecoysKey;
 
   @override
   Widget build(BuildContext context) {
@@ -89,6 +94,7 @@ class BoosterBar extends StatelessWidget {
             label: l10n.boosterClearDecoys,
             count: clearDecoys,
             free: freeClearDecoys,
+            buttonKey: clearDecoysKey,
             onPressed: onClearDecoys,
           ),
           _booster(
@@ -112,16 +118,28 @@ class BoosterBar extends StatelessWidget {
     required int count,
     required VoidCallback? onPressed,
     bool free = false,
+    Key? buttonKey,
   }) {
     final locked = BoosterUnlockConfig.isLocked(kind, level);
+    // Only the two boosters with a section feature get the NEW capsule, on
+    // the unlock level and the next two.
+    final featureId = switch (kind) {
+      BoosterKind.clearDecoys => 'clearDecoys',
+      BoosterKind.reveal => 'reveal',
+      _ => null,
+    };
+    final showNew = featureId != null &&
+        SectionFeatureConfig.newAt(level).any((f) => f.id == featureId);
 
     return BoosterButton(
+      key: buttonKey,
       icon: icon,
       label: label,
       count: count,
       size: buttonSize,
       allowEmpty: allowEmptyTaps,
       freeUse: free && !locked,
+      showNew: showNew && !locked,
       lockLabel: locked
           ? l10n.boosterLockBadge(BoosterUnlockConfig.levelFor(kind))
           : null,

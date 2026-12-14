@@ -1117,6 +1117,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close dialog'**
   String get closeDialog;
+
+  /// Small capsule on a new feature chip.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get featureNew;
+
+  /// Name of the limited moves feature.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited moves'**
+  String get featureLimitedMoves;
+
+  /// Name of the decoy dice feature.
+  ///
+  /// In en, this message translates to:
+  /// **'Decoys'**
+  String get featureDecoys;
+
+  /// Name of the chest feature.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest'**
+  String get featureChest;
+
+  /// Name of the clear decoys feature.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Decoys'**
+  String get featureClearDecoys;
+
+  /// Name of the reveal feature.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal'**
+  String get featureReveal;
+
+  /// Speech bubble of the forced level 12 tutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Decoys removes the wrong dice. Try it now, it is free.'**
+  String get gameClearDecoysTutorial;
 }
 
 class _AppLocalizationsDelegate

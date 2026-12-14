@@ -16,10 +16,12 @@ import '../../../../shared_widgets/indicators/game_loader.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/overlays/tutorial_overlay.dart';
 import '../../../home/data/mock/player_mock.dart';
+import '../../../levels/domain/section_features.dart';
 import '../../application/game_controller.dart';
 import '../../application/game_state_mapper.dart';
 import '../../domain/domain.dart';
 import '../booster_names.dart';
+import '../feature_labels.dart';
 import '../dialogs/booster_empty_dialog.dart';
 import '../dialogs/hint_ad_dialog.dart';
 import '../dialogs/lose_dialog.dart';
@@ -32,7 +34,9 @@ import '../widgets/board_geometry.dart';
 import '../widgets/board_panel.dart';
 import '../widgets/board_view.dart';
 import '../widgets/booster_bar.dart';
+import '../widgets/clear_decoys_tutorial.dart';
 import '../widgets/dice_tray.dart';
+import '../widgets/new_feature_chip.dart';
 import '../widgets/game_hud.dart';
 import '../widgets/lifted_die.dart';
 
@@ -50,7 +54,9 @@ class _GamePageState extends ConsumerState<GamePage>
     with WidgetsBindingObserver {
   final GlobalKey _trayKey = GlobalKey(debugLabel: 'tutorial-tray');
   final GlobalKey _boosterKey = GlobalKey(debugLabel: 'tutorial-boosters');
+  final GlobalKey _clearDecoysKey = GlobalKey(debugLabel: 'tutorial-clear');
   bool _tutorialActive = false;
+  bool _clearTutorialActive = false;
 
   /// Where the board cells sit, reported by [BoardView] after a layout.
   BoardGeometry? _geometry;
@@ -71,12 +77,14 @@ class _GamePageState extends ConsumerState<GamePage>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     // Starting the level touches a provider, so it waits for the first frame.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
-      _controller.start(widget.level);
+      await _controller.start(widget.level);
+      if (!mounted) return;
       if (widget.level == 1 && !ref.read(playerMockProvider).tutorialSeen) {
         setState(() => _tutorialActive = true);
       }
+      _maybeStartClearTutorial();
     });
   }
 
@@ -214,6 +222,38 @@ class _GamePageState extends ConsumerState<GamePage>
   void _restart() {
     _cancelDrag();
     _controller.restart();
+    // Restarting level 12 before the tutorial use shows it again.
+    _maybeStartClearTutorial();
+  }
+
+  /// Level 12 runs the forced Clear Decoys tutorial once per player.
+  void _maybeStartClearTutorial() {
+    if (widget.level != 12) return;
+    if (ref.read(playerMockProvider).clearDecoysTutorialSeen) return;
+    if (_clearTutorialActive) return;
+    setState(() => _clearTutorialActive = true);
+  }
+
+  void _useClearTutorial() {
+    _useBooster(BoosterKind.clearDecoys);
+    ref.read(playerMockProvider.notifier).markClearDecoysTutorialSeen();
+    if (mounted) setState(() => _clearTutorialActive = false);
+  }
+
+  /// Up to two NEW chips: the feature's unlock level and the next two.
+  Widget? _featureRow() {
+    final features = SectionFeatureConfig.newAt(widget.level).take(2).toList();
+    if (features.isEmpty) return null;
+    final l10n = context.l10n;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < features.length; i++) ...[
+          if (i > 0) const SizedBox(width: AppSpacing.xs),
+          NewFeatureChip(name: featureLabel(l10n, features[i].nameKey)),
+        ],
+      ],
+    );
   }
 
   void _confirmLeave() {
@@ -421,6 +461,7 @@ class _GamePageState extends ConsumerState<GamePage>
           maxHearts: player.maxHearts,
           onHome: _confirmLeave,
           onRestart: _confirmRestart,
+          features: view == null ? null : _featureRow(),
         ),
         body: view == null
             ? const Center(
@@ -490,6 +531,7 @@ class _GamePageState extends ConsumerState<GamePage>
                       level: widget.level,
                       freeHint: session.canUseFreeHint,
                       freeClearDecoys: !session.clearUsedFree,
+                      clearDecoysKey: _clearDecoysKey,
                       onLocked: (unlockLevel) => showGameToast(
                         context,
                         context.l10n.gameUnlocksAtLevel(unlockLevel),
@@ -504,7 +546,15 @@ class _GamePageState extends ConsumerState<GamePage>
                   const SizedBox(height: AppSpacing.md),
                 ],
               ),
-        floating: _tutorialActive
+        floating: _clearTutorialActive
+            ? Positioned.fill(
+                child: ClearDecoysTutorial(
+                  targetKey: _clearDecoysKey,
+                  text: context.l10n.gameClearDecoysTutorial,
+                  onUse: _useClearTutorial,
+                ),
+              )
+            : _tutorialActive
             ? Positioned.fill(
                 child: TutorialOverlay(
                   steps: [
