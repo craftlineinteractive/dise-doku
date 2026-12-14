@@ -274,3 +274,25 @@ Plan and findings: `docs/game_ui_fix_plan.md`. One commit per step.
 - `docs/translation_glossary.md` fixes one word per term.
 - `tool/check_l10n.dart` and `test/l10n/check_l10n_test.dart` fail on a
   leftover literal, a changed placeholder or a plural without "other".
+
+## Die lift and recessed wells (Part C)
+
+- Plan: `docs/die_lift_and_wells_plan.md`.
+- Empty cells and cells under a die are shallow wells: a navy-grey inner
+  shadow on the top left, a thin white highlight on the bottom right. One
+  picture per cell size and floor colour is recorded once and reused
+  (`CellWellSprites`), so no cell builds a gradient every frame.
+- A die keeps an even rim of well floor (3.5% of the cell per side) and draws
+  a beige side that thickens as it lifts. `DieLift` holds every number.
+- `LiftedDie` rises 22% of its size, grows 12%, and leaves a cached radial
+  shadow on the surface. Its controller is made on the first lift only, so a
+  board of resting dice owns none.
+- A tapped tray or board die lifts instead of showing the old blue accent
+  fill; the count badge stays put. Undo, restart and a cancelled drag put it
+  down.
+- A pan on a tray die or a board die carries one floating die; `BoardGeometry`
+  reports the cell rects, the hovered well shows the valid or invalid tint,
+  and the drop places, moves or returns the die to its tray stack.
+- Comparison images: `docs/reference/compare_wells.png` and
+  `compare_tray_lift.png`, made by `tool/lift_visual_check.dart`.
+- Debug: "Die lift lab" in `/dev/ui-gallery` has a lift slider.

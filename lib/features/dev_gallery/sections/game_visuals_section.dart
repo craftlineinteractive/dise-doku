@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routing/app_routes.dart';
@@ -15,6 +15,7 @@ import '../../game/presentation/widgets/dice_floating_ghost.dart';
 import '../../game/presentation/widgets/dice_tray.dart';
 import '../../game/presentation/widgets/dice_widget.dart';
 import '../../game/presentation/widgets/game_hud.dart';
+import '../../game/presentation/widgets/lifted_die.dart';
 import '../gallery_section.dart';
 
 /// Every dice face, kind, clue state and a live board, plus the link to the
@@ -32,6 +33,9 @@ class _GameVisualsSectionState extends State<GameVisualsSection> {
   int _stateIndex = 0;
   int _selectedSlot = 0;
   int _revealTrigger = 0;
+
+  /// Debug only: the lift this lab draws.
+  double _lift = 0.5;
 
   ClueVisual get _clue {
     final state = _states[_stateIndex];
@@ -104,6 +108,26 @@ class _GameVisualsSectionState extends State<GameVisualsSection> {
                 _revealTrigger++;
               }),
             ),
+          ],
+        ),
+        const GalleryLabel('Die lift lab · slide the lift, 0 to 1'),
+        SizedBox(
+          width: 280,
+          child: Slider(
+            value: _lift,
+            onChanged: (value) => setState(() => _lift = value),
+          ),
+        ),
+        Wrap(
+          spacing: AppSpacing.md,
+          runSpacing: AppSpacing.sm,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            for (final t in [0.0, 0.5, 1.0, _lift])
+              SizedBox.square(
+                dimension: 78,
+                child: LiftedDie(value: 3, size: 60, fixedLift: t),
+              ),
           ],
         ),
         const GalleryLabel('Tray · tap a slot to select'),

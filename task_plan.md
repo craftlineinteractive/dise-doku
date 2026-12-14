@@ -104,7 +104,17 @@ debug-only `/dev/ui-gallery` is the only screen.
 
 - A0 plan: `docs/game_screen_match_plan.md` (done)
 - A1 flat background + board panel (done)
-- A2 dice and clue tiles (todo)
-- A3 top bar, moves chip, hearts row (todo)
-- A4 tray, boosters, banner (todo)
-- A5 tests and device check (todo)
+- A2 dice and clue tiles (done)
+- A3 top bar, moves chip, hearts row (done)
+- A4 tray, boosters, banner (done)
+- A5 tests and device check (done)
+
+## Phase 9 — die lift and recessed wells (done)
+
+70. **Plan** — `docs/die_lift_and_wells_plan.md`: the well and lift tokens, the files, how a drag runs and the test list.
+71. **Wells** — `CellWellSprites` records one well picture per cell size and floor colour: a navy-grey top-left inner shadow, a white bottom-right highlight. A die keeps an even rim of floor on all four sides.
+72. **Lift** — `DieLift` holds the numbers (scale 1.12, rise 0.22, lip 0.035 to 0.09, shadow 0.55 by 0.10 at 0.20). One `LiftedDie` makes its controller on the first lift only, and paints a cached radial ground shadow. The die side is beige and thickens as it rises.
+73. **Tap lift** — a tapped tray die or board die rises with the pop curve and settles with a squash. Undo, restart and `clearLift` put it down; no controller exists while every die rests.
+74. **Drag** — `BoardGeometry` reports the real cell rects; a pan on a tray die or a board die carries one floating die, tints the hovered well valid or invalid, and on drop places, moves or returns the die to its tray stack. A pause, restart or drop outside cancels the drag.
+75. **Tests** — lift math at 0, 0.5 and 1, the well cache key, the lift and release widget, the tap path next to the pan, drag tray to well, drag back, drop outside, locked die, and a floating die that does not outlive the drag. Well, lift and tray goldens, and the page goldens at the existing sizes.
+76. **Check** — analyze clean, full suite green, the comparison images in `docs/reference/compare_wells.png` and `compare_tray_lift.png` read by eye, and the "Die lift lab" in `/dev/ui-gallery`.
