@@ -1,0 +1,931 @@
+{
+  "@@locale": "nb",
+  "appTitle": "Terningdoku",
+  "@appTitle": {
+    "description": "The app name. It is the same in every language."
+  },
+  "commonCancel": "Avbryt",
+  "@commonCancel": {
+    "description": "The no button of a confirm dialog."
+  },
+  "commonClose": "Lukk",
+  "@commonClose": {
+    "description": "Closes a dialog."
+  },
+  "commonYes": "Ja",
+  "@commonYes": {
+    "description": "The yes button of a confirm dialog."
+  },
+  "commonReset": "Tilbakestill",
+  "@commonReset": {
+    "description": "Confirms a reset."
+  },
+  "commonRetry": "Prøv på nytt",
+  "@commonRetry": {
+    "description": "Tries to load a page again."
+  },
+  "commonBack": "Tilbake",
+  "@commonBack": {
+    "description": "Back arrow tooltip."
+  },
+  "commonHome": "Hjem",
+  "@commonHome": {
+    "description": "Home button tooltip."
+  },
+  "commonNext": "Neste",
+  "@commonNext": {
+    "description": "Moves to the next tutorial step."
+  },
+  "commonGotIt": "Skjønner det",
+  "@commonGotIt": {
+    "description": "Closes the last tutorial step."
+  },
+  "commonLoading": "Laster",
+  "@commonLoading": {
+    "description": "Spoken while a screen loads."
+  },
+  "commonWatchAd": "Se annonse",
+  "@commonWatchAd": {
+    "description": "Button that plays a rewarded ad."
+  },
+  "commonAdPlaying": "Annonsen er ikke koblet til i denne versjonen",
+  "@commonAdPlaying": {
+    "description": "Toast when the ad layer is still a mock."
+  },
+  "commonNotNow": "Ikke nå",
+  "@commonNotNow": {
+    "description": "Dismisses an offer."
+  },
+  "commonLevelTitle": "Nivå {level}",
+  "@commonLevelTitle": {
+    "description": "The level title in the game HUD.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "homePlay": "SPILL",
+  "@homePlay": {
+    "description": "The big play button on the home screen."
+  },
+  "homeReward": "Belønning",
+  "@homeReward": {
+    "description": "Home button that opens the daily reward."
+  },
+  "homeShop": "Handle",
+  "@homeShop": {
+    "description": "Home button that opens the shop."
+  },
+  "homeNoAds": "Ingen annonser",
+  "@homeNoAds": {
+    "description": "Home button that opens the shop's remove ads item."
+  },
+  "homeSettings": "Innstillinger",
+  "@homeSettings": {
+    "description": "Settings button tooltip on the home screen."
+  },
+  "homeNextHeartIn": "Neste hjerte i {time}",
+  "@homeNextHeartIn": {
+    "description": "Countdown until the next heart comes back.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeExitHint": "Trykk tilbake igjen for å avslutte",
+  "@homeExitHint": {
+    "description": "Toast shown on the first back press on home."
+  },
+  "settingsTitle": "Innstillinger",
+  "@settingsTitle": {
+    "description": "Settings page title."
+  },
+  "settingsMusic": "Musikk",
+  "@settingsMusic": {
+    "description": "Music switch label."
+  },
+  "settingsSfx": "Lydeffekter",
+  "@settingsSfx": {
+    "description": "Sound effects switch label."
+  },
+  "settingsHaptics": "Haptics",
+  "@settingsHaptics": {
+    "description": "Vibration switch label."
+  },
+  "settingsHapticsSub": "Vibrer på kraner og fyrstikker",
+  "@settingsHapticsSub": {
+    "description": "Vibration switch subtitle."
+  },
+  "settingsReduceMotion": "Reduser bevegelse",
+  "@settingsReduceMotion": {
+    "description": "Reduce motion switch label."
+  },
+  "settingsReduceMotionSub": "Hopp over sideinngangsanimasjoner",
+  "@settingsReduceMotionSub": {
+    "description": "Reduce motion switch subtitle."
+  },
+  "settingsRestore": "Gjenopprett kjøp",
+  "@settingsRestore": {
+    "description": "Restores store purchases."
+  },
+  "settingsPrivacy": "Personvernerklæring",
+  "@settingsPrivacy": {
+    "description": "Privacy policy row."
+  },
+  "settingsPrivacyTitle": "Personvern",
+  "@settingsPrivacyTitle": {
+    "description": "Privacy policy dialog title."
+  },
+  "settingsPrivacyBody": "Hånt policytekst. Den virkelige policysiden legges til i et senere trinn.",
+  "@settingsPrivacyBody": {
+    "description": "Placeholder privacy text."
+  },
+  "settingsTerms": "Vilkår for bruk",
+  "@settingsTerms": {
+    "description": "Terms of service row."
+  },
+  "settingsTermsTitle": "Vilkår",
+  "@settingsTermsTitle": {
+    "description": "Terms dialog title."
+  },
+  "settingsTermsBody": "Spot termtekst. Siden med ekte termer legges til i et senere trinn.",
+  "@settingsTermsBody": {
+    "description": "Placeholder terms text."
+  },
+  "settingsRate": "Vurder spillet",
+  "@settingsRate": {
+    "description": "Opens the store rating."
+  },
+  "settingsResetProgress": "Tilbakestill fremdriften",
+  "@settingsResetProgress": {
+    "description": "Reset progress button."
+  },
+  "settingsResetTitle": "Tilbakestille fremdriften?",
+  "@settingsResetTitle": {
+    "description": "Reset confirmation title."
+  },
+  "settingsResetBody": "Mock tilbakestilling. Alle falske mynter, hjerter og stjerner går tilbake til startverdiene.",
+  "@settingsResetBody": {
+    "description": "Reset confirmation body."
+  },
+  "settingsLanguage": "Språk",
+  "@settingsLanguage": {
+    "description": "Opens the language picker."
+  },
+  "settingsLanguageTitle": "Velg ditt språk",
+  "@settingsLanguageTitle": {
+    "description": "Title of the language picker sheet."
+  },
+  "settingsLanguageSystem": "Enhetsspråk",
+  "@settingsLanguageSystem": {
+    "description": "The picker option that follows the phone language."
+  },
+  "settingsLanguageChanged": "Språk endret",
+  "@settingsLanguageChanged": {
+    "description": "Toast after a language is picked."
+  },
+  "hintFreeUsedTitle": "Gratis hint brukt",
+  "@hintFreeUsedTitle": {
+    "description": "Title of the dialog that offers a hint for an ad."
+  },
+  "hintFreeUsedBody": "Se en kort annonse for å få et hint til på dette nivået.",
+  "@hintFreeUsedBody": {
+    "description": "Body of the dialog that offers a hint for an ad."
+  },
+  "hintUnlocked": "Hint plassert",
+  "@hintUnlocked": {
+    "description": "Toast after a hint die lands on the board."
+  },
+  "boosterFreeUse": "Gratis bruk",
+  "@boosterFreeUse": {
+    "description": "Spoken label on a booster that costs nothing this time."
+  },
+  "settingsVersion": "DiceDoku v1.0.0 (mock)",
+  "@settingsVersion": {
+    "description": "Version label at the bottom of settings."
+  },
+  "creditsTitle": "Studiepoeng",
+  "@creditsTitle": {
+    "description": "Credits page title."
+  },
+  "creditsErrorTitle": "Kunne ikke laste inn studiepoeng",
+  "@creditsErrorTitle": {
+    "description": "Shown when the credits file fails to load."
+  },
+  "creditsErrorBody": "Kredittfilen mangler eller er uleselig.",
+  "@creditsErrorBody": {
+    "description": "Explains the credits load failure."
+  },
+  "shopTitle": "Handle",
+  "@shopTitle": {
+    "description": "Shop page title."
+  },
+  "shopTabCoins": "Mynter",
+  "@shopTabCoins": {
+    "description": "Shop tab with coin packs."
+  },
+  "shopTabBoosters": "Boostere",
+  "@shopTabBoosters": {
+    "description": "Shop tab with booster bundles."
+  },
+  "shopTabSpecial": "Spesielt",
+  "@shopTabSpecial": {
+    "description": "Shop tab with remove ads and hearts."
+  },
+  "shopRestore": "Gjenopprett kjøp",
+  "@shopRestore": {
+    "description": "Restore purchases button in the shop."
+  },
+  "shopBadgeBest": "BESTE VERDI",
+  "@shopBadgeBest": {
+    "description": "Corner badge on the best shop offer."
+  },
+  "shopBadgeDiscount": "-30 %",
+  "@shopBadgeDiscount": {
+    "description": "Corner badge with a discount."
+  },
+  "shopCoins500Title": "500 mynter",
+  "@shopCoins500Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins500Sub": "En liten pose",
+  "@shopCoins500Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopCoins1500Title": "1, 500 mynter",
+  "@shopCoins1500Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins1500Sub": "Pluss 200 bonus",
+  "@shopCoins1500Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopCoins4000Title": "4, 000 mynter",
+  "@shopCoins4000Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins4000Sub": "Pluss 800 bonus",
+  "@shopCoins4000Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopHintsTitle": "5 hint",
+  "@shopHintsTitle": {
+    "description": "Booster bundle title."
+  },
+  "shopHintsSub": "Avslør en terning",
+  "@shopHintsSub": {
+    "description": "Booster bundle subtitle."
+  },
+  "shopClearTitle": "3 klare lokkefugler",
+  "@shopClearTitle": {
+    "description": "Booster bundle title."
+  },
+  "shopClearSub": "Fjern feil terninger",
+  "@shopClearSub": {
+    "description": "Booster bundle subtitle."
+  },
+  "shopNoAdsTitle": "Fjern annonser",
+  "@shopNoAdsTitle": {
+    "description": "Remove ads product title."
+  },
+  "shopNoAdsSub": "Spill uten pauser",
+  "@shopNoAdsSub": {
+    "description": "Remove ads product subtitle."
+  },
+  "shopHeartsTitle": "Ubegrenset hjerter",
+  "@shopHeartsTitle": {
+    "description": "Hearts product title."
+  },
+  "shopHeartsSub": "7 dager med nye forsøk",
+  "@shopHeartsSub": {
+    "description": "Hearts product subtitle."
+  },
+  "shopPriceCoins": "{coins} mynter",
+  "@shopPriceCoins": {
+    "description": "A price paid in coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDailyTitle": "Daglig belønning",
+  "@rewardDailyTitle": {
+    "description": "Daily reward dialog title."
+  },
+  "rewardDailyIntro": "Kom tilbake hver dag for en større belønning.",
+  "@rewardDailyIntro": {
+    "description": "Explains the daily reward."
+  },
+  "rewardDayTitle": "Dag {day} belønning",
+  "@rewardDayTitle": {
+    "description": "Title of the reward dialog after a claim.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardClaim": "Krav {amount}",
+  "@rewardClaim": {
+    "description": "Claims today's reward.",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardComeBack": "Kom tilbake i morgen",
+  "@rewardComeBack": {
+    "description": "Shown when today's reward is already claimed."
+  },
+  "rewardDay": "Dag {day}",
+  "@rewardDay": {
+    "description": "A day cell in the reward calendar.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayClaimed": "Dag {day}, hevdet",
+  "@rewardDayClaimed": {
+    "description": "Spoken claimed day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayToday": "Dag {day}, i dag, {amount} mynter",
+  "@rewardDayToday": {
+    "description": "Spoken day cell for today.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayLocked": "Dag {day}, låst",
+  "@rewardDayLocked": {
+    "description": "Spoken locked day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "gameLeaveTitle": "Vil du forlate nivået?",
+  "@gameLeaveTitle": {
+    "description": "Leaving the level confirmation title."
+  },
+  "gameLeaveBody": "Fremgangen din på dette nivået vil gå tapt.",
+  "@gameLeaveBody": {
+    "description": "Leaving the level confirmation body."
+  },
+  "gameLeaveConfirm": "Gå",
+  "@gameLeaveConfirm": {
+    "description": "Confirms leaving the level."
+  },
+  "gameRestartTitle": "Vil du starte nivået på nytt?",
+  "@gameRestartTitle": {
+    "description": "Restart confirmation title."
+  },
+  "gameRestartBody": "Du vil miste et hjerte. (Hån: ingen hjerte er brukt.)",
+  "@gameRestartBody": {
+    "description": "Restart confirmation body."
+  },
+  "gameRestartConfirm": "Start på nytt",
+  "@gameRestartConfirm": {
+    "description": "Confirms a restart."
+  },
+  "gameRestartTooltip": "Start nivået på nytt",
+  "@gameRestartTooltip": {
+    "description": "Restart button tooltip in the HUD."
+  },
+  "gameMovesCaption": "BLYTTER",
+  "@gameMovesCaption": {
+    "description": "Small caption under the moves number."
+  },
+  "gameMovesLeft": "{count} beveger seg til venstre",
+  "@gameMovesLeft": {
+    "description": "Spoken moves count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gameUnlimitedMoves": "Ubegrensede trekk",
+  "@gameUnlimitedMoves": {
+    "description": "Spoken state of an unlimited level."
+  },
+  "gameHeartsLeft": "{count} av {max} hjerter igjen",
+  "@gameHeartsLeft": {
+    "description": "Spoken hearts count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "gameUnlimitedHearts": "Ubegrenset hjerter",
+  "@gameUnlimitedHearts": {
+    "description": "Spoken state when hearts are unlimited."
+  },
+  "gameUnlocksAtLevel": "Låser opp på nivå {level}",
+  "@gameUnlocksAtLevel": {
+    "description": "Toast after tapping a locked booster.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "gameBoosterUsed": "{booster} brukt",
+  "@gameBoosterUsed": {
+    "description": "Toast after a booster worked.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "gameHintTakeBack": "Ta denne diesen tilbake",
+  "@gameHintTakeBack": {
+    "description": "Hint that asks for a die back."
+  },
+  "gameTutorialPlace": "Trykk på en terning og deretter en tom celle for å plassere den.",
+  "@gameTutorialPlace": {
+    "description": "First tutorial step."
+  },
+  "gameTutorialBoosters": "Sitter du fast? Boosters hjelper deg ut av et hjørne.",
+  "@gameTutorialBoosters": {
+    "description": "Second tutorial step."
+  },
+  "boosterHint": "Hint",
+  "@boosterHint": {
+    "description": "Hint booster label."
+  },
+  "boosterUndo": "Angre",
+  "@boosterUndo": {
+    "description": "Undo booster label."
+  },
+  "boosterClearDecoys": "Klare lokkefugler",
+  "@boosterClearDecoys": {
+    "description": "Clear decoys booster label."
+  },
+  "boosterReveal": "Avsløre",
+  "@boosterReveal": {
+    "description": "Reveal booster label."
+  },
+  "boosterLockBadge": "Lv{level}",
+  "@boosterLockBadge": {
+    "description": "Badge on a locked booster, for example Lv12.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "dialogWinTitle": "Nivå fullført!",
+  "@dialogWinTitle": {
+    "description": "Win dialog title."
+  },
+  "dialogLoseTitle": "Ute av trekk",
+  "@dialogLoseTitle": {
+    "description": "Lose dialog title."
+  },
+  "dialogNoHeartsTitle": "Ut av hjerter",
+  "@dialogNoHeartsTitle": {
+    "description": "No hearts dialog title."
+  },
+  "dialogBoosterEmptyTitle": "Ingen {booster} igjen",
+  "@dialogBoosterEmptyTitle": {
+    "description": "Title when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "dialogBoosterEmptyBody": "Du har ingen {booster} igjen.",
+  "@dialogBoosterEmptyBody": {
+    "description": "Body when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "winMoves": "BLYTTER",
+  "@winMoves": {
+    "description": "Stat label in the win dialog."
+  },
+  "winPar": "PAR",
+  "@winPar": {
+    "description": "Stat label for the par moves."
+  },
+  "winNextLevel": "Neste nivå",
+  "@winNextLevel": {
+    "description": "Goes to the next level."
+  },
+  "winNextLevelSemantics": "Neste nivå, nivå {level}",
+  "@winNextLevelSemantics": {
+    "description": "Spoken label of the next level button.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "winDoubleCoins": "x2 mynter · Annons",
+  "@winDoubleCoins": {
+    "description": "Rewarded ad for double coins."
+  },
+  "winDoubleCoinsSemantics": "Doble mynter med en belønnet annonse",
+  "@winDoubleCoinsSemantics": {
+    "description": "Spoken label of the double coins button."
+  },
+  "winReplay": "Replay",
+  "@winReplay": {
+    "description": "Replay button tooltip in the win dialog."
+  },
+  "loseRetry": "Prøv igjen · 1 hjerte",
+  "@loseRetry": {
+    "description": "Retry button in the lose dialog."
+  },
+  "loseExtraMoves": "+3 trekk · Se annonse",
+  "@loseExtraMoves": {
+    "description": "Extra moves button in the lose dialog."
+  },
+  "loseExtraMovesSemantics": "Få tre ekstra trekk med en belønnet annonse",
+  "@loseExtraMovesSemantics": {
+    "description": "Spoken label of the extra moves button."
+  },
+  "buttonWatchAdPlusOne": "Se annonse · +1",
+  "@buttonWatchAdPlusOne": {
+    "description": "Watch an ad for one more booster."
+  },
+  "buttonBuyCoins": "Kjøp · {coins} mynter",
+  "@buttonBuyCoins": {
+    "description": "Buy a booster with coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "noHeartsNextIn": "Neste hjerte i {time}",
+  "@noHeartsNextIn": {
+    "description": "Countdown in the no hearts dialog.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noHeartsRefill": "Refill · {cost}",
+  "@noHeartsRefill": {
+    "description": "Refill hearts with coins.",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "noHeartsDefaultTimer": "Neste hjerte i 12:00",
+  "@noHeartsDefaultTimer": {
+    "description": "Fallback countdown text."
+  },
+  "rejectLocked": "Den terningen er låst",
+  "@rejectLocked": {
+    "description": "Refused action: locked die."
+  },
+  "rejectNoDice": "Ingen terninger med den verdien igjen",
+  "@rejectNoDice": {
+    "description": "Refused action: no die of that value."
+  },
+  "rejectNoMoves": "Ingen trekk igjen",
+  "@rejectNoMoves": {
+    "description": "Refused action: out of moves."
+  },
+  "rejectNothingToUndo": "Ingenting å angre",
+  "@rejectNothingToUndo": {
+    "description": "Refused action: nothing to undo."
+  },
+  "rejectNoDecoys": "Ingen lokkefugler å fjerne",
+  "@rejectNoDecoys": {
+    "description": "Refused action: no decoys."
+  },
+  "rejectAllCluesVisible": "Alle ledetråder er synlige",
+  "@rejectAllCluesVisible": {
+    "description": "Refused action: reveal with no hidden clue."
+  },
+  "rejectNoHint": "Ingen hint tilgjengelig",
+  "@rejectNoHint": {
+    "description": "Refused action: no hint found."
+  },
+  "rejectHintDie": "En antydning forblir der den er",
+  "@rejectHintDie": {
+    "description": "Refused action: the player tried to move or replace a hint die."
+  },
+  "toastAdNotConnected": "Annonseflyt er ikke tilkoblet ennå",
+  "@toastAdNotConnected": {
+    "description": "Placeholder toast for ad buttons."
+  },
+  "toastShopNotConnected": "Butikken er ikke tilkoblet ennå",
+  "@toastShopNotConnected": {
+    "description": "Placeholder toast for shop buttons."
+  },
+  "toastStoreNotConnected": "Butikken er ikke tilkoblet ennå",
+  "@toastStoreNotConnected": {
+    "description": "Placeholder toast for store calls."
+  },
+  "toastPurchaseNotConnected": "Kjøpsflyt er ikke tilkoblet ennå",
+  "@toastPurchaseNotConnected": {
+    "description": "Placeholder toast for a purchase."
+  },
+  "toastRatingNotConnected": "Butikkvurdering er ikke tilkoblet ennå",
+  "@toastRatingNotConnected": {
+    "description": "Placeholder toast for the rating row."
+  },
+  "toastMockReset": "Mock fremdrift tilbakestilt",
+  "@toastMockReset": {
+    "description": "Toast after the mock reset."
+  },
+  "dieNormal": "Die {value}",
+  "@dieNormal": {
+    "description": "Spoken die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieLocked": "Die {value}, låst",
+  "@dieLocked": {
+    "description": "Spoken locked die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieDecoy": "Lokkeform {value}",
+  "@dieDecoy": {
+    "description": "Spoken decoy die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieUsedUp": "Die {value}, brukt opp",
+  "@dieUsedUp": {
+    "description": "Spoken used-up tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "trayDieLeft": "Die {value}, {count} venstre",
+  "@trayDieLeft": {
+    "description": "Spoken tray die with its count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trayDieReusable": "Die {value}, gjenbrukbar",
+  "@trayDieReusable": {
+    "description": "Spoken reusable tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellEmpty": "Rad {row}, kolonne {column}, tom",
+  "@boardCellEmpty": {
+    "description": "Spoken empty board cell.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellDie": "Rad {row}, kolonne {column}, form {value}",
+  "@boardCellDie": {
+    "description": "Spoken board cell with a die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellDieLocked": "Rad {row}, kolonne {column}, form {value}, låst",
+  "@boardCellDieLocked": {
+    "description": "Spoken board cell with a locked die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowNotMatched": "Rad {row}, mål {target}, gjeldende {current}, samsvarer ikke",
+  "@clueRowNotMatched": {
+    "description": "Spoken row clue that is not matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowMatched": "Rad {row}, mål {target}, gjeldende {current}, matchet",
+  "@clueRowMatched": {
+    "description": "Spoken row clue that is matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowOver": "Rad {row}, mål {target}, nåværende {current}, over mål",
+  "@clueRowOver": {
+    "description": "Spoken row clue past its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowUnder": "Rad {row}, mål {target}, nåværende {current}, under mål",
+  "@clueRowUnder": {
+    "description": "Spoken row clue under its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowHidden": "Rad {row}, skjult ledetråd",
+  "@clueRowHidden": {
+    "description": "Spoken hidden row clue.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnNotMatched": "Kolonne {column}, mål {target}, gjeldende {current}, samsvarer ikke",
+  "@clueColumnNotMatched": {
+    "description": "Spoken column clue that is not matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnMatched": "Kolonne {column}, mål {target}, gjeldende {current}, matchet",
+  "@clueColumnMatched": {
+    "description": "Spoken column clue that is matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnOver": "Kolonne {column}, mål {target}, gjeldende {current}, over mål",
+  "@clueColumnOver": {
+    "description": "Spoken column clue past its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnUnder": "Kolonne {column}, mål {target}, gjeldende {current}, under mål",
+  "@clueColumnUnder": {
+    "description": "Spoken column clue under its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnHidden": "Kolonne {column}, skjult ledetråd",
+  "@clueColumnHidden": {
+    "description": "Spoken hidden column clue.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "starsSemantics": "{value} av {max} stjerner",
+  "@starsSemantics": {
+    "description": "Spoken star rating.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "coinsSemantics": "{value} mynter",
+  "@coinsSemantics": {
+    "description": "Spoken coin count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "addCoins": "Legg til mynter",
+  "@addCoins": {
+    "description": "Button that opens the shop to buy coins."
+  },
+  "closeDialog": "Lukk dialog",
+  "@closeDialog": {
+    "description": "Close button tooltip on dialogs."
+  }
+}

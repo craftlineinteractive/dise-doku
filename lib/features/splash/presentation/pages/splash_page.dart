@@ -9,6 +9,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../shared_widgets/indicators/game_loader.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
+import '../../../rewards/data/mock/daily_reward_mock.dart';
 import '../widgets/game_logo.dart';
 
 /// First screen: dice drop over the wordmark, loader below, then home.
@@ -39,6 +40,8 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     ]);
     if (!mounted || _navigated) return;
     _navigated = true;
+    // Home offers the daily calendar once per launch, after the brand screen.
+    ref.read(dailyRewardOfferProvider.notifier).request();
     context.go(AppRoutes.homePath);
   }
 

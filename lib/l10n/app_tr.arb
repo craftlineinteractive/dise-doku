@@ -1,0 +1,931 @@
+{
+  "@@locale": "tr",
+  "appTitle": "ZarDoku",
+  "@appTitle": {
+    "description": "The app name. It is the same in every language."
+  },
+  "commonCancel": "İptal",
+  "@commonCancel": {
+    "description": "The no button of a confirm dialog."
+  },
+  "commonClose": "Kapat",
+  "@commonClose": {
+    "description": "Closes a dialog."
+  },
+  "commonYes": "Evet",
+  "@commonYes": {
+    "description": "The yes button of a confirm dialog."
+  },
+  "commonReset": "Sıfırla",
+  "@commonReset": {
+    "description": "Confirms a reset."
+  },
+  "commonRetry": "Yeniden dene",
+  "@commonRetry": {
+    "description": "Tries to load a page again."
+  },
+  "commonBack": "Geri",
+  "@commonBack": {
+    "description": "Back arrow tooltip."
+  },
+  "commonHome": "Ana Sayfa",
+  "@commonHome": {
+    "description": "Home button tooltip."
+  },
+  "commonNext": "Sonraki",
+  "@commonNext": {
+    "description": "Moves to the next tutorial step."
+  },
+  "commonGotIt": "Anladım",
+  "@commonGotIt": {
+    "description": "Closes the last tutorial step."
+  },
+  "commonLoading": "Yükleniyor",
+  "@commonLoading": {
+    "description": "Spoken while a screen loads."
+  },
+  "commonWatchAd": "Reklamı izle",
+  "@commonWatchAd": {
+    "description": "Button that plays a rewarded ad."
+  },
+  "commonAdPlaying": "Bu yapıya reklam bağlı değil",
+  "@commonAdPlaying": {
+    "description": "Toast when the ad layer is still a mock."
+  },
+  "commonNotNow": "Şimdi değil",
+  "@commonNotNow": {
+    "description": "Dismisses an offer."
+  },
+  "commonLevelTitle": "Düzey {level}",
+  "@commonLevelTitle": {
+    "description": "The level title in the game HUD.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "homePlay": "OYNA",
+  "@homePlay": {
+    "description": "The big play button on the home screen."
+  },
+  "homeReward": "Ödül",
+  "@homeReward": {
+    "description": "Home button that opens the daily reward."
+  },
+  "homeShop": "Mağaza",
+  "@homeShop": {
+    "description": "Home button that opens the shop."
+  },
+  "homeNoAds": "Reklam yok",
+  "@homeNoAds": {
+    "description": "Home button that opens the shop's remove ads item."
+  },
+  "homeSettings": "Ayarlar",
+  "@homeSettings": {
+    "description": "Settings button tooltip on the home screen."
+  },
+  "homeNextHeartIn": "{time}'teki sonraki kalp",
+  "@homeNextHeartIn": {
+    "description": "Countdown until the next heart comes back.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeExitHint": "Çıkmak için tekrar geri tuşuna basın",
+  "@homeExitHint": {
+    "description": "Toast shown on the first back press on home."
+  },
+  "settingsTitle": "Ayarlar",
+  "@settingsTitle": {
+    "description": "Settings page title."
+  },
+  "settingsMusic": "Müzik",
+  "@settingsMusic": {
+    "description": "Music switch label."
+  },
+  "settingsSfx": "Ses efektleri",
+  "@settingsSfx": {
+    "description": "Sound effects switch label."
+  },
+  "settingsHaptics": "Dokunsal",
+  "@settingsHaptics": {
+    "description": "Vibration switch label."
+  },
+  "settingsHapticsSub": "Musluklarda ve eşleşmelerde titreşim",
+  "@settingsHapticsSub": {
+    "description": "Vibration switch subtitle."
+  },
+  "settingsReduceMotion": "Hareketi azalt",
+  "@settingsReduceMotion": {
+    "description": "Reduce motion switch label."
+  },
+  "settingsReduceMotionSub": "Sayfa giriş animasyonlarını atla",
+  "@settingsReduceMotionSub": {
+    "description": "Reduce motion switch subtitle."
+  },
+  "settingsRestore": "Satın alınanları geri yükle",
+  "@settingsRestore": {
+    "description": "Restores store purchases."
+  },
+  "settingsPrivacy": "Gizlilik politikası",
+  "@settingsPrivacy": {
+    "description": "Privacy policy row."
+  },
+  "settingsPrivacyTitle": "Gizlilik",
+  "@settingsPrivacyTitle": {
+    "description": "Privacy policy dialog title."
+  },
+  "settingsPrivacyBody": "Sahte politika metni. Gerçek politika sayfası daha sonraki bir adımda eklenir.",
+  "@settingsPrivacyBody": {
+    "description": "Placeholder privacy text."
+  },
+  "settingsTerms": "Hizmet şartları",
+  "@settingsTerms": {
+    "description": "Terms of service row."
+  },
+  "settingsTermsTitle": "Şartlar",
+  "@settingsTermsTitle": {
+    "description": "Terms dialog title."
+  },
+  "settingsTermsBody": "Sahte terimler metni. Gerçek terimler sayfası daha sonraki bir adımda eklenir.",
+  "@settingsTermsBody": {
+    "description": "Placeholder terms text."
+  },
+  "settingsRate": "Oyunu derecelendir",
+  "@settingsRate": {
+    "description": "Opens the store rating."
+  },
+  "settingsResetProgress": "İlerlemeyi sıfırla",
+  "@settingsResetProgress": {
+    "description": "Reset progress button."
+  },
+  "settingsResetTitle": "İlerleme sıfırlansın mı?",
+  "@settingsResetTitle": {
+    "description": "Reset confirmation title."
+  },
+  "settingsResetBody": "Sahte sıfırlama. Tüm sahte paralar, kalpler ve yıldızlar başlangıç ​​değerlerine döner.",
+  "@settingsResetBody": {
+    "description": "Reset confirmation body."
+  },
+  "settingsLanguage": "Dil",
+  "@settingsLanguage": {
+    "description": "Opens the language picker."
+  },
+  "settingsLanguageTitle": "Dilinizi seçin",
+  "@settingsLanguageTitle": {
+    "description": "Title of the language picker sheet."
+  },
+  "settingsLanguageSystem": "Cihaz dili",
+  "@settingsLanguageSystem": {
+    "description": "The picker option that follows the phone language."
+  },
+  "settingsLanguageChanged": "Dil değiştirildi",
+  "@settingsLanguageChanged": {
+    "description": "Toast after a language is picked."
+  },
+  "hintFreeUsedTitle": "Ücretsiz ipucu kullanıldı",
+  "@hintFreeUsedTitle": {
+    "description": "Title of the dialog that offers a hint for an ad."
+  },
+  "hintFreeUsedBody": "Bu seviyeye dair bir ipucu daha almak için kısa reklamı izleyin.",
+  "@hintFreeUsedBody": {
+    "description": "Body of the dialog that offers a hint for an ad."
+  },
+  "hintUnlocked": "İpucu yerleştirildi",
+  "@hintUnlocked": {
+    "description": "Toast after a hint die lands on the board."
+  },
+  "boosterFreeUse": "Ücretsiz kullanım",
+  "@boosterFreeUse": {
+    "description": "Spoken label on a booster that costs nothing this time."
+  },
+  "settingsVersion": "DiceDoku v1.0.0 (sahte)",
+  "@settingsVersion": {
+    "description": "Version label at the bottom of settings."
+  },
+  "creditsTitle": "Kredi",
+  "@creditsTitle": {
+    "description": "Credits page title."
+  },
+  "creditsErrorTitle": "Kredi yüklenemedi",
+  "@creditsErrorTitle": {
+    "description": "Shown when the credits file fails to load."
+  },
+  "creditsErrorBody": "Kredi dosyası eksik veya okunamıyor.",
+  "@creditsErrorBody": {
+    "description": "Explains the credits load failure."
+  },
+  "shopTitle": "Mağaza",
+  "@shopTitle": {
+    "description": "Shop page title."
+  },
+  "shopTabCoins": "Paralar",
+  "@shopTabCoins": {
+    "description": "Shop tab with coin packs."
+  },
+  "shopTabBoosters": "Güçlendiriciler",
+  "@shopTabBoosters": {
+    "description": "Shop tab with booster bundles."
+  },
+  "shopTabSpecial": "Özel",
+  "@shopTabSpecial": {
+    "description": "Shop tab with remove ads and hearts."
+  },
+  "shopRestore": "Satın alınanları geri yükle",
+  "@shopRestore": {
+    "description": "Restore purchases button in the shop."
+  },
+  "shopBadgeBest": "EN İYİ DEĞER",
+  "@shopBadgeBest": {
+    "description": "Corner badge on the best shop offer."
+  },
+  "shopBadgeDiscount": "-30%",
+  "@shopBadgeDiscount": {
+    "description": "Corner badge with a discount."
+  },
+  "shopCoins500Title": "500 paraları",
+  "@shopCoins500Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins500Sub": "Küçük bir kese",
+  "@shopCoins500Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopCoins1500Title": "1,500 paraları",
+  "@shopCoins1500Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins1500Sub": "Artı 200 bonusu",
+  "@shopCoins1500Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopCoins4000Title": "4,000 paraları",
+  "@shopCoins4000Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins4000Sub": "Artı 800 bonusu",
+  "@shopCoins4000Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopHintsTitle": "5 ipuçları",
+  "@shopHintsTitle": {
+    "description": "Booster bundle title."
+  },
+  "shopHintsSub": "Bir zarı ortaya çıkar",
+  "@shopHintsSub": {
+    "description": "Booster bundle subtitle."
+  },
+  "shopClearTitle": "3 tuzakları temizle",
+  "@shopClearTitle": {
+    "description": "Booster bundle title."
+  },
+  "shopClearSub": "Yanlış zarları kaldır",
+  "@shopClearSub": {
+    "description": "Booster bundle subtitle."
+  },
+  "shopNoAdsTitle": "Reklamları kaldır",
+  "@shopNoAdsTitle": {
+    "description": "Remove ads product title."
+  },
+  "shopNoAdsSub": "Mola vermeden oynayın",
+  "@shopNoAdsSub": {
+    "description": "Remove ads product subtitle."
+  },
+  "shopHeartsTitle": "Sınırsız kalp",
+  "@shopHeartsTitle": {
+    "description": "Hearts product title."
+  },
+  "shopHeartsSub": "7 gün yeniden deneme sayısı",
+  "@shopHeartsSub": {
+    "description": "Hearts product subtitle."
+  },
+  "shopPriceCoins": "{coins} paraları",
+  "@shopPriceCoins": {
+    "description": "A price paid in coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDailyTitle": "Günlük ödül",
+  "@rewardDailyTitle": {
+    "description": "Daily reward dialog title."
+  },
+  "rewardDailyIntro": "Daha büyük bir ödül için her gün geri gelin.",
+  "@rewardDailyIntro": {
+    "description": "Explains the daily reward."
+  },
+  "rewardDayTitle": "Gün {day} ödülü",
+  "@rewardDayTitle": {
+    "description": "Title of the reward dialog after a claim.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardClaim": "{amount}'i talep edin",
+  "@rewardClaim": {
+    "description": "Claims today's reward.",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardComeBack": "yarın geri gel",
+  "@rewardComeBack": {
+    "description": "Shown when today's reward is already claimed."
+  },
+  "rewardDay": "Gün {day}",
+  "@rewardDay": {
+    "description": "A day cell in the reward calendar.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayClaimed": "Gün {day}, talep edildi",
+  "@rewardDayClaimed": {
+    "description": "Spoken claimed day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayToday": "Gün {day}, bugün, {amount} paraları",
+  "@rewardDayToday": {
+    "description": "Spoken day cell for today.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayLocked": "Gün {day}, kilitli",
+  "@rewardDayLocked": {
+    "description": "Spoken locked day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "gameLeaveTitle": "Seviyeden ayrılmak mı istiyorsunuz?",
+  "@gameLeaveTitle": {
+    "description": "Leaving the level confirmation title."
+  },
+  "gameLeaveBody": "Bu seviyedeki ilerlemeniz kaybolacak.",
+  "@gameLeaveBody": {
+    "description": "Leaving the level confirmation body."
+  },
+  "gameLeaveConfirm": "Ayrıl",
+  "@gameLeaveConfirm": {
+    "description": "Confirms leaving the level."
+  },
+  "gameRestartTitle": "Seviye yeniden başlatılsın mı?",
+  "@gameRestartTitle": {
+    "description": "Restart confirmation title."
+  },
+  "gameRestartBody": "Bir kalbini kaybedeceksin. (Sahte: hiçbir kalp harcanmaz.)",
+  "@gameRestartBody": {
+    "description": "Restart confirmation body."
+  },
+  "gameRestartConfirm": "Yeniden başlat",
+  "@gameRestartConfirm": {
+    "description": "Confirms a restart."
+  },
+  "gameRestartTooltip": "Seviyeyi yeniden başlat",
+  "@gameRestartTooltip": {
+    "description": "Restart button tooltip in the HUD."
+  },
+  "gameMovesCaption": "HAREKETLER",
+  "@gameMovesCaption": {
+    "description": "Small caption under the moves number."
+  },
+  "gameMovesLeft": "{count} sola hareket eder",
+  "@gameMovesLeft": {
+    "description": "Spoken moves count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gameUnlimitedMoves": "Sınırsız hamle",
+  "@gameUnlimitedMoves": {
+    "description": "Spoken state of an unlimited level."
+  },
+  "gameHeartsLeft": "{max} kalplerinden {count} kaldı",
+  "@gameHeartsLeft": {
+    "description": "Spoken hearts count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "gameUnlimitedHearts": "Sınırsız kalp",
+  "@gameUnlimitedHearts": {
+    "description": "Spoken state when hearts are unlimited."
+  },
+  "gameUnlocksAtLevel": "{level} seviyesinde kilidi açılır",
+  "@gameUnlocksAtLevel": {
+    "description": "Toast after tapping a locked booster.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "gameBoosterUsed": "{booster} kullanılmış",
+  "@gameBoosterUsed": {
+    "description": "Toast after a booster worked.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "gameHintTakeBack": "Bu ölümü geri al",
+  "@gameHintTakeBack": {
+    "description": "Hint that asks for a die back."
+  },
+  "gameTutorialPlace": "Bir kalıba, ardından yerleştirmek için boş bir hücreye dokunun.",
+  "@gameTutorialPlace": {
+    "description": "First tutorial step."
+  },
+  "gameTutorialBoosters": "Sıkışmak? Güçlendiriciler köşeden çıkmanıza yardımcı olur.",
+  "@gameTutorialBoosters": {
+    "description": "Second tutorial step."
+  },
+  "boosterHint": "İpucu",
+  "@boosterHint": {
+    "description": "Hint booster label."
+  },
+  "boosterUndo": "Geri al",
+  "@boosterUndo": {
+    "description": "Undo booster label."
+  },
+  "boosterClearDecoys": "Tuzakları Temizle",
+  "@boosterClearDecoys": {
+    "description": "Clear decoys booster label."
+  },
+  "boosterReveal": "Açıkla",
+  "@boosterReveal": {
+    "description": "Reveal booster label."
+  },
+  "boosterLockBadge": "Lv{level}",
+  "@boosterLockBadge": {
+    "description": "Badge on a locked booster, for example Lv12.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "dialogWinTitle": "Seviye tamamlandı!",
+  "@dialogWinTitle": {
+    "description": "Win dialog title."
+  },
+  "dialogLoseTitle": "Hareket dışı",
+  "@dialogLoseTitle": {
+    "description": "Lose dialog title."
+  },
+  "dialogNoHeartsTitle": "kalplerin dışında",
+  "@dialogNoHeartsTitle": {
+    "description": "No hearts dialog title."
+  },
+  "dialogBoosterEmptyTitle": "{booster} kalmadı",
+  "@dialogBoosterEmptyTitle": {
+    "description": "Title when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "dialogBoosterEmptyBody": "{booster}'iniz kalmadı.",
+  "@dialogBoosterEmptyBody": {
+    "description": "Body when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "winMoves": "HAREKETLER",
+  "@winMoves": {
+    "description": "Stat label in the win dialog."
+  },
+  "winPar": "PAR",
+  "@winPar": {
+    "description": "Stat label for the par moves."
+  },
+  "winNextLevel": "Sonraki seviye",
+  "@winNextLevel": {
+    "description": "Goes to the next level."
+  },
+  "winNextLevelSemantics": "Sonraki seviye, seviye {level}",
+  "@winNextLevelSemantics": {
+    "description": "Spoken label of the next level button.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "winDoubleCoins": "x2 paraları · Reklam",
+  "@winDoubleCoins": {
+    "description": "Rewarded ad for double coins."
+  },
+  "winDoubleCoinsSemantics": "Ödüllü reklamla parayı ikiye katlayın",
+  "@winDoubleCoinsSemantics": {
+    "description": "Spoken label of the double coins button."
+  },
+  "winReplay": "Tekrar oynat",
+  "@winReplay": {
+    "description": "Replay button tooltip in the win dialog."
+  },
+  "loseRetry": "Yeniden dene · 1 kalp",
+  "@loseRetry": {
+    "description": "Retry button in the lose dialog."
+  },
+  "loseExtraMoves": "+3 hamleleri · Reklamı izle",
+  "@loseExtraMoves": {
+    "description": "Extra moves button in the lose dialog."
+  },
+  "loseExtraMovesSemantics": "Ödüllü bir reklamla ekstra üç hamle kazanın",
+  "@loseExtraMovesSemantics": {
+    "description": "Spoken label of the extra moves button."
+  },
+  "buttonWatchAdPlusOne": "Reklamı izle · +1",
+  "@buttonWatchAdPlusOne": {
+    "description": "Watch an ad for one more booster."
+  },
+  "buttonBuyCoins": "Satın al · {coins} paraları",
+  "@buttonBuyCoins": {
+    "description": "Buy a booster with coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "noHeartsNextIn": "{time}'teki sonraki kalp",
+  "@noHeartsNextIn": {
+    "description": "Countdown in the no hearts dialog.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noHeartsRefill": "Yeniden doldurma · {cost}",
+  "@noHeartsRefill": {
+    "description": "Refill hearts with coins.",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "noHeartsDefaultTimer": "12'teki sonraki kalp:00",
+  "@noHeartsDefaultTimer": {
+    "description": "Fallback countdown text."
+  },
+  "rejectLocked": "O kalıp kilitli",
+  "@rejectLocked": {
+    "description": "Refused action: locked die."
+  },
+  "rejectNoDice": "Bu değerde zar kalmadı",
+  "@rejectNoDice": {
+    "description": "Refused action: no die of that value."
+  },
+  "rejectNoMoves": "Hiçbir hamle kalmadı",
+  "@rejectNoMoves": {
+    "description": "Refused action: out of moves."
+  },
+  "rejectNothingToUndo": "Geri alınacak bir şey yok",
+  "@rejectNothingToUndo": {
+    "description": "Refused action: nothing to undo."
+  },
+  "rejectNoDecoys": "Temizlenecek tuzak yok",
+  "@rejectNoDecoys": {
+    "description": "Refused action: no decoys."
+  },
+  "rejectAllCluesVisible": "Tüm ipuçları görülüyor",
+  "@rejectAllCluesVisible": {
+    "description": "Refused action: reveal with no hidden clue."
+  },
+  "rejectNoHint": "İpucu mevcut değil",
+  "@rejectNoHint": {
+    "description": "Refused action: no hint found."
+  },
+  "rejectHintDie": "Bir ipucu kalıbı olduğu yerde kalır",
+  "@rejectHintDie": {
+    "description": "Refused action: the player tried to move or replace a hint die."
+  },
+  "toastAdNotConnected": "Reklam akışı henüz bağlanmadı",
+  "@toastAdNotConnected": {
+    "description": "Placeholder toast for ad buttons."
+  },
+  "toastShopNotConnected": "Mağaza henüz bağlanmadı",
+  "@toastShopNotConnected": {
+    "description": "Placeholder toast for shop buttons."
+  },
+  "toastStoreNotConnected": "Mağaza henüz bağlanmadı",
+  "@toastStoreNotConnected": {
+    "description": "Placeholder toast for store calls."
+  },
+  "toastPurchaseNotConnected": "Satın alma akışı henüz bağlanmadı",
+  "@toastPurchaseNotConnected": {
+    "description": "Placeholder toast for a purchase."
+  },
+  "toastRatingNotConnected": "Mağaza derecelendirmesi henüz bağlanmadı",
+  "@toastRatingNotConnected": {
+    "description": "Placeholder toast for the rating row."
+  },
+  "toastMockReset": "Sahte ilerlemenin sıfırlanması",
+  "@toastMockReset": {
+    "description": "Toast after the mock reset."
+  },
+  "dieNormal": "Kalıp {value}",
+  "@dieNormal": {
+    "description": "Spoken die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieLocked": "Kalıp {value}, kilitli",
+  "@dieLocked": {
+    "description": "Spoken locked die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieDecoy": "Tuzak kalıbı {value}",
+  "@dieDecoy": {
+    "description": "Spoken decoy die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieUsedUp": "Die {value}, kullanılmış",
+  "@dieUsedUp": {
+    "description": "Spoken used-up tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "trayDieLeft": "Kalıp {value}, {count} sol",
+  "@trayDieLeft": {
+    "description": "Spoken tray die with its count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trayDieReusable": "Kalıp {value}, yeniden kullanılabilir",
+  "@trayDieReusable": {
+    "description": "Spoken reusable tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellEmpty": "Satır {row}, sütun {column}, boş",
+  "@boardCellEmpty": {
+    "description": "Spoken empty board cell.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellDie": "Satır {row}, sütun {column}, kalıp {value}",
+  "@boardCellDie": {
+    "description": "Spoken board cell with a die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellDieLocked": "Satır {row}, sütun {column}, kalıp {value}, kilitli",
+  "@boardCellDieLocked": {
+    "description": "Spoken board cell with a locked die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowNotMatched": "Satır {row}, hedef {target}, mevcut {current}, eşleşmedi",
+  "@clueRowNotMatched": {
+    "description": "Spoken row clue that is not matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowMatched": "Satır {row}, hedef {target}, mevcut {current}, eşleşti",
+  "@clueRowMatched": {
+    "description": "Spoken row clue that is matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowOver": "Sıra {row}, hedef {target}, mevcut {current}, hedefin üzerinde",
+  "@clueRowOver": {
+    "description": "Spoken row clue past its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowUnder": "Satır {row}, hedef {target}, mevcut {current}, hedefin altında",
+  "@clueRowUnder": {
+    "description": "Spoken row clue under its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowHidden": "Satır {row}, gizli ipucu",
+  "@clueRowHidden": {
+    "description": "Spoken hidden row clue.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnNotMatched": "{column} sütunu, hedef {target}, mevcut {current}, eşleşmedi",
+  "@clueColumnNotMatched": {
+    "description": "Spoken column clue that is not matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnMatched": "{column} sütunu, hedef {target}, mevcut {current}, eşleşti",
+  "@clueColumnMatched": {
+    "description": "Spoken column clue that is matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnOver": "{column} sütunu, hedef {target}, mevcut {current}, hedefin üzerinde",
+  "@clueColumnOver": {
+    "description": "Spoken column clue past its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnUnder": "{column} sütunu, hedef {target}, mevcut {current}, hedefin altında",
+  "@clueColumnUnder": {
+    "description": "Spoken column clue under its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnHidden": "Sütun {column}, gizli ipucu",
+  "@clueColumnHidden": {
+    "description": "Spoken hidden column clue.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "starsSemantics": "{max} yıldızlarının {value}'i",
+  "@starsSemantics": {
+    "description": "Spoken star rating.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "coinsSemantics": "{value} paraları",
+  "@coinsSemantics": {
+    "description": "Spoken coin count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "addCoins": "Para ekle",
+  "@addCoins": {
+    "description": "Button that opens the shop to buy coins."
+  },
+  "closeDialog": "İletişim kutusunu kapat",
+  "@closeDialog": {
+    "description": "Close button tooltip on dialogs."
+  }
+}

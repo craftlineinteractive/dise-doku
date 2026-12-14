@@ -45,6 +45,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonWatchAd => 'Watch ad';
 
   @override
+  String get commonAdPlaying => 'Ad is not connected in this build';
+
+  @override
   String get commonNotNow => 'Not now';
 
   @override
@@ -134,6 +137,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageTitle => 'Choose your language';
+
+  @override
+  String get settingsLanguageSystem => 'Device language';
+
+  @override
+  String get settingsLanguageChanged => 'Language changed';
+
+  @override
+  String get hintFreeUsedTitle => 'Free hint used';
+
+  @override
+  String get hintFreeUsedBody =>
+      'Watch a short ad to get one more hint on this level.';
+
+  @override
+  String get hintUnlocked => 'Hint placed';
+
+  @override
+  String get boosterFreeUse => 'Free use';
 
   @override
   String get settingsVersion => 'DiceDoku v1.0.0 (mock)';

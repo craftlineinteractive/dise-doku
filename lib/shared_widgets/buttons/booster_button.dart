@@ -6,6 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../l10n/locale_override.dart';
 import '../icons/app_icon.dart';
 import '../indicators/count_badge.dart';
 import 'pressable.dart';
@@ -26,6 +27,7 @@ class BoosterButton extends ConsumerStatefulWidget {
     this.allowEmpty = false,
     this.lockLabel,
     this.onLockedTap,
+    this.freeUse = false,
   });
 
   final AppIconType icon;
@@ -43,6 +45,10 @@ class BoosterButton extends ConsumerStatefulWidget {
 
   /// Fired instead of [onPressed] while the booster is locked.
   final VoidCallback? onLockedTap;
+
+  /// True while this booster costs nothing (the free first use of a level).
+  /// It draws a small dot so the player knows the use is free.
+  final bool freeUse;
 
   @override
   ConsumerState<BoosterButton> createState() => _BoosterButtonState();
@@ -65,7 +71,8 @@ class _BoosterButtonState extends ConsumerState<BoosterButton>
   bool get _locked => widget.lockLabel != null;
 
   bool get _enabled =>
-      !_locked && (widget.count > 0 || widget.allowEmpty) &&
+      !_locked &&
+      (widget.count > 0 || widget.allowEmpty || widget.freeUse) &&
       widget.onPressed != null;
 
   bool get _tappable => _locked || _enabled;
@@ -92,6 +99,8 @@ class _BoosterButtonState extends ConsumerState<BoosterButton>
         : AppColors.navy;
     final semanticsLabel = _locked
         ? '${widget.label}, ${widget.lockLabel}'
+        : widget.freeUse
+        ? '${widget.label}, ${context.l10n.boosterFreeUse}'
         : '${widget.label}, ${widget.count} left';
 
     return Semantics(
@@ -145,6 +154,19 @@ class _BoosterButtonState extends ConsumerState<BoosterButton>
                           ),
                         ),
                       ),
+                      if (widget.freeUse && !_locked)
+                        Positioned(
+                          left: -2,
+                          top: -2,
+                          child: Container(
+                            width: 10,
+                            height: 10,
+                            decoration: const BoxDecoration(
+                              color: AppColors.green,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        ),
                       Positioned(
                         right: -6,
                         top: -6,

@@ -1,0 +1,931 @@
+{
+  "@@locale": "cs",
+  "appTitle": "DiceDoku",
+  "@appTitle": {
+    "description": "The app name. It is the same in every language."
+  },
+  "commonCancel": "Zrušit",
+  "@commonCancel": {
+    "description": "The no button of a confirm dialog."
+  },
+  "commonClose": "Zavřít",
+  "@commonClose": {
+    "description": "Closes a dialog."
+  },
+  "commonYes": "Ano",
+  "@commonYes": {
+    "description": "The yes button of a confirm dialog."
+  },
+  "commonReset": "Resetovat",
+  "@commonReset": {
+    "description": "Confirms a reset."
+  },
+  "commonRetry": "Zkuste to znovu",
+  "@commonRetry": {
+    "description": "Tries to load a page again."
+  },
+  "commonBack": "Zpět",
+  "@commonBack": {
+    "description": "Back arrow tooltip."
+  },
+  "commonHome": "Domů",
+  "@commonHome": {
+    "description": "Home button tooltip."
+  },
+  "commonNext": "Další",
+  "@commonNext": {
+    "description": "Moves to the next tutorial step."
+  },
+  "commonGotIt": "Rozumím",
+  "@commonGotIt": {
+    "description": "Closes the last tutorial step."
+  },
+  "commonLoading": "Načítání",
+  "@commonLoading": {
+    "description": "Spoken while a screen loads."
+  },
+  "commonWatchAd": "Sledujte reklamu",
+  "@commonWatchAd": {
+    "description": "Button that plays a rewarded ad."
+  },
+  "commonAdPlaying": "Reklama v tomto sestavení není připojena",
+  "@commonAdPlaying": {
+    "description": "Toast when the ad layer is still a mock."
+  },
+  "commonNotNow": "Teď ne",
+  "@commonNotNow": {
+    "description": "Dismisses an offer."
+  },
+  "commonLevelTitle": "Úroveň {level}",
+  "@commonLevelTitle": {
+    "description": "The level title in the game HUD.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "homePlay": "PLAY",
+  "@homePlay": {
+    "description": "The big play button on the home screen."
+  },
+  "homeReward": "Odměna",
+  "@homeReward": {
+    "description": "Home button that opens the daily reward."
+  },
+  "homeShop": "Obchod",
+  "@homeShop": {
+    "description": "Home button that opens the shop."
+  },
+  "homeNoAds": "Žádné reklamy",
+  "@homeNoAds": {
+    "description": "Home button that opens the shop's remove ads item."
+  },
+  "homeSettings": "Nastavení",
+  "@homeSettings": {
+    "description": "Settings button tooltip on the home screen."
+  },
+  "homeNextHeartIn": "Další srdce v {time}",
+  "@homeNextHeartIn": {
+    "description": "Countdown until the next heart comes back.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeExitHint": "Pro ukončení stiskněte znovu zpět",
+  "@homeExitHint": {
+    "description": "Toast shown on the first back press on home."
+  },
+  "settingsTitle": "Nastavení",
+  "@settingsTitle": {
+    "description": "Settings page title."
+  },
+  "settingsMusic": "Hudba",
+  "@settingsMusic": {
+    "description": "Music switch label."
+  },
+  "settingsSfx": "Zvukové efekty",
+  "@settingsSfx": {
+    "description": "Sound effects switch label."
+  },
+  "settingsHaptics": "Haptika",
+  "@settingsHaptics": {
+    "description": "Vibration switch label."
+  },
+  "settingsHapticsSub": "Vibrujte na kohoutcích a zápalkách",
+  "@settingsHapticsSub": {
+    "description": "Vibration switch subtitle."
+  },
+  "settingsReduceMotion": "Snižte pohyb",
+  "@settingsReduceMotion": {
+    "description": "Reduce motion switch label."
+  },
+  "settingsReduceMotionSub": "Přeskočit animace vstupu na stránku",
+  "@settingsReduceMotionSub": {
+    "description": "Reduce motion switch subtitle."
+  },
+  "settingsRestore": "Obnovit nákupy",
+  "@settingsRestore": {
+    "description": "Restores store purchases."
+  },
+  "settingsPrivacy": "Zásady ochrany osobních údajů",
+  "@settingsPrivacy": {
+    "description": "Privacy policy row."
+  },
+  "settingsPrivacyTitle": "soukromí",
+  "@settingsPrivacyTitle": {
+    "description": "Privacy policy dialog title."
+  },
+  "settingsPrivacyBody": "Zesměšňovat text zásad. Stránka skutečných zásad je přidána v pozdějším kroku.",
+  "@settingsPrivacyBody": {
+    "description": "Placeholder privacy text."
+  },
+  "settingsTerms": "Podmínky služby",
+  "@settingsTerms": {
+    "description": "Terms of service row."
+  },
+  "settingsTermsTitle": "Podmínky",
+  "@settingsTermsTitle": {
+    "description": "Terms dialog title."
+  },
+  "settingsTermsBody": "Falešný text výrazů. Stránka skutečných podmínek je přidána v pozdějším kroku.",
+  "@settingsTermsBody": {
+    "description": "Placeholder terms text."
+  },
+  "settingsRate": "Ohodnoťte hru",
+  "@settingsRate": {
+    "description": "Opens the store rating."
+  },
+  "settingsResetProgress": "Resetovat průběh",
+  "@settingsResetProgress": {
+    "description": "Reset progress button."
+  },
+  "settingsResetTitle": "Resetovat průběh?",
+  "@settingsResetTitle": {
+    "description": "Reset confirmation title."
+  },
+  "settingsResetBody": "Falešný reset. Všechny falešné mince, srdce a hvězdy se vrátí na výchozí hodnoty.",
+  "@settingsResetBody": {
+    "description": "Reset confirmation body."
+  },
+  "settingsLanguage": "Jazyk",
+  "@settingsLanguage": {
+    "description": "Opens the language picker."
+  },
+  "settingsLanguageTitle": "Vyberte si jazyk",
+  "@settingsLanguageTitle": {
+    "description": "Title of the language picker sheet."
+  },
+  "settingsLanguageSystem": "Jazyk zařízení",
+  "@settingsLanguageSystem": {
+    "description": "The picker option that follows the phone language."
+  },
+  "settingsLanguageChanged": "Jazyk se změnil",
+  "@settingsLanguageChanged": {
+    "description": "Toast after a language is picked."
+  },
+  "hintFreeUsedTitle": "Použitá nápověda zdarma",
+  "@hintFreeUsedTitle": {
+    "description": "Title of the dialog that offers a hint for an ad."
+  },
+  "hintFreeUsedBody": "Podívejte se na krátkou reklamu a získejte další nápovědu na této úrovni.",
+  "@hintFreeUsedBody": {
+    "description": "Body of the dialog that offers a hint for an ad."
+  },
+  "hintUnlocked": "Nápověda umístěna",
+  "@hintUnlocked": {
+    "description": "Toast after a hint die lands on the board."
+  },
+  "boosterFreeUse": "Bezplatné použití",
+  "@boosterFreeUse": {
+    "description": "Spoken label on a booster that costs nothing this time."
+  },
+  "settingsVersion": "DiceDoku v1.0.0 (napodobenina)",
+  "@settingsVersion": {
+    "description": "Version label at the bottom of settings."
+  },
+  "creditsTitle": "Kredity",
+  "@creditsTitle": {
+    "description": "Credits page title."
+  },
+  "creditsErrorTitle": "Nebylo možné načíst kredity",
+  "@creditsErrorTitle": {
+    "description": "Shown when the credits file fails to load."
+  },
+  "creditsErrorBody": "Soubor titulků chybí nebo je nečitelný.",
+  "@creditsErrorBody": {
+    "description": "Explains the credits load failure."
+  },
+  "shopTitle": "Obchod",
+  "@shopTitle": {
+    "description": "Shop page title."
+  },
+  "shopTabCoins": "mince",
+  "@shopTabCoins": {
+    "description": "Shop tab with coin packs."
+  },
+  "shopTabBoosters": "Posilovače",
+  "@shopTabBoosters": {
+    "description": "Shop tab with booster bundles."
+  },
+  "shopTabSpecial": "Speciální",
+  "@shopTabSpecial": {
+    "description": "Shop tab with remove ads and hearts."
+  },
+  "shopRestore": "Obnovit nákupy",
+  "@shopRestore": {
+    "description": "Restore purchases button in the shop."
+  },
+  "shopBadgeBest": "NEJLEPŠÍ HODNOTA",
+  "@shopBadgeBest": {
+    "description": "Corner badge on the best shop offer."
+  },
+  "shopBadgeDiscount": "-30%",
+  "@shopBadgeDiscount": {
+    "description": "Corner badge with a discount."
+  },
+  "shopCoins500Title": "Mince 500",
+  "@shopCoins500Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins500Sub": "Malá kapsička",
+  "@shopCoins500Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopCoins1500Title": "Mince 1,500",
+  "@shopCoins1500Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins1500Sub": "Plus bonus 200",
+  "@shopCoins1500Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopCoins4000Title": "Mince 4,000",
+  "@shopCoins4000Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins4000Sub": "Plus bonus 800",
+  "@shopCoins4000Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopHintsTitle": "5 rady",
+  "@shopHintsTitle": {
+    "description": "Booster bundle title."
+  },
+  "shopHintsSub": "Odhal kostku",
+  "@shopHintsSub": {
+    "description": "Booster bundle subtitle."
+  },
+  "shopClearTitle": "3 čiré návnady",
+  "@shopClearTitle": {
+    "description": "Booster bundle title."
+  },
+  "shopClearSub": "Odstraňte špatné kostky",
+  "@shopClearSub": {
+    "description": "Booster bundle subtitle."
+  },
+  "shopNoAdsTitle": "Odstraňte reklamy",
+  "@shopNoAdsTitle": {
+    "description": "Remove ads product title."
+  },
+  "shopNoAdsSub": "Hrajte bez přestávek",
+  "@shopNoAdsSub": {
+    "description": "Remove ads product subtitle."
+  },
+  "shopHeartsTitle": "Neomezené srdce",
+  "@shopHeartsTitle": {
+    "description": "Hearts product title."
+  },
+  "shopHeartsSub": "7 dny opakování",
+  "@shopHeartsSub": {
+    "description": "Hearts product subtitle."
+  },
+  "shopPriceCoins": "Mince {coins}",
+  "@shopPriceCoins": {
+    "description": "A price paid in coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDailyTitle": "Denní odměna",
+  "@rewardDailyTitle": {
+    "description": "Daily reward dialog title."
+  },
+  "rewardDailyIntro": "Vraťte se každý den pro větší odměnu.",
+  "@rewardDailyIntro": {
+    "description": "Explains the daily reward."
+  },
+  "rewardDayTitle": "Denní odměna {day}",
+  "@rewardDayTitle": {
+    "description": "Title of the reward dialog after a claim.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardClaim": "Nárokujte {amount}",
+  "@rewardClaim": {
+    "description": "Claims today's reward.",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardComeBack": "Vrať se zítra",
+  "@rewardComeBack": {
+    "description": "Shown when today's reward is already claimed."
+  },
+  "rewardDay": "Den {day}",
+  "@rewardDay": {
+    "description": "A day cell in the reward calendar.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayClaimed": "Den {day}, nárokováno",
+  "@rewardDayClaimed": {
+    "description": "Spoken claimed day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayToday": "Den {day}, dnes, mince {amount}",
+  "@rewardDayToday": {
+    "description": "Spoken day cell for today.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayLocked": "Den {day}, zamčeno",
+  "@rewardDayLocked": {
+    "description": "Spoken locked day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "gameLeaveTitle": "Opustit úroveň?",
+  "@gameLeaveTitle": {
+    "description": "Leaving the level confirmation title."
+  },
+  "gameLeaveBody": "Váš postup v této úrovni bude ztracen.",
+  "@gameLeaveBody": {
+    "description": "Leaving the level confirmation body."
+  },
+  "gameLeaveConfirm": "Odejít",
+  "@gameLeaveConfirm": {
+    "description": "Confirms leaving the level."
+  },
+  "gameRestartTitle": "Restartovat úroveň?",
+  "@gameRestartTitle": {
+    "description": "Restart confirmation title."
+  },
+  "gameRestartBody": "Ztratíš srdce. (Smějte se: žádné srdce není utraceno.)",
+  "@gameRestartBody": {
+    "description": "Restart confirmation body."
+  },
+  "gameRestartConfirm": "Restartujte",
+  "@gameRestartConfirm": {
+    "description": "Confirms a restart."
+  },
+  "gameRestartTooltip": "Restartujte úroveň",
+  "@gameRestartTooltip": {
+    "description": "Restart button tooltip in the HUD."
+  },
+  "gameMovesCaption": "POHYBUJE",
+  "@gameMovesCaption": {
+    "description": "Small caption under the moves number."
+  },
+  "gameMovesLeft": "{count} se posouvá doleva",
+  "@gameMovesLeft": {
+    "description": "Spoken moves count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gameUnlimitedMoves": "Neomezené pohyby",
+  "@gameUnlimitedMoves": {
+    "description": "Spoken state of an unlimited level."
+  },
+  "gameHeartsLeft": "{count} ze {max} srdcí zbývá",
+  "@gameHeartsLeft": {
+    "description": "Spoken hearts count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "gameUnlimitedHearts": "Neomezené srdce",
+  "@gameUnlimitedHearts": {
+    "description": "Spoken state when hearts are unlimited."
+  },
+  "gameUnlocksAtLevel": "Odemyká se na úrovni {level}",
+  "@gameUnlocksAtLevel": {
+    "description": "Toast after tapping a locked booster.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "gameBoosterUsed": "Použité {booster}",
+  "@gameBoosterUsed": {
+    "description": "Toast after a booster worked.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "gameHintTakeBack": "Vezměte si tuto kostku zpět",
+  "@gameHintTakeBack": {
+    "description": "Hint that asks for a die back."
+  },
+  "gameTutorialPlace": "Klepnutím na kostku a poté na prázdnou buňku ji umístěte.",
+  "@gameTutorialPlace": {
+    "description": "First tutorial step."
+  },
+  "gameTutorialBoosters": "Zaseknutý? Posilovače vám pomohou dostat se z rohu.",
+  "@gameTutorialBoosters": {
+    "description": "Second tutorial step."
+  },
+  "boosterHint": "Nápověda",
+  "@boosterHint": {
+    "description": "Hint booster label."
+  },
+  "boosterUndo": "Vrátit zpět",
+  "@boosterUndo": {
+    "description": "Undo booster label."
+  },
+  "boosterClearDecoys": "Clear Decoys",
+  "@boosterClearDecoys": {
+    "description": "Clear decoys booster label."
+  },
+  "boosterReveal": "Odhalit",
+  "@boosterReveal": {
+    "description": "Reveal booster label."
+  },
+  "boosterLockBadge": "Lv{level}",
+  "@boosterLockBadge": {
+    "description": "Badge on a locked booster, for example Lv12.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "dialogWinTitle": "Úroveň dokončena!",
+  "@dialogWinTitle": {
+    "description": "Win dialog title."
+  },
+  "dialogLoseTitle": "Bez tahů",
+  "@dialogLoseTitle": {
+    "description": "Lose dialog title."
+  },
+  "dialogNoHeartsTitle": "Bez srdcí",
+  "@dialogNoHeartsTitle": {
+    "description": "No hearts dialog title."
+  },
+  "dialogBoosterEmptyTitle": "Nezbývá žádný {booster}",
+  "@dialogBoosterEmptyTitle": {
+    "description": "Title when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "dialogBoosterEmptyBody": "Nezbývá vám žádný {booster}.",
+  "@dialogBoosterEmptyBody": {
+    "description": "Body when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "winMoves": "POHYBUJE",
+  "@winMoves": {
+    "description": "Stat label in the win dialog."
+  },
+  "winPar": "PAR",
+  "@winPar": {
+    "description": "Stat label for the par moves."
+  },
+  "winNextLevel": "Další úroveň",
+  "@winNextLevel": {
+    "description": "Goes to the next level."
+  },
+  "winNextLevelSemantics": "Další úroveň, úroveň {level}",
+  "@winNextLevelSemantics": {
+    "description": "Spoken label of the next level button.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "winDoubleCoins": "x2 mince · Ad",
+  "@winDoubleCoins": {
+    "description": "Rewarded ad for double coins."
+  },
+  "winDoubleCoinsSemantics": "Dvojité mince s reklamou s odměnou",
+  "@winDoubleCoinsSemantics": {
+    "description": "Spoken label of the double coins button."
+  },
+  "winReplay": "Přehrát znovu",
+  "@winReplay": {
+    "description": "Replay button tooltip in the win dialog."
+  },
+  "loseRetry": "Opakovat · Srdce 1",
+  "@loseRetry": {
+    "description": "Retry button in the lose dialog."
+  },
+  "loseExtraMoves": "+3 se pohybuje · Sledujte reklamu",
+  "@loseExtraMoves": {
+    "description": "Extra moves button in the lose dialog."
+  },
+  "loseExtraMovesSemantics": "Získejte tři tahy navíc s reklamou s odměnou",
+  "@loseExtraMovesSemantics": {
+    "description": "Spoken label of the extra moves button."
+  },
+  "buttonWatchAdPlusOne": "Sledovat reklamu · +1",
+  "@buttonWatchAdPlusOne": {
+    "description": "Watch an ad for one more booster."
+  },
+  "buttonBuyCoins": "Koupit · mince {coins}",
+  "@buttonBuyCoins": {
+    "description": "Buy a booster with coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "noHeartsNextIn": "Další srdce v {time}",
+  "@noHeartsNextIn": {
+    "description": "Countdown in the no hearts dialog.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noHeartsRefill": "Náplň · {cost}",
+  "@noHeartsRefill": {
+    "description": "Refill hearts with coins.",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "noHeartsDefaultTimer": "Další srdce v 12:00",
+  "@noHeartsDefaultTimer": {
+    "description": "Fallback countdown text."
+  },
+  "rejectLocked": "Ta kostka je zamčená",
+  "@rejectLocked": {
+    "description": "Refused action: locked die."
+  },
+  "rejectNoDice": "Nezůstaly žádné kostky této hodnoty",
+  "@rejectNoDice": {
+    "description": "Refused action: no die of that value."
+  },
+  "rejectNoMoves": "Nezbývají žádné pohyby",
+  "@rejectNoMoves": {
+    "description": "Refused action: out of moves."
+  },
+  "rejectNothingToUndo": "Není co vrátit",
+  "@rejectNothingToUndo": {
+    "description": "Refused action: nothing to undo."
+  },
+  "rejectNoDecoys": "Žádné návnady k čištění",
+  "@rejectNoDecoys": {
+    "description": "Refused action: no decoys."
+  },
+  "rejectAllCluesVisible": "Všechny stopy jsou viditelné",
+  "@rejectAllCluesVisible": {
+    "description": "Refused action: reveal with no hidden clue."
+  },
+  "rejectNoHint": "Není k dispozici žádná nápověda",
+  "@rejectNoHint": {
+    "description": "Refused action: no hint found."
+  },
+  "rejectHintDie": "Nápovědní kostka zůstane tam, kde je",
+  "@rejectHintDie": {
+    "description": "Refused action: the player tried to move or replace a hint die."
+  },
+  "toastAdNotConnected": "Tok reklam zatím není připojen",
+  "@toastAdNotConnected": {
+    "description": "Placeholder toast for ad buttons."
+  },
+  "toastShopNotConnected": "Obchod zatím není připojen",
+  "@toastShopNotConnected": {
+    "description": "Placeholder toast for shop buttons."
+  },
+  "toastStoreNotConnected": "Obchod zatím není připojen",
+  "@toastStoreNotConnected": {
+    "description": "Placeholder toast for store calls."
+  },
+  "toastPurchaseNotConnected": "Nákupní tok ještě není připojen",
+  "@toastPurchaseNotConnected": {
+    "description": "Placeholder toast for a purchase."
+  },
+  "toastRatingNotConnected": "Hodnocení obchodu zatím není připojeno",
+  "@toastRatingNotConnected": {
+    "description": "Placeholder toast for the rating row."
+  },
+  "toastMockReset": "Falešný postup resetování",
+  "@toastMockReset": {
+    "description": "Toast after the mock reset."
+  },
+  "dieNormal": "Matrice {value}",
+  "@dieNormal": {
+    "description": "Spoken die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieLocked": "Matrice {value}, uzamčena",
+  "@dieLocked": {
+    "description": "Spoken locked die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieDecoy": "Návnada {value}",
+  "@dieDecoy": {
+    "description": "Spoken decoy die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieUsedUp": "Matrice {value}, spotřebovaná",
+  "@dieUsedUp": {
+    "description": "Spoken used-up tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "trayDieLeft": "Matice {value}, {count} vlevo",
+  "@trayDieLeft": {
+    "description": "Spoken tray die with its count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trayDieReusable": "Matrice {value}, opakovaně použitelná",
+  "@trayDieReusable": {
+    "description": "Spoken reusable tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellEmpty": "Řádek {row}, sloupec {column}, prázdný",
+  "@boardCellEmpty": {
+    "description": "Spoken empty board cell.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellDie": "Řada {row}, sloupec {column}, matrice {value}",
+  "@boardCellDie": {
+    "description": "Spoken board cell with a die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellDieLocked": "Řada {row}, sloupec {column}, matrice {value}, uzamčeno",
+  "@boardCellDieLocked": {
+    "description": "Spoken board cell with a locked die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowNotMatched": "Řada {row}, cíl {target}, aktuální {current}, neodpovídá",
+  "@clueRowNotMatched": {
+    "description": "Spoken row clue that is not matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowMatched": "Řada {row}, cíl {target}, aktuální {current}, spárováno",
+  "@clueRowMatched": {
+    "description": "Spoken row clue that is matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowOver": "Řada {row}, cíl {target}, aktuální {current}, přes cíl",
+  "@clueRowOver": {
+    "description": "Spoken row clue past its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowUnder": "Řádek {row}, cíl {target}, aktuální {current}, pod cílem",
+  "@clueRowUnder": {
+    "description": "Spoken row clue under its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowHidden": "Řada {row}, skrytá stopa",
+  "@clueRowHidden": {
+    "description": "Spoken hidden row clue.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnNotMatched": "Sloupec {column}, cíl {target}, aktuální {current}, neodpovídá",
+  "@clueColumnNotMatched": {
+    "description": "Spoken column clue that is not matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnMatched": "Sloupec {column}, cíl {target}, aktuální {current}, spárováno",
+  "@clueColumnMatched": {
+    "description": "Spoken column clue that is matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnOver": "Sloupec {column}, cíl {target}, aktuální {current}, přes cíl",
+  "@clueColumnOver": {
+    "description": "Spoken column clue past its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnUnder": "Sloupec {column}, cíl {target}, aktuální {current}, pod cílem",
+  "@clueColumnUnder": {
+    "description": "Spoken column clue under its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnHidden": "Sloupec {column}, skrytá stopa",
+  "@clueColumnHidden": {
+    "description": "Spoken hidden column clue.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "starsSemantics": "{value} hvězd {max}",
+  "@starsSemantics": {
+    "description": "Spoken star rating.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "coinsSemantics": "Mince {value}",
+  "@coinsSemantics": {
+    "description": "Spoken coin count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "addCoins": "Přidejte mince",
+  "@addCoins": {
+    "description": "Button that opens the shop to buy coins."
+  },
+  "closeDialog": "Zavřít dialog",
+  "@closeDialog": {
+    "description": "Close button tooltip on dialogs."
+  }
+}

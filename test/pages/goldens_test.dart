@@ -77,6 +77,9 @@ void main() {
       tester.element(find.byType(GameHud)),
     ).read(gameControllerProvider.notifier).debugSolve();
     await pumpDialog(tester);
+    // The board finishes first, then the dialog opens.
+    await tester.pump(const Duration(milliseconds: 700));
+    await pumpDialog(tester);
     await tester.pump(const Duration(milliseconds: 900));
     await _expectGolden(tester, 'win_dialog');
   });
@@ -89,6 +92,14 @@ void main() {
     ).read(gameControllerProvider.notifier).debugExpendMoves();
     await pumpDialog(tester);
     await _expectGolden(tester, 'lose_dialog');
+  });
+
+  testWidgets('language sheet', (tester) async {
+    await _pumpScene(tester, AppRoutes.settingsPath);
+    await tester.tap(find.text('Language'));
+    await pumpDialog(tester);
+    await tester.pump(const Duration(milliseconds: 400));
+    await _expectGolden(tester, 'language_sheet');
   });
 
   testWidgets('daily reward dialog', (tester) async {

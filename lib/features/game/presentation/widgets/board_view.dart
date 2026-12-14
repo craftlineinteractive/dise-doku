@@ -32,6 +32,7 @@ class BoardView extends StatefulWidget {
     this.onCellDragEnd,
     this.dragPoint,
     this.draggedOutCell,
+    this.finishTrigger = 0,
   });
 
   final BoardVisual board;
@@ -68,6 +69,9 @@ class BoardView extends StatefulWidget {
 
   /// Cell whose die is under the finger; it shows an empty well.
   final (int, int)? draggedOutCell;
+
+  /// Bumped when the level is won: every die hops once.
+  final int finishTrigger;
 
   @override
   State<BoardView> createState() => _BoardViewState();
@@ -239,6 +243,7 @@ class _BoardViewState extends State<BoardView> {
                   landTrigger: widget.placedCell == position
                       ? widget.landTrigger
                       : 0,
+                  finishTrigger: widget.finishTrigger,
                 ),
               ),
             ),

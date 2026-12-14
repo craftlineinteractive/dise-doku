@@ -1,0 +1,931 @@
+{
+  "@@locale": "hi",
+  "appTitle": "डाइसडोकू",
+  "@appTitle": {
+    "description": "The app name. It is the same in every language."
+  },
+  "commonCancel": "रद्द करें",
+  "@commonCancel": {
+    "description": "The no button of a confirm dialog."
+  },
+  "commonClose": "बंद करें",
+  "@commonClose": {
+    "description": "Closes a dialog."
+  },
+  "commonYes": "हाँ",
+  "@commonYes": {
+    "description": "The yes button of a confirm dialog."
+  },
+  "commonReset": "रीसेट करें",
+  "@commonReset": {
+    "description": "Confirms a reset."
+  },
+  "commonRetry": "पुनः प्रयास करें",
+  "@commonRetry": {
+    "description": "Tries to load a page again."
+  },
+  "commonBack": "वापस",
+  "@commonBack": {
+    "description": "Back arrow tooltip."
+  },
+  "commonHome": "घर",
+  "@commonHome": {
+    "description": "Home button tooltip."
+  },
+  "commonNext": "अगला",
+  "@commonNext": {
+    "description": "Moves to the next tutorial step."
+  },
+  "commonGotIt": "समझ गया",
+  "@commonGotIt": {
+    "description": "Closes the last tutorial step."
+  },
+  "commonLoading": "लोड हो रहा है",
+  "@commonLoading": {
+    "description": "Spoken while a screen loads."
+  },
+  "commonWatchAd": "विज्ञापन देखें",
+  "@commonWatchAd": {
+    "description": "Button that plays a rewarded ad."
+  },
+  "commonAdPlaying": "इस बिल्ड में विज्ञापन कनेक्ट नहीं है",
+  "@commonAdPlaying": {
+    "description": "Toast when the ad layer is still a mock."
+  },
+  "commonNotNow": "अभी नहीं",
+  "@commonNotNow": {
+    "description": "Dismisses an offer."
+  },
+  "commonLevelTitle": "स्तर {level}",
+  "@commonLevelTitle": {
+    "description": "The level title in the game HUD.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "homePlay": "खेलें",
+  "@homePlay": {
+    "description": "The big play button on the home screen."
+  },
+  "homeReward": "इनाम",
+  "@homeReward": {
+    "description": "Home button that opens the daily reward."
+  },
+  "homeShop": "दुकान",
+  "@homeShop": {
+    "description": "Home button that opens the shop."
+  },
+  "homeNoAds": "कोई विज्ञापन नहीं",
+  "@homeNoAds": {
+    "description": "Home button that opens the shop's remove ads item."
+  },
+  "homeSettings": "सेटिंग्स",
+  "@homeSettings": {
+    "description": "Settings button tooltip on the home screen."
+  },
+  "homeNextHeartIn": "{time} में अगला दिल",
+  "@homeNextHeartIn": {
+    "description": "Countdown until the next heart comes back.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeExitHint": "बाहर निकलने के लिए फिर से वापस दबाएँ",
+  "@homeExitHint": {
+    "description": "Toast shown on the first back press on home."
+  },
+  "settingsTitle": "सेटिंग्स",
+  "@settingsTitle": {
+    "description": "Settings page title."
+  },
+  "settingsMusic": "संगीत",
+  "@settingsMusic": {
+    "description": "Music switch label."
+  },
+  "settingsSfx": "ध्वनि प्रभाव",
+  "@settingsSfx": {
+    "description": "Sound effects switch label."
+  },
+  "settingsHaptics": "हैप्टिक्स",
+  "@settingsHaptics": {
+    "description": "Vibration switch label."
+  },
+  "settingsHapticsSub": "नल और माचिस पर कंपन करें",
+  "@settingsHapticsSub": {
+    "description": "Vibration switch subtitle."
+  },
+  "settingsReduceMotion": "गति कम करें",
+  "@settingsReduceMotion": {
+    "description": "Reduce motion switch label."
+  },
+  "settingsReduceMotionSub": "पृष्ठ प्रवेश एनिमेशन छोड़ें",
+  "@settingsReduceMotionSub": {
+    "description": "Reduce motion switch subtitle."
+  },
+  "settingsRestore": "खरीदारी बहाल करें",
+  "@settingsRestore": {
+    "description": "Restores store purchases."
+  },
+  "settingsPrivacy": "गोपनीयता नीति",
+  "@settingsPrivacy": {
+    "description": "Privacy policy row."
+  },
+  "settingsPrivacyTitle": "गोपनीयता",
+  "@settingsPrivacyTitle": {
+    "description": "Privacy policy dialog title."
+  },
+  "settingsPrivacyBody": "नकली नीति पाठ. वास्तविक नीति पृष्ठ बाद के चरण में जोड़ा जाता है।",
+  "@settingsPrivacyBody": {
+    "description": "Placeholder privacy text."
+  },
+  "settingsTerms": "सेवा की शर्तें",
+  "@settingsTerms": {
+    "description": "Terms of service row."
+  },
+  "settingsTermsTitle": "शर्तें",
+  "@settingsTermsTitle": {
+    "description": "Terms dialog title."
+  },
+  "settingsTermsBody": "नकली शब्द पाठ. वास्तविक शब्द पृष्ठ बाद के चरण में जोड़ा जाता है।",
+  "@settingsTermsBody": {
+    "description": "Placeholder terms text."
+  },
+  "settingsRate": "गेम को रेट करें",
+  "@settingsRate": {
+    "description": "Opens the store rating."
+  },
+  "settingsResetProgress": "प्रगति रीसेट करें",
+  "@settingsResetProgress": {
+    "description": "Reset progress button."
+  },
+  "settingsResetTitle": "प्रगति रीसेट करें?",
+  "@settingsResetTitle": {
+    "description": "Reset confirmation title."
+  },
+  "settingsResetBody": "मॉक रीसेट. सभी नकली सिक्के, दिल और सितारे शुरुआती मूल्यों पर लौट आते हैं।",
+  "@settingsResetBody": {
+    "description": "Reset confirmation body."
+  },
+  "settingsLanguage": "भाषा",
+  "@settingsLanguage": {
+    "description": "Opens the language picker."
+  },
+  "settingsLanguageTitle": "अपनी भाषा चुनें",
+  "@settingsLanguageTitle": {
+    "description": "Title of the language picker sheet."
+  },
+  "settingsLanguageSystem": "डिवाइस भाषा",
+  "@settingsLanguageSystem": {
+    "description": "The picker option that follows the phone language."
+  },
+  "settingsLanguageChanged": "भाषा बदल गई",
+  "@settingsLanguageChanged": {
+    "description": "Toast after a language is picked."
+  },
+  "hintFreeUsedTitle": "नि:शुल्क संकेत का उपयोग किया गया",
+  "@hintFreeUsedTitle": {
+    "description": "Title of the dialog that offers a hint for an ad."
+  },
+  "hintFreeUsedBody": "इस स्तर पर एक और संकेत पाने के लिए एक संक्षिप्त विज्ञापन देखें।",
+  "@hintFreeUsedBody": {
+    "description": "Body of the dialog that offers a hint for an ad."
+  },
+  "hintUnlocked": "संकेत दिया गया",
+  "@hintUnlocked": {
+    "description": "Toast after a hint die lands on the board."
+  },
+  "boosterFreeUse": "निःशुल्क उपयोग",
+  "@boosterFreeUse": {
+    "description": "Spoken label on a booster that costs nothing this time."
+  },
+  "settingsVersion": "DiceDoku v1.0.0 (नकली)",
+  "@settingsVersion": {
+    "description": "Version label at the bottom of settings."
+  },
+  "creditsTitle": "श्रेय",
+  "@creditsTitle": {
+    "description": "Credits page title."
+  },
+  "creditsErrorTitle": "क्रेडिट लोड नहीं हो सका",
+  "@creditsErrorTitle": {
+    "description": "Shown when the credits file fails to load."
+  },
+  "creditsErrorBody": "क्रेडिट फ़ाइल गुम है या अपठनीय है.",
+  "@creditsErrorBody": {
+    "description": "Explains the credits load failure."
+  },
+  "shopTitle": "दुकान",
+  "@shopTitle": {
+    "description": "Shop page title."
+  },
+  "shopTabCoins": "सिक्के",
+  "@shopTabCoins": {
+    "description": "Shop tab with coin packs."
+  },
+  "shopTabBoosters": "बूस्टर",
+  "@shopTabBoosters": {
+    "description": "Shop tab with booster bundles."
+  },
+  "shopTabSpecial": "विशेष",
+  "@shopTabSpecial": {
+    "description": "Shop tab with remove ads and hearts."
+  },
+  "shopRestore": "खरीदारी बहाल करें",
+  "@shopRestore": {
+    "description": "Restore purchases button in the shop."
+  },
+  "shopBadgeBest": "सर्वोत्तम मूल्य",
+  "@shopBadgeBest": {
+    "description": "Corner badge on the best shop offer."
+  },
+  "shopBadgeDiscount": "-30%",
+  "@shopBadgeDiscount": {
+    "description": "Corner badge with a discount."
+  },
+  "shopCoins500Title": "500 सिक्के",
+  "@shopCoins500Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins500Sub": "एक छोटी थैली",
+  "@shopCoins500Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopCoins1500Title": "1,500 सिक्के",
+  "@shopCoins1500Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins1500Sub": "प्लस 200 बोनस",
+  "@shopCoins1500Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopCoins4000Title": "4,000 सिक्के",
+  "@shopCoins4000Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins4000Sub": "प्लस 800 बोनस",
+  "@shopCoins4000Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopHintsTitle": "5 संकेत",
+  "@shopHintsTitle": {
+    "description": "Booster bundle title."
+  },
+  "shopHintsSub": "एक पासा प्रकट करें",
+  "@shopHintsSub": {
+    "description": "Booster bundle subtitle."
+  },
+  "shopClearTitle": "3 स्पष्ट प्रलोभन",
+  "@shopClearTitle": {
+    "description": "Booster bundle title."
+  },
+  "shopClearSub": "ग़लत पासा निकालें",
+  "@shopClearSub": {
+    "description": "Booster bundle subtitle."
+  },
+  "shopNoAdsTitle": "विज्ञापन हटाएँ",
+  "@shopNoAdsTitle": {
+    "description": "Remove ads product title."
+  },
+  "shopNoAdsSub": "बिना ब्रेक के खेलें",
+  "@shopNoAdsSub": {
+    "description": "Remove ads product subtitle."
+  },
+  "shopHeartsTitle": "असीमित हृदय",
+  "@shopHeartsTitle": {
+    "description": "Hearts product title."
+  },
+  "shopHeartsSub": "7 पुनः प्रयास के दिन",
+  "@shopHeartsSub": {
+    "description": "Hearts product subtitle."
+  },
+  "shopPriceCoins": "{coins} सिक्के",
+  "@shopPriceCoins": {
+    "description": "A price paid in coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDailyTitle": "दैनिक इनाम",
+  "@rewardDailyTitle": {
+    "description": "Daily reward dialog title."
+  },
+  "rewardDailyIntro": "बड़े इनाम के लिए हर दिन वापस आएँ।",
+  "@rewardDailyIntro": {
+    "description": "Explains the daily reward."
+  },
+  "rewardDayTitle": "दिन {day} इनाम",
+  "@rewardDayTitle": {
+    "description": "Title of the reward dialog after a claim.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardClaim": "दावा {amount}",
+  "@rewardClaim": {
+    "description": "Claims today's reward.",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardComeBack": "कल वापस आना",
+  "@rewardComeBack": {
+    "description": "Shown when today's reward is already claimed."
+  },
+  "rewardDay": "दिन {day}",
+  "@rewardDay": {
+    "description": "A day cell in the reward calendar.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayClaimed": "दिन {day}, दावा किया गया",
+  "@rewardDayClaimed": {
+    "description": "Spoken claimed day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayToday": "दिन {day}, आज, {amount} सिक्के",
+  "@rewardDayToday": {
+    "description": "Spoken day cell for today.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayLocked": "दिन {day}, लॉक किया गया",
+  "@rewardDayLocked": {
+    "description": "Spoken locked day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "gameLeaveTitle": "स्तर छोड़ें?",
+  "@gameLeaveTitle": {
+    "description": "Leaving the level confirmation title."
+  },
+  "gameLeaveBody": "इस स्तर पर आपकी प्रगति नष्ट हो जायेगी।",
+  "@gameLeaveBody": {
+    "description": "Leaving the level confirmation body."
+  },
+  "gameLeaveConfirm": "छोड़ो",
+  "@gameLeaveConfirm": {
+    "description": "Confirms leaving the level."
+  },
+  "gameRestartTitle": "पुनरारंभ स्तर?",
+  "@gameRestartTitle": {
+    "description": "Restart confirmation title."
+  },
+  "gameRestartBody": "आप एक दिल खो देंगे. (नकली: कोई दिल खर्च नहीं होता.)",
+  "@gameRestartBody": {
+    "description": "Restart confirmation body."
+  },
+  "gameRestartConfirm": "पुनः प्रारंभ करें",
+  "@gameRestartConfirm": {
+    "description": "Confirms a restart."
+  },
+  "gameRestartTooltip": "पुनरारंभ स्तर",
+  "@gameRestartTooltip": {
+    "description": "Restart button tooltip in the HUD."
+  },
+  "gameMovesCaption": "चलता है",
+  "@gameMovesCaption": {
+    "description": "Small caption under the moves number."
+  },
+  "gameMovesLeft": "{count} बाईं ओर चलता है",
+  "@gameMovesLeft": {
+    "description": "Spoken moves count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gameUnlimitedMoves": "असीमित चालें",
+  "@gameUnlimitedMoves": {
+    "description": "Spoken state of an unlimited level."
+  },
+  "gameHeartsLeft": "{max} के {count} दिल बचे",
+  "@gameHeartsLeft": {
+    "description": "Spoken hearts count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "gameUnlimitedHearts": "असीमित हृदय",
+  "@gameUnlimitedHearts": {
+    "description": "Spoken state when hearts are unlimited."
+  },
+  "gameUnlocksAtLevel": "{level} स्तर पर अनलॉक होता है",
+  "@gameUnlocksAtLevel": {
+    "description": "Toast after tapping a locked booster.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "gameBoosterUsed": "{booster} का उपयोग किया गया",
+  "@gameBoosterUsed": {
+    "description": "Toast after a booster worked.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "gameHintTakeBack": "इस पासे को वापस ले लो",
+  "@gameHintTakeBack": {
+    "description": "Hint that asks for a die back."
+  },
+  "gameTutorialPlace": "इसे रखने के लिए पासे पर टैप करें, फिर खाली सेल पर टैप करें।",
+  "@gameTutorialPlace": {
+    "description": "First tutorial step."
+  },
+  "gameTutorialBoosters": "अटक गया? बूस्टर आपको एक कोने से बाहर निकलने में मदद करते हैं।",
+  "@gameTutorialBoosters": {
+    "description": "Second tutorial step."
+  },
+  "boosterHint": "संकेत",
+  "@boosterHint": {
+    "description": "Hint booster label."
+  },
+  "boosterUndo": "पूर्ववत करें",
+  "@boosterUndo": {
+    "description": "Undo booster label."
+  },
+  "boosterClearDecoys": "स्पष्ट प्रलोभन",
+  "@boosterClearDecoys": {
+    "description": "Clear decoys booster label."
+  },
+  "boosterReveal": "खुलासा",
+  "@boosterReveal": {
+    "description": "Reveal booster label."
+  },
+  "boosterLockBadge": "Lv{level}",
+  "@boosterLockBadge": {
+    "description": "Badge on a locked booster, for example Lv12.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "dialogWinTitle": "स्तर पूरा!",
+  "@dialogWinTitle": {
+    "description": "Win dialog title."
+  },
+  "dialogLoseTitle": "चाल से बाहर",
+  "@dialogLoseTitle": {
+    "description": "Lose dialog title."
+  },
+  "dialogNoHeartsTitle": "दिलों से बाहर",
+  "@dialogNoHeartsTitle": {
+    "description": "No hearts dialog title."
+  },
+  "dialogBoosterEmptyTitle": "कोई {booster} नहीं बचा",
+  "@dialogBoosterEmptyTitle": {
+    "description": "Title when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "dialogBoosterEmptyBody": "आपके पास कोई {booster} नहीं बचा है।",
+  "@dialogBoosterEmptyBody": {
+    "description": "Body when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "winMoves": "चलता है",
+  "@winMoves": {
+    "description": "Stat label in the win dialog."
+  },
+  "winPar": "बराबर",
+  "@winPar": {
+    "description": "Stat label for the par moves."
+  },
+  "winNextLevel": "अगला स्तर",
+  "@winNextLevel": {
+    "description": "Goes to the next level."
+  },
+  "winNextLevelSemantics": "अगला स्तर, स्तर {level}",
+  "@winNextLevelSemantics": {
+    "description": "Spoken label of the next level button.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "winDoubleCoins": "x2 सिक्के · विज्ञापन",
+  "@winDoubleCoins": {
+    "description": "Rewarded ad for double coins."
+  },
+  "winDoubleCoinsSemantics": "पुरस्कृत विज्ञापन के साथ दोहरे सिक्के",
+  "@winDoubleCoinsSemantics": {
+    "description": "Spoken label of the double coins button."
+  },
+  "winReplay": "पुनः चलाएँ",
+  "@winReplay": {
+    "description": "Replay button tooltip in the win dialog."
+  },
+  "loseRetry": "पुनः प्रयास करें · 1 हृदय",
+  "@loseRetry": {
+    "description": "Retry button in the lose dialog."
+  },
+  "loseExtraMoves": "+3 चालें · विज्ञापन देखें",
+  "@loseExtraMoves": {
+    "description": "Extra moves button in the lose dialog."
+  },
+  "loseExtraMovesSemantics": "पुरस्कृत विज्ञापन के साथ तीन अतिरिक्त चालें प्राप्त करें",
+  "@loseExtraMovesSemantics": {
+    "description": "Spoken label of the extra moves button."
+  },
+  "buttonWatchAdPlusOne": "विज्ञापन देखें · +1",
+  "@buttonWatchAdPlusOne": {
+    "description": "Watch an ad for one more booster."
+  },
+  "buttonBuyCoins": "खरीदें · {coins} सिक्के",
+  "@buttonBuyCoins": {
+    "description": "Buy a booster with coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "noHeartsNextIn": "{time} में अगला दिल",
+  "@noHeartsNextIn": {
+    "description": "Countdown in the no hearts dialog.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noHeartsRefill": "फिर से भरना · {cost}",
+  "@noHeartsRefill": {
+    "description": "Refill hearts with coins.",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "noHeartsDefaultTimer": "12 में अगला दिल:00",
+  "@noHeartsDefaultTimer": {
+    "description": "Fallback countdown text."
+  },
+  "rejectLocked": "वह पासा बंद है",
+  "@rejectLocked": {
+    "description": "Refused action: locked die."
+  },
+  "rejectNoDice": "उस मूल्य का कोई पासा नहीं बचा",
+  "@rejectNoDice": {
+    "description": "Refused action: no die of that value."
+  },
+  "rejectNoMoves": "कोई चाल नहीं बची",
+  "@rejectNoMoves": {
+    "description": "Refused action: out of moves."
+  },
+  "rejectNothingToUndo": "पूर्ववत करने के लिए कुछ भी नहीं",
+  "@rejectNothingToUndo": {
+    "description": "Refused action: nothing to undo."
+  },
+  "rejectNoDecoys": "साफ़ करने के लिए कोई प्रलोभन नहीं",
+  "@rejectNoDecoys": {
+    "description": "Refused action: no decoys."
+  },
+  "rejectAllCluesVisible": "सारे सुराग दिख रहे हैं",
+  "@rejectAllCluesVisible": {
+    "description": "Refused action: reveal with no hidden clue."
+  },
+  "rejectNoHint": "कोई संकेत उपलब्ध नहीं है",
+  "@rejectNoHint": {
+    "description": "Refused action: no hint found."
+  },
+  "rejectHintDie": "एक संकेत पासा वहीं रहता है जहां वह है",
+  "@rejectHintDie": {
+    "description": "Refused action: the player tried to move or replace a hint die."
+  },
+  "toastAdNotConnected": "विज्ञापन प्रवाह अभी तक कनेक्ट नहीं हुआ है",
+  "@toastAdNotConnected": {
+    "description": "Placeholder toast for ad buttons."
+  },
+  "toastShopNotConnected": "दुकान अभी तक कनेक्ट नहीं है",
+  "@toastShopNotConnected": {
+    "description": "Placeholder toast for shop buttons."
+  },
+  "toastStoreNotConnected": "स्टोर अभी तक कनेक्ट नहीं हुआ है",
+  "@toastStoreNotConnected": {
+    "description": "Placeholder toast for store calls."
+  },
+  "toastPurchaseNotConnected": "खरीदारी प्रवाह अभी तक कनेक्ट नहीं हुआ है",
+  "@toastPurchaseNotConnected": {
+    "description": "Placeholder toast for a purchase."
+  },
+  "toastRatingNotConnected": "स्टोर रेटिंग अभी तक कनेक्ट नहीं हुई है",
+  "@toastRatingNotConnected": {
+    "description": "Placeholder toast for the rating row."
+  },
+  "toastMockReset": "मॉक प्रगति रीसेट",
+  "@toastMockReset": {
+    "description": "Toast after the mock reset."
+  },
+  "dieNormal": "डाई {value}",
+  "@dieNormal": {
+    "description": "Spoken die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieLocked": "डाई {value}, लॉक किया गया",
+  "@dieLocked": {
+    "description": "Spoken locked die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieDecoy": "धोखा मरो {value}",
+  "@dieDecoy": {
+    "description": "Spoken decoy die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieUsedUp": "डाई {value}, उपयोग किया गया",
+  "@dieUsedUp": {
+    "description": "Spoken used-up tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "trayDieLeft": "डाई {value}, {count} बाएँ",
+  "@trayDieLeft": {
+    "description": "Spoken tray die with its count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trayDieReusable": "डाई {value}, पुन: प्रयोज्य",
+  "@trayDieReusable": {
+    "description": "Spoken reusable tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellEmpty": "पंक्ति {row}, स्तंभ {column}, खाली",
+  "@boardCellEmpty": {
+    "description": "Spoken empty board cell.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellDie": "पंक्ति {row}, स्तंभ {column}, डाई {value}",
+  "@boardCellDie": {
+    "description": "Spoken board cell with a die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellDieLocked": "पंक्ति {row}, स्तंभ {column}, डाई {value}, लॉक किया गया",
+  "@boardCellDieLocked": {
+    "description": "Spoken board cell with a locked die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowNotMatched": "पंक्ति {row}, लक्ष्य {target}, वर्तमान {current}, मेल नहीं खाता",
+  "@clueRowNotMatched": {
+    "description": "Spoken row clue that is not matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowMatched": "पंक्ति {row}, लक्ष्य {target}, वर्तमान {current}, मिलान हुआ",
+  "@clueRowMatched": {
+    "description": "Spoken row clue that is matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowOver": "पंक्ति {row}, लक्ष्य {target}, वर्तमान {current}, लक्ष्य से अधिक",
+  "@clueRowOver": {
+    "description": "Spoken row clue past its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowUnder": "पंक्ति {row}, लक्ष्य {target}, वर्तमान {current}, लक्ष्य के अंतर्गत",
+  "@clueRowUnder": {
+    "description": "Spoken row clue under its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowHidden": "पंक्ति {row}, छिपा हुआ सुराग",
+  "@clueRowHidden": {
+    "description": "Spoken hidden row clue.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnNotMatched": "कॉलम {column}, लक्ष्य {target}, वर्तमान {current}, मेल नहीं खाता",
+  "@clueColumnNotMatched": {
+    "description": "Spoken column clue that is not matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnMatched": "कॉलम {column}, लक्ष्य {target}, वर्तमान {current}, मिलान हुआ",
+  "@clueColumnMatched": {
+    "description": "Spoken column clue that is matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnOver": "कॉलम {column}, लक्ष्य {target}, वर्तमान {current}, लक्ष्य से अधिक",
+  "@clueColumnOver": {
+    "description": "Spoken column clue past its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnUnder": "कॉलम {column}, लक्ष्य {target}, वर्तमान {current}, लक्ष्य के अंतर्गत",
+  "@clueColumnUnder": {
+    "description": "Spoken column clue under its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnHidden": "कॉलम {column}, छिपा हुआ सुराग",
+  "@clueColumnHidden": {
+    "description": "Spoken hidden column clue.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "starsSemantics": "{max} सितारों में से {value}",
+  "@starsSemantics": {
+    "description": "Spoken star rating.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "coinsSemantics": "{value} सिक्के",
+  "@coinsSemantics": {
+    "description": "Spoken coin count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "addCoins": "सिक्के जोड़ें",
+  "@addCoins": {
+    "description": "Button that opens the shop to buy coins."
+  },
+  "closeDialog": "संवाद बंद करें",
+  "@closeDialog": {
+    "description": "Close button tooltip on dialogs."
+  }
+}

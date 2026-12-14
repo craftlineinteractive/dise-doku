@@ -21,8 +21,10 @@ import '../../application/game_state_mapper.dart';
 import '../../domain/domain.dart';
 import '../booster_names.dart';
 import '../dialogs/booster_empty_dialog.dart';
+import '../dialogs/hint_ad_dialog.dart';
 import '../dialogs/lose_dialog.dart';
 import '../dialogs/win_dialog.dart';
+import '../../../settings/data/mock/settings_mock.dart';
 import '../models/die_drag.dart';
 import '../models/die_visual.dart';
 import '../painters/board_metrics.dart';
@@ -55,6 +57,12 @@ class _GamePageState extends ConsumerState<GamePage>
 
   /// The one die a finger carries, if any.
   DieDrag? _drag;
+
+  /// True while the board celebrates a finished level.
+  bool _finishing = false;
+
+  /// Set while a win is being shown, so one win opens one dialog.
+  bool _winInProgress = false;
 
   GameController get _controller => ref.read(gameControllerProvider.notifier);
 
@@ -235,21 +243,24 @@ class _GamePageState extends ConsumerState<GamePage>
     // A hint spends no inventory: the first one of a level is free and a later
     // one needs the rewarded ad (see the AdMob seam).
     if (kind == BoosterKind.hint) {
-      final worked = _controller.useHint();
-      if (worked) {
-        showGameToast(
-          context,
-          context.l10n.gameBoosterUsed(boosterName(context.l10n, kind)),
-          tone: GameToastTone.success,
-        );
-      } else if (!ref.read(gameControllerProvider).canUseFreeHint) {
-        showGameToast(context, context.l10n.toastAdNotConnected);
+      if (ref.read(gameControllerProvider).canUseFreeHint) {
+        if (_controller.useHint()) _hintPlaced();
+        return;
       }
+      showHintAdDialog(
+        context,
+        onWatchAd: () {
+          if (_controller.useHintAfterReward()) _hintPlaced();
+        },
+      );
       return;
     }
 
+    final freeClear =
+        kind == BoosterKind.clearDecoys &&
+        !ref.read(gameControllerProvider).clearUsedFree;
     final count = ref.read(playerMockProvider).boosterCount(kind);
-    if (count <= 0) {
+    if (count <= 0 && !freeClear) {
       showBoosterEmptyDialog(
         context,
         kind: kind,
@@ -262,9 +273,6 @@ class _GamePageState extends ConsumerState<GamePage>
     }
 
     final controller = _controller;
-    final freeClear =
-        kind == BoosterKind.clearDecoys &&
-        !ref.read(gameControllerProvider).clearUsedFree;
     final worked = switch (kind) {
       BoosterKind.hint => controller.useHint(),
       BoosterKind.undo => controller.useUndo(),
@@ -283,17 +291,42 @@ class _GamePageState extends ConsumerState<GamePage>
     );
   }
 
+  void _hintPlaced() {
+    showGameToast(
+      context,
+      context.l10n.hintUnlocked,
+      tone: GameToastTone.success,
+    );
+  }
+
   Future<void> _handleWin(GameSessionState session) async {
+    if (_winInProgress) return;
+    _winInProgress = true;
+
     final game = session.game!;
     final stars = LevelScore.stars(
       movesUsed: game.movesUsed,
       parMoves: game.level.parMoves,
     );
     final coins = LevelScore.coins(stars: stars);
+
+    // The reward and the unlock happen on the win itself, not on "Next
+    // level": leaving through Home must not lose the coins or the progress.
     ref
         .read(playerMockProvider.notifier)
-        .recordStars(session.levelNumber, stars);
+      ..recordStars(session.levelNumber, stars)
+      ..addCoins(coins)
+      ..unlockNextLevel(session.levelNumber + 1);
 
+    // Every die hops once before the dialog covers the board.
+    if (!ref.read(settingsMockProvider).reduceMotion) {
+      setState(() => _finishing = true);
+      await Future<void>.delayed(const Duration(milliseconds: 620));
+      if (!mounted) return;
+      setState(() => _finishing = false);
+    }
+
+    if (!mounted) return;
     await WinDialog.show(
       context,
       level: session.levelNumber,
@@ -302,10 +335,6 @@ class _GamePageState extends ConsumerState<GamePage>
       par: game.level.parMoves,
       coins: coins,
       onNext: () {
-        ref
-            .read(playerMockProvider.notifier)
-          ..addCoins(coins)
-          ..unlockNextLevel(session.levelNumber + 1);
         context.pushReplacement(AppRoutes.gameFor(session.levelNumber + 1));
       },
       onReplay: _restart,
@@ -313,6 +342,7 @@ class _GamePageState extends ConsumerState<GamePage>
       onDoubleCoins: () =>
           showGameToast(context, context.l10n.toastAdNotConnected),
     );
+    _winInProgress = false;
   }
 
   Future<void> _handleLose(GameSessionState session) async {
@@ -401,6 +431,7 @@ class _GamePageState extends ConsumerState<GamePage>
                 child: BoardPanel(
                   child: BoardView(
                     board: view.board,
+                    finishTrigger: _finishing ? 1 : 0,
                     onCellTap: controller.tapCell,
                     landTrigger: session.landTrigger,
                     placedCell: _cell(session.placedCell),
@@ -431,6 +462,7 @@ class _GamePageState extends ConsumerState<GamePage>
                       tray: view.tray,
                       slotSize: 48,
                       selectedIndex: selectedIndex,
+                      draggingIndex: _drag?.trayIndex,
                       onSlotDragStart: _startTrayDrag,
                       onSlotDragUpdate: _moveDrag,
                       onSlotDragEnd: _endDrag,
@@ -456,6 +488,8 @@ class _GamePageState extends ConsumerState<GamePage>
                       buttonSize: 50,
                       allowEmptyTaps: true,
                       level: widget.level,
+                      freeHint: session.canUseFreeHint,
+                      freeClearDecoys: !session.clearUsedFree,
                       onLocked: (unlockLevel) => showGameToast(
                         context,
                         context.l10n.gameUnlocksAtLevel(unlockLevel),

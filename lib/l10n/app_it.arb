@@ -1,0 +1,931 @@
+{
+  "@@locale": "it",
+  "appTitle": "DiceDoku",
+  "@appTitle": {
+    "description": "The app name. It is the same in every language."
+  },
+  "commonCancel": "Annulla",
+  "@commonCancel": {
+    "description": "The no button of a confirm dialog."
+  },
+  "commonClose": "Chiudi",
+  "@commonClose": {
+    "description": "Closes a dialog."
+  },
+  "commonYes": "Sì",
+  "@commonYes": {
+    "description": "The yes button of a confirm dialog."
+  },
+  "commonReset": "Ripristina",
+  "@commonReset": {
+    "description": "Confirms a reset."
+  },
+  "commonRetry": "Riprova",
+  "@commonRetry": {
+    "description": "Tries to load a page again."
+  },
+  "commonBack": "Indietro",
+  "@commonBack": {
+    "description": "Back arrow tooltip."
+  },
+  "commonHome": "Casa",
+  "@commonHome": {
+    "description": "Home button tooltip."
+  },
+  "commonNext": "Avanti",
+  "@commonNext": {
+    "description": "Moves to the next tutorial step."
+  },
+  "commonGotIt": "Capito",
+  "@commonGotIt": {
+    "description": "Closes the last tutorial step."
+  },
+  "commonLoading": "Caricamento in corso",
+  "@commonLoading": {
+    "description": "Spoken while a screen loads."
+  },
+  "commonWatchAd": "Guarda l'annuncio",
+  "@commonWatchAd": {
+    "description": "Button that plays a rewarded ad."
+  },
+  "commonAdPlaying": "L'annuncio non è collegato in questa build",
+  "@commonAdPlaying": {
+    "description": "Toast when the ad layer is still a mock."
+  },
+  "commonNotNow": "Non ora",
+  "@commonNotNow": {
+    "description": "Dismisses an offer."
+  },
+  "commonLevelTitle": "Livello {level}",
+  "@commonLevelTitle": {
+    "description": "The level title in the game HUD.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "homePlay": "GIOCA",
+  "@homePlay": {
+    "description": "The big play button on the home screen."
+  },
+  "homeReward": "Ricompensa",
+  "@homeReward": {
+    "description": "Home button that opens the daily reward."
+  },
+  "homeShop": "Negozio",
+  "@homeShop": {
+    "description": "Home button that opens the shop."
+  },
+  "homeNoAds": "Nessuna pubblicità",
+  "@homeNoAds": {
+    "description": "Home button that opens the shop's remove ads item."
+  },
+  "homeSettings": "Impostazioni",
+  "@homeSettings": {
+    "description": "Settings button tooltip on the home screen."
+  },
+  "homeNextHeartIn": "Il prossimo cuore in {time}",
+  "@homeNextHeartIn": {
+    "description": "Countdown until the next heart comes back.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeExitHint": "Premi nuovamente indietro per uscire",
+  "@homeExitHint": {
+    "description": "Toast shown on the first back press on home."
+  },
+  "settingsTitle": "Impostazioni",
+  "@settingsTitle": {
+    "description": "Settings page title."
+  },
+  "settingsMusic": "Musica",
+  "@settingsMusic": {
+    "description": "Music switch label."
+  },
+  "settingsSfx": "Effetti sonori",
+  "@settingsSfx": {
+    "description": "Sound effects switch label."
+  },
+  "settingsHaptics": "Aptica",
+  "@settingsHaptics": {
+    "description": "Vibration switch label."
+  },
+  "settingsHapticsSub": "Vibra su rubinetti e fiammiferi",
+  "@settingsHapticsSub": {
+    "description": "Vibration switch subtitle."
+  },
+  "settingsReduceMotion": "Ridurre il movimento",
+  "@settingsReduceMotion": {
+    "description": "Reduce motion switch label."
+  },
+  "settingsReduceMotionSub": "Salta le animazioni di ingresso della pagina",
+  "@settingsReduceMotionSub": {
+    "description": "Reduce motion switch subtitle."
+  },
+  "settingsRestore": "Ripristina gli acquisti",
+  "@settingsRestore": {
+    "description": "Restores store purchases."
+  },
+  "settingsPrivacy": "Informativa sulla privacy",
+  "@settingsPrivacy": {
+    "description": "Privacy policy row."
+  },
+  "settingsPrivacyTitle": "Privacy",
+  "@settingsPrivacyTitle": {
+    "description": "Privacy policy dialog title."
+  },
+  "settingsPrivacyBody": "Testo politico finto. La pagina della politica reale viene aggiunta in un passaggio successivo.",
+  "@settingsPrivacyBody": {
+    "description": "Placeholder privacy text."
+  },
+  "settingsTerms": "Termini di servizio",
+  "@settingsTerms": {
+    "description": "Terms of service row."
+  },
+  "settingsTermsTitle": "Termini",
+  "@settingsTermsTitle": {
+    "description": "Terms dialog title."
+  },
+  "settingsTermsBody": "Testo dei termini fittizi. La pagina dei termini reali viene aggiunta in un passaggio successivo.",
+  "@settingsTermsBody": {
+    "description": "Placeholder terms text."
+  },
+  "settingsRate": "Valuta il gioco",
+  "@settingsRate": {
+    "description": "Opens the store rating."
+  },
+  "settingsResetProgress": "Reimposta i progressi",
+  "@settingsResetProgress": {
+    "description": "Reset progress button."
+  },
+  "settingsResetTitle": "Reimpostare i progressi?",
+  "@settingsResetTitle": {
+    "description": "Reset confirmation title."
+  },
+  "settingsResetBody": "Ripristino simulato. Tutte le monete, i cuori e le stelle finte ritornano ai valori iniziali.",
+  "@settingsResetBody": {
+    "description": "Reset confirmation body."
+  },
+  "settingsLanguage": "Lingua",
+  "@settingsLanguage": {
+    "description": "Opens the language picker."
+  },
+  "settingsLanguageTitle": "Scegli la tua lingua",
+  "@settingsLanguageTitle": {
+    "description": "Title of the language picker sheet."
+  },
+  "settingsLanguageSystem": "Lingua del dispositivo",
+  "@settingsLanguageSystem": {
+    "description": "The picker option that follows the phone language."
+  },
+  "settingsLanguageChanged": "La lingua è cambiata",
+  "@settingsLanguageChanged": {
+    "description": "Toast after a language is picked."
+  },
+  "hintFreeUsedTitle": "Suggerimento gratuito utilizzato",
+  "@hintFreeUsedTitle": {
+    "description": "Title of the dialog that offers a hint for an ad."
+  },
+  "hintFreeUsedBody": "Guarda un breve annuncio per avere un ulteriore suggerimento su questo livello.",
+  "@hintFreeUsedBody": {
+    "description": "Body of the dialog that offers a hint for an ad."
+  },
+  "hintUnlocked": "Suggerimento inserito",
+  "@hintUnlocked": {
+    "description": "Toast after a hint die lands on the board."
+  },
+  "boosterFreeUse": "Utilizzo gratuito",
+  "@boosterFreeUse": {
+    "description": "Spoken label on a booster that costs nothing this time."
+  },
+  "settingsVersion": "DiceDoku v1.0.0 (finto)",
+  "@settingsVersion": {
+    "description": "Version label at the bottom of settings."
+  },
+  "creditsTitle": "Crediti",
+  "@creditsTitle": {
+    "description": "Credits page title."
+  },
+  "creditsErrorTitle": "Impossibile caricare i crediti",
+  "@creditsErrorTitle": {
+    "description": "Shown when the credits file fails to load."
+  },
+  "creditsErrorBody": "Il file dei crediti è mancante o illeggibile.",
+  "@creditsErrorBody": {
+    "description": "Explains the credits load failure."
+  },
+  "shopTitle": "Negozio",
+  "@shopTitle": {
+    "description": "Shop page title."
+  },
+  "shopTabCoins": "Monete",
+  "@shopTabCoins": {
+    "description": "Shop tab with coin packs."
+  },
+  "shopTabBoosters": "Booster",
+  "@shopTabBoosters": {
+    "description": "Shop tab with booster bundles."
+  },
+  "shopTabSpecial": "Speciale",
+  "@shopTabSpecial": {
+    "description": "Shop tab with remove ads and hearts."
+  },
+  "shopRestore": "Ripristina gli acquisti",
+  "@shopRestore": {
+    "description": "Restore purchases button in the shop."
+  },
+  "shopBadgeBest": "MIGLIOR VALORE",
+  "@shopBadgeBest": {
+    "description": "Corner badge on the best shop offer."
+  },
+  "shopBadgeDiscount": "-30%",
+  "@shopBadgeDiscount": {
+    "description": "Corner badge with a discount."
+  },
+  "shopCoins500Title": "Monete 500",
+  "@shopCoins500Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins500Sub": "Una piccola custodia",
+  "@shopCoins500Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopCoins1500Title": "Monete 1,500",
+  "@shopCoins1500Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins1500Sub": "In più bonus 200",
+  "@shopCoins1500Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopCoins4000Title": "Monete 4,000",
+  "@shopCoins4000Title": {
+    "description": "Coin pack title."
+  },
+  "shopCoins4000Sub": "Inoltre bonus 800",
+  "@shopCoins4000Sub": {
+    "description": "Coin pack subtitle."
+  },
+  "shopHintsTitle": "Suggerimenti 5",
+  "@shopHintsTitle": {
+    "description": "Booster bundle title."
+  },
+  "shopHintsSub": "Rivela un dado",
+  "@shopHintsSub": {
+    "description": "Booster bundle subtitle."
+  },
+  "shopClearTitle": "Esche trasparenti 3",
+  "@shopClearTitle": {
+    "description": "Booster bundle title."
+  },
+  "shopClearSub": "Rimuovi i dadi sbagliati",
+  "@shopClearSub": {
+    "description": "Booster bundle subtitle."
+  },
+  "shopNoAdsTitle": "Rimuovi gli annunci",
+  "@shopNoAdsTitle": {
+    "description": "Remove ads product title."
+  },
+  "shopNoAdsSub": "Gioca senza pause",
+  "@shopNoAdsSub": {
+    "description": "Remove ads product subtitle."
+  },
+  "shopHeartsTitle": "Cuori illimitati",
+  "@shopHeartsTitle": {
+    "description": "Hearts product title."
+  },
+  "shopHeartsSub": "7 giorni di tentativi",
+  "@shopHeartsSub": {
+    "description": "Hearts product subtitle."
+  },
+  "shopPriceCoins": "Monete {coins}",
+  "@shopPriceCoins": {
+    "description": "A price paid in coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDailyTitle": "Ricompensa giornaliera",
+  "@rewardDailyTitle": {
+    "description": "Daily reward dialog title."
+  },
+  "rewardDailyIntro": "Torna ogni giorno per una ricompensa più grande.",
+  "@rewardDailyIntro": {
+    "description": "Explains the daily reward."
+  },
+  "rewardDayTitle": "Ricompensa del giorno {day}",
+  "@rewardDayTitle": {
+    "description": "Title of the reward dialog after a claim.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardClaim": "Rivendica {amount}",
+  "@rewardClaim": {
+    "description": "Claims today's reward.",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardComeBack": "Torna domani",
+  "@rewardComeBack": {
+    "description": "Shown when today's reward is already claimed."
+  },
+  "rewardDay": "Giorno {day}",
+  "@rewardDay": {
+    "description": "A day cell in the reward calendar.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayClaimed": "Giorno {day}, dichiarato",
+  "@rewardDayClaimed": {
+    "description": "Spoken claimed day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayToday": "Giorno {day}, oggi, monete {amount}",
+  "@rewardDayToday": {
+    "description": "Spoken day cell for today.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardDayLocked": "Giorno {day}, bloccato",
+  "@rewardDayLocked": {
+    "description": "Spoken locked day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "gameLeaveTitle": "Lasciare il livello?",
+  "@gameLeaveTitle": {
+    "description": "Leaving the level confirmation title."
+  },
+  "gameLeaveBody": "I tuoi progressi in questo livello andranno persi.",
+  "@gameLeaveBody": {
+    "description": "Leaving the level confirmation body."
+  },
+  "gameLeaveConfirm": "Lascia",
+  "@gameLeaveConfirm": {
+    "description": "Confirms leaving the level."
+  },
+  "gameRestartTitle": "Livello di riavvio?",
+  "@gameRestartTitle": {
+    "description": "Restart confirmation title."
+  },
+  "gameRestartBody": "Perderai un cuore. (Finzione: nessun cuore è speso.)",
+  "@gameRestartBody": {
+    "description": "Restart confirmation body."
+  },
+  "gameRestartConfirm": "Ricominciare",
+  "@gameRestartConfirm": {
+    "description": "Confirms a restart."
+  },
+  "gameRestartTooltip": "Livello di riavvio",
+  "@gameRestartTooltip": {
+    "description": "Restart button tooltip in the HUD."
+  },
+  "gameMovesCaption": "MUOVE",
+  "@gameMovesCaption": {
+    "description": "Small caption under the moves number."
+  },
+  "gameMovesLeft": "{count} si sposta a sinistra",
+  "@gameMovesLeft": {
+    "description": "Spoken moves count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gameUnlimitedMoves": "Movimenti illimitati",
+  "@gameUnlimitedMoves": {
+    "description": "Spoken state of an unlimited level."
+  },
+  "gameHeartsLeft": "{count} di {max} cuori rimasti",
+  "@gameHeartsLeft": {
+    "description": "Spoken hearts count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "gameUnlimitedHearts": "Cuori illimitati",
+  "@gameUnlimitedHearts": {
+    "description": "Spoken state when hearts are unlimited."
+  },
+  "gameUnlocksAtLevel": "Si sblocca al livello {level}",
+  "@gameUnlocksAtLevel": {
+    "description": "Toast after tapping a locked booster.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "gameBoosterUsed": "{booster} usato",
+  "@gameBoosterUsed": {
+    "description": "Toast after a booster worked.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "gameHintTakeBack": "Riprenditi questo dado",
+  "@gameHintTakeBack": {
+    "description": "Hint that asks for a die back."
+  },
+  "gameTutorialPlace": "Tocca un dado, quindi una cella vuota per posizionarlo.",
+  "@gameTutorialPlace": {
+    "description": "First tutorial step."
+  },
+  "gameTutorialBoosters": "Incollato? I booster ti aiutano a uscire dall'angolo.",
+  "@gameTutorialBoosters": {
+    "description": "Second tutorial step."
+  },
+  "boosterHint": "Suggerimento",
+  "@boosterHint": {
+    "description": "Hint booster label."
+  },
+  "boosterUndo": "Annulla",
+  "@boosterUndo": {
+    "description": "Undo booster label."
+  },
+  "boosterClearDecoys": "Esche trasparenti",
+  "@boosterClearDecoys": {
+    "description": "Clear decoys booster label."
+  },
+  "boosterReveal": "Rivela",
+  "@boosterReveal": {
+    "description": "Reveal booster label."
+  },
+  "boosterLockBadge": "Lv{level}",
+  "@boosterLockBadge": {
+    "description": "Badge on a locked booster, for example Lv12.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "dialogWinTitle": "Livello completato!",
+  "@dialogWinTitle": {
+    "description": "Win dialog title."
+  },
+  "dialogLoseTitle": "Senza mosse",
+  "@dialogLoseTitle": {
+    "description": "Lose dialog title."
+  },
+  "dialogNoHeartsTitle": "Senza cuore",
+  "@dialogNoHeartsTitle": {
+    "description": "No hearts dialog title."
+  },
+  "dialogBoosterEmptyTitle": "Nessun {booster} rimasto",
+  "@dialogBoosterEmptyTitle": {
+    "description": "Title when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "dialogBoosterEmptyBody": "Non hai più {booster}.",
+  "@dialogBoosterEmptyBody": {
+    "description": "Body when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "winMoves": "MUOVE",
+  "@winMoves": {
+    "description": "Stat label in the win dialog."
+  },
+  "winPar": "PAR",
+  "@winPar": {
+    "description": "Stat label for the par moves."
+  },
+  "winNextLevel": "Livello successivo",
+  "@winNextLevel": {
+    "description": "Goes to the next level."
+  },
+  "winNextLevelSemantics": "Livello successivo, livello {level}",
+  "@winNextLevelSemantics": {
+    "description": "Spoken label of the next level button.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "winDoubleCoins": "Monete x2 · Ad",
+  "@winDoubleCoins": {
+    "description": "Rewarded ad for double coins."
+  },
+  "winDoubleCoinsSemantics": "Monete doppie con un annuncio premiato",
+  "@winDoubleCoinsSemantics": {
+    "description": "Spoken label of the double coins button."
+  },
+  "winReplay": "Riproduci",
+  "@winReplay": {
+    "description": "Replay button tooltip in the win dialog."
+  },
+  "loseRetry": "Riprova · 1 cuore",
+  "@loseRetry": {
+    "description": "Retry button in the lose dialog."
+  },
+  "loseExtraMoves": "+3 mosse · Guarda l'annuncio",
+  "@loseExtraMoves": {
+    "description": "Extra moves button in the lose dialog."
+  },
+  "loseExtraMovesSemantics": "Ottieni tre mosse extra con un annuncio con premio",
+  "@loseExtraMovesSemantics": {
+    "description": "Spoken label of the extra moves button."
+  },
+  "buttonWatchAdPlusOne": "Guarda l'annuncio · +1",
+  "@buttonWatchAdPlusOne": {
+    "description": "Watch an ad for one more booster."
+  },
+  "buttonBuyCoins": "Acquista · Monete {coins}",
+  "@buttonBuyCoins": {
+    "description": "Buy a booster with coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
+  "noHeartsNextIn": "Il prossimo cuore in {time}",
+  "@noHeartsNextIn": {
+    "description": "Countdown in the no hearts dialog.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noHeartsRefill": "Ricarica · {cost}",
+  "@noHeartsRefill": {
+    "description": "Refill hearts with coins.",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "noHeartsDefaultTimer": "Il prossimo cuore in 12:00",
+  "@noHeartsDefaultTimer": {
+    "description": "Fallback countdown text."
+  },
+  "rejectLocked": "Quel dado è chiuso a chiave",
+  "@rejectLocked": {
+    "description": "Refused action: locked die."
+  },
+  "rejectNoDice": "Non sono rimasti dadi di quel valore",
+  "@rejectNoDice": {
+    "description": "Refused action: no die of that value."
+  },
+  "rejectNoMoves": "Nessuna mossa rimasta",
+  "@rejectNoMoves": {
+    "description": "Refused action: out of moves."
+  },
+  "rejectNothingToUndo": "Niente da annullare",
+  "@rejectNothingToUndo": {
+    "description": "Refused action: nothing to undo."
+  },
+  "rejectNoDecoys": "Nessuna esca da eliminare",
+  "@rejectNoDecoys": {
+    "description": "Refused action: no decoys."
+  },
+  "rejectAllCluesVisible": "Tutti gli indizi sono visibili",
+  "@rejectAllCluesVisible": {
+    "description": "Refused action: reveal with no hidden clue."
+  },
+  "rejectNoHint": "Nessun suggerimento disponibile",
+  "@rejectNoHint": {
+    "description": "Refused action: no hint found."
+  },
+  "rejectHintDie": "Un dado suggerimento rimane dov'è",
+  "@rejectHintDie": {
+    "description": "Refused action: the player tried to move or replace a hint die."
+  },
+  "toastAdNotConnected": "Flusso di annunci non ancora connesso",
+  "@toastAdNotConnected": {
+    "description": "Placeholder toast for ad buttons."
+  },
+  "toastShopNotConnected": "Negozio non ancora connesso",
+  "@toastShopNotConnected": {
+    "description": "Placeholder toast for shop buttons."
+  },
+  "toastStoreNotConnected": "Negozio non ancora connesso",
+  "@toastStoreNotConnected": {
+    "description": "Placeholder toast for store calls."
+  },
+  "toastPurchaseNotConnected": "Flusso di acquisto non ancora connesso",
+  "@toastPurchaseNotConnected": {
+    "description": "Placeholder toast for a purchase."
+  },
+  "toastRatingNotConnected": "La valutazione del negozio non è ancora connessa",
+  "@toastRatingNotConnected": {
+    "description": "Placeholder toast for the rating row."
+  },
+  "toastMockReset": "Ripristino simulato dei progressi",
+  "@toastMockReset": {
+    "description": "Toast after the mock reset."
+  },
+  "dieNormal": "Muore {value}",
+  "@dieNormal": {
+    "description": "Spoken die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieLocked": "Die {value}, bloccato",
+  "@dieLocked": {
+    "description": "Spoken locked die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieDecoy": "Stampo esca {value}",
+  "@dieDecoy": {
+    "description": "Spoken decoy die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "dieUsedUp": "Die {value}, esaurito",
+  "@dieUsedUp": {
+    "description": "Spoken used-up tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "trayDieLeft": "Matrice {value}, {count} sinistra",
+  "@trayDieLeft": {
+    "description": "Spoken tray die with its count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trayDieReusable": "Stampo {value}, riutilizzabile",
+  "@trayDieReusable": {
+    "description": "Spoken reusable tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellEmpty": "Riga {row}, colonna {column}, vuota",
+  "@boardCellEmpty": {
+    "description": "Spoken empty board cell.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellDie": "Riga {row}, colonna {column}, matrice {value}",
+  "@boardCellDie": {
+    "description": "Spoken board cell with a die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "boardCellDieLocked": "Riga {row}, colonna {column}, matrice {value}, bloccata",
+  "@boardCellDieLocked": {
+    "description": "Spoken board cell with a locked die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowNotMatched": "Riga {row}, destinazione {target}, corrente {current}, non corrispondente",
+  "@clueRowNotMatched": {
+    "description": "Spoken row clue that is not matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowMatched": "Riga {row}, destinazione {target}, corrente {current}, abbinato",
+  "@clueRowMatched": {
+    "description": "Spoken row clue that is matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowOver": "Riga {row}, target {target}, corrente {current}, oltre il target",
+  "@clueRowOver": {
+    "description": "Spoken row clue past its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowUnder": "Riga {row}, target {target}, corrente {current}, sotto target",
+  "@clueRowUnder": {
+    "description": "Spoken row clue under its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueRowHidden": "Riga {row}, indizio nascosto",
+  "@clueRowHidden": {
+    "description": "Spoken hidden row clue.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnNotMatched": "Colonna {column}, destinazione {target}, corrente {current}, non corrispondente",
+  "@clueColumnNotMatched": {
+    "description": "Spoken column clue that is not matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnMatched": "Colonna {column}, destinazione {target}, corrente {current}, abbinato",
+  "@clueColumnMatched": {
+    "description": "Spoken column clue that is matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnOver": "Colonna {column}, destinazione {target}, corrente {current}, oltre destinazione",
+  "@clueColumnOver": {
+    "description": "Spoken column clue past its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnUnder": "Colonna {column}, target {target}, corrente {current}, sotto target",
+  "@clueColumnUnder": {
+    "description": "Spoken column clue under its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "clueColumnHidden": "Colonna {column}, indizio nascosto",
+  "@clueColumnHidden": {
+    "description": "Spoken hidden column clue.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "starsSemantics": "{value} delle stelle {max}",
+  "@starsSemantics": {
+    "description": "Spoken star rating.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "coinsSemantics": "Monete {value}",
+  "@coinsSemantics": {
+    "description": "Spoken coin count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "addCoins": "Aggiungi monete",
+  "@addCoins": {
+    "description": "Button that opens the shop to buy coins."
+  },
+  "closeDialog": "Chiudi la finestra di dialogo",
+  "@closeDialog": {
+    "description": "Close button tooltip on dialogs."
+  }
+}

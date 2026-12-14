@@ -6,6 +6,7 @@ import '../../../../l10n/locale_override.dart';
 import '../models/board_visual.dart';
 import '../painters/cell_painter.dart';
 import '../painters/board_metrics.dart';
+import 'dice_animations.dart';
 import 'lifted_die.dart';
 
 /// One grid slot: either a hole (nothing drawn) or an inset cell that can hold
@@ -25,6 +26,7 @@ class BoardCell extends StatefulWidget {
     this.onDiePanEnd,
     this.landTrigger = 0,
     this.shakeTrigger = 0,
+    this.finishTrigger = 0,
   });
 
   final BoardCellVisual cell;
@@ -48,6 +50,9 @@ class BoardCell extends StatefulWidget {
 
   final int landTrigger;
   final int shakeTrigger;
+
+  /// Bumped when the level is finished; every die hops once.
+  final int finishTrigger;
 
   @override
   State<BoardCell> createState() => _BoardCellState();
@@ -156,13 +161,17 @@ class _BoardCellState extends State<BoardCell>
                   // A lifted die leaves its well: the floor shows until the
                   // die is placed again. A dragged die shows only the well.
                   if (die != null && !widget.hideDie)
-                    LiftedDie(
-                      value: die.value,
+                    DiceFinishPop(
+                      trigger: widget.finishTrigger,
                       size: dieSize,
-                      kind: die.kind,
-                      lifted: widget.lifted,
-                      landTrigger: widget.landTrigger,
-                      shakeTrigger: widget.shakeTrigger,
+                      child: LiftedDie(
+                        value: die.value,
+                        size: dieSize,
+                        kind: die.kind,
+                        lifted: widget.lifted,
+                        landTrigger: widget.landTrigger,
+                        shakeTrigger: widget.shakeTrigger,
+                      ),
                     ),
                 ],
               ),

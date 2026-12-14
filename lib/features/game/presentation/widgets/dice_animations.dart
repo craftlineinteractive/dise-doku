@@ -251,6 +251,64 @@ class _DiceWiggleState extends State<DiceWiggle>
   }
 }
 
+/// One happy pop when a level is finished: every die hops once, in place.
+///
+/// Plays when [trigger] changes from 0 to 1 and returns to rest when it goes
+/// back to 0, so the board needs no extra state of its own.
+class DiceFinishPop extends StatefulWidget {
+  const DiceFinishPop({
+    super.key,
+    required this.trigger,
+    required this.size,
+    required this.child,
+  });
+
+  final int trigger;
+  final double size;
+  final Widget child;
+
+  @override
+  State<DiceFinishPop> createState() => _DiceFinishPopState();
+}
+
+class _DiceFinishPopState extends State<DiceFinishPop>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: AppDurations.slow,
+  );
+
+  @override
+  void didUpdateWidget(DiceFinishPop oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.trigger != widget.trigger && widget.trigger > 0) {
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        final t = _controller.value;
+        final hop = math.sin(t * math.pi);
+        return Transform.translate(
+          offset: Offset(0, -hop * widget.size * 0.16),
+          child: Transform.scale(scale: 1 + hop * 0.10, child: child),
+        );
+      },
+      child: widget.child,
+    );
+  }
+}
+
 /// Rhythmic overshoot for a button-like child. Kept here so the die and clue
 /// animations use the same curve family.
 Curve dicePopCurve() => AppCurves.pop;

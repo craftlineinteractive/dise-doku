@@ -27,6 +27,8 @@ class BoosterBar extends StatelessWidget {
     this.buttonSize = 54,
     this.allowEmptyTaps = false,
     this.level = 1,
+    this.freeHint = false,
+    this.freeClearDecoys = false,
   });
 
   /// When true a booster with 0 left still fires its callback, so the screen
@@ -49,6 +51,12 @@ class BoosterBar extends StatelessWidget {
   /// The level the player is on; decides which boosters are locked.
   final int level;
 
+  /// True while the free first hint of the level is still unused.
+  final bool freeHint;
+
+  /// True while the free first Clear Decoys of the level is still unused.
+  final bool freeClearDecoys;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -63,6 +71,7 @@ class BoosterBar extends StatelessWidget {
             icon: AppIconType.hintBulb,
             label: l10n.boosterHint,
             count: hints,
+            free: freeHint,
             onPressed: onHint,
           ),
           _booster(
@@ -79,6 +88,7 @@ class BoosterBar extends StatelessWidget {
             icon: AppIconType.trash,
             label: l10n.boosterClearDecoys,
             count: clearDecoys,
+            free: freeClearDecoys,
             onPressed: onClearDecoys,
           ),
           _booster(
@@ -101,6 +111,7 @@ class BoosterBar extends StatelessWidget {
     required String label,
     required int count,
     required VoidCallback? onPressed,
+    bool free = false,
   }) {
     final locked = BoosterUnlockConfig.isLocked(kind, level);
 
@@ -110,6 +121,7 @@ class BoosterBar extends StatelessWidget {
       count: count,
       size: buttonSize,
       allowEmpty: allowEmptyTaps,
+      freeUse: free && !locked,
       lockLabel: locked
           ? l10n.boosterLockBadge(BoosterUnlockConfig.levelFor(kind))
           : null,

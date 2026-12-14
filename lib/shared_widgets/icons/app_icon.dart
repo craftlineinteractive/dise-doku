@@ -29,6 +29,7 @@ enum AppIconType {
   plus,
   arrowBack,
   // Drawn in code — no asset exists for these.
+  language,
   hintBulb,
   eye,
   vibration,
@@ -82,6 +83,7 @@ class AppIcon extends StatelessWidget {
   };
 
   static const Map<AppIconType, PaintedIconType> _painted = {
+    AppIconType.language: PaintedIconType.globe,
     AppIconType.hintBulb: PaintedIconType.hintBulb,
     AppIconType.eye: PaintedIconType.eye,
     AppIconType.vibration: PaintedIconType.vibration,

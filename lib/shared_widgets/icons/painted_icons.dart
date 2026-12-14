@@ -6,7 +6,16 @@ import '../../core/theme/app_colors.dart';
 
 /// Icons the asset library does not contain, drawn in code so they match the
 /// chunky, rounded look of the Kenney glyphs.
-enum PaintedIconType { hintBulb, eye, vibration, play, gift, noAds, fallback }
+enum PaintedIconType {
+  hintBulb,
+  eye,
+  vibration,
+  play,
+  gift,
+  noAds,
+  globe,
+  fallback,
+}
 
 class PaintedIcon extends StatelessWidget {
   const PaintedIcon({
@@ -54,6 +63,8 @@ class _PaintedIconPainter extends CustomPainter {
         _gift(canvas, s, paint, stroke);
       case PaintedIconType.noAds:
         _noAds(canvas, s, paint, stroke);
+      case PaintedIconType.globe:
+        _globe(canvas, s, paint, stroke);
       case PaintedIconType.fallback:
         _fallback(canvas, s, paint, stroke);
     }
@@ -85,6 +96,28 @@ class _PaintedIconPainter extends CustomPainter {
         s * 0.42 + math.sin(a) * s * 0.43,
       );
       canvas.drawLine(from, to, rayPaint);
+    }
+  }
+
+  /// A filled circle with two meridian arcs and one equator line.
+  void _globe(Canvas canvas, double s, Paint paint, double stroke) {
+    final c = Offset(s * 0.5, s * 0.5);
+    final r = s * 0.42;
+    final line = Paint()
+      ..color = paint.color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke * 0.75
+      ..strokeCap = StrokeCap.round;
+
+    canvas.drawCircle(c, r, line);
+    // The equator.
+    canvas.drawLine(Offset(c.dx - r, c.dy), Offset(c.dx + r, c.dy), line);
+    // Two meridians, drawn as narrow ovals so they read as curves.
+    for (final width in [r * 1.0, r * 0.44]) {
+      canvas.drawOval(
+        Rect.fromCenter(center: c, width: width, height: r * 2),
+        line,
+      );
     }
   }
 

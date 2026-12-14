@@ -25,6 +25,7 @@ class DiceTray extends StatelessWidget {
     required this.tray,
     required this.slotSize,
     this.selectedIndex,
+    this.draggingIndex,
     this.onSlotSelected,
     this.onSlotDragStart,
     this.onSlotDragUpdate,
@@ -37,6 +38,10 @@ class DiceTray extends StatelessWidget {
   final double slotSize;
 
   final int? selectedIndex;
+
+  /// The slot whose die is under the finger. It shows an empty well, so the
+  /// player sees the die leave the tray.
+  final int? draggingIndex;
   final ValueChanged<int>? onSlotSelected;
 
   /// A pan started on a tray die: the drag layer takes it from here.
@@ -75,6 +80,7 @@ class DiceTray extends StatelessWidget {
                     slot: tray.slots[i],
                     size: die,
                     selected: selectedIndex == i,
+                    hideDie: draggingIndex == i,
                     onTap: onSlotSelected == null
                         ? null
                         : () => onSlotSelected!(i),
@@ -101,6 +107,7 @@ class TraySlot extends StatelessWidget {
     required this.slot,
     required this.size,
     this.selected = false,
+    this.hideDie = false,
     this.onTap,
     this.onDragStart,
     this.onDragUpdate,
@@ -110,6 +117,9 @@ class TraySlot extends StatelessWidget {
   final TraySlotVisual slot;
   final double size;
   final bool selected;
+
+  /// The die is being carried by the finger, so the slot stays empty.
+  final bool hideDie;
   final VoidCallback? onTap;
   final void Function(Offset global)? onDragStart;
   final void Function(Offset global)? onDragUpdate;
@@ -146,12 +156,13 @@ class TraySlot extends StatelessWidget {
               clipBehavior: Clip.none,
               alignment: Alignment.center,
               children: [
-                LiftedDie(
-                  value: slot.value,
-                  size: size,
-                  kind: slot.die.kind,
-                  lifted: selected,
-                ),
+                if (!hideDie)
+                  LiftedDie(
+                    value: slot.value,
+                    size: size,
+                    kind: slot.die.kind,
+                    lifted: selected,
+                  ),
                 if (!slot.isUsedUp && !slot.isUnlimited)
                   Positioned(
                     right: 0,

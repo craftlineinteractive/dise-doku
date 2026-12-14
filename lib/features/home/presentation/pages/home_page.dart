@@ -39,6 +39,25 @@ class HomePage extends ConsumerStatefulWidget {
 class _HomePageState extends ConsumerState<HomePage> {
   DateTime? _lastBackPress;
 
+  @override
+  void initState() {
+    super.initState();
+    // The daily calendar opens by itself once per launch, so a player who
+    // misses the red dot still sees the reward.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _offerDailyReward());
+  }
+
+  Future<void> _offerDailyReward() async {
+    if (!mounted) return;
+    // Only a real launch asks for it: the splash sets the flag.
+    if (!ref.read(dailyRewardOfferProvider)) return;
+    ref.read(dailyRewardOfferProvider.notifier).consume();
+    if (!ref.read(dailyRewardMockProvider).canClaim) return;
+    ref.read(dailyRewardPromptProvider.notifier).markShown();
+    // No delay: a pending timer would outlive the page in a test.
+    await showDailyRewardDialog(context);
+  }
+
   Future<void> _handleBack() async {
     final now = DateTime.now();
     final isSecond = _lastBackPress != null &&

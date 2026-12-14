@@ -341,8 +341,14 @@ class GameController extends Notifier<GameSessionState> {
       _reject(null, result.reason);
       return false;
     }
-    state = state.copyWith(hintsUsed: state.hintsUsed + 1);
     _apply(next, result);
+    // The ring stays on the hinted cell until the player acts again.
+    state = state.copyWith(
+      hintsUsed: state.hintsUsed + 1,
+      hintCell: plan.position,
+      hintValue: plan.value,
+      hintIsRemoval: plan.returned != null,
+    );
     return true;
   }
 

@@ -104,3 +104,30 @@ class DailyRewardMock extends Notifier<DailyRewardState> {
 final NotifierProvider<DailyRewardMock, DailyRewardState>
     dailyRewardMockProvider =
     NotifierProvider<DailyRewardMock, DailyRewardState>(DailyRewardMock.new);
+
+/// True once the calendar was offered by itself in this app run.
+class DailyRewardPrompt extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void markShown() => state = true;
+}
+
+final NotifierProvider<DailyRewardPrompt, bool> dailyRewardPromptProvider =
+    NotifierProvider<DailyRewardPrompt, bool>(DailyRewardPrompt.new);
+
+/// Set by the splash when the app really starts, and read once by home.
+///
+/// A test that opens a page directly never sets it, so no reward dialog covers
+/// the screen under test.
+class DailyRewardOffer extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void request() => state = true;
+
+  void consume() => state = false;
+}
+
+final NotifierProvider<DailyRewardOffer, bool> dailyRewardOfferProvider =
+    NotifierProvider<DailyRewardOffer, bool>(DailyRewardOffer.new);

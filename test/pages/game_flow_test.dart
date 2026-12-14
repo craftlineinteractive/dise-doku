@@ -106,7 +106,7 @@ void main() {
     await tapLabel(tester, 'Hint');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Hint used'), findsOneWidget);
+    expect(find.text('Hint placed'), findsOneWidget);
     expect(container.read(gameControllerProvider).hintsUsed, 1);
     expect(
       container.read(playerMockProvider).boosterCount(BoosterKind.hint),
@@ -114,12 +114,16 @@ void main() {
     );
     await flushToasts(tester);
 
-    // The second hint waits for the rewarded ad, which is not wired yet.
+    // The second hint offers the rewarded ad, and the ad hands one over.
     await tapLabel(tester, 'Hint');
+    await pumpDialog(tester);
+    expect(find.text('Free hint used'), findsOneWidget);
+    expect(container.read(gameControllerProvider).hintsUsed, 1);
+
+    await tapLabel(tester, 'Watch ad');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('Ad flow not connected yet'), findsOneWidget);
-    expect(container.read(gameControllerProvider).hintsUsed, 1);
+    expect(container.read(gameControllerProvider).hintsUsed, 2);
     await flushToasts(tester);
   });
 
