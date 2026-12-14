@@ -430,5 +430,28 @@
   "featureReveal": "Reveal",
   "@featureReveal": {"description": "Name of the reveal feature."},
   "gameClearDecoysTutorial": "Clear Decoys removes the wrong dice. Try it now, it is free.",
-  "@gameClearDecoysTutorial": {"description": "Speech bubble of the forced level 12 tutorial."}
+  "@gameClearDecoysTutorial": {"description": "Speech bubble of the forced level 12 tutorial."},
+
+  "levelCompleteWord": "Completed",
+  "@levelCompleteWord": {"description": "Word under the huge level number on the completed screen."},
+  "levelContinue": "Continue",
+  "@levelContinue": {"description": "Starts the next level from the completed screen."},
+  "allLevelsCompleted": "All levels completed",
+  "@allLevelsCompleted": {"description": "End of the game after the last level."},
+  "chestEveryTen": "A chest every 10 levels",
+  "@chestEveryTen": {"description": "Title of the chest card."},
+  "chestLocked": "Chest unlocks at level {level}",
+  "@chestLocked": {
+    "description": "Chest card before the feature starts.",
+    "placeholders": {"level": {"type": "int"}}
+  },
+  "chestLevelsToChest": "{count, plural, =1{1 level to the chest} other{{count} levels to the chest}}",
+  "@chestLevelsToChest": {
+    "description": "Progress text of the chest bar.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "chestTapToOpen": "Tap to open",
+  "@chestTapToOpen": {"description": "The chest is ready."},
+  "chestTitle": "Chest reward",
+  "@chestTitle": {"description": "Title of the reward dialog after a chest opens."}
 }

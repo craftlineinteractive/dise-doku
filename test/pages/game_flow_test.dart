@@ -14,7 +14,7 @@ Future<void> tapLabel(WidgetTester tester, String label) async {
 }
 
 void main() {
-  testWidgets('solving the level shows the level complete dialog',
+  testWidgets('solving the level shows the level completed screen',
       (tester) async {
     await pumpRoute(tester, AppRoutes.gameFor(7));
 
@@ -25,13 +25,12 @@ void main() {
     container.read(gameControllerProvider.notifier).debugSolve();
     await pumpDialog(tester);
     await tester.pump(const Duration(milliseconds: 900));
+    await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('Level complete!'), findsOneWidget);
-    expect(find.text('Next level'), findsWidgets);
-    // Every empty cell is filled, so the moves equal the level's par.
-    expect(find.text('MOVES ${level.parMoves}'), findsOneWidget);
+    expect(find.text('Completed'), findsOneWidget);
+    expect(find.text('7'), findsOneWidget);
 
-    await tapLabel(tester, 'Next level');
+    await tapLabel(tester, 'Continue');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 800));
 
@@ -155,11 +154,12 @@ void main() {
     // Level 17 has reveal unlocked (level 16) and no hidden clue, so the
     // engine refuses the move and the count stays.
     await pumpRoute(tester, AppRoutes.gameFor(17));
+    // Level 17 also shows the NEW Reveal chip, so the booster label is last.
     final container = ProviderScope.containerOf(
-      tester.element(find.text('Reveal')),
+      tester.element(find.text('Reveal').last),
     );
 
-    await tapLabel(tester, 'Reveal');
+    await tester.tap(find.text('Reveal').last);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
 

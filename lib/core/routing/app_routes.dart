@@ -3,6 +3,7 @@ abstract final class AppRoutes {
   static const String splashPath = '/splash';
   static const String homePath = '/home';
   static const String gamePath = '/game/:level';
+  static const String levelCompletePath = '/level-complete/:level';
   static const String settingsPath = '/settings';
   static const String shopPath = '/shop';
   static const String creditsPath = '/credits';
@@ -13,6 +14,7 @@ abstract final class AppRoutes {
   static const String splash = 'splash';
   static const String home = 'home';
   static const String game = 'game';
+  static const String levelComplete = 'levelComplete';
   static const String settings = 'settings';
   static const String shop = 'shop';
   static const String credits = 'credits';
@@ -22,4 +24,7 @@ abstract final class AppRoutes {
 
   /// `/game/7` for level 7.
   static String gameFor(int level) => '/game/$level';
+
+  /// `/level-complete/7` for the screen after level 7.
+  static String levelCompleteFor(int level) => '/level-complete/$level';
 }

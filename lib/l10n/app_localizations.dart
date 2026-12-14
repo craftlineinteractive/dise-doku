@@ -1159,6 +1159,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear Decoys removes the wrong dice. Try it now, it is free.'**
   String get gameClearDecoysTutorial;
+
+  /// Word under the huge level number on the completed screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get levelCompleteWord;
+
+  /// Starts the next level from the completed screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get levelContinue;
+
+  /// End of the game after the last level.
+  ///
+  /// In en, this message translates to:
+  /// **'All levels completed'**
+  String get allLevelsCompleted;
+
+  /// Title of the chest card.
+  ///
+  /// In en, this message translates to:
+  /// **'A chest every 10 levels'**
+  String get chestEveryTen;
+
+  /// Chest card before the feature starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest unlocks at level {level}'**
+  String chestLocked(int level);
+
+  /// Progress text of the chest bar.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 level to the chest} other{{count} levels to the chest}}'**
+  String chestLevelsToChest(int count);
+
+  /// The chest is ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open'**
+  String get chestTapToOpen;
+
+  /// Title of the reward dialog after a chest opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest reward'**
+  String get chestTitle;
 }
 
 class _AppLocalizationsDelegate

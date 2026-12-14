@@ -25,7 +25,6 @@ import '../feature_labels.dart';
 import '../dialogs/booster_empty_dialog.dart';
 import '../dialogs/hint_ad_dialog.dart';
 import '../dialogs/lose_dialog.dart';
-import '../dialogs/win_dialog.dart';
 import '../../../settings/data/mock/settings_mock.dart';
 import '../models/die_drag.dart';
 import '../models/die_visual.dart';
@@ -358,7 +357,7 @@ class _GamePageState extends ConsumerState<GamePage>
       ..addCoins(coins)
       ..unlockNextLevel(session.levelNumber + 1);
 
-    // Every die hops once before the dialog covers the board.
+    // Every die hops once before the completed screen covers the board.
     if (!ref.read(settingsMockProvider).reduceMotion) {
       setState(() => _finishing = true);
       await Future<void>.delayed(const Duration(milliseconds: 620));
@@ -367,22 +366,12 @@ class _GamePageState extends ConsumerState<GamePage>
     }
 
     if (!mounted) return;
-    await WinDialog.show(
-      context,
-      level: session.levelNumber,
-      stars: stars,
-      moves: game.movesUsed,
-      par: game.level.parMoves,
-      coins: coins,
-      onNext: () {
-        context.pushReplacement(AppRoutes.gameFor(session.levelNumber + 1));
-      },
-      onReplay: _restart,
-      onHome: () => context.go(AppRoutes.homePath),
-      onDoubleCoins: () =>
-          showGameToast(context, context.l10n.toastAdNotConnected),
+    // The completed screen draws the level's own dice, or 3, 5, 6.
+    final dice = [for (final die in game.dice.values) die.value.value];
+    context.pushReplacement(
+      AppRoutes.levelCompleteFor(session.levelNumber),
+      extra: dice,
     );
-    _winInProgress = false;
   }
 
   Future<void> _handleLose(GameSessionState session) async {

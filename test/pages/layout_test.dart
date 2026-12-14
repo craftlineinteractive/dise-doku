@@ -19,6 +19,8 @@ void main() {
     AppRoutes.settingsPath,
     AppRoutes.shopPath,
     AppRoutes.creditsPath,
+    '/level-complete/5',
+    '/level-complete/20',
   ];
 
   const sizes = <Size>[
@@ -51,7 +53,7 @@ void main() {
 
   for (final size in sizes) {
     testWidgets(
-      'win and lose dialogs fit at ${size.width.toInt()}x'
+      'the completed screen fits at ${size.width.toInt()}x'
       '${size.height.toInt()}',
       (tester) async {
         await pumpRoute(tester, AppRoutes.gameFor(7), size: size);
@@ -61,7 +63,8 @@ void main() {
         ).read(gameControllerProvider.notifier).debugSolve();
         await pumpDialog(tester);
         await tester.pump(const Duration(milliseconds: 900));
-        expect(find.text('Level complete!'), findsOne);
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.text('Completed'), findsOne);
         expect(tester.takeException(), isNull);
       },
     );

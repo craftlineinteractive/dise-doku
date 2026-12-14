@@ -5,6 +5,7 @@ import '../../features/dev_gallery/dev_gallery_screen.dart';
 import '../../features/dev_gallery/level_lab_page.dart';
 import '../../features/dev_gallery/preview/game_preview_screen.dart';
 import '../../features/game/presentation/pages/game_page.dart';
+import '../../features/game/presentation/pages/level_complete_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/settings/presentation/pages/credits_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
@@ -43,6 +44,19 @@ GoRouter buildAppRouter({String? initialLocation}) {
         stateBuilder: (context, state) {
           final raw = state.pathParameters['level'];
           return GamePage(level: int.tryParse(raw ?? '') ?? 1);
+        },
+      ),
+      gameRoute(
+        path: AppRoutes.levelCompletePath,
+        name: AppRoutes.levelComplete,
+        stateBuilder: (context, state) {
+          final raw = state.pathParameters['level'];
+          final level = int.tryParse(raw ?? '') ?? 1;
+          final extra = state.extra;
+          return LevelCompletePage(
+            level: level,
+            dice: extra is List<int> ? extra : const <int>[],
+          );
         },
       ),
       gameRoute(

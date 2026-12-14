@@ -71,17 +71,17 @@ void main() {
     });
   }
 
-  testWidgets('win dialog with 3 stars', (tester) async {
+  testWidgets('level completed screen', (tester) async {
     await _pumpScene(tester, AppRoutes.gameFor(7));
     ProviderScope.containerOf(
       tester.element(find.byType(GameHud)),
     ).read(gameControllerProvider.notifier).debugSolve();
     await pumpDialog(tester);
-    // The board finishes first, then the dialog opens.
+    // The board finishes first, then the completed screen opens.
     await tester.pump(const Duration(milliseconds: 700));
     await pumpDialog(tester);
-    await tester.pump(const Duration(milliseconds: 900));
-    await _expectGolden(tester, 'win_dialog');
+    await tester.pump(const Duration(milliseconds: 1200));
+    await _expectGolden(tester, 'level_complete');
   });
 
   testWidgets('lose dialog', (tester) async {
