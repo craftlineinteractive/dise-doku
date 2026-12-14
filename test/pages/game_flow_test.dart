@@ -91,21 +91,36 @@ void main() {
     expect(find.text('Leave level?'), findsOneWidget);
   });
 
-  testWidgets('a booster is spent only when the action works', (tester) async {
+  testWidgets('a hint costs no inventory and asks for an ad after it', (
+    tester,
+  ) async {
     await pumpRoute(tester, AppRoutes.gameFor(7));
+    final container = ProviderScope.containerOf(
+      tester.element(find.text('Hint')),
+    );
+    final hintsBefore = container
+        .read(playerMockProvider)
+        .boosterCount(BoosterKind.hint);
 
-    // The mock player holds 1 hint; the engine has an empty cell to suggest.
+    // The first hint of a level is free: it places a die and spends nothing.
     await tapLabel(tester, 'Hint');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Hint used'), findsOneWidget);
+    expect(container.read(gameControllerProvider).hintsUsed, 1);
+    expect(
+      container.read(playerMockProvider).boosterCount(BoosterKind.hint),
+      hintsBefore,
+    );
     await flushToasts(tester);
 
+    // The second hint waits for the rewarded ad, which is not wired yet.
     await tapLabel(tester, 'Hint');
-    await pumpDialog(tester);
-
-    expect(find.text('No Hint left'), findsOneWidget);
-    expect(find.text('Watch ad · +1'), findsWidgets);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Ad flow not connected yet'), findsOneWidget);
+    expect(container.read(gameControllerProvider).hintsUsed, 1);
+    await flushToasts(tester);
   });
 
   testWidgets('a locked booster is not spent and explains the lock', (

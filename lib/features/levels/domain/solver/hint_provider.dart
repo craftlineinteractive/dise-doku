@@ -34,6 +34,24 @@ class RemoveSuggestion extends HintSuggestion {
   String toString() => 'remove ${value ?? '?'} at $position';
 }
 
+/// The hint the booster applies: one die and one cell. [returned] is the cell
+/// of the player die that goes back to the tray to make room, if any.
+class HintPlan {
+  const HintPlan({
+    required this.position,
+    required this.value,
+    this.returned,
+  });
+
+  final Position position;
+  final int value;
+  final Position? returned;
+
+  @override
+  String toString() => 'hint $value at $position'
+      '${returned == null ? '' : ' (returns $returned)'}';
+}
+
 /// A hint that is worked out from the board as it is now.
 ///
 /// The solver runs on the live state, so a hint always fits the dice the player
@@ -43,6 +61,106 @@ abstract final class HintProvider {
   /// How long the solver may think before the hint falls back to the stored
   /// solution. The UI must not wait on a hint.
   static const Duration budget = Duration(milliseconds: 20);
+
+  /// The plan for the hint booster: solve from the live board with the locked
+  /// and hint dice fixed, choose the solution that moves the fewest player
+  /// dice, and take one cell from it.
+  ///
+  /// The die comes from the tray; when that stack is used up, a player die of
+  /// the same value is taken back off the board instead.
+  static HintPlan? plan(
+    GameState state, {
+    LevelSolver solver = const LevelSolver(),
+    Duration budget = const Duration(milliseconds: 40),
+  }) {
+    if (state.isOver) return null;
+
+    final fixed = <Position, int>{};
+    final supply = LevelSolver.traySupply(state.tray);
+    for (final entry in state.dice.entries) {
+      final die = entry.value;
+      if (die.isFixed) {
+        fixed[entry.key] = die.value.value;
+      } else {
+        // A player die can go back to the tray, so its face is available.
+        supply.update(
+          die.value.value,
+          (count) => count + 1,
+          ifAbsent: () => 1,
+        );
+      }
+    }
+
+    final result = solver.search(
+      state.level,
+      fixed: fixed,
+      available: supply,
+      limit: 24,
+      budget: budget,
+      maxPlacements: state.level.parMoves + 2,
+    );
+
+    Map<Position, int>? best;
+    var fewest = 1 << 30;
+    for (final solution in result.solutions) {
+      var disturbed = 0;
+      for (final entry in state.dice.entries) {
+        if (entry.value.isFixed) continue;
+        if (solution[entry.key] != entry.value.value.value) disturbed++;
+      }
+      if (disturbed < fewest) {
+        fewest = disturbed;
+        best = solution;
+      }
+    }
+
+    if (best != null) {
+      final cells = best.keys.toList()..sort();
+      // An empty cell first: the hint then sends nothing back.
+      for (final position in cells) {
+        if (state.dice.containsKey(position)) continue;
+        final value = best[position]!;
+        if (!_canSource(state, value, skip: position)) continue;
+        return HintPlan(position: position, value: value);
+      }
+      // Then a cell with a wrong player die on it.
+      for (final position in cells) {
+        final die = state.dice[position];
+        if (die == null || die.isFixed) continue;
+        final value = best[position]!;
+        if (die.value.value == value) continue;
+        if (!_canSource(state, value, skip: position)) continue;
+        return HintPlan(position: position, value: value, returned: position);
+      }
+    }
+
+    // The solver found nothing (a dead end or a slow search): fall back to the
+    // stored solution on a free cell.
+    final stored = state.level.solution.keys.toList()..sort();
+    for (final position in stored) {
+      if (state.dice.containsKey(position)) continue;
+      final value = state.level.solution[position]!;
+      if (!_canSource(state, value, skip: position)) continue;
+      return HintPlan(position: position, value: value);
+    }
+    return null;
+  }
+
+  /// True when the hint can take a die of [value] from the tray, or from a
+  /// player die already on the board.
+  static bool _canSource(
+    GameState state,
+    int value, {
+    Position? skip,
+  }) {
+    if (state.trayCanPlace(DieValue(value))) return true;
+    for (final entry in state.dice.entries) {
+      if (entry.key == skip) continue;
+      if (entry.value.isFixed) continue;
+      if (entry.value.value.value == value) return true;
+    }
+    return false;
+  }
 
   static HintSuggestion? suggest(
     GameState state, {

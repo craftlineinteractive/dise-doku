@@ -8,8 +8,12 @@ enum DieKind {
   /// Placed and locked: cannot be removed.
   locked,
 
-  /// Looks like a die but is not part of the sum. Can be cleared.
+  /// A decoy stack. It draws exactly like a normal die, so this kind is only
+  /// kept for the older screens and tests that name it.
   decoy,
+
+  /// A die the hint booster placed: fixed, with a bulb badge.
+  hint,
 
   /// Used-up tray slot: drawn as a faded outline.
   ghost,
@@ -29,6 +33,8 @@ class DieVisual extends Equatable {
   bool get isDecoy => kind == DieKind.decoy;
 
   bool get isGhost => kind == DieKind.ghost;
+
+  bool get isHint => kind == DieKind.hint;
 
   DieVisual copyWith({int? value, DieKind? kind}) =>
       DieVisual(value: value ?? this.value, kind: kind ?? this.kind);

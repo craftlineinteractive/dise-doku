@@ -232,6 +232,22 @@ class _GamePageState extends ConsumerState<GamePage>
   }
 
   void _useBooster(BoosterKind kind) {
+    // A hint spends no inventory: the first one of a level is free and a later
+    // one needs the rewarded ad (see the AdMob seam).
+    if (kind == BoosterKind.hint) {
+      final worked = _controller.useHint();
+      if (worked) {
+        showGameToast(
+          context,
+          context.l10n.gameBoosterUsed(boosterName(context.l10n, kind)),
+          tone: GameToastTone.success,
+        );
+      } else if (!ref.read(gameControllerProvider).canUseFreeHint) {
+        showGameToast(context, context.l10n.toastAdNotConnected);
+      }
+      return;
+    }
+
     final count = ref.read(playerMockProvider).boosterCount(kind);
     if (count <= 0) {
       showBoosterEmptyDialog(
@@ -246,6 +262,9 @@ class _GamePageState extends ConsumerState<GamePage>
     }
 
     final controller = _controller;
+    final freeClear =
+        kind == BoosterKind.clearDecoys &&
+        !ref.read(gameControllerProvider).clearUsedFree;
     final worked = switch (kind) {
       BoosterKind.hint => controller.useHint(),
       BoosterKind.undo => controller.useUndo(),
@@ -254,14 +273,14 @@ class _GamePageState extends ConsumerState<GamePage>
     };
     if (!worked) return;
 
-    ref.read(playerMockProvider.notifier).useBooster(kind);
+    // The first Clear Decoys of a level spends nothing.
+    if (!freeClear) ref.read(playerMockProvider.notifier).useBooster(kind);
     final l10n = context.l10n;
-    final message =
-        kind == BoosterKind.hint &&
-            ref.read(gameControllerProvider).hintIsRemoval
-        ? l10n.gameHintTakeBack
-        : l10n.gameBoosterUsed(boosterName(l10n, kind));
-    showGameToast(context, message, tone: GameToastTone.success);
+    showGameToast(
+      context,
+      l10n.gameBoosterUsed(boosterName(l10n, kind)),
+      tone: GameToastTone.success,
+    );
   }
 
   Future<void> _handleWin(GameSessionState session) async {

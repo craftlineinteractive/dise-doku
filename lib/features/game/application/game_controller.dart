@@ -26,6 +26,8 @@ class GameSessionState extends Equatable {
     this.hintIsRemoval = false,
     this.invalidCell,
     this.placedCell,
+    this.hintsUsed = 0,
+    this.clearUsedFree = false,
     this.landTrigger = 0,
     this.shakeTrigger = 0,
     this.revealTrigger = 0,
@@ -55,6 +57,15 @@ class GameSessionState extends Equatable {
   /// Cell that refused the last action, until the shake ends.
   final Position? invalidCell;
   final Position? placedCell;
+
+  /// Hints used on this level attempt. The first one is free.
+  final int hintsUsed;
+
+  /// True once the level's free Clear Decoys use is spent.
+  final bool clearUsedFree;
+
+  bool get canUseFreeHint => hintsUsed == 0;
+
   final int landTrigger;
   final int shakeTrigger;
   final int revealTrigger;
@@ -82,6 +93,8 @@ class GameSessionState extends Equatable {
     bool clearInvalid = false,
     Position? placedCell,
     bool clearPlaced = false,
+    int? hintsUsed,
+    bool? clearUsedFree,
     int? landTrigger,
     int? shakeTrigger,
     int? revealTrigger,
@@ -102,6 +115,8 @@ class GameSessionState extends Equatable {
     hintIsRemoval: clearHint ? false : (hintIsRemoval ?? this.hintIsRemoval),
     invalidCell: clearInvalid ? null : (invalidCell ?? this.invalidCell),
     placedCell: clearPlaced ? null : (placedCell ?? this.placedCell),
+    hintsUsed: hintsUsed ?? this.hintsUsed,
+    clearUsedFree: clearUsedFree ?? this.clearUsedFree,
     landTrigger: landTrigger ?? this.landTrigger,
     shakeTrigger: shakeTrigger ?? this.shakeTrigger,
     revealTrigger: revealTrigger ?? this.revealTrigger,
@@ -122,6 +137,8 @@ class GameSessionState extends Equatable {
     hintIsRemoval,
     invalidCell,
     placedCell,
+    hintsUsed,
+    clearUsedFree,
     landTrigger,
     shakeTrigger,
     revealTrigger,
@@ -193,6 +210,10 @@ class GameController extends Notifier<GameSessionState> {
     final die = game.dieAt(position);
 
     if (die != null) {
+      if (die.isHint) {
+        _reject(position, RejectReason.hintDie);
+        return;
+      }
       if (die.isLocked) {
         _reject(position, RejectReason.lockedDie);
         return;
@@ -200,6 +221,24 @@ class GameController extends Notifier<GameSessionState> {
       // A second tap on the die the player holds puts it back in the tray.
       if (state.heldCell == position) {
         final (next, result) = engine.removeToTray(game, position);
+        _apply(next, result);
+        return;
+      }
+      // A held or selected die dropped on this die replaces it in one action.
+      final held = state.heldCell;
+      if (held != null) {
+        final (next, result) = engine.replaceMove(game, held, position);
+        _apply(next, result);
+        return;
+      }
+      final selected = state.selectedValue;
+      if (selected != null) {
+        final (next, result) = engine.replaceFromTray(
+          game,
+          selected,
+          position,
+          isDecoy: state.selectedIsDecoy,
+        );
         _apply(next, result);
         return;
       }
@@ -216,14 +255,14 @@ class GameController extends Notifier<GameSessionState> {
 
     final held = state.heldCell;
     if (held != null) {
-      final (next, result) = engine.moveDie(game, held, position);
+      final (next, result) = engine.replaceMove(game, held, position);
       _apply(next, result);
       return;
     }
 
     final value = state.selectedValue;
     if (value == null) return;
-    final (next, result) = engine.placeFromTray(
+    final (next, result) = engine.replaceFromTray(
       game,
       value,
       position,
@@ -241,11 +280,12 @@ class GameController extends Notifier<GameSessionState> {
 
   // ---- Drag drops ---------------------------------------------------------
 
-  /// A tray die is dropped on [at]. The engine decides if it may land.
+  /// A tray die is dropped on [at]. The engine decides if it may land, and
+  /// replaces the die there when the cell is taken.
   void placeAt(DieValue value, Position at, {bool isDecoy = false}) {
     final game = state.game;
     if (game == null) return;
-    final (next, result) = engine.placeFromTray(
+    final (next, result) = engine.replaceFromTray(
       game,
       value,
       at,
@@ -258,7 +298,7 @@ class GameController extends Notifier<GameSessionState> {
   void moveTo(Position from, Position to) {
     final game = state.game;
     if (game == null) return;
-    final (next, result) = engine.moveDie(game, from, to);
+    final (next, result) = engine.replaceMove(game, from, to);
     _apply(next, result);
   }
 
@@ -272,35 +312,38 @@ class GameController extends Notifier<GameSessionState> {
 
   // ---- Boosters -----------------------------------------------------------
 
-  /// Returns true when the hint worked and the caller may spend a booster.
-  ///
-  /// The hint is solved from the live board, so it fits the dice the player
-  /// already placed. When the board is a dead end it asks for a wrong die back.
+  /// The first hint of a level attempt is free and applies at once. A later
+  /// hint needs the rewarded ad, so this call refuses it; see
+  /// [useHintAfterReward].
   bool useHint() {
+    if (!state.canUseFreeHint) return false;
+    return _applyHint();
+  }
+
+  /// The rewarded ad finished: apply a hint even when the free one is spent.
+  bool useHintAfterReward() => _applyHint();
+
+  bool _applyHint() {
     final game = state.game;
     if (game == null) return false;
-    final suggestion = HintProvider.suggest(game);
-    switch (suggestion) {
-      case PlaceSuggestion(:final position, :final value):
-        state = state.copyWith(
-          hintCell: position,
-          hintValue: value,
-          hintIsRemoval: false,
-          clearInvalid: true,
-        );
-        return true;
-      case RemoveSuggestion(:final position):
-        state = state.copyWith(
-          hintCell: position,
-          hintValue: null,
-          hintIsRemoval: true,
-          clearInvalid: true,
-        );
-        return true;
-      case null:
-        _reject(null, RejectReason.noHintAvailable);
-        return false;
+    final plan = HintProvider.plan(game);
+    if (plan == null) {
+      _reject(null, RejectReason.noHintAvailable);
+      return false;
     }
+    final (next, result) = engine.placeHint(
+      game,
+      plan.position,
+      DieValue(plan.value),
+      returned: plan.returned,
+    );
+    if (result is Rejected) {
+      _reject(null, result.reason);
+      return false;
+    }
+    state = state.copyWith(hintsUsed: state.hintsUsed + 1);
+    _apply(next, result);
+    return true;
   }
 
   bool useUndo() {
@@ -326,8 +369,13 @@ class GameController extends Notifier<GameSessionState> {
   bool useClearDecoys() {
     final game = state.game;
     if (game == null) return false;
-    final (next, result) = engine.clearDecoys(game);
+    final free = !state.clearUsedFree;
+    final (next, result) = engine.clearDecoys(game, useFreeAllowance: free);
     if (result is DecoysCleared) {
+      final usedFree = result.usedFreeAllowance;
+      state = state.copyWith(
+        clearUsedFree: state.clearUsedFree || usedFree,
+      );
       _apply(next, result);
       return true;
     }
@@ -446,6 +494,8 @@ class GameController extends Notifier<GameSessionState> {
     final placed = switch (result) {
       Placed(:final position) => position,
       Moved(:final to) => to,
+      Replaced(:final position) => position,
+      Hinted(:final position) => position,
       _ => null,
     };
     final selected = state.selectedValue;

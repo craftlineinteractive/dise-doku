@@ -145,6 +145,10 @@ void main() {
     await tester.tap(_cellKey(first.$1, first.$2));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
+    // Drop the tray selection so the next tap picks the die up instead of
+    // replacing it.
+    await tester.tap(find.byKey(const ValueKey<String>('tray-slot-0')));
+    await tester.pump();
 
     LiftedDie dieIn(int row, int col) => tester.widget<LiftedDie>(
       find.descendant(

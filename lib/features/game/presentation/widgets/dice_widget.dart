@@ -58,6 +58,7 @@ class DiceWidget extends StatelessWidget {
     DieKind.locked => l10n.dieLocked(value),
     DieKind.decoy => l10n.dieDecoy(value),
     DieKind.ghost => l10n.dieUsedUp(value),
+    DieKind.hint => l10n.dieLocked(value),
     DieKind.normal => l10n.dieNormal(value),
   };
 

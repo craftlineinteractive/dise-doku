@@ -7,6 +7,7 @@ class RuleSet extends Equatable {
     this.placementCostsMove = true,
     this.moveCostsMove = true,
     this.removalCostsMove = true,
+    this.replaceCostsMoves = true,
     this.undoRefundsMove = true,
     this.lockedDiceCanMove = false,
     this.decoysCountInSums = true,
@@ -24,6 +25,10 @@ class RuleSet extends Equatable {
 
   /// Returning a placed die to the tray costs one move.
   final bool removalCostsMove;
+
+  /// Dropping a die on an occupied cell (the old die returns to the tray)
+  /// costs one move.
+  final bool replaceCostsMoves;
 
   /// Undo restores the move count of the snapshot it returns to.
   final bool undoRefundsMove;
@@ -54,6 +59,7 @@ class RuleSet extends Equatable {
     bool? placementCostsMove,
     bool? moveCostsMove,
     bool? removalCostsMove,
+    bool? replaceCostsMoves,
     bool? undoRefundsMove,
     bool? lockedDiceCanMove,
     bool? decoysCountInSums,
@@ -65,6 +71,7 @@ class RuleSet extends Equatable {
     placementCostsMove: placementCostsMove ?? this.placementCostsMove,
     moveCostsMove: moveCostsMove ?? this.moveCostsMove,
     removalCostsMove: removalCostsMove ?? this.removalCostsMove,
+    replaceCostsMoves: replaceCostsMoves ?? this.replaceCostsMoves,
     undoRefundsMove: undoRefundsMove ?? this.undoRefundsMove,
     lockedDiceCanMove: lockedDiceCanMove ?? this.lockedDiceCanMove,
     decoysCountInSums: decoysCountInSums ?? this.decoysCountInSums,
@@ -80,6 +87,7 @@ class RuleSet extends Equatable {
     placementCostsMove,
     moveCostsMove,
     removalCostsMove,
+    replaceCostsMoves,
     undoRefundsMove,
     lockedDiceCanMove,
     decoysCountInSums,

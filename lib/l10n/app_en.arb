@@ -315,6 +315,8 @@
   "@rejectAllCluesVisible": {"description": "Refused action: reveal with no hidden clue."},
   "rejectNoHint": "No hint available",
   "@rejectNoHint": {"description": "Refused action: no hint found."},
+  "rejectHintDie": "A hint die stays where it is",
+  "@rejectHintDie": {"description": "Refused action: the player tried to move or replace a hint die."},
 
   "toastAdNotConnected": "Ad flow not connected yet",
   "@toastAdNotConnected": {"description": "Placeholder toast for ad buttons."},

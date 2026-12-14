@@ -838,6 +838,12 @@ abstract class AppLocalizations {
   /// **'No hint available'**
   String get rejectNoHint;
 
+  /// Refused action: the player tried to move or replace a hint die.
+  ///
+  /// In en, this message translates to:
+  /// **'A hint die stays where it is'**
+  String get rejectHintDie;
+
   /// Placeholder toast for ad buttons.
   ///
   /// In en, this message translates to:

@@ -33,12 +33,14 @@ class GameSnapshot extends Equatable {
     'c': position.col,
     'v': die.value.value,
     if (die.isLocked) 'l': true,
+    if (die.isHint) 'h': true,
     if (die.isDecoy) 'd': true,
   };
 
   static PlacedDie _dieFromJson(Map<String, Object?> json) => PlacedDie(
     value: DieValue(json['v']! as int),
     isLocked: json['l'] as bool? ?? false,
+    isHint: json['h'] as bool? ?? false,
     isDecoy: json['d'] as bool? ?? false,
   );
 

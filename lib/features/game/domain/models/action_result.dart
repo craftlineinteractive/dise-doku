@@ -20,6 +20,9 @@ enum RejectReason {
   /// The die is a given and cannot move.
   lockedDie,
 
+  /// The die came from a hint and stays where it is.
+  hintDie,
+
   /// There is no die to pick up.
   emptyCell,
 
@@ -59,6 +62,7 @@ extension RejectReasonText on RejectReason {
     RejectReason.occupied => null,
     RejectReason.lockedCell => 'That die is locked',
     RejectReason.lockedDie => 'That die is locked',
+    RejectReason.hintDie => 'A hint die stays where it is',
     RejectReason.emptyCell => null,
     RejectReason.sameCell => null,
     RejectReason.noDiceLeft => 'No dice of that value left',
@@ -102,6 +106,25 @@ final class Moved extends ActionResult {
   List<Object?> get props => [from, to, value];
 }
 
+/// A die replaced the die that sat on [position]. The old die went back to the
+/// tray; [from] is the cell the new die came from, null for a tray die.
+final class Replaced extends ActionResult {
+  const Replaced(
+    this.position,
+    this.value,
+    this.oldValue, {
+    this.from,
+  });
+
+  final Position position;
+  final DieValue value;
+  final DieValue oldValue;
+  final Position? from;
+
+  @override
+  List<Object?> get props => [position, value, oldValue, from];
+}
+
 final class Removed extends ActionResult {
   const Removed(this.position, this.value, {this.isDecoy = false});
 
@@ -131,14 +154,17 @@ final class Undone extends ActionResult {
   List<Object?> get props => [movesRestored];
 }
 
+/// A hint die landed on [position]. [returned] is the player die the hint sent
+/// back to the tray first, when the cell held one.
 final class Hinted extends ActionResult {
-  const Hinted(this.position, this.value);
+  const Hinted(this.position, this.value, {this.returned});
 
   final Position position;
   final DieValue value;
+  final Position? returned;
 
   @override
-  List<Object?> get props => [position, value];
+  List<Object?> get props => [position, value, returned];
 }
 
 final class Revealed extends ActionResult {
@@ -151,11 +177,15 @@ final class Revealed extends ActionResult {
 }
 
 final class DecoysCleared extends ActionResult {
-  const DecoysCleared(this.count);
+  const DecoysCleared(this.count, {this.usedFreeAllowance = false});
 
   /// Dice removed from the board and the tray together.
   final int count;
 
+  /// True when this use spent the level's free Clear Decoys allowance, so the
+  /// controller must not take one from the inventory.
+  final bool usedFreeAllowance;
+
   @override
-  List<Object?> get props => [count];
+  List<Object?> get props => [count, usedFreeAllowance];
 }

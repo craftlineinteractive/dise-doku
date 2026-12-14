@@ -72,6 +72,7 @@ class GameEngine {
 
     final die = state.dice[from];
     if (die == null) return _reject(state, RejectReason.emptyCell);
+    if (die.isHint) return _reject(state, RejectReason.hintDie);
     if (die.isLocked && !rules.lockedDiceCanMove) {
       return _reject(state, RejectReason.lockedDie);
     }
@@ -101,6 +102,7 @@ class GameEngine {
 
     final die = state.dice[position];
     if (die == null) return _reject(state, RejectReason.emptyCell);
+    if (die.isHint) return _reject(state, RejectReason.hintDie);
     if (die.isLocked && !rules.lockedDiceCanMove) {
       return _reject(state, RejectReason.lockedDie);
     }
@@ -117,6 +119,154 @@ class GameEngine {
       cost: rules.removalCostsMove ? 1 : 0,
     );
     return (next, Removed(position, die.value, isDecoy: die.isDecoy));
+  }
+
+  /// Drops [value] from the tray on the die at [position]. The die that was
+  /// there goes back to the tray: one action, one undo step. An empty cell is a
+  /// plain placement, so the tap and drag paths can always call this.
+  (GameState, ActionResult) replaceFromTray(
+    GameState state,
+    DieValue value,
+    Position position, {
+    bool isDecoy = false,
+  }) {
+    if (state.isOver) return _reject(state, RejectReason.gameOver);
+    if (!state.level.isInside(position)) {
+      return _reject(state, RejectReason.outOfBounds);
+    }
+    if (state.level.isHole(position)) return _reject(state, RejectReason.hole);
+
+    final old = state.dice[position];
+    if (old == null) {
+      return placeFromTray(state, value, position, isDecoy: isDecoy);
+    }
+    if (old.isHint) return _reject(state, RejectReason.hintDie);
+    if (old.isLocked && !rules.lockedDiceCanMove) {
+      return _reject(state, RejectReason.lockedCell);
+    }
+    if (old.isDecoy) {
+      // A decoy is a normal die for the player: it goes back to its own stack.
+    }
+    if (!state.trayCanPlace(value, isDecoy: isDecoy)) {
+      return _reject(state, RejectReason.noDiceLeft);
+    }
+    if (rules.replaceCostsMoves && _isOutOfMoves(state)) {
+      return _reject(state, RejectReason.outOfMoves);
+    }
+
+    var tray = _changeTray(state.tray, old.value, old.isDecoy, 1);
+    tray = _changeTray(tray, value, isDecoy, -1);
+    final dice = Map<Position, PlacedDie>.of(state.dice)
+      ..[position] = PlacedDie(value: value, isDecoy: isDecoy);
+    final next = _commit(
+      state,
+      dice: dice,
+      tray: tray,
+      cost: rules.replaceCostsMoves ? 1 : 0,
+    );
+    return (next, Replaced(position, value, old.value));
+  }
+
+  /// Moves the die on [from] onto the die at [to]. The die that was there goes
+  /// back to the tray, and the origin cell becomes empty.
+  (GameState, ActionResult) replaceMove(
+    GameState state,
+    Position from,
+    Position to,
+  ) {
+    if (state.isOver) return _reject(state, RejectReason.gameOver);
+    if (!state.level.isInside(to) || !state.level.isInside(from)) {
+      return _reject(state, RejectReason.outOfBounds);
+    }
+    if (state.level.isHole(to) || state.level.isHole(from)) {
+      return _reject(state, RejectReason.hole);
+    }
+    if (from == to) return _reject(state, RejectReason.sameCell);
+
+    final moving = state.dice[from];
+    if (moving == null) return _reject(state, RejectReason.emptyCell);
+    if (moving.isHint) return _reject(state, RejectReason.hintDie);
+    if (moving.isLocked && !rules.lockedDiceCanMove) {
+      return _reject(state, RejectReason.lockedDie);
+    }
+
+    final old = state.dice[to];
+    if (old == null) return moveDie(state, from, to);
+    if (old.isHint) return _reject(state, RejectReason.hintDie);
+    if (old.isLocked && !rules.lockedDiceCanMove) {
+      return _reject(state, RejectReason.lockedCell);
+    }
+    if (rules.replaceCostsMoves && _isOutOfMoves(state)) {
+      return _reject(state, RejectReason.outOfMoves);
+    }
+
+    final tray = _changeTray(state.tray, old.value, old.isDecoy, 1);
+    final dice = Map<Position, PlacedDie>.of(state.dice)
+      ..remove(from)
+      ..[to] = moving;
+    final next = _commit(
+      state,
+      dice: dice,
+      tray: tray,
+      cost: rules.replaceCostsMoves ? 1 : 0,
+    );
+    return (next, Replaced(to, moving.value, old.value, from: from));
+  }
+
+  /// Puts one hint die on [position]. The hint spends no move, clears the undo
+  /// history, and takes its die from the tray stack; when that stack is used up
+  /// it takes a player die of that value back off the board instead.
+  (GameState, ActionResult) placeHint(
+    GameState state,
+    Position position,
+    DieValue value, {
+    Position? returned,
+  }) {
+    if (state.isOver) return _reject(state, RejectReason.gameOver);
+    if (!state.level.isInside(position)) {
+      return _reject(state, RejectReason.outOfBounds);
+    }
+    if (state.level.isHole(position)) return _reject(state, RejectReason.hole);
+
+    final existing = state.dice[position];
+    if (existing != null && existing.isFixed) {
+      return _reject(
+        state,
+        existing.isHint ? RejectReason.hintDie : RejectReason.lockedCell,
+      );
+    }
+
+    final dice = Map<Position, PlacedDie>.of(state.dice);
+    var tray = state.tray;
+    var sentBack = returned;
+
+    if (returned != null) {
+      final back = dice.remove(returned);
+      if (back == null) return _reject(state, RejectReason.emptyCell);
+      tray = _changeTray(tray, back.value, back.isDecoy, 1);
+    }
+    if (existing != null) {
+      tray = _changeTray(tray, existing.value, existing.isDecoy, 1);
+      sentBack = position;
+    }
+
+    if (!_hasTrayDie(tray, value)) {
+      final source = _playerDieOfValue(dice, value, skip: position);
+      if (source == null) return _reject(state, RejectReason.noDiceLeft);
+      final taken = dice.remove(source)!;
+      tray = _changeTray(tray, taken.value, taken.isDecoy, 1);
+      sentBack ??= source;
+    }
+    tray = _changeTray(tray, value, false, -1);
+
+    dice[position] = PlacedDie(value: value, isHint: true);
+    final next = _commit(
+      state,
+      dice: dice,
+      tray: tray,
+      clearHistory: true,
+    );
+    return (next, Hinted(position, value, returned: sentBack));
   }
 
   /// Steps back one action. The move count goes back to the snapshot value when
@@ -161,8 +311,13 @@ class GameEngine {
     return _reject(state, RejectReason.noHintAvailable);
   }
 
-  /// Removes every decoy from the board and the tray. Costs no move.
-  (GameState, ActionResult) clearDecoys(GameState state) {
+  /// Removes every decoy from the board and the tray. Costs no move and clears
+  /// the undo history. [useFreeAllowance] reports back in the result, so the
+  /// controller knows whether it still has to spend inventory.
+  (GameState, ActionResult) clearDecoys(
+    GameState state, {
+    bool useFreeAllowance = false,
+  }) {
     if (state.isOver) return _reject(state, RejectReason.gameOver);
 
     final dice = <Position, PlacedDie>{
@@ -181,8 +336,16 @@ class GameEngine {
     }
     if (removed == 0) return _reject(state, RejectReason.noDecoys);
 
-    final next = _commit(state, dice: dice, tray: tray);
-    return (next, DecoysCleared(removed));
+    final next = _commit(
+      state,
+      dice: dice,
+      tray: tray,
+      clearHistory: true,
+    );
+    return (
+      next,
+      DecoysCleared(removed, usedFreeAllowance: useFreeAllowance),
+    );
   }
 
   /// Flips a hidden clue to its real target. Costs no move.
@@ -270,7 +433,31 @@ class GameEngine {
     if (level.isHole(position)) return RejectReason.hole;
     final die = dice[position];
     if (die != null) {
+      if (die.isHint) return RejectReason.hintDie;
       return die.isLocked ? RejectReason.lockedCell : RejectReason.occupied;
+    }
+    return null;
+  }
+
+  bool _hasTrayDie(List<TrayStack> tray, DieValue value) {
+    for (final stack in tray) {
+      if (stack.value == value && !stack.isDecoy && stack.hasLeft) return true;
+    }
+    return false;
+  }
+
+  /// A player die of [value] on the board, for a hint that must reuse it.
+  Position? _playerDieOfValue(
+    Map<Position, PlacedDie> dice,
+    DieValue value, {
+    Position? skip,
+  }) {
+    final positions = dice.keys.toList()..sort();
+    for (final position in positions) {
+      if (position == skip) continue;
+      final die = dice[position]!;
+      if (die.isFixed) continue;
+      if (die.value == value) return position;
     }
     return null;
   }
@@ -282,11 +469,20 @@ class GameEngine {
     required List<TrayStack> tray,
     int cost = 0,
     Set<String>? revealedClueIds,
+    bool clearHistory = false,
   }) {
-    final history = [
-      ...state.history,
-      GameSnapshot(dice: state.dice, tray: state.tray, movesUsed: state.movesUsed),
-    ];
+    // A hint or a Clear Decoys moves every die on the board: no snapshot may
+    // walk back across it.
+    final history = clearHistory
+        ? <GameSnapshot>[]
+        : [
+            ...state.history,
+            GameSnapshot(
+              dice: state.dice,
+              tray: state.tray,
+              movesUsed: state.movesUsed,
+            ),
+          ];
     final limit = rules.undoLimit;
     final trimmed = history.length > limit
         ? history.sublist(history.length - limit)

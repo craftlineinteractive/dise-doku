@@ -427,6 +427,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rejectNoHint => 'No hint available';
 
   @override
+  String get rejectHintDie => 'A hint die stays where it is';
+
+  @override
   String get toastAdNotConnected => 'Ad flow not connected yet';
 
   @override

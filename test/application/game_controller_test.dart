@@ -97,6 +97,8 @@ void main() {
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
+    // Tap the stack again to drop the selection, then the die to pick it up.
+    controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
 
     final session = container.read(gameControllerProvider);
@@ -114,6 +116,7 @@ void main() {
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
+    controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
     controller.tapCell(0, 2);
 
@@ -134,6 +137,7 @@ void main() {
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
+    controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
     controller.tapCell(0, 0);
 
@@ -152,6 +156,7 @@ void main() {
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
+    controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
     expect(container.read(gameControllerProvider).heldCell, isNotNull);
 
@@ -167,6 +172,7 @@ void main() {
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
+    controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
     controller.clearLift();
 
@@ -184,6 +190,7 @@ void main() {
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
+    controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
     controller.restart();
 
@@ -204,19 +211,65 @@ void main() {
     expect(session.shakeTrigger, 1);
   });
 
-  test('a hint marks a cell and costs nothing', () {
+  test('the first hint places a hint die and waits for an ad after it', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+    expect(container.read(gameControllerProvider).canUseFreeHint, isTrue);
+
+    expect(controller.useHint(), isTrue);
+
+    final session = container.read(gameControllerProvider);
+    expect(session.hintsUsed, 1);
+    expect(session.canUseFreeHint, isFalse);
+    expect(session.game!.movesUsed, 0);
+    expect(
+      session.game!.dice.values.where((die) => die.isHint),
+      hasLength(1),
+    );
+
+    expect(controller.useHint(), isFalse);
+    expect(controller.useHintAfterReward(), isTrue);
+    expect(container.read(gameControllerProvider).hintsUsed, 2);
+  });
+
+  test('a hint blocks undo until the next player move', () {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
     controller.start(1);
 
+    controller.selectTray(DieValue.two);
+    controller.tapCell(0, 0);
+    expect(container.read(gameControllerProvider).game!.canUndo, isTrue);
+
     expect(controller.useHint(), isTrue);
+    expect(container.read(gameControllerProvider).game!.canUndo, isFalse);
+    expect(controller.useUndo(), isFalse);
+  });
+
+  test('a tray die replaces a placed die in one move', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.two);
+    controller.tapCell(0, 0);
+    controller.selectTray(DieValue.one);
+    controller.tapCell(0, 0);
 
     final session = container.read(gameControllerProvider);
-    expect(session.hintCell, isNotNull);
-    expect(session.hintValue, isNotNull);
-    expect(session.game!.movesUsed, 0);
-    expect(session.game!.dice, isEmpty);
+    expect(session.game!.dieAt(const Position(0, 0))?.value, DieValue.one);
+    expect(session.game!.movesUsed, 2);
+    expect(controller.useUndo(), isTrue);
+    expect(
+      container.read(gameControllerProvider).game!.dieAt(
+        const Position(0, 0),
+      )?.value,
+      DieValue.two,
+    );
   });
 
   test('undo takes the last die back', () {
@@ -325,7 +378,7 @@ void main() {
     expect(session.game!.isLost, isTrue);
   });
 
-  test('a hint points at an empty cell the tray can fill', () {
+  test('a hint puts a fixed die on a free cell', () {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
@@ -334,19 +387,18 @@ void main() {
     expect(controller.useHint(), isTrue);
 
     final session = container.read(gameControllerProvider);
-    final level = session.game!.level;
-    expect(session.hintCell, isNotNull);
-    expect(session.hintIsRemoval, isFalse);
-    expect(session.game!.dieAt(session.hintCell!), isNull);
-    expect(level.lockedDice.containsKey(session.hintCell), isFalse);
-    expect(level.isHole(session.hintCell!), isFalse);
-    expect(
-      session.game!.trayCount(DieValue(session.hintValue!)),
-      greaterThan(0),
-    );
+    final hints = [
+      for (final entry in session.game!.dice.entries)
+        if (entry.value.isHint) entry.key,
+    ];
+    expect(hints, hasLength(1));
+    final cell = hints.single;
+    expect(session.game!.level.lockedDice.containsKey(cell), isFalse);
+    expect(session.game!.level.isHole(cell), isFalse);
+    expect(session.game!.movesUsed, 0);
   });
 
-  test('a hint asks for a wrong die back on a dead end', () {
+  test('a hint works from a board that has a wrong die on it', () {
     final container = containerFor(
       levelFrom(
         id: 'dead',
@@ -363,9 +415,11 @@ void main() {
     expect(controller.useHint(), isTrue);
 
     final session = container.read(gameControllerProvider);
-    expect(session.hintIsRemoval, isTrue);
-    expect(session.hintCell, const Position(0, 0));
-    expect(session.game!.dieAt(const Position(0, 0)), isNotNull);
+    expect(
+      session.game!.dice.values.where((die) => die.isHint),
+      hasLength(1),
+    );
+    expect(session.game!.movesUsed, 1);
   });
 
   test('a hint is refused after the level is over', () {

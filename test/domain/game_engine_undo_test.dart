@@ -83,18 +83,19 @@ void main() {
       expect(state.dice, isEmpty);
     });
 
-    test('undo restores cleared decoys', () {
+    test('clear decoys empties the undo history', () {
       var state = engine.newGame(decoyLevel());
       state = engine
           .placeFromTray(state, DieValue.six, const Position(0, 0), isDecoy: true)
           .$1;
-      state = engine.clearDecoys(state).$1;
+      state = engine.clearDecoys(state, useFreeAllowance: true).$1;
       expect(state.dice, isEmpty);
+      expect(state.canUndo, isFalse);
 
-      state = engine.undo(state).$1;
+      final (same, result) = engine.undo(state);
 
-      expect(state.dieAt(const Position(0, 0))?.isDecoy, isTrue);
-      expect(state.trayCount(DieValue.six, isDecoy: true), 1);
+      expect(result, isA<Rejected>());
+      expect(same.dieAt(const Position(0, 0)), isNull);
     });
 
     test('keeps the history at the rule limit', () {

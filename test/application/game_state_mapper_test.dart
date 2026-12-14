@@ -46,7 +46,7 @@ void main() {
       expect(cell.isEmpty, isFalse);
     });
 
-    test('locked givens and decoys keep their kind', () {
+    test('locked givens keep their kind and a decoy looks normal', () {
       final locked = mapOf(engine.newGame(SampleLevels.all[2]));
       expect(locked.board.cellAt(0, 0).die?.kind, DieKind.locked);
 
@@ -54,7 +54,8 @@ void main() {
       game = engine
           .placeFromTray(game, DieValue.six, const Position(0, 0), isDecoy: true)
           .$1;
-      expect(mapOf(game).board.cellAt(0, 0).die?.kind, DieKind.decoy);
+      // A decoy is a normal-looking die: only the sums reveal it.
+      expect(mapOf(game).board.cellAt(0, 0).die?.kind, DieKind.normal);
     });
 
     test('a hint cell is marked and nothing else is', () {
@@ -241,7 +242,8 @@ void main() {
       expect(decoys, hasLength(1));
       expect(decoys.first.value, 6);
       expect(decoys.first.count, 2);
-      expect(decoys.first.die.kind, DieKind.decoy);
+      // The slot stays a decoy for the rules, but draws a normal die.
+      expect(decoys.first.die.kind, DieKind.normal);
     });
   });
 

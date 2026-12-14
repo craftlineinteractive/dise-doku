@@ -55,10 +55,12 @@ abstract final class GameStateMapper {
                 ? null
                 : DieVisual(
                     value: die.value.value,
+                    // A decoy looks exactly like a normal die: the player only
+                    // learns it from the sums.
                     kind: die.isLocked
                         ? DieKind.locked
-                        : die.isDecoy
-                        ? DieKind.decoy
+                        : die.isHint
+                        ? DieKind.hint
                         : DieKind.normal,
                   ),
             isHint: hintCell == position,

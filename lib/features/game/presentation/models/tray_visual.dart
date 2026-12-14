@@ -23,13 +23,11 @@ class TraySlotVisual extends Equatable {
 
   bool get isUsedUp => count != null && count! <= 0;
 
+  /// The die this slot draws. A decoy stack draws as a normal die: only the
+  /// sums tell the player it is a decoy.
   DieVisual get die => DieVisual(
     value: value,
-    kind: isUsedUp
-        ? DieKind.ghost
-        : isDecoy
-        ? DieKind.decoy
-        : DieKind.normal,
+    kind: isUsedUp ? DieKind.ghost : DieKind.normal,
   );
 
   TraySlotVisual copyWith({int? count, bool? isDecoy}) => TraySlotVisual(

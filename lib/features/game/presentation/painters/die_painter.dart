@@ -58,7 +58,7 @@ abstract final class DiePips {
 Color dieFaceColorFor(DieKind kind) => switch (kind) {
   DieKind.decoy => GameColors.dieDecoyFace,
   DieKind.ghost => GameColors.dieGhostFill,
-  DieKind.locked || DieKind.normal => GameColors.dieFace,
+  DieKind.locked || DieKind.hint || DieKind.normal => GameColors.dieFace,
 };
 
 /// Paints one die: a rounded face with flat pips, over a beige side lip.
@@ -123,7 +123,8 @@ class DiePainter extends CustomPainter {
       DieKind.decoy => GameColors.dieDecoyPip,
       DieKind.ghost => GameColors.dieGhostPip,
       DieKind.locked => value == 1 ? GameColors.diePipRed : GameColors.diePip,
-      DieKind.normal => value == 1 ? GameColors.diePipRed : GameColors.diePip,
+      DieKind.hint || DieKind.normal =>
+        value == 1 ? GameColors.diePipRed : GameColors.diePip,
     };
 
     final inner = Rect.fromLTRB(
@@ -146,7 +147,7 @@ class DiePainter extends CustomPainter {
   Color _lipColorFor(DieKind kind) => switch (kind) {
     DieKind.decoy => GameColors.dieDecoyLip,
     DieKind.ghost => GameColors.dieGhostLip,
-    DieKind.locked || DieKind.normal => GameColors.dieLip,
+    DieKind.locked || DieKind.hint || DieKind.normal => GameColors.dieLip,
   };
 
   @override

@@ -14,6 +14,7 @@ String boosterName(AppLocalizations l10n, BoosterKind kind) => switch (kind) {
 String? rejectionText(AppLocalizations l10n, RejectReason? reason) =>
     switch (reason) {
       RejectReason.lockedCell || RejectReason.lockedDie => l10n.rejectLocked,
+      RejectReason.hintDie => l10n.rejectHintDie,
       RejectReason.noDiceLeft => l10n.rejectNoDice,
       RejectReason.outOfMoves => l10n.rejectNoMoves,
       RejectReason.nothingToUndo => l10n.rejectNothingToUndo,
