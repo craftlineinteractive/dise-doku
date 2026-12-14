@@ -127,3 +127,28 @@ debug-only `/dev/ui-gallery` is the only screen.
 80. **Generator** — `SectionDifficultyMix` (45/40/15, placement constraints), `TierSpec` (final numbers), decoy proof by the solver, deterministic bytes, `--all` and the level table (A3, `ddbedf4`).
 81. **Tests** — 18 tests over all 10000 levels plus 23 focused rule tests (A4, `6a5bcf5`).
 82. **Verify** — analyze clean, full suite green, device pass and the report (A5). Part B waits for "continue Part B".
+
+## Phase 10 — Part B: gameplay features, screens and languages (done)
+
+83. **Hint UI** — the hint ring finally shows (`hintCell` is set), a hint die
+    stays fixed, and a spent free hint opens the ad dialog that hands one over
+    (`hint_ad_dialog.dart`).
+84. **Free chips** — the free first hint and the free first Clear Decoys draw a
+    green dot and stay tappable at 0, so no empty-booster dialog blocks them.
+85. **Finish animation** — `DiceFinishPop` hops every die once on a win before
+    the dialog; reduce motion skips it.
+86. **Win reward** — coins and the unlock are given on the win, not on "Next
+    level"; one win, one dialog.
+87. **Tray ghost** — the dragged die leaves an empty tray slot while a finger
+    carries it.
+88. **Daily reward** — the splash asks home to show the calendar once per
+    launch, so the red dot is not the only way in.
+89. **Language picker** — a Language row in Settings, a sheet with the native
+    name of every shipped language, and a check on the current one.
+90. **Translations** — `tool/translate_l10n.dart` writes `app_<locale>.arb`
+    from the English template with the placeholders and digits protected;
+    24 languages ship now (see progress.md), the rest wait for the endpoint.
+91. **Fonts** — `fontFamilyFallback` adds the system families for Cyrillic,
+    Arabic, Devanagari, Chinese and Japanese.
+92. **Verify** — analyze clean, 523 tests pass, settings and the language sheet
+    checked by eye, the app run in Russian on the emulator.

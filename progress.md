@@ -308,3 +308,70 @@ Plan and findings: `docs/game_ui_fix_plan.md`. One commit per step.
 - **Size and time**: `assets/levels` is 5.90 MB (100 sections, average 58.9 KB, largest 59.4 KB). A release APK at `6400482` is 57,437,819 bytes and now 57,930,235 bytes, so the level data adds 492 KB to the APK. All 100 sections generate in 2.8 s, a section parses in 0.7 ms on average.
 - **Device pass**: level 11 on `emulator-5554` shows 13 moves, a four-stack tray with a decoy and the Lv12 Clear Decoys badge; the lab shows tier, locked, decoy and hidden counts for level 1. Screenshots in `docs/reference/part_a_level_11.png` and `part_a_level_lab.png`.
 - **Found, not fixed**: a cold deep link to a level above 100 shows the fallback sample level for the first call, because only section 1 is preloaded. Normal play preloads ahead, so the player does not see it. Part A does not ask for a loading gate, so this stays as it is.
+
+## Part B — gameplay features, screens and languages
+
+- **Hint UI**: a hint now leaves a gold ring on the cell it points at
+  (`GameSessionState.hintCell` was never set before, so the ring never
+  showed). The ring clears on the next player action. The toast says
+  "Hint placed". After the free hint of a level is spent, the Hint booster
+  opens `showHintAdDialog` ("Free hint used" / Watch ad / Not now); the ad
+  hands over one hint at once, and the dialog explains that the ad layer is
+  still a mock.
+- **Free booster chips**: the free first hint and the free first Clear Decoys
+  draw a green dot on their booster tile and are tappable at count 0, so the
+  "no boosters left" dialog no longer appears while a free use is waiting.
+- **Finish animation**: `DiceFinishPop` makes every die hop once when the
+  level is won, before the result dialog opens. `reduceMotion` skips it.
+- **Win reward fixed**: coins and the level unlock are now given on the win
+  itself, not on the "Next level" button, so leaving through Home keeps both.
+  One win opens one dialog (`_winInProgress`).
+- **Tray ghost**: the tray slot a dragged die came from shows an empty well
+  while the finger carries the die, so the tray does not look full.
+- **Daily reward**: the splash asks home to offer the daily calendar once per
+  launch (`dailyRewardOfferProvider`), so the player never misses the reward
+  behind the red dot. A test that opens a page directly never sees it.
+- **Languages**:
+  - `lib/features/settings/presentation/widgets/language_sheet.dart`: the
+    picker, one row per language with the native name first and the English
+    name under it, a check on the current one, and "Device language" at the
+    top. Settings has a Language row that shows the current choice.
+  - `tool/translate_l10n.dart` fills `lib/l10n/app_<locale>.arb` for every
+    language of the catalog from `app_en.arb`. Placeholders and digits are
+    swapped for `ZXQnQZX` tokens first, so no translation can break them.
+  - `fontFamilyFallback` in `AppTextStyles` lists the system fonts for the
+    non-Latin scripts; the bundled Fredoka and Lilita One cover Latin only.
+  - New arrow: `AppIconType.language` with a code-drawn globe.
+  - The choice lives in memory for this run. Saving it needs a storage
+    package the project does not have, so it is not saved yet.
+
+### Verified (Part B)
+
+- `flutter analyze` — No issues found.
+- `flutter test` — 523 pass (7 new: the language picker in two languages, the
+  four translation file checks, the language sheet golden).
+- Goldens regenerated and read: settings (new Language row), language sheet,
+  game level 2 and 5 (green free dot), win dialog (dialog fully open after the
+  finish hop), lose dialog, home.
+- Emulator (`emulator-5554`, debug): the app ran with
+  `FORCE_LOCALE=ru` and showed Settings fully in Russian, including
+  "Язык / Русский" — so the system font fallback draws Cyrillic.
+  `docs/reference/part_b_settings_ru.png`.
+- Not checked on a phone, and no screen was tapped by hand: `adb shell input
+  tap` still does not register on this emulator, so the picker flow is covered
+  by the tests above.
+
+### Languages shipped (24) and pending
+
+Shipped: en, es, pt, pt-BR, pt-PT, fr, de, it, nl, ru, uk, pl, cs, sk, hu, ro,
+bg, el, tr, sv, nb, da, fi, hr, sr, ca, hi.
+
+Pending: ar, fa, he, ur, hi is done, gu, bn, mr, ta, te, zh-Hans, zh-Hant, ja,
+ko, id, ms, vi, th, fil. They need one more run of
+`dart run tool/translate_l10n.dart`: the public endpoint used for the first 24
+throttled this machine halfway and answers 302 now. A file that exists is
+skipped, so the run continues where it stopped. The picker only offers a
+language once its file exists, so nothing half-translated is shown.
+
+Serbian kept 41 values in English because the round trip lost their
+placeholders; the tool put them back to English on purpose.

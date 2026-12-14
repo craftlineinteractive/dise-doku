@@ -60,6 +60,32 @@ key, a changed placeholder or a missing plural form.
 Numbers on dice, clue tiles, prices and the app name stay as they are in every
 language. All game digits stay Western (0-9).
 
+## What shipped (Part B)
+
+- The picker lives in Settings (`settingsLanguage` row) and opens
+  `language_sheet.dart`: "Device language" first, then one row per language
+  that has an ARB file, with the native name on top and the English name
+  under it, and a check on the current choice.
+- `tool/translate_l10n.dart` fills `app_<locale>.arb` from `app_en.arb`. It
+  swaps every `{placeholder}` and every digit run for a `ZXQnQZX` token first,
+  keeps the `@@` line border between strings, repairs a file whose `@@locale`
+  and name disagree, and puts a value back to English when a placeholder did
+  not survive the round trip.
+- 24 languages ship today: en, es, pt (base) with pt-BR and pt-PT, fr, de, it,
+  nl, ru, uk, pl, cs, sk, hu, ro, bg, el, tr, sv, nb, da, fi, hr, sr, ca, hi.
+  The picker shows exactly the languages the build supports, so a language
+  appears as soon as its file exists. The rest of the catalog (Arabic,
+  Persian, Hebrew, the Indian scripts, Chinese, Japanese, Korean, Indonesian,
+  Malay, Vietnamese, Thai, Filipino) needs a run of the same tool; the public
+  endpoint used for the first 24 throttled this machine and returns 302.
+- The choice is kept in memory for the app run. A fresh start follows the
+  device again. Saving it needs a storage package the project does not have.
+- Debug knob: `--dart-define=FORCE_LOCALE=ru` starts the app in one language
+  without a picker tap. `docs/reference/part_b_settings_ru.png` shows the
+  Russian settings screen from the emulator.
+- Fonts: `AppTextStyles` now lists `fontFamilyFallback`, so Cyrillic, Arabic,
+  Devanagari, Chinese and Japanese text uses the system families.
+
 ## Tests
 
 ARB consistency for all 45 languages, locale resolution, LocaleController
