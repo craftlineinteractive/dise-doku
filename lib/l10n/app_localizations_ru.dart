@@ -253,6 +253,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get rewardClaimReward => 'Claim reward';
+
+  @override
   String rewardClaim(int amount) {
     return 'Заявить $amount';
   }

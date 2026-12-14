@@ -254,6 +254,9 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get rewardClaimReward => 'Claim reward';
+
+  @override
   String rewardClaim(int amount) {
     return 'Igényelje a $amount-et';
   }

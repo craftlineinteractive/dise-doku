@@ -28,6 +28,13 @@ class RewardCell extends StatelessWidget {
   /// 0..1 pulse for the "today" tile, shared by the dialog.
   final Animation<double>? pulse;
 
+  AppIconType _iconFor(DailyRewardKind kind) => switch (kind) {
+    DailyRewardKind.undo => AppIconType.undo,
+    DailyRewardKind.clearDecoys => AppIconType.trash,
+    DailyRewardKind.reveal => AppIconType.eye,
+    DailyRewardKind.coins || DailyRewardKind.chest => AppIconType.gift,
+  };
+
   @override
   Widget build(BuildContext context) {
     final isToday = day.isToday;
@@ -60,13 +67,21 @@ class RewardCell extends StatelessWidget {
           ),
           if (day.isChest)
             const ChestArt(size: 38)
-          else
+          else if (day.reward.kind == DailyRewardKind.coins)
             // Cream coins keep contrast on the green and gold tiles.
             CoinShape(
               size: 28,
               color: isClaimed || isToday
                   ? AppColors.cream
                   : AppColors.gold,
+            )
+          else
+            AppIcon(
+              _iconFor(day.reward.kind),
+              size: 26,
+              color: isClaimed || isToday
+                  ? AppColors.cream
+                  : AppColors.navy,
             ),
           Text(
             isClaimed ? '✓' : '${day.amount}',

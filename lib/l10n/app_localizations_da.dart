@@ -253,6 +253,9 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get rewardClaimReward => 'Claim reward';
+
+  @override
   String rewardClaim(int amount) {
     return 'Gør krav på $amount';
   }

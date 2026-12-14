@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'core/feedback/haptic_ui_feedback.dart';
+import 'core/feedback/ui_feedback_provider.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/game/application/game_controller.dart';
 import 'features/levels/data/asset_level_repository.dart';
+import 'features/settings/data/mock/settings_mock.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/locale_override.dart';
 import 'l10n/locale_resolution.dart';
@@ -19,7 +22,16 @@ Future<void> main() async {
   await levels.preload(1);
   runApp(
     ProviderScope(
-      overrides: [levelRepositoryProvider.overrideWithValue(levels)],
+      overrides: [
+        levelRepositoryProvider.overrideWithValue(levels),
+        // Real haptics, on only while the Settings switch is on.
+        uiFeedbackProvider.overrideWith((ref) {
+          final haptics = ref.watch(
+            settingsMockProvider.select((s) => s.haptics),
+          );
+          return HapticUiFeedback(hapticsEnabled: haptics);
+        }),
+      ],
       child: const DiceDokuApp(),
     ),
   );

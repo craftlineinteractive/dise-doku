@@ -8,8 +8,10 @@ import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/dialogs/game_dialog.dart';
 import '../../../../shared_widgets/dialogs/reward_dialog.dart';
+import '../../../game/presentation/booster_names.dart';
 import '../../../home/data/mock/player_mock.dart';
 import '../../../settings/data/mock/settings_mock.dart';
+import '../../../../shared_widgets/icons/app_icon.dart';
 import '../../data/mock/daily_reward_mock.dart';
 import '../widgets/reward_cell.dart';
 
@@ -50,15 +52,60 @@ class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
     final today = state.today;
     if (today == null) return;
 
-    final amount = ref.read(dailyRewardMockProvider.notifier).claimToday();
-    if (amount <= 0) return;
-    ref.read(playerMockProvider.notifier).addCoins(amount);
+    final claimed = ref.read(dailyRewardMockProvider.notifier).claimToday();
+    if (claimed == null) return;
+
+    // Credit the mock player state first, then say what it was.
+    final entry = claimed.reward;
+    final player = ref.read(playerMockProvider.notifier);
+    if (entry.coins > 0) player.addCoins(entry.coins);
+    switch (entry.kind) {
+      case DailyRewardKind.coins:
+        break;
+      case DailyRewardKind.undo:
+        player.addBoosters(BoosterKind.undo, entry.amount);
+      case DailyRewardKind.clearDecoys:
+        player.addBoosters(BoosterKind.clearDecoys, entry.amount);
+      case DailyRewardKind.reveal:
+        player.addBoosters(BoosterKind.reveal, entry.amount);
+      case DailyRewardKind.chest:
+        player.addChests(entry.amount);
+    }
 
     RewardDialog.show(
       context,
       title: context.l10n.rewardDayTitle(today.day),
-      amount: '+$amount',
+      amount: _rewardText(context, entry),
+      icon: _iconFor(entry.kind),
     );
+  }
+
+  String _rewardText(BuildContext context, DailyRewardEntry entry) {
+    final l10n = context.l10n;
+    return switch (entry.kind) {
+      DailyRewardKind.coins => '+${entry.amount}',
+      DailyRewardKind.undo => '+${entry.amount} ${boosterName(l10n, BoosterKind.undo)}',
+      DailyRewardKind.clearDecoys =>
+        '+${entry.amount} ${boosterName(l10n, BoosterKind.clearDecoys)}',
+      DailyRewardKind.reveal =>
+        '+${entry.amount} ${boosterName(l10n, BoosterKind.reveal)}',
+      DailyRewardKind.chest => '+${entry.amount} ${l10n.featureChest}',
+    };
+  }
+
+  AppIconType _iconFor(DailyRewardKind kind) => switch (kind) {
+    DailyRewardKind.coins => AppIconType.coinOrStar,
+    DailyRewardKind.undo => AppIconType.undo,
+    DailyRewardKind.clearDecoys => AppIconType.trash,
+    DailyRewardKind.reveal => AppIconType.eye,
+    DailyRewardKind.chest => AppIconType.gift,
+  };
+
+  String _claimLabel(DailyRewardDay today) {
+    if (today.reward.kind == DailyRewardKind.coins) {
+      return context.l10n.rewardClaim(today.amount);
+    }
+    return context.l10n.rewardClaimReward;
   }
 
   @override
@@ -95,7 +142,7 @@ class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
         GameButton(
           label: today == null
               ? context.l10n.rewardComeBack
-              : context.l10n.rewardClaim(today.amount),
+              : _claimLabel(today),
           variant: GameButtonVariant.gold,
           expand: true,
           isDisabled: today == null,

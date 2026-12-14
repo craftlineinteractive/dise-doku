@@ -3,62 +3,82 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // MOCK - replace in logic phase. The real reward service will own the calendar.
 
+/// What a day of the calendar gives.
+enum DailyRewardKind { coins, undo, clearDecoys, reveal, chest }
+
+/// One day of the fixed reward table.
+class DailyRewardEntry {
+  const DailyRewardEntry(this.kind, this.amount, {this.bonusCoins = 0});
+
+  final DailyRewardKind kind;
+
+  /// Coins on a coin day, or how many boosters or chests.
+  final int amount;
+
+  /// Coins that come with a non-coin day (day 7 has 300 coins and a chest).
+  final int bonusCoins;
+
+  int get coins => kind == DailyRewardKind.coins ? amount : bonusCoins;
+
+  bool get isChest => kind == DailyRewardKind.chest;
+}
+
+/// The one fixed 7-day table.
+abstract final class DailyRewardTable {
+  static const List<DailyRewardEntry> days = [
+    DailyRewardEntry(DailyRewardKind.coins, 50),
+    DailyRewardEntry(DailyRewardKind.undo, 1),
+    DailyRewardEntry(DailyRewardKind.coins, 100),
+    DailyRewardEntry(DailyRewardKind.clearDecoys, 1),
+    DailyRewardEntry(DailyRewardKind.coins, 150),
+    DailyRewardEntry(DailyRewardKind.reveal, 1),
+    DailyRewardEntry(DailyRewardKind.chest, 1, bonusCoins: 300),
+  ];
+}
+
 enum RewardDayState { claimed, today, locked }
 
 class DailyRewardDay extends Equatable {
   const DailyRewardDay({
     required this.day,
-    required this.amount,
+    required this.reward,
     required this.state,
-    this.isChest = false,
   });
 
   final int day;
-
-  /// Coins granted on this day.
-  final int amount;
+  final DailyRewardEntry reward;
   final RewardDayState state;
-  final bool isChest;
+
+  bool get isChest => reward.isChest;
+
+  /// Coins this day gives, for the existing cell label and semantics.
+  int get amount => reward.coins > 0 ? reward.coins : reward.amount;
 
   bool get isToday => state == RewardDayState.today;
 
-  DailyRewardDay copyWith({RewardDayState? state}) => DailyRewardDay(
-        day: day,
-        amount: amount,
-        state: state ?? this.state,
-        isChest: isChest,
-      );
+  DailyRewardDay copyWith({RewardDayState? state}) =>
+      DailyRewardDay(day: day, reward: reward, state: state ?? this.state);
 
   @override
-  List<Object?> get props => [day, amount, state, isChest];
+  List<Object?> get props => [day, reward, state];
 }
 
 class DailyRewardState extends Equatable {
   const DailyRewardState(this.days);
 
-  /// MOCK: two days claimed, day 3 is today, the rest locked, day 7 is a chest.
-  factory DailyRewardState.mock() => const DailyRewardState([
-        DailyRewardDay(
-          day: 1,
-          amount: 20,
-          state: RewardDayState.claimed,
-        ),
-        DailyRewardDay(
-          day: 2,
-          amount: 30,
-          state: RewardDayState.claimed,
-        ),
-        DailyRewardDay(day: 3, amount: 40, state: RewardDayState.today),
-        DailyRewardDay(day: 4, amount: 60, state: RewardDayState.locked),
-        DailyRewardDay(day: 5, amount: 80, state: RewardDayState.locked),
-        DailyRewardDay(day: 6, amount: 100, state: RewardDayState.locked),
-        DailyRewardDay(
-          day: 7,
-          amount: 250,
-          state: RewardDayState.locked,
-          isChest: true,
-        ),
-      ]);
+  /// MOCK: two days claimed, day 3 is today, the rest locked.
+  factory DailyRewardState.mock() => DailyRewardState([
+    for (var i = 0; i < DailyRewardTable.days.length; i++)
+      DailyRewardDay(
+        day: i + 1,
+        reward: DailyRewardTable.days[i],
+        state: i < 2
+            ? RewardDayState.claimed
+            : i == 2
+            ? RewardDayState.today
+            : RewardDayState.locked,
+      ),
+  ]);
 
   final List<DailyRewardDay> days;
 
@@ -80,10 +100,10 @@ class DailyRewardMock extends Notifier<DailyRewardState> {
   @override
   DailyRewardState build() => DailyRewardState.mock();
 
-  /// Marks today claimed and returns the amount, or 0 when nothing is claimable.
-  int claimToday() {
+  /// Marks today claimed and returns the claimed day, or null.
+  DailyRewardDay? claimToday() {
     final claimed = state.today;
-    if (claimed == null) return 0;
+    if (claimed == null) return null;
 
     final nextIndex = claimed.day; // 0-based index of the following day
     state = DailyRewardState([
@@ -95,15 +115,16 @@ class DailyRewardMock extends Notifier<DailyRewardState> {
         else
           day,
     ]);
-    return claimed.amount;
+    return claimed;
   }
 
   void reset() => state = DailyRewardState.mock();
 }
 
 final NotifierProvider<DailyRewardMock, DailyRewardState>
-    dailyRewardMockProvider =
-    NotifierProvider<DailyRewardMock, DailyRewardState>(DailyRewardMock.new);
+dailyRewardMockProvider = NotifierProvider<DailyRewardMock, DailyRewardState>(
+  DailyRewardMock.new,
+);
 
 /// True once the calendar was offered by itself in this app run.
 class DailyRewardPrompt extends Notifier<bool> {

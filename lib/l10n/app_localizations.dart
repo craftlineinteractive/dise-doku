@@ -608,6 +608,12 @@ abstract class AppLocalizations {
   /// **'Day {day} reward'**
   String rewardDayTitle(int day);
 
+  /// Claims a daily reward that is not coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim reward'**
+  String get rewardClaimReward;
+
   /// Claims today's reward.
   ///
   /// In en, this message translates to:

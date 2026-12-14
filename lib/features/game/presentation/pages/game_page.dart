@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/feedback/ui_feedback.dart';
+import '../../../../core/feedback/ui_feedback_provider.dart';
 import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -338,6 +340,24 @@ class _GamePageState extends ConsumerState<GamePage>
     );
   }
 
+  /// A light tick per die (every other die above 12), then one success bump
+  /// on the last one.
+  void _playFinishHaptics(UiFeedback feedback, int dice) {
+    final ticks = dice > 12 ? (dice / 2).ceil() : dice;
+    if (ticks <= 0) return;
+    for (var i = 0; i < ticks; i++) {
+      final last = i == ticks - 1;
+      Future<void>.delayed(Duration(milliseconds: 40 + i * 30), () {
+        if (!mounted) return;
+        if (last) {
+          feedback.heavyImpact();
+        } else {
+          feedback.lightImpact();
+        }
+      });
+    }
+  }
+
   Future<void> _handleWin(GameSessionState session) async {
     if (_winInProgress) return;
     _winInProgress = true;
@@ -358,7 +378,12 @@ class _GamePageState extends ConsumerState<GamePage>
       ..unlockNextLevel(session.levelNumber + 1);
 
     // Every die hops once before the completed screen covers the board.
-    if (!ref.read(settingsMockProvider).reduceMotion) {
+    final feedback = ref.read(uiFeedbackProvider);
+    if (ref.read(settingsMockProvider).reduceMotion) {
+      // No stagger: one success bump.
+      feedback.heavyImpact();
+    } else {
+      _playFinishHaptics(feedback, game.dice.length);
       setState(() => _finishing = true);
       await Future<void>.delayed(const Duration(milliseconds: 620));
       if (!mounted) return;

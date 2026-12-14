@@ -52,12 +52,12 @@ void main() {
     await pumpDialog(tester);
 
     expect(find.text('Daily reward'), findsOneWidget);
-    expect(find.text('Claim 40'), findsWidgets);
+    expect(find.text('Claim 100'), findsWidgets);
 
-    await tester.tap(find.text('Claim 40').first);
+    await tester.tap(find.text('Claim 100').first);
     await pumpDialog(tester);
 
     expect(find.text('Day 3 reward'), findsOneWidget);
-    expect(find.text('+40'), findsOneWidget);
+    expect(find.text('+100'), findsOneWidget);
   });
 }

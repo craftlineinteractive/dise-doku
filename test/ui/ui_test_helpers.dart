@@ -19,6 +19,10 @@ class FakeUiFeedback implements UiFeedback {
   int toggles = 0;
   int dialogsOpened = 0;
   int dialogsClosed = 0;
+  int selectionClicks = 0;
+  int lightImpacts = 0;
+  int mediumImpacts = 0;
+  int heavyImpacts = 0;
 
   @override
   void tap() => taps++;
@@ -40,6 +44,18 @@ class FakeUiFeedback implements UiFeedback {
 
   @override
   void dialogClose() => dialogsClosed++;
+
+  @override
+  void selectionClick() => selectionClicks++;
+
+  @override
+  void lightImpact() => lightImpacts++;
+
+  @override
+  void mediumImpact() => mediumImpacts++;
+
+  @override
+  void heavyImpact() => heavyImpacts++;
 }
 
 /// Wraps a widget in the app theme, a ProviderScope and a MaterialApp.

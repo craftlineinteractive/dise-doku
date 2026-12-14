@@ -255,6 +255,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get rewardClaimReward => 'Claim reward';
+
+  @override
   String rewardClaim(int amount) {
     return 'Réclamation $amount';
   }
