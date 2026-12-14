@@ -3,6 +3,8 @@ import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/core/theme/app_text_styles.dart';
 import 'package:disedoku/core/theme/app_theme.dart';
 import 'package:disedoku/l10n/app_localizations.dart';
+import 'package:disedoku/l10n/locale_override.dart';
+import 'package:disedoku/l10n/locale_resolution.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:disedoku/shared_widgets/buttons/icon_game_button.dart';
@@ -18,12 +20,26 @@ Widget routerApp({
 }) {
   return ProviderScope(
     overrides: overrides.cast(),
-    child: MaterialApp.router(
+    child: _TestApp(initialLocation: initialLocation, textScale: textScale),
+  );
+}
+
+/// Mirrors `DiceDokuApp`: the picked language wins over the device one.
+class _TestApp extends ConsumerWidget {
+  const _TestApp({required this.initialLocation, required this.textScale});
+
+  final String initialLocation;
+  final double textScale;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
-      locale: const Locale('en'),
+      locale: ref.watch(localeOverrideProvider),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      localeResolutionCallback: resolveAppLocale,
       routerConfig: buildAppRouter(initialLocation: initialLocation),
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
@@ -34,8 +50,8 @@ Widget routerApp({
           child: child ?? const SizedBox.shrink(),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// Pumps the router at [location] on a fixed surface and advances a few frames

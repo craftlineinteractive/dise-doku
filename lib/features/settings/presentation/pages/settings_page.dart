@@ -5,6 +5,7 @@ import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../l10n/language_catalog.dart';
 import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/controls/game_switch.dart';
@@ -18,6 +19,7 @@ import '../../../../shared_widgets/motion/staggered_entrance.dart';
 import '../../../../shared_widgets/panels/game_panel.dart';
 import '../../../home/data/mock/player_mock.dart';
 import '../../data/mock/settings_mock.dart';
+import '../widgets/language_sheet.dart';
 import '../widgets/settings_row.dart';
 
 /// Settings: audio toggles, legal links, credits and reset.
@@ -30,6 +32,12 @@ class SettingsPage extends ConsumerWidget {
     final controller = ref.read(settingsMockProvider.notifier);
     final animate = !settings.reduceMotion;
     final l10n = context.l10n;
+    final locale = ref.watch(localeOverrideProvider);
+    // "Device language" when the player follows the phone, else the native
+    // name of the picked language.
+    final languageName = locale == null
+        ? l10n.settingsLanguageSystem
+        : (languageFor(locale)?.nativeName ?? locale.toLanguageTag());
 
     return GameScaffold(
       topBar: PageHeader(
@@ -97,6 +105,12 @@ class SettingsPage extends ConsumerWidget {
             child: GamePanel(
               child: Column(
                 children: [
+                  SettingsRow(
+                    icon: AppIconType.language,
+                    label: l10n.settingsLanguage,
+                    subtitle: languageName,
+                    onTap: () => showLanguageSheet(context),
+                  ),
                   SettingsRow(
                     icon: AppIconType.shop,
                     label: l10n.settingsRestore,
