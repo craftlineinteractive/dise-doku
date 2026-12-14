@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
@@ -8,6 +9,7 @@ import 'features/levels/data/asset_level_repository.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/locale_override.dart';
 import 'l10n/locale_resolution.dart';
+import 'shared_widgets/ads/banner_host.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,16 +25,25 @@ Future<void> main() async {
   );
 }
 
-class DiceDokuApp extends ConsumerWidget {
+class DiceDokuApp extends ConsumerStatefulWidget {
   const DiceDokuApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DiceDokuApp> createState() => _DiceDokuAppState();
+}
+
+class _DiceDokuAppState extends ConsumerState<DiceDokuApp> {
+  /// One router for the whole app, so the banner host keeps its state when
+  /// routes change.
+  late final GoRouter _router = buildAppRouter();
+
+  @override
+  Widget build(BuildContext context) {
     return MaterialApp.router(
       title: 'DiceDoku',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
-      routerConfig: buildAppRouter(),
+      routerConfig: _router,
       locale: ref.watch(localeOverrideProvider),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -42,7 +53,14 @@ class DiceDokuApp extends ConsumerWidget {
         return MediaQuery.withClampedTextScaling(
           minScaleFactor: 1.0,
           maxScaleFactor: 1.5,
-          child: child ?? const SizedBox.shrink(),
+          child: Column(
+            children: [
+              Expanded(child: child ?? const SizedBox.shrink()),
+              // The one banner of the app: above the navigator, below every
+              // route, dialog and sheet.
+              BannerHost(router: _router),
+            ],
+          ),
         );
       },
     );

@@ -7,7 +7,9 @@ import 'package:disedoku/l10n/locale_override.dart';
 import 'package:disedoku/l10n/locale_resolution.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:disedoku/shared_widgets/ads/banner_host.dart';
 import 'package:disedoku/shared_widgets/buttons/icon_game_button.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 export '../ui/ui_test_helpers.dart';
@@ -24,15 +26,25 @@ Widget routerApp({
   );
 }
 
-/// Mirrors `DiceDokuApp`: the picked language wins over the device one.
-class _TestApp extends ConsumerWidget {
+/// Mirrors `DiceDokuApp`: the picked language wins over the device one, and
+/// the one banner host sits below the navigator.
+class _TestApp extends ConsumerStatefulWidget {
   const _TestApp({required this.initialLocation, required this.textScale});
 
   final String initialLocation;
   final double textScale;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_TestApp> createState() => _TestAppState();
+}
+
+class _TestAppState extends ConsumerState<_TestApp> {
+  late final GoRouter _router = buildAppRouter(
+    initialLocation: widget.initialLocation,
+  );
+
+  @override
+  Widget build(BuildContext context) {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(),
@@ -40,14 +52,19 @@ class _TestApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeResolutionCallback: resolveAppLocale,
-      routerConfig: buildAppRouter(initialLocation: initialLocation),
+      routerConfig: _router,
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
-          textScaler: TextScaler.linear(textScale),
+          textScaler: TextScaler.linear(widget.textScale),
         ),
         child: DefaultTextStyle(
           style: AppTextStyles.body,
-          child: child ?? const SizedBox.shrink(),
+          child: Column(
+            children: [
+              Expanded(child: child ?? const SizedBox.shrink()),
+              BannerHost(router: _router),
+            ],
+          ),
         ),
       ),
     );

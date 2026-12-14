@@ -58,8 +58,6 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     final width = MediaQuery.sizeOf(context).width;
 
     return GameScaffold(
-      // The splash has no banner: the brand fills the screen.
-      showBanner: false,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
       body: Column(
         children: [
