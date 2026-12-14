@@ -2,6 +2,7 @@ import 'dart:collection';
 import 'dart:convert';
 import 'dart:isolate';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../../game/data/level_repository.dart';
@@ -50,7 +51,7 @@ class AssetLevelRepository implements LevelRepository, LevelPrewarmer {
 
   final LinkedHashMap<int, Map<int, LevelDefinition>> _cache =
       LinkedHashMap<int, Map<int, LevelDefinition>>();
-  final Set<int> _loading = <int>{};
+  final Map<int, Future<void>> _pending = <int, Future<void>>{};
 
   /// The newest error per section, for the lab and the tests.
   final Map<int, String> errors = <int, String>{};
@@ -89,6 +90,32 @@ class AssetLevelRepository implements LevelRepository, LevelPrewarmer {
     return LevelFound(fallback.levelFor(requested));
   }
 
+  /// Reads the section of [number] now and returns its level.
+  ///
+  /// The screen awaits this, so a level above section 1 never shows the sample
+  /// board on a cold start. The sample level is the answer only when the
+  /// section file is missing or corrupt, and a warning is logged then.
+  Future<LevelLookup> levelLookup(int number) async {
+    if (number > totalLevels) return LevelsExhausted(number);
+    final requested = number < 1 ? 1 : number;
+    final section = sectionOf(requested);
+    if (section > maxSections) {
+      debugPrint(
+        'WARNING: section $section of level $requested is outside the '
+        'shipped sections; the sample level is played.',
+      );
+      return LevelFound(fallback.levelFor(requested));
+    }
+    await loadSection(section);
+    final level = _cache[section]?[requested];
+    if (level != null) return LevelFound(level);
+    debugPrint(
+      'WARNING: section $section for level $requested is missing or corrupt '
+      '(${errors[section]}); the sample level is played.',
+    );
+    return LevelFound(fallback.levelFor(requested));
+  }
+
   @override
   LevelDefinition levelFor(int number) {
     final clamped = number > totalLevels
@@ -107,7 +134,9 @@ class AssetLevelRepository implements LevelRepository, LevelPrewarmer {
       if (number < 1) continue;
       final section = sectionOf(number);
       if (section > maxSections) continue;
-      if (_cache.containsKey(section) || _loading.contains(section)) continue;
+      if (_cache.containsKey(section) || _pending.containsKey(section)) {
+        continue;
+      }
       loadSection(section);
     }
   }
@@ -117,10 +146,17 @@ class AssetLevelRepository implements LevelRepository, LevelPrewarmer {
   Future<void> preload(int levelNumber) => loadSection(sectionOf(levelNumber));
 
   /// Reads [section] now and completes when it is in the cache.
-  Future<void> loadSection(int section) async {
-    if (section < 1 || section > maxSections) return;
-    if (_cache.containsKey(section) || _loading.contains(section)) return;
-    _loading.add(section);
+  Future<void> loadSection(int section) {
+    if (section < 1 || section > maxSections) return Future<void>.value();
+    if (_cache.containsKey(section)) return Future<void>.value();
+    final pending = _pending[section];
+    if (pending != null) return pending;
+    final future = _load(section);
+    _pending[section] = future;
+    return future.whenComplete(() => _pending.remove(section));
+  }
+
+  Future<void> _load(int section) async {
     try {
       final source = await (bundle ?? rootBundle).loadString(pathOf(section));
       final maps = await Isolate.run(() => parseSection(source));
@@ -135,8 +171,6 @@ class AssetLevelRepository implements LevelRepository, LevelPrewarmer {
       errors.remove(section);
     } catch (error) {
       errors[section] = '$error';
-    } finally {
-      _loading.remove(section);
     }
   }
 

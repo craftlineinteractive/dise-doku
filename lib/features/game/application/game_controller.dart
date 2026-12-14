@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_durations.dart';
+import '../../levels/data/asset_level_repository.dart';
 import '../../levels/data/generated_level_repository.dart';
 import '../../levels/data/level_prewarmer.dart';
 import '../../levels/domain/solver/hint_provider.dart';
@@ -164,15 +165,30 @@ class GameController extends Notifier<GameSessionState> {
   // ---- Lifecycle ----------------------------------------------------------
 
   /// Loads [levelNumber] from the repository and starts it.
-  void start(int levelNumber) {
+  ///
+  /// The section is awaited, so a level above section 1 shows the loader and
+  /// then the real board, never a sample board on a cold start.
+  Future<void> start(int levelNumber) async {
     final repository = ref.read(levelRepositoryProvider);
-    final level = repository.levelFor(levelNumber);
+    // A fresh session with no game: the page shows its loader until the
+    // level is in.
+    state = GameSessionState(levelNumber: levelNumber);
+
+    LevelDefinition? level;
+    if (repository is AssetLevelRepository) {
+      final lookup = await repository.levelLookup(levelNumber);
+      if (lookup is LevelFound) level = lookup.level;
+    } else if (levelNumber >= 1 && levelNumber <= repository.levelCount) {
+      level = repository.levelFor(levelNumber);
+    }
+
+    // A newer start owns the session now.
+    if (!ref.mounted || state.levelNumber != levelNumber) return;
+    // Past the last level there is no board: the completed screen says so.
+    if (level == null) return;
+
     final game = engine.newGame(level);
-    state = GameSessionState(
-      levelNumber: levelNumber,
-      game: game,
-      clues: engine.evaluate(game),
-    );
+    state = state.copyWith(game: game, clues: engine.evaluate(game));
     // Make the next levels while the player thinks, so Next level is instant.
     final prewarmer = repository is LevelPrewarmer
         ? repository as LevelPrewarmer

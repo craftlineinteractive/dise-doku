@@ -155,6 +155,37 @@ void main() {
     expect(repository.errors[1], contains('schema version'));
   });
 
+  test('levelLookup waits for the section and returns the real level', () async {
+    final repository = AssetLevelRepository(
+      bundle: _FakeBundle({
+        for (var s = 1; s <= 100; s++)
+          'assets/levels/section_${s.toString().padLeft(3, '0')}.json':
+              _section(s, perSection: 100),
+      }),
+      maxSections: 100,
+    );
+
+    for (final level in const [250, 5000, 10000]) {
+      final result = await repository.levelLookup(level);
+      expect(result, isA<LevelFound>());
+      final found = result as LevelFound;
+      expect(found.level.id, '$level');
+      expect(found.level.validate, returnsNormally);
+    }
+  });
+
+  test('levelLookup uses the sample only when the section is missing', () async {
+    final repository = AssetLevelRepository(
+      bundle: _FakeBundle(const {}),
+      maxSections: 3,
+    );
+
+    final result = await repository.levelLookup(250);
+    expect(result, isA<LevelFound>());
+    expect((result as LevelFound).level.id, isNot('250'));
+    expect(repository.errors[3], isNotNull);
+  });
+
   test('a level past the last section uses the fallback', () {
     final repository = AssetLevelRepository(
       bundle: _FakeBundle(const {}),
