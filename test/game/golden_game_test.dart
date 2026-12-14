@@ -4,11 +4,13 @@ import 'package:disedoku/features/game/presentation/models/board_visual.dart';
 import 'package:disedoku/features/game/presentation/models/clue_visual.dart';
 import 'package:disedoku/features/game/presentation/models/die_visual.dart';
 import 'package:disedoku/features/game/presentation/models/mock_boards.dart';
+import 'package:disedoku/features/game/presentation/models/tray_visual.dart';
 import 'package:disedoku/features/game/presentation/widgets/board_view.dart';
 import 'package:disedoku/features/game/presentation/widgets/clue_tile.dart';
 import 'package:disedoku/features/game/presentation/widgets/dice_tray.dart';
 import 'package:disedoku/features/game/presentation/widgets/dice_widget.dart';
 import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
+import 'package:disedoku/features/game/presentation/widgets/lifted_die.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -192,6 +194,57 @@ void main() {
     await expectLater(
       find.byKey(gameGoldenKey),
       matchesGoldenFile('goldens/tray_with_ghost.png'),
+    );
+  });
+
+  testWidgets('die lift steps', (tester) async {
+    await _pumpGolden(
+      tester,
+      Container(
+        color: GameColors.screenFlat,
+        padding: const EdgeInsets.all(20),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final t in [0.0, 0.5, 1.0])
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: SizedBox.square(
+                  dimension: 80,
+                  child: LiftedDie(value: 3, size: 64, fixedLift: t),
+                ),
+              ),
+          ],
+        ),
+      ),
+      surface: const Size(360, 160),
+    );
+
+    await expectLater(
+      find.byKey(gameGoldenKey),
+      matchesGoldenFile('goldens/die_lift_steps.png'),
+    );
+  });
+
+  testWidgets('tray die lifts on select', (tester) async {
+    await _pumpGolden(
+      tester,
+      DiceTray(
+        tray: const TrayVisual(
+          slots: [
+            TraySlotVisual(value: 2, count: 1),
+            TraySlotVisual(value: 3, count: 1),
+            TraySlotVisual(value: 4, count: 1),
+          ],
+        ),
+        slotSize: 46,
+        selectedIndex: 1,
+      ),
+    );
+
+    await expectLater(
+      find.byKey(gameGoldenKey),
+      matchesGoldenFile('goldens/tray_lift.png'),
     );
   });
 
