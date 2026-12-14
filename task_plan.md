@@ -118,3 +118,12 @@ debug-only `/dev/ui-gallery` is the only screen.
 74. **Drag** — `BoardGeometry` reports the real cell rects; a pan on a tray die or a board die carries one floating die, tints the hovered well valid or invalid, and on drop places, moves or returns the die to its tray stack. A pause, restart or drop outside cancels the drag.
 75. **Tests** — lift math at 0, 0.5 and 1, the well cache key, the lift and release widget, the tap path next to the pan, drag tray to well, drag back, drop outside, locked die, and a floating die that does not outlive the drag. Well, lift and tray goldens, and the page goldens at the existing sizes.
 76. **Check** — analyze clean, full suite green, the comparison images in `docs/reference/compare_wells.png` and `compare_tray_lift.png` read by eye, and the "Die lift lab" in `/dev/ui-gallery`.
+
+## Part A — rules, engine and level data (done)
+
+77. **Plan** — `docs/features_and_generation_plan.md`: every rule as a value table, the file list, the JSON changes and the tests (A0).
+78. **Engine** — replace on an occupied normal cell as one atomic undo step, the `hint` die kind that the solver places without a move and without disturbing a player die, the undo barrier after a hint or Clear Decoys, and the free first Clear Decoys allowance (A1, `6400482`).
+79. **Schema v3** — `tier`, explicit `moveLimit`, decoy flag per stack, `schemaVersion 3`, 100 sections of 100 levels, `LevelsExhausted` at 10001, `SectionFeatureConfig` for section 1, lab stats (A2, `a5d02e4`).
+80. **Generator** — `SectionDifficultyMix` (45/40/15, placement constraints), `TierSpec` (final numbers), decoy proof by the solver, deterministic bytes, `--all` and the level table (A3, `ddbedf4`).
+81. **Tests** — 18 tests over all 10000 levels plus 23 focused rule tests (A4, `6a5bcf5`).
+82. **Verify** — analyze clean, full suite green, device pass and the report (A5). Part B waits for "continue Part B".
