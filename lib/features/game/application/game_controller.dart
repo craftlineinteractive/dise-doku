@@ -232,6 +232,13 @@ class GameController extends Notifier<GameSessionState> {
     _apply(next, result);
   }
 
+  /// Puts a lifted die down again without moving it. A cancelled drag and a
+  /// paused app both end here, so no die stays in the air.
+  void clearLift() {
+    if (state.heldCell == null) return;
+    state = state.copyWith(clearHeld: true);
+  }
+
   // ---- Boosters -----------------------------------------------------------
 
   /// Returns true when the hint worked and the caller may spend a booster.
@@ -277,6 +284,7 @@ class GameController extends Notifier<GameSessionState> {
         clearHint: true,
         clearPlaced: true,
         clearInvalid: true,
+        clearHeld: true,
       );
       return true;
     }
@@ -333,6 +341,7 @@ class GameController extends Notifier<GameSessionState> {
       clearPlaced: true,
       clearInvalid: true,
       clearHint: true,
+      clearHeld: true,
     );
   }
 

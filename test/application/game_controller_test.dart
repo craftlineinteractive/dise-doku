@@ -144,6 +144,52 @@ void main() {
     expect(session.game!.movesUsed, 2);
   });
 
+  test('undo puts a lifted die down', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.two);
+    controller.tapCell(0, 0);
+    controller.tapCell(0, 0);
+    expect(container.read(gameControllerProvider).heldCell, isNotNull);
+
+    expect(controller.useUndo(), isTrue);
+    expect(container.read(gameControllerProvider).heldCell, isNull);
+  });
+
+  test('a cleared lift leaves the die in its cell', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.two);
+    controller.tapCell(0, 0);
+    controller.tapCell(0, 0);
+    controller.clearLift();
+
+    final session = container.read(gameControllerProvider);
+    expect(session.heldCell, isNull);
+    expect(session.game!.dieAt(const Position(0, 0)), isNotNull);
+    expect(session.game!.movesUsed, 1);
+  });
+
+  test('restart clears a lifted die', () {
+    final container = containerFor();
+    addTearDown(container.dispose);
+    final controller = container.read(gameControllerProvider.notifier);
+    controller.start(1);
+
+    controller.selectTray(DieValue.two);
+    controller.tapCell(0, 0);
+    controller.tapCell(0, 0);
+    controller.restart();
+
+    expect(container.read(gameControllerProvider).heldCell, isNull);
+  });
+
   test('a locked die refuses with a shake', () {
     final container = containerFor(SampleLevels.all[2]);
     addTearDown(container.dispose);

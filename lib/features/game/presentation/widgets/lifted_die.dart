@@ -80,10 +80,12 @@ class _LiftedDieState extends State<LiftedDie>
     }
   }
 
-  void _animate({required double target, required Duration duration, required Curve curve}) {
+  /// Animates the raw controller linearly; the builder applies the ease, so an
+  /// overshoot curve is not cut off by the controller's 0..1 clamp.
+  void _animate({required double target, required Duration duration}) {
     final controller = _controller ??= _createController();
     setState(() => _lowering = target == 0);
-    controller.animateTo(target, duration: duration, curve: curve);
+    controller.animateTo(target, duration: duration);
   }
 
   @override
@@ -92,17 +94,9 @@ class _LiftedDieState extends State<LiftedDie>
     if (widget.fixedLift != null) return;
     if (widget.lifted == oldWidget.lifted) return;
     if (widget.lifted) {
-      _animate(
-        target: 1,
-        duration: AppDurations.liftUp,
-        curve: AppCurves.pop,
-      );
+      _animate(target: 1, duration: AppDurations.liftUp);
     } else {
-      _animate(
-        target: 0,
-        duration: AppDurations.liftDown,
-        curve: AppCurves.smooth,
-      );
+      _animate(target: 0, duration: AppDurations.liftDown);
     }
   }
 
@@ -123,8 +117,11 @@ class _LiftedDieState extends State<LiftedDie>
     return AnimatedBuilder(
       animation: controller,
       builder: (context, _) {
-        final t = controller.value;
-        final dip = _lowering ? DieLift.landingSquash(1 - t) : 0.0;
+        final raw = controller.value;
+        final t = _lowering
+            ? 1 - AppCurves.smooth.transform(1 - raw)
+            : AppCurves.pop.transform(raw).clamp(0.0, 1.0);
+        final dip = _lowering ? DieLift.landingSquash(1 - raw) : 0.0;
         return _dieAt(t, dip);
       },
     );
