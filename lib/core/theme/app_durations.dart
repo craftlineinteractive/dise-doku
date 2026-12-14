@@ -18,4 +18,16 @@ abstract final class AppDurations {
 
   /// One sweep of the shimmer on a hidden clue tile.
   static const Duration shimmer = Duration(milliseconds: 1800);
+
+  /// A die rises out of its well with a slight overshoot.
+  static const Duration liftUp = Duration(milliseconds: 150);
+
+  /// A die is put down, with a small squash on landing.
+  static const Duration liftDown = Duration(milliseconds: 170);
+
+  /// A die glides into a well after a tap.
+  static const Duration dieGlide = Duration(milliseconds: 100);
+
+  /// A dragged die flies back to where it came from.
+  static const Duration dieFlyBack = Duration(milliseconds: 160);
 }

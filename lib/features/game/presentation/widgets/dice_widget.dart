@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-import '../../../../core/theme/app_shadows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/locale_override.dart';
@@ -15,6 +14,9 @@ import 'dice_animations.dart';
 /// The face is a [DiePainter]; locked and decoy dice get a corner badge so the
 /// state never relies on colour alone. Animations are opt-in: pass a trigger
 /// and the matching wrapper plays once when it changes.
+///
+/// This widget draws a die where it is. A die that the player picks up is
+/// wrapped in [LiftedDie], which adds the rise, the scale and the shadow.
 class DiceWidget extends StatelessWidget {
   const DiceWidget({
     super.key,
@@ -22,7 +24,7 @@ class DiceWidget extends StatelessWidget {
     required this.size,
     this.kind = DieKind.normal,
     this.dragging = false,
-    this.lifted = false,
+    this.lift = 0,
     this.landTrigger = 0,
     this.shakeTrigger = 0,
     this.poofTrigger = 0,
@@ -34,19 +36,20 @@ class DiceWidget extends StatelessWidget {
   final int value;
   final double size;
   final DieKind kind;
+
+  /// A die under the finger: full lift, thicker side, no animation.
   final bool dragging;
 
-  /// The player picked this die up (from the tray or the board): it grows a
-  /// little and casts a shadow, so the pick is visible without a tint.
-  final bool lifted;
+  /// 0..1 lift, so the beige side thickens as the die rises.
+  final double lift;
 
   final int landTrigger;
   final int shakeTrigger;
   final int poofTrigger;
   final bool wiggle;
 
-  /// Draw the die alone, exactly [size] square, with no box or shadow: a die
-  /// on the board fills its cell and never peeks into the gap.
+  /// Draw the die alone, exactly [size] square, with no box: a die on the
+  /// board sits inside its well and never peeks into the gap.
   final bool tight;
 
   final String? semanticLabel;
@@ -61,24 +64,14 @@ class DiceWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget die = RepaintBoundary(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(
-            BoardMetrics.dieRadius(size),
-          ),
-          // A resting die keeps a soft contact shadow; a held one floats.
-          boxShadow: dragging
-              ? AppShadows.drag
-              : lifted
-              ? AppShadows.lifted
-              : tight
-              ? null
-              : AppShadows.die,
-        ),
-        child: SizedBox.square(
-          dimension: size,
-          child: CustomPaint(
-            painter: DiePainter(value: value, kind: kind, dragging: dragging),
+      child: SizedBox.square(
+        dimension: size,
+        child: CustomPaint(
+          painter: DiePainter(
+            value: value,
+            kind: kind,
+            dragging: dragging,
+            lift: lift,
           ),
         ),
       ),
@@ -108,15 +101,6 @@ class DiceWidget extends StatelessWidget {
           ),
         ],
       );
-    }
-
-    if (dragging) {
-      die = Transform.rotate(
-        angle: BoardMetrics.dragTiltRadians,
-        child: Transform.scale(scale: BoardMetrics.dragLiftRatio, child: die),
-      );
-    } else if (lifted) {
-      die = Transform.scale(scale: BoardMetrics.liftedScale, child: die);
     }
 
     die = DicePoof(trigger: poofTrigger, size: size, child: die);

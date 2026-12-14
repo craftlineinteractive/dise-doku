@@ -2,8 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_durations.dart';
 import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -12,7 +10,7 @@ import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/indicators/count_badge.dart';
 import '../models/tray_visual.dart';
 import '../painters/board_metrics.dart';
-import 'dice_widget.dart';
+import 'lifted_die.dart';
 
 /// Flat tray of available dice.
 ///
@@ -82,7 +80,8 @@ class DiceTray extends StatelessWidget {
   }
 }
 
-/// One tray slot: a die, a count badge and a lift when selected.
+/// One tray slot: a die that lifts when selected, plus a count badge that
+/// stays on the surface.
 class TraySlot extends StatelessWidget {
   const TraySlot({
     super.key,
@@ -121,20 +120,11 @@ class TraySlot extends StatelessWidget {
               clipBehavior: Clip.none,
               alignment: Alignment.center,
               children: [
-                AnimatedContainer(
-                  duration: AppDurations.fast,
-                  decoration: BoxDecoration(
-                    borderRadius: AppRadii.iconButtonAll,
-                    color: selected
-                        ? AppColors.blue.withValues(alpha: 0.2)
-                        : AppColors.transparent,
-                  ),
-                  padding: EdgeInsets.all(size * 0.04),
-                  child: DiceWidget(
-                    value: slot.value,
-                    size: size,
-                    kind: slot.die.kind,
-                  ),
+                LiftedDie(
+                  value: slot.value,
+                  size: size,
+                  kind: slot.die.kind,
+                  lifted: selected,
                 ),
                 if (!slot.isUsedUp && !slot.isUnlimited)
                   Positioned(

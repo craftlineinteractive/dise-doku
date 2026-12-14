@@ -24,6 +24,20 @@ abstract final class BoardMetrics {
   /// How much of the state colour a cell takes when highlighted.
   static const double cellTintRatio = 0.5;
 
+  // ---- Recessed well ------------------------------------------------------
+  /// Thickness of the top and left inner shadow, as a share of the cell.
+  static const double wellShadowRatio = 0.07;
+
+  /// Thickness of the bottom and right inner highlight.
+  static const double wellHighlightRatio = 0.025;
+
+  /// Even ring of well floor left around a die that rests in a cell.
+  static const double dieRimRatio = 0.035;
+
+  /// Die size inside a cell: the cell minus the rim on both sides.
+  static double dieInCell(double cellSize) =>
+      cellSize * (1 - dieRimRatio * 2);
+
   // ---- Die ---------------------------------------------------------------
   /// Same share as [cellRadiusRatio]: the die and its cell share one radius.
   static const double dieRadiusRatio = cellRadiusRatio;
@@ -50,6 +64,9 @@ abstract final class BoardMetrics {
   /// Scale of a die the player picked up on the board or in the tray.
   static const double liftedScale = 1.14;
   static const double ghostScale = 1.35;
+
+  /// Lift the floating die by this share of its size above the finger.
+  static const double fingerLiftRatio = 0.5;
 
   // ---- Motion ------------------------------------------------------------
   static const double landSquashRatio = 0.2;

@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/rendering.dart';
 
 import '../../../../core/theme/app_game_colors.dart';
 import '../models/die_visual.dart';
 import 'board_metrics.dart';
+import 'die_lift.dart';
 
 /// Pip positions for a face, in unit coordinates (0..1) of the die face.
 ///
@@ -58,34 +61,59 @@ Color dieFaceColorFor(DieKind kind) => switch (kind) {
   DieKind.locked || DieKind.normal => GameColors.dieFace,
 };
 
-/// Paints one flat 2D die: a rounded square with plain pips.
+/// Paints one die: a rounded face with flat pips, over a beige side lip.
 ///
-/// No lip, no edge, no gloss, no inner shadow. A die has to read on the board,
-/// so the paint is a single solid colour and the pips are flat circles.
+/// The lip is thin at rest and thicker as the die lifts, so a picked-up die
+/// reads as a solid block seen from above. No gloss, no inner shadow.
 class DiePainter extends CustomPainter {
-  DiePainter({required this.value, required this.kind, this.dragging = false});
+  DiePainter({
+    required this.value,
+    required this.kind,
+    this.dragging = false,
+    this.lift = 0,
+  });
 
   final int value;
   final DieKind kind;
+
+  /// A die under the finger draws with a full lift and no animation.
   final bool dragging;
+
+  /// 0 resting, 1 fully lifted. Drives the beige side thickness.
+  final double lift;
 
   final Paint _fill = Paint()
     ..isAntiAlias = true
     ..style = PaintingStyle.fill;
+
+  double get _effectiveLift => dragging ? 1 : lift;
 
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.shortestSide;
     final left = (size.width - s) / 2;
     final top = (size.height - s) / 2;
-    final rect = Rect.fromLTWH(left, top, s, s);
-    final radius = Radius.circular(BoardMetrics.dieRadius(s));
-    final body = RRect.fromRectAndRadius(rect, radius);
 
+    // The die is seen from above: a square face with a beige side below it.
+    // Face and side together fill the box, so the die stays centred.
+    final lip = s * DieLift.lipRatio(_effectiveLift);
+    final faceSide = math.max(s - lip, 1.0);
+    final radius = Radius.circular(BoardMetrics.dieRadius(faceSide));
+
+    if (lip > 0.01) {
+      final lipRect = Rect.fromLTWH(left, top + lip, faceSide, faceSide);
+      _fill.color = _lipColorFor(kind);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(lipRect, radius),
+        _fill,
+      );
+    }
+
+    final face = Rect.fromLTWH(left, top, faceSide, faceSide);
     _fill.color = dieFaceColorFor(kind);
-    canvas.drawRRect(body, _fill);
+    canvas.drawRRect(RRect.fromRectAndRadius(face, radius), _fill);
 
-    _paintPips(canvas, rect, s);
+    _paintPips(canvas, face, faceSide);
   }
 
   void _paintPips(Canvas canvas, Rect face, double s) {
@@ -115,7 +143,16 @@ class DiePainter extends CustomPainter {
     }
   }
 
+  Color _lipColorFor(DieKind kind) => switch (kind) {
+    DieKind.decoy => GameColors.dieDecoyLip,
+    DieKind.ghost => GameColors.dieGhostLip,
+    DieKind.locked || DieKind.normal => GameColors.dieLip,
+  };
+
   @override
   bool shouldRepaint(DiePainter old) =>
-      old.value != value || old.kind != kind || old.dragging != dragging;
+      old.value != value ||
+      old.kind != kind ||
+      old.dragging != dragging ||
+      old.lift != lift;
 }

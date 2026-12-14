@@ -5,7 +5,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/locale_override.dart';
 import '../models/board_visual.dart';
 import '../painters/cell_painter.dart';
-import 'dice_widget.dart';
+import '../painters/board_metrics.dart';
+import 'lifted_die.dart';
 
 /// One grid slot: either a hole (nothing drawn) or an inset cell that can hold
 /// a die, glow as a drop target, or pulse as a hint.
@@ -96,7 +97,9 @@ class _BoardCellState extends State<BoardCell>
     );
 
     final die = cell.die;
-    // The die fills its cell: same size, same radius, same origin.
+    // The die sits inside the well with an even rim of floor on all sides.
+    final dieSize = BoardMetrics.dieInCell(widget.size);
+    final dpr = MediaQuery.devicePixelRatioOf(context);
 
     return Semantics(
       label: _semanticsLabel(context.l10n),
@@ -123,16 +126,18 @@ class _BoardCellState extends State<BoardCell>
                           painter: CellPainter(
                             state: state,
                             pulse: pulseWave(_hintController.value),
+                            devicePixelRatio: dpr,
                           ),
                         ),
                       ),
                     ),
                   ),
+                  // A lifted die leaves its well: the floor shows until the
+                  // die is placed again.
                   if (die != null)
-                    DiceWidget(
+                    LiftedDie(
                       value: die.value,
-                      size: widget.size,
-                      tight: true,
+                      size: dieSize,
                       kind: die.kind,
                       lifted: widget.lifted,
                       landTrigger: widget.landTrigger,

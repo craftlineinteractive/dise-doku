@@ -19,6 +19,11 @@ abstract final class GameColors {
   static const Color dieGhostFill = Color(0x4DFFFFFF);
   static const Color dieGhostPip = Color(0x99707A90);
 
+  /// The beige side of a die, seen below the face. Thicker when lifted.
+  static const Color dieLip = Color(0xFFE7DCC3);
+  static const Color dieDecoyLip = Color(0xFFE5C48A);
+  static const Color dieGhostLip = Color(0x33FFFFFF);
+
   // ---- HUD ----------------------------------------------------------------
   /// Dark navy of the moves chip.
   static const Color hudChip = Color(0xFF161D33);
@@ -34,6 +39,14 @@ abstract final class GameColors {
   static const Color cellHighlightGreen = Color(0xFF3FCB84);
   static const Color cellHighlightRed = Color(0xFFF2705F);
   static const Color cellHintGold = Color(0xFFFFD969);
+
+  /// The recessed well: a navy-grey inner shadow at the top-left and a white
+  /// inner highlight at the bottom-right. Both fade away from the rim.
+  static const Color wellShadow = Color(0xFF5A6579);
+  static const Color wellHighlight = Color(0xFFFFFFFF);
+
+  /// The soft ground shadow under a lifted die.
+  static const Color dieGroundShadow = Color(0xFF2C3548);
 
 
   // ---- Clue tiles ---------------------------------------------------------
@@ -52,6 +65,12 @@ abstract final class GameColors {
 
   // ---- Board backdrop, tray ----------------------------------------------
   static const Color boardPanel = Color(0xFFDCE3EC);
+
+  /// A valid drop target: a light tint of the well floor.
+  static const Color wellDropTint = Color(0xFFEDF2F8);
+
+  /// An invalid drop target: a red tint of the well floor.
+  static const Color wellInvalidTint = Color(0xFFF3D6D2);
   static const Color trayPanel = Color(0xFFCBD3E1);
   static const Color traySlot = Color(0xFFDCE2EC);
 }

@@ -83,7 +83,7 @@ void main() {
     }
   });
 
-  testWidgets('a die fills its cell exactly', (tester) async {
+  testWidgets('a die sits in its well with an even rim', (tester) async {
     const size = 48.0;
     await tester.pumpWidget(
       testApp(
@@ -102,17 +102,24 @@ void main() {
     await tester.pump();
 
     expect(tester.getSize(find.byType(BoardCell)), const Size(size, size));
-    expect(tester.getSize(find.byType(DiceWidget)), const Size(size, size));
+
+    // The die leaves a thin ring of well floor on all four sides.
+    final rim = size * BoardMetrics.dieRimRatio;
+    final dieSize = size - rim * 2;
+    expect(BoardMetrics.dieInCell(size), dieSize);
+    expect(tester.getSize(find.byType(DiceWidget)), Size(dieSize, dieSize));
 
     final cellPaint = tester
         .widgetList<CustomPaint>(find.byType(CustomPaint))
         .firstWhere((paint) => paint.painter is CellPainter);
     expect(tester.getSize(find.byWidget(cellPaint)), const Size(size, size));
 
-    // Both boxes sit in the same cell, so their origins match.
-    expect(
-      tester.getTopLeft(find.byType(DiceWidget)),
-      tester.getTopLeft(find.byType(BoardCell)),
-    );
+    // The die is centred, so the rim is the same on every side.
+    final cellRect = tester.getRect(find.byType(BoardCell));
+    final dieRect = tester.getRect(find.byType(DiceWidget));
+    expect(dieRect.left - cellRect.left, closeTo(rim, 1e-9));
+    expect(cellRect.right - dieRect.right, closeTo(rim, 1e-9));
+    expect(dieRect.top - cellRect.top, closeTo(rim, 1e-9));
+    expect(cellRect.bottom - dieRect.bottom, closeTo(rim, 1e-9));
   });
 }
