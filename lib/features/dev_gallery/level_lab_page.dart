@@ -112,6 +112,15 @@ class _LevelLabPageState extends State<LevelLabPage> {
 
   void _reset() => _load(_number);
 
+  /// The decoy faces of a level, for the lab stats line.
+  static String _decoyInfo(LevelDefinition level) {
+    final values = [
+      for (final stack in level.tray)
+        if (stack.isDecoy) '${stack.value.value}x${stack.count ?? '?'}',
+    ];
+    return values.isEmpty ? '-' : values.join(',');
+  }
+
   @override
   Widget build(BuildContext context) {
     final view = GameStateMapper.map(_game, _engine.evaluate(_game));
@@ -144,12 +153,14 @@ class _LevelLabPageState extends State<LevelLabPage> {
             padding: const EdgeInsets.all(AppSpacing.sm),
             child: Text(
               'Level $_number · section ${(_number - 1) ~/ 100 + 1} · '
+              '${level.tierName} · '
               '${level.rows}x${level.cols} · '
               'cells ${level.playablePositions.length} · '
               'filled ${level.parMoves + level.lockedDice.length} · '
+              'locked ${level.lockedDice.length} · '
+              'decoy ${_decoyInfo(level)} · '
               'hidden ${level.clues.where((c) => c.isHidden).length} · '
-              'tags ${level.tags.isEmpty ? '-' : level.tags.join(',')} · '
-              'peak ${level.tags.contains('peak') ? 'yes' : 'no'}\n'
+              'tags ${level.tags.isEmpty ? '-' : level.tags.join(',')}\n'
               'par ${level.parMoves} · '
               'moves ${level.moveLimit ?? 'unlimited'} · '
               'nodes ${_report.solverNodes} · '

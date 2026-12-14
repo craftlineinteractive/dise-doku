@@ -26,6 +26,9 @@ class GeneratedLevelRepository implements LevelRepository, LevelPrewarmer {
       LinkedHashMap<int, LevelDefinition>();
   final Set<int> _building = <int>{};
 
+  @override
+  int get levelCount => totalLevels;
+
   /// How many levels the cache holds right now.
   int get cachedCount => _cache.length;
 

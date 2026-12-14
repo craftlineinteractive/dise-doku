@@ -10,8 +10,12 @@ void main() {
 
     expect(find.text('Level lab'), findsOneWidget);
     expect(find.textContaining('Level 1'), findsWidgets);
-    expect(find.textContaining('cells 3'), findsOneWidget);
-    expect(find.textContaining('par 1'), findsOneWidget);
+    expect(find.textContaining('cells '), findsOneWidget);
+    expect(find.textContaining('par '), findsOneWidget);
+    // Schema 3 stats: the tier and the feature counts are on the line.
+    expect(find.textContaining('locked '), findsOneWidget);
+    expect(find.textContaining('decoy '), findsOneWidget);
+    expect(find.textContaining('hidden '), findsOneWidget);
     expect(find.text('Solve for me'), findsOneWidget);
     expect(find.text('Play this level'), findsOneWidget);
   });

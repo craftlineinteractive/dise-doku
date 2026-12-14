@@ -37,7 +37,7 @@ class AssetLevelRepository implements LevelRepository, LevelPrewarmer {
     this.bundle,
     this.fallback = const SampleLevelRepository(),
     this.levelsPerSection = 100,
-    this.maxSections = 10,
+    this.maxSections = 100,
     this.cacheSections = 3,
   });
 
@@ -68,20 +68,37 @@ class AssetLevelRepository implements LevelRepository, LevelPrewarmer {
   int get loadedSections => _cache.length;
 
   @override
-  LevelDefinition levelFor(int number) {
-    final section = sectionOf(number);
+  int get levelCount => totalLevels;
+
+  /// Asks for one level. Anything above the last level is a typed result, not
+  /// an error, so the end of the game is a screen and not a crash.
+  LevelLookup lookup(int number) {
+    if (number > totalLevels) return LevelsExhausted(number);
+    final requested = number < 1 ? 1 : number;
+    final section = sectionOf(requested);
     final levels = _cache.remove(section);
     if (levels != null) {
       _cache[section] = levels;
-      final level = levels[number];
-      if (level != null) return level;
-      return fallback.levelFor(number);
+      final level = levels[requested];
+      return LevelFound(level ?? fallback.levelFor(requested));
     }
     if (section <= maxSections) {
       // Load it for the next call, and keep playing something now.
-      prewarmFrom(number, count: 1);
+      prewarmFrom(requested, count: 1);
     }
-    return fallback.levelFor(number);
+    return LevelFound(fallback.levelFor(requested));
+  }
+
+  @override
+  LevelDefinition levelFor(int number) {
+    final clamped = number > totalLevels
+        ? totalLevels
+        : (number < 1 ? 1 : number);
+    final result = lookup(clamped);
+    return switch (result) {
+      LevelFound(:final level) => level,
+      LevelsExhausted() => fallback.levelFor(clamped),
+    };
   }
 
   @override

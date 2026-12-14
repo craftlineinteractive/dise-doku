@@ -34,6 +34,7 @@ class LevelDefinition extends Equatable {
     required this.moveLimit,
     required this.parMoves,
     Map<Position, int> solution = const {},
+    this.tierName = '',
     this.difficulty = 0,
     List<String> tags = const [],
   }) : holes = Set.unmodifiable(holes),
@@ -43,8 +44,8 @@ class LevelDefinition extends Equatable {
        solution = Map.unmodifiable(solution),
        tags = List.unmodifiable(tags);
 
-  /// The newest level JSON. Version 1 files are not read.
-  static const int schemaVersion = 2;
+  /// The newest level JSON. Older files are not read.
+  static const int schemaVersion = 3;
 
   /// No clue may ask for more than this.
   static const int maxTarget = 18;
@@ -66,6 +67,9 @@ class LevelDefinition extends Equatable {
 
   final int parMoves;
   final Map<Position, int> solution;
+
+  /// `easy`, `medium` or `hard`, from schema 3. Empty in hand-made levels.
+  final String tierName;
 
   /// The level's difficulty score, for the level table and the lab.
   final int difficulty;
@@ -364,6 +368,7 @@ class LevelDefinition extends Equatable {
     'tray': [for (final stack in tray) stack.toJson()],
     'moveLimit': moveLimit,
     'par': parMoves,
+    if (tierName.isNotEmpty) 'tier': tierName,
     'solution': [
       for (final entry in solution.entries)
         {'r': entry.key.row, 'c': entry.key.col, 'v': entry.value},
@@ -415,6 +420,7 @@ class LevelDefinition extends Equatable {
             entry['c']! as int,
           ): entry['v']! as int,
       },
+      tierName: (json['tier'] as String?) ?? '',
       difficulty: (json['difficulty'] as int?) ?? 0,
       tags: [
         for (final tag in (json['tags'] as List? ?? const [])) tag as String,
@@ -451,6 +457,7 @@ class LevelDefinition extends Equatable {
     moveLimit,
     parMoves,
     solution,
+    tierName,
     difficulty,
     tags,
   ];
