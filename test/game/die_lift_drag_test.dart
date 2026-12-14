@@ -3,6 +3,7 @@ import 'package:disedoku/features/game/application/game_controller.dart';
 import 'package:disedoku/features/game/domain/domain.dart';
 import 'package:disedoku/features/game/presentation/widgets/dice_tray.dart';
 import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
+import 'package:disedoku/features/game/presentation/widgets/lifted_die.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -116,6 +117,91 @@ void main() {
     final session = _session(tester);
     expect(session.game!.dice, hasLength(before));
     expect(session.game!.movesUsed, 0);
+  });
+
+  testWidgets('a tap still places a die now that a pan is possible', (
+    tester,
+  ) async {
+    await pumpRoute(tester, AppRoutes.gameFor(7));
+
+    final target = _firstEmptyCell(tester)!;
+    await tester.tap(find.byKey(const ValueKey<String>('tray-slot-0')));
+    await tester.pump();
+    await tester.tap(_cellKey(target.$1, target.$2));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+
+    final session = _session(tester);
+    expect(session.game!.dieAt(Position(target.$1, target.$2)), isNotNull);
+    expect(session.game!.movesUsed, 1);
+  });
+
+  testWidgets('a tapped die lifts in its well, then moves', (tester) async {
+    await pumpRoute(tester, AppRoutes.gameFor(7));
+
+    final first = _firstEmptyCell(tester)!;
+    await tester.tap(find.byKey(const ValueKey<String>('tray-slot-0')));
+    await tester.pump();
+    await tester.tap(_cellKey(first.$1, first.$2));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+
+    LiftedDie dieIn(int row, int col) => tester.widget<LiftedDie>(
+      find.descendant(
+        of: _cellKey(row, col),
+        matching: find.byType(LiftedDie),
+      ),
+    );
+
+    await tester.tap(_cellKey(first.$1, first.$2));
+    await tester.pump();
+    expect(dieIn(first.$1, first.$2).lifted, isTrue);
+
+    final session = _session(tester);
+    final next = session.game!.level.emptyPositions.firstWhere(
+      (position) =>
+          position != Position(first.$1, first.$2) &&
+          session.game!.dieAt(position) == null &&
+          find
+              .byKey(
+                ValueKey<String>('cell-${position.row}-${position.col}'),
+              )
+              .evaluate()
+              .isNotEmpty,
+    );
+    await tester.tap(_cellKey(next.row, next.col));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(_session(tester).game!.dieAt(next), isNotNull);
+    expect(_session(tester).heldCell, isNull);
+    // The die left its old well, so nothing is lifted there any more.
+    expect(
+      find.descendant(
+        of: _cellKey(first.$1, first.$2),
+        matching: find.byType(LiftedDie),
+      ),
+      findsNothing,
+    );
+  });
+
+  testWidgets('a locked die cannot be dragged', (tester) async {
+    await pumpRoute(tester, AppRoutes.gameFor(7));
+
+    final locked = Position(1, 1);
+    final session = _session(tester);
+    expect(session.game!.dieAt(locked)?.isLocked, isTrue);
+    final target = _firstEmptyCell(tester)!;
+
+    await _drag(
+      tester,
+      tester.getCenter(_cellKey(locked.row, locked.col)),
+      tester.getCenter(_cellKey(target.$1, target.$2)),
+    );
+
+    expect(_session(tester).game!.dieAt(locked), isNotNull);
+    expect(_session(tester).game!.dieAt(Position(target.$1, target.$2)), isNull);
+    expect(_session(tester).game!.movesUsed, 0);
   });
 
   testWidgets('a drag does not leave a floating die behind', (tester) async {
