@@ -23,3 +23,18 @@ PARTIAL: 2, 3, 5, 9.
 DONE: 1.
 
 The steps below this file fix only these rows.
+
+## Final status (after the fixes)
+
+| # | Item | Final status | Proof |
+|---|------|--------------|-------|
+| 1 | Tray replace and ghost slot | DONE | unchanged from the audit |
+| 2 | Hint die bulb, free hint, ad seam | DONE | `dice_widget.dart` hint badge + `HintBadgePainter`; `game_page.dart` free hint, `hint_ad_dialog.dart`, release shows "Ad is not connected in this build" |
+| 3 | Clear Decoys lock, tutorial, free use | DONE | `clear_decoys_tutorial.dart`, `game_page.dart` `_maybeStartClearTutorial`, `player_mock.dart` `clearDecoysTutorialSeen` |
+| 4 | NewFeatureChip | DONE | `new_feature_chip.dart`, `section_features.dart` `newAt`/`isNewAt`, `game_page.dart` `_featureRow`, `booster_button.dart` NEW capsule |
+| 5 | Finish hop and haptics | DONE | `game_page.dart` `_playFinishHaptics`, `haptic_ui_feedback.dart`, `main.dart` provider override |
+| 6 | Level Completed screen | DONE | `level_complete_page.dart`, route `/level-complete/:level`; `win_dialog.dart` removed |
+| 7 | Chest feature | DONE | `chest_rewards.dart`, `level_complete_page.dart` `_ChestCard`, tests in `chest_rewards_test.dart` and `level_complete_test.dart` |
+| 8 | One persistent banner host | DONE | `banner_host.dart`, `main.dart` builder, `banner_host_test.dart` |
+| 9 | Daily reward table | DONE | `daily_reward_mock.dart` `DailyRewardTable`, `daily_reward_dialog.dart` credit |
+| 10 | End of game | DONE | `level_complete_page.dart` `_isLastLevel`, `allLevelsCompleted` |

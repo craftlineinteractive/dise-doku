@@ -152,3 +152,32 @@ debug-only `/dev/ui-gallery` is the only screen.
     Arabic, Devanagari, Chinese and Japanese.
 92. **Verify** — analyze clean, 523 tests pass, settings and the language sheet
     checked by eye, the app run in Russian on the emulator.
+
+## Phase 11 — Part B audit, gaps and level load fix (done)
+
+93. **Audit** — `docs/part_b_audit.md`: 1 DONE, 4 MISSING, 5 PARTIAL
+    (`2075701`).
+94. **Level load** — the game page awaits the section through
+    `AssetLevelRepository.levelLookup` and shows the loader meanwhile; the
+    sample level is used only for a missing or corrupt section, with a logged
+    warning. Tests open levels 250, 5000 and 10000 directly (`951b192`).
+95. **Banner host** — one `BannerHost` in the `MaterialApp.router` builder,
+    below the navigator, hidden only on splash; the per-page `BannerSlot` is
+    gone (`5817f7d`).
+96. **Tutorial and chips** — level 12 forced Clear Decoys tutorial with a
+    spotlight that blocks other input, and `NewFeatureChip` for the unlock
+    level plus two, newest first; button NEW capsule on Clear Decoys and
+    Reveal (`bfca3e9`).
+97. **Completed screen** — `/level-complete/:level` with huge level number,
+    bouncing dice, chest card, Continue and Home; `ChestRewards`; level 10000
+    shows "All levels completed"; the win dialog is removed (`5061b1e`).
+98. **Haptics and daily table** — `HapticUiFeedback` on the existing
+    `UiFeedback` seam, finish ticks and success bump, reduce motion handled;
+    `DailyRewardTable` with the fixed 7 days (`192ea52`).
+99. **Integration test** — `integration_test/app_flow_test.dart` with real
+    taps and drags on the emulator: solve, drag out and back, replace, and the
+    level 12 tutorial block (`8b247d6`).
+100. **Verify** — analyze clean, 567 widget/unit tests pass, 4 integration
+     tests pass on `emulator-5554`, changed goldens regenerated and read,
+     device screenshots in `docs/reference/part_b_*.png`, translation
+     throttle recorded in `docs/translation_status.md`.

@@ -375,3 +375,68 @@ language once its file exists, so nothing half-translated is shown.
 
 Serbian kept 41 values in English because the round trip lost their
 placeholders; the tool put them back to English on purpose.
+
+## Part B audit, gaps and level load fix
+
+### What changed
+
+- **Audit**: `docs/part_b_audit.md` lists all 10 Part B items before the fix.
+  Row 1 was DONE; rows 2, 3, 5 and 9 were PARTIAL; rows 4, 6, 7, 8 and 10
+  were MISSING.
+- **Level load**: `AssetLevelRepository.levelLookup` awaits the section file;
+  `GameController.start` awaits it and leaves `game` null so the game page
+  shows `GameLoader`. The sample level is used only for a missing or corrupt
+  section and a `WARNING:` line is logged. `loadSection` now shares one
+  pending future per section.
+- **Banner**: `BannerHost` sits in the `MaterialApp.router` builder in a
+  `Column` under the navigator, flush with the bottom (bottom inset only),
+  collapses to 0 when ads are off and hides on `/splash`. The per-page
+  `BannerSlot` and `showBanner` flag are gone.
+- **Clear Decoys tutorial**: level 12 dims the screen and puts the spotlight
+  on the Clear Decoys button. Only a tap on the spotlight works; it uses the
+  booster free of charge and marks `clearDecoysTutorialSeen`. A restart
+  before the use shows it again.
+- **NEW chips**: `NewFeatureChip` under the hearts row, up to two, newest
+  unlock first, from `SectionFeatureConfig.newAt` only. Clear Decoys and
+  Reveal booster buttons show a yellow NEW capsule on the same levels.
+- **Completed screen**: `/level-complete/:level` replaces the win dialog.
+  Level number, "Completed", flat confetti, three tilted dice (level dice or
+  3, 5, 6) with one controller, chest card from `ChestRewards` (levels 11 to
+  20 fill the first bar, chests at 20, 30, ...), open animation then
+  `RewardDialog`, Continue, underlined Home, system back goes Home. Level
+  10000 shows "All levels completed" and no Continue.
+- **Haptics**: `UiFeedback` gained `selectionClick`, `lightImpact`,
+  `mediumImpact`, `heavyImpact`; `HapticUiFeedback` uses the platform
+  `HapticFeedback` only while the Settings switch is on. The finish hop gives
+  a light tick per die (every other above 12 dice) and a heavy bump on the
+  last; reduce motion gives one heavy bump.
+- **Daily rewards**: `DailyRewardTable` has day 1 50 coins, day 2 1 Undo,
+  day 3 100 coins, day 4 1 Clear Decoys, day 5 150 coins, day 6 1 Reveal,
+  day 7 300 coins plus 1 chest. Claiming credits the mock player state first.
+  The splash auto-open was left as it was.
+- **Translations**: the Google endpoint answered HTTP 429, so the 16 new keys
+  were filled with the English value in the 24 shipped ARBs and listed in
+  `docs/translation_status.md`.
+
+### Verified
+
+- `flutter analyze` — No issues found.
+- `flutter test` — 567 pass (44 more than the Part B end).
+- `flutter test integration_test -d emulator-5554`
+  `--dart-define=INITIAL_ROUTE=/home` — 4 pass: solve level 1 and Continue to
+  level 2; drag a tray die to a cell and back; replace on an occupied cell;
+  level 12 tutorial blocks Hint and ends on its spot.
+- Goldens regenerated and read: home, shop, settings, language sheet, daily
+  reward, lose dialog, game level 2 and 5, new `level_complete`.
+- Device screenshots (`flutter drive`, `test_driver/integration_test.dart`,
+  `integration_test/screenshots_test.dart`):
+  `docs/reference/part_b_complete_5.png`, `part_b_complete_19.png`,
+  `part_b_complete_20.png`, `part_b_game_11_chips.png`,
+  `part_b_game_12_tutorial.png`, `part_b_game_16_chip.png`.
+- Not verified by hand on a real phone: real haptics feel, real AdMob banner,
+  real keyboard/gesture navigation, and the 16 new keys in the 24 languages.
+
+### Daily reward auto-open note
+
+The splash still sets `dailyRewardOfferProvider`, so Home opens the daily
+reward dialog once per real launch. This was not changed.
