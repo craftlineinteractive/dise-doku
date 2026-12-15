@@ -3,10 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'app/bootstrap.dart';
+import 'core/audio/app_audio_service.dart';
+import 'core/audio/audio_providers.dart';
+import 'core/audio/music_director.dart';
 import 'core/feedback/haptic_ui_feedback.dart';
 import 'core/feedback/ui_feedback_provider.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/time/clock_provider.dart';
 import 'features/game/application/game_controller.dart';
 import 'features/levels/data/asset_level_repository.dart';
 import 'features/profile/application/profile_controller.dart';
@@ -29,6 +33,20 @@ Future<void> main() async {
       overrides: [
         ...boot.overrides(),
         levelRepositoryProvider.overrideWithValue(levels),
+        // Real audio, driven by the saved settings and the app lifecycle.
+        audioServiceProvider.overrideWith((ref) {
+          final audio = AppAudioService(
+            playerFactory: ref.watch(soundPlayerFactoryProvider),
+            clock: ref.watch(clockProvider),
+            musicEnabled: ref.read(settingsProvider).music,
+            sfxEnabled: ref.read(settingsProvider).sfx,
+          );
+          ref.listen(settingsProvider, (_, next) {
+            audio.setSettings(music: next.music, sfx: next.sfx);
+          });
+          ref.onDispose(audio.dispose);
+          return audio;
+        }),
         // Real haptics, on only while the Settings switch is on.
         uiFeedbackProvider.overrideWith((ref) {
           final haptics = ref.watch(settingsProvider.select((s) => s.haptics));
@@ -51,12 +69,17 @@ class _DiceDokuAppState extends ConsumerState<DiceDokuApp>
     with WidgetsBindingObserver {
   /// One router for the whole app, so the banner host keeps its state when
   /// routes change.
-  late final GoRouter _router = buildAppRouter();
+  late final GoRouter _router;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _router = buildAppRouter(
+      observers: [
+        MusicNavigatorObserver(audio: ref.read(audioServiceProvider)),
+      ],
+    );
   }
 
   @override
@@ -67,6 +90,7 @@ class _DiceDokuAppState extends ConsumerState<DiceDokuApp>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    ref.read(audioServiceProvider).handleLifecycle(state);
     // Going to the background: put every pending save on disk now.
     if (state != AppLifecycleState.resumed) {
       ref.read(writeQueueProvider).flushNow();

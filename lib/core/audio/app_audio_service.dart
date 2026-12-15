@@ -262,6 +262,7 @@ class AppAudioService implements AudioService {
   }
 
   /// Pause/resume entry for [WidgetsBindingObserver.didChangeAppLifecycleState].
+  @override
   void handleLifecycle(AppLifecycleState state) {
     if (_disposed) return;
     final foreground = state == AppLifecycleState.resumed;

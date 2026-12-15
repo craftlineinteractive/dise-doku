@@ -512,3 +512,4 @@ Verification:
 - Added `audioplayers` 6.8.1 and read its source for the API and limits.
 - Wrote `docs/audio_plan.md`, `docs/audio_events.md`, `docs/sound_choices.md`.
 - **Step 1 audio engine**: `lib/core/audio/` config, role registries, `SoundPlayer` seam with `audioplayers` adapter, `SfxPool` (round-robin, rate limit, never throws), two-player `MusicController` (cross-fade, loop, duck/unduck, fade-out, pause/resume), `AudioService` + `AppAudioService` (preload, settings, lifecycle, suspend/resume, jingle duck and timeout, degraded mode), providers and `AppAssets.sfxAlternates`. Added `fake_async` as a dev dependency for fake-clock tests. 39 audio tests pass.
+- **Step 2 music director**: `music_director.dart` with pure `trackForLocation` and `MusicNavigatorObserver`; router accepts observers; `main.dart` wires the real `AppAudioService`, settings listener, lifecycle handler and observer; splash `_preload` now preloads audio. Director and route tests pass.

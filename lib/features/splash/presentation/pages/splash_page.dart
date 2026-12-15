@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/audio/audio_providers.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -45,12 +46,10 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     context.go(AppRoutes.homePath);
   }
 
-  /// Preload assets here.
-  ///
-  /// Today it only simulates work; the real asset/font warm-up goes in this
-  /// Future and the splash already waits for it.
+  /// Preloads audio off the first-frame path. The splash waits for it; any
+  /// audio failure is swallowed by the service, so this never blocks the app.
   Future<void> _preload() async {
-    await Future<void>.delayed(const Duration(milliseconds: 200));
+    await ref.read(audioServiceProvider).preload();
   }
 
   @override

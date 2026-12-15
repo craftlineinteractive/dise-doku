@@ -193,7 +193,7 @@ class _WrappedPlayer implements SoundPlayer {
 }
 
 /// Records every call for event and UI tests.
-class FakeAudioService implements AudioService {
+class FakeAudioService extends AudioService {
   final List<Sfx> sfx = [];
   final List<Jingle> jingles = [];
   final List<MusicTrack?> screenMusic = [];

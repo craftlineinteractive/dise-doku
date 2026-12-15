@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show NavigatorObserver;
 import 'package:go_router/go_router.dart';
 
 import '../../features/dev_gallery/dev_gallery_screen.dart';
@@ -21,11 +22,15 @@ import 'not_found_page.dart';
 const String _initialRouteOverride = String.fromEnvironment('INITIAL_ROUTE');
 
 /// Whole app router. Every route uses the game page transition.
-GoRouter buildAppRouter({String? initialLocation}) {
+GoRouter buildAppRouter({
+  String? initialLocation,
+  List<NavigatorObserver>? observers,
+}) {
   final start = initialLocation ??
       (_initialRouteOverride.isEmpty ? AppRoutes.splashPath : _initialRouteOverride);
   return GoRouter(
     initialLocation: start,
+    observers: observers ?? const [],
     errorBuilder: (context, state) =>
         NotFoundPage(location: state.uri.toString()),
     routes: [

@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart' show AppLifecycleState;
+
 import 'jingle.dart';
 import 'music_track.dart';
 import 'sfx.dart';
@@ -23,6 +25,9 @@ abstract class AudioService {
   void resume();
 
   void dispose();
+
+  /// Pause/resume entry for the app lifecycle observer.
+  void handleLifecycle(AppLifecycleState state) {}
 
   /// True when audio is unavailable and the game runs silent.
   bool get degraded => false;
@@ -55,6 +60,9 @@ class NoopAudioService implements AudioService {
 
   @override
   void dispose() {}
+
+  @override
+  void handleLifecycle(AppLifecycleState state) {}
 
   @override
   bool get degraded => false;
