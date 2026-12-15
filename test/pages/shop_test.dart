@@ -10,7 +10,7 @@ void main() {
     expect(find.text('500 coins'), findsOneWidget);
     expect(find.text('1,500 coins'), findsOneWidget);
     expect(find.text('BEST VALUE'), findsOneWidget);
-    expect(find.text('240'), findsOneWidget);
+    expect(find.text('100'), findsOneWidget);
   });
 
   testWidgets('boosters and special tabs swap the products', (tester) async {

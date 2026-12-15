@@ -5,10 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/config/game_economy_config.dart';
 import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/time/clock_provider.dart';
 import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/buttons/icon_game_button.dart';
@@ -19,12 +21,15 @@ import '../../../../shared_widgets/indicators/coin_indicator.dart';
 import '../../../../shared_widgets/indicators/heart_indicator.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/motion/staggered_entrance.dart';
+import '../../../game/data/in_progress_store.dart';
 import '../../../game/presentation/widgets/dice_widget.dart';
-import '../../../rewards/data/mock/daily_reward_mock.dart';
+import '../../../hearts/application/hearts_controller.dart';
+import '../../../hearts/domain/heart_rules.dart';
+import '../../../profile/application/profile_controller.dart';
+import '../../../rewards/application/daily_reward_controller.dart';
 import '../../../rewards/presentation/dialogs/daily_reward_dialog.dart';
-import '../../../settings/data/mock/settings_mock.dart';
+import '../../../settings/application/settings_controller.dart';
 import '../../../splash/presentation/widgets/game_logo.dart';
-import '../../data/mock/player_mock.dart';
 import '../widgets/home_round_action.dart';
 
 /// Home: wallet, hearts, logo, PLAY, three secondary actions.
@@ -42,8 +47,8 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   void initState() {
     super.initState();
-    // The daily calendar opens by itself once per launch, so a player who
-    // misses the red dot still sees the reward.
+    // The daily calendar opens by itself once per launch, and only when a
+    // reward is claimable.
     WidgetsBinding.instance.addPostFrameCallback((_) => _offerDailyReward());
   }
 
@@ -52,7 +57,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     // Only a real launch asks for it: the splash sets the flag.
     if (!ref.read(dailyRewardOfferProvider)) return;
     ref.read(dailyRewardOfferProvider.notifier).consume();
-    if (!ref.read(dailyRewardMockProvider).canClaim) return;
+    if (!ref.read(dailyRewardProvider).canClaim) return;
     ref.read(dailyRewardPromptProvider.notifier).markShown();
     // No delay: a pending timer would outlive the page in a test.
     await showDailyRewardDialog(context);
@@ -71,31 +76,52 @@ class _HomePageState extends ConsumerState<HomePage> {
     showGameToast(context, context.l10n.homeExitHint);
   }
 
-  void _play(int level, int hearts, String nextHeartText) {
-    if (hearts <= 0) {
-      showNoHeartsDialog(
-        context,
-        hearts: hearts,
-        timerText: context.l10n.homeNextHeartIn(nextHeartText),
-        onWatchAd: () =>
-            showGameToast(context, context.l10n.toastAdNotConnected),
-        onRefill: () =>
-            showGameToast(context, context.l10n.toastShopNotConnected),
-      );
+  Future<void> _play(int level) async {
+    final hearts = ref.read(heartsProvider.notifier);
+    final now = ref.read(clockProvider).now().toUtc();
+    final synced = hearts.sync();
+    var allowed = HeartRules.canStartLevel(synced, level, now);
+    // A saved game in progress resumes without a heart.
+    if (!allowed) {
+      final saved = await ref.read(inProgressStoreProvider).load();
+      if (!mounted) return;
+      allowed = saved != null && saved.level == level && !saved.game.isOver;
+    }
+    if (allowed) {
+      if (mounted) context.openLevel(level);
       return;
     }
-    context.openLevel(level);
+    await showNoHeartsDialog(
+      context,
+      level: level,
+      onStart: () {
+        if (mounted) context.openLevel(level);
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final player = ref.watch(playerMockProvider);
-    final level = ref.watch(currentLevelProvider);
+    final profile = ref.watch(profileProvider);
+    final hearts = ref.watch(heartsProvider);
+    // One tick per second while home is on screen and in the foreground.
+    ref.watch(heartTickerProvider);
+    final now = ref.watch(clockProvider).now().toUtc();
+    final level = profile.currentLevel > GameEconomyConfig.totalLevels
+        ? GameEconomyConfig.totalLevels
+        : profile.currentLevel;
     final animate = !ref.watch(
-      settingsMockProvider.select((s) => s.reduceMotion),
+      settingsProvider.select((s) => s.reduceMotion),
     );
     final width = MediaQuery.sizeOf(context).width;
     final logoHeight = (width * 0.40).clamp(132.0, 190.0);
+    final unlimited = hearts.isUnlimitedAt(now);
+    final timerText = unlimited || hearts.isFull
+        ? null
+        : HeartRules.formatCountdown(
+            HeartRules.timeToNext(hearts, now) ??
+                GameEconomyConfig.heartRefillInterval,
+          );
 
     return PopScope(
       canPop: false,
@@ -106,12 +132,12 @@ class _HomePageState extends ConsumerState<HomePage> {
       child: GameScaffold(
         topBar: Row(
           children: [
-            CoinIndicator(value: player.coins, iconSize: 16),
+            CoinIndicator(value: profile.coins, iconSize: 16),
             const Spacer(),
             HeartIndicator(
-              count: player.hearts,
-              max: player.maxHearts,
-              timerText: player.nextHeartText,
+              count: unlimited ? GameEconomyConfig.maxHearts : hearts.count,
+              max: GameEconomyConfig.maxHearts,
+              timerText: timerText,
               size: 18,
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -152,8 +178,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               animate: animate,
               child: _PlayBlock(
                 level: level,
-                onPressed: () =>
-                    _play(level, player.hearts, player.nextHeartText),
+                onPressed: () => _play(level),
               ),
             ),
             const Spacer(flex: 1),
@@ -167,7 +192,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     icon: AppIconType.gift,
                     label: context.l10n.homeReward,
                     showDot: ref.watch(
-                      dailyRewardMockProvider.select((s) => s.canClaim),
+                      dailyRewardProvider.select((s) => s.canClaim),
                     ),
                     onPressed: () => showDailyRewardDialog(context),
                   ),

@@ -181,3 +181,24 @@ debug-only `/dev/ui-gallery` is the only screen.
      tests pass on `emulator-5554`, changed goldens regenerated and read,
      device screenshots in `docs/reference/part_b_*.png`, translation
      throttle recorded in `docs/translation_status.md`.
+
+## Phase 12 — Persistent data layer (steps 0 to 8)
+
+101. **Plan and docs** — `docs/save_data_plan.md`, `docs/save_schema.md`,
+     `docs/hearts_and_economy_rules.md`; packages `path_provider`, `clock`.
+102. **Storage and profile** — `JsonStore` (file with atomic write, `.bak`
+     recovery, corrupt quarantine, memory with failure switch), `WriteQueue`,
+     `PlayerProfile` with stars codec and migration chain, profile repository
+     and controller, `bootstrap()` before `runApp`.
+103. **Economy** — sealed `EconomyResult`, atomic `EconomyService` with grant
+     ids and recent grants, config prices and win reward once per level,
+     chest pending/opened, free first Clear Decoys.
+104. **Hearts** — pure `HeartRules`, 30 minute refill, clock rollback guard,
+     unlimited hearts field, live ticker, NoHeartsDialog ad/coin refill.
+105. **Daily reward** — real date claimability and streak rules, idempotent
+     grant id, splash auto-open only when claimable.
+106. **Game save, settings, language** — in-progress store and resume,
+     persistent settings and locale repositories.
+107. **Wiring and cleanup** — replaced mocks removed, save lab at
+     `/dev/save-lab`.
+108. **Tests** — unit, widget, layout and integration tests; goldens updated.

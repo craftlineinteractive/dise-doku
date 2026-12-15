@@ -440,3 +440,69 @@ placeholders; the tool put them back to English on purpose.
 
 The splash still sets `dailyRewardOfferProvider`, so Home opens the daily
 reward dialog once per real launch. This was not changed.
+
+## Persistent data layer (steps 0 to 8)
+
+Commits:
+
+- `feat(storage): json store and player profile`
+- `feat(economy): atomic coin and booster transactions`
+- `feat(hearts): 30 minute refill with clock rollback guard`
+- `feat(rewards): real daily reward calendar`
+- `feat(game): save and resume, persistent settings and language`
+- `refactor: remove replaced mocks`
+
+Packages: `path_provider`, `clock`.
+
+Decisions not in the prompt:
+
+- `BoosterKind` lives in `lib/features/profile/domain/booster_kind.dart`; the
+  hint inventory is retired (the profile stores undo, clearDecoys, reveal).
+- Level start: levels 1 to 10 always; level 11 and up needs one heart or
+  unlimited hearts. A saved game of the level resumes without a heart.
+- A win pays `LevelScore.coins(stars)` (20 + 20 per star) only the first time
+  the level is completed; the grant id is `win-<level>`. Chest grants use
+  `chest-<level>`, the daily reward uses `daily-yyyy-MM-dd`; the last 20 grant
+  ids are kept in the profile.
+- `FileJsonStore.write` writes `.tmp` and flushes first, then copies the old
+  `name.json` to `name.bak`, deletes the main file and renames `.tmp` to
+  `name.json`. A failed write never touches the main file or its backup.
+- A corrupt file is renamed `name.corrupt.<ms>`; at most 3 are kept.
+- A newer profile `schemaVersion` is loaded safely: `schemaVersion` and unknown
+  top-level keys are kept in `PlayerProfile.extras` and written back.
+- The lose dialog's "+3 moves (ad)" button keeps its old toast; no +3 moves
+  rule exists, so no heart refund was added. Retry after a loss costs no heart.
+- `GameToastQueue` now dispatches directly instead of chaining futures, so a
+  toast left over from an earlier test cannot block the next test.
+- New keys `toastProgressReset`, `toastNotEnoughCoins`, `noHeartsReady` fall
+  back to English in every ARB; the translator was tried once and stopped
+  after 180 s.
+
+Known limits:
+
+- Moving the device clock forward cannot be blocked offline; a server clock
+  would be needed.
+- No cloud save: data lives only in `<documents>/dicedoku/`.
+- Undo history is not restored when a game resumes; Undo starts empty.
+
+Verification:
+
+- `flutter analyze` — No issues found (lib, test, integration_test).
+- `flutter test` — 701 pass (124 new test cases in new files, plus updated
+  existing suites).
+- `flutter test integration_test/persistence_flow_test.dart` on
+  `emulator-5554` — 4 pass: win level 1 and coins survive a restart; level 12
+  in progress resumes; a lost heart stays lost; language and music survive.
+- `flutter test integration_test/app_flow_test.dart` on `emulator-5554` —
+  4 pass (existing flows, now on a temp file store).
+- `flutter drive ... integration_test/save_lab_screens_test.dart` on
+  `emulator-5554` — 8 screenshots in `docs/reference/save_*.png`, each read:
+  hearts 3/5 with countdown on Home; 0/5 with level 11 opens the dialog and
+  the countdown ticks; last seen -31 min grants one heart (4/5); the daily red
+  dot disappears after claiming; 250 coins persist after a restart.
+- Goldens regenerated and read: home, shop coins, game level 2 and 5, lose
+  dialog, daily reward dialog.
+- `dart run tool/check_l10n.dart` — passed.
+- Remaining MOCK markers: shop catalog, ads (`rewarded_ad_seam.dart`,
+  `banner_slot.dart`); the replaced player, settings and daily reward mocks
+  are deleted.

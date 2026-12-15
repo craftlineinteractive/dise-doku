@@ -11,8 +11,8 @@ import '../../../../shared_widgets/indicators/coin_indicator.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/layout/page_header.dart';
 import '../../../../shared_widgets/motion/staggered_entrance.dart';
-import '../../../home/data/mock/player_mock.dart';
-import '../../../settings/data/mock/settings_mock.dart';
+import '../../../profile/application/profile_controller.dart';
+import '../../../settings/application/settings_controller.dart';
 import '../../data/mock/shop_catalog_mock.dart';
 import '../shop_copy.dart';
 import '../widgets/shop_item_card.dart';
@@ -30,10 +30,10 @@ class _ShopPageState extends ConsumerState<ShopPage> {
 
   @override
   Widget build(BuildContext context) {
-    final player = ref.watch(playerMockProvider);
+    final player = ref.watch(profileProvider);
     final catalog = ref.watch(shopMockCatalogProvider);
     final animate = !ref.watch(
-      settingsMockProvider.select((s) => s.reduceMotion),
+      settingsProvider.select((s) => s.reduceMotion),
     );
     final items = catalog.where((item) => _tab.contains(item.kind)).toList();
     final l10n = context.l10n;

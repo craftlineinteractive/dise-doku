@@ -3,7 +3,7 @@ import 'package:disedoku/features/game/application/game_controller.dart';
 import 'package:disedoku/features/game/presentation/widgets/clear_decoys_tutorial.dart';
 import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
 import 'package:disedoku/features/game/presentation/widgets/new_feature_chip.dart';
-import 'package:disedoku/features/home/data/mock/player_mock.dart';
+import 'package:disedoku/features/profile/application/profile_controller.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -86,7 +86,7 @@ void main() {
     expect(find.byType(ClearDecoysTutorial), findsNothing);
     expect(container.read(gameControllerProvider).clearUsedFree, isTrue);
     expect(
-      container.read(playerMockProvider).clearDecoysTutorialSeen,
+      container.read(profileProvider).clearDecoysTutorialSeen,
       isTrue,
     );
     await flushToasts(tester);

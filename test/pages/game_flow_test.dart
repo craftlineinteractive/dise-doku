@@ -2,7 +2,8 @@ import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/features/game/application/game_controller.dart';
 import 'package:disedoku/features/game/domain/domain.dart';
 import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
-import 'package:disedoku/features/home/data/mock/player_mock.dart';
+import 'package:disedoku/features/profile/application/profile_controller.dart';
+import 'package:disedoku/features/profile/domain/booster_kind.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -64,7 +65,14 @@ void main() {
 
   testWidgets('home button asks before leaving the level', (tester) async {
     // Start at home so the level is pushed on top and can be popped again.
-    await pumpRoute(tester, AppRoutes.homePath);
+    // Level 7 has no tutorial overlay in the way.
+    await pumpRoute(
+      tester,
+      AppRoutes.homePath,
+      overrides: [
+        initialProfileProvider.overrideWithValue(testProfile(currentLevel: 7)),
+      ],
+    );
     await tapLabel(tester, 'PLAY');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 800));
@@ -98,7 +106,7 @@ void main() {
       tester.element(find.text('Hint')),
     );
     final hintsBefore = container
-        .read(playerMockProvider)
+        .read(profileProvider)
         .boosterCount(BoosterKind.hint);
 
     // The first hint of a level is free: it places a die and spends nothing.
@@ -108,7 +116,7 @@ void main() {
     expect(find.text('Hint placed'), findsOneWidget);
     expect(container.read(gameControllerProvider).hintsUsed, 1);
     expect(
-      container.read(playerMockProvider).boosterCount(BoosterKind.hint),
+      container.read(profileProvider).boosterCount(BoosterKind.hint),
       hintsBefore,
     );
     await flushToasts(tester);
@@ -144,7 +152,7 @@ void main() {
     expect(find.text('Lv16'), findsOneWidget);
     expect(container.read(gameControllerProvider).rejection, isNull);
     expect(
-      container.read(playerMockProvider).boosterCount(BoosterKind.reveal),
+      container.read(profileProvider).boosterCount(BoosterKind.reveal),
       1,
     );
     await flushToasts(tester);
@@ -166,7 +174,7 @@ void main() {
     final session = container.read(gameControllerProvider);
     expect(session.rejection, RejectReason.nothingHidden);
     expect(
-      container.read(playerMockProvider).boosterCount(BoosterKind.reveal),
+      container.read(profileProvider).boosterCount(BoosterKind.reveal),
       1,
     );
     await flushToasts(tester);

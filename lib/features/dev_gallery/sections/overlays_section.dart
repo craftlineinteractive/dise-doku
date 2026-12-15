@@ -71,10 +71,10 @@ class OverlaysSection extends StatelessWidget {
               label: 'No hearts',
               size: GameButtonSize.small,
               variant: GameButtonVariant.danger,
-              onPressed: () => showNoHeartsDialog(
+              onPressed: () => showGameDialog<void>(
                 context,
-                onWatchAd: () {},
-                onRefill: () {},
+                title: 'Out of hearts',
+                child: NoHeartsDialog(onWatchAd: () {}, onRefill: () {}),
               ),
             ),
             GameButton(

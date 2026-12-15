@@ -1,5 +1,6 @@
 import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/features/home/presentation/widgets/home_round_action.dart';
+import 'package:disedoku/features/profile/application/profile_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'pages_test_helpers.dart';
@@ -24,8 +25,12 @@ void main() {
     expect(find.text('PLAY'), findsWidgets);
   });
 
-  testWidgets('home PLAY opens level 7', (tester) async {
-    await pumpRoute(tester, AppRoutes.homePath);
+  testWidgets('home PLAY opens the current level', (tester) async {
+    await pumpRoute(
+      tester,
+      AppRoutes.homePath,
+      overrides: [initialProfileProvider.overrideWithValue(testProfile(currentLevel: 7))],
+    );
     expect(find.text('Level 7'), findsWidgets);
 
     await tester.tap(find.text('PLAY').first);

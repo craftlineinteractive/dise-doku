@@ -1,7 +1,11 @@
+import 'package:clock/clock.dart';
 import 'package:disedoku/core/routing/app_router.dart';
 import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/core/theme/app_text_styles.dart';
 import 'package:disedoku/core/theme/app_theme.dart';
+import 'package:disedoku/features/hearts/domain/heart_state.dart';
+import 'package:disedoku/features/profile/domain/booster_kind.dart';
+import 'package:disedoku/features/profile/domain/player_profile.dart';
 import 'package:disedoku/l10n/app_localizations.dart';
 import 'package:disedoku/l10n/locale_override.dart';
 import 'package:disedoku/l10n/locale_resolution.dart';
@@ -122,3 +126,63 @@ Future<void> pumpDialog(WidgetTester tester) async {
 Finder iconButton(String tooltip) => find.byWidgetPredicate(
   (widget) => widget is IconGameButton && widget.tooltip == tooltip,
 );
+
+/// Builds a profile for a page test with only the fields it needs.
+PlayerProfile testProfile({
+  int coins = 100,
+  int hearts = 5,
+  int currentLevel = 1,
+  int highestCompleted = 0,
+  int pendingChests = 0,
+  int chestsOpened = 0,
+  int? streakDay,
+  String? lastClaimLocalDate,
+  List<String> recentGrants = const [],
+  bool level1TutorialSeen = false,
+  bool clearDecoysTutorialSeen = false,
+  bool clearDecoysFreeUsed = false,
+  Map<BoosterKind, int>? boosters,
+  HeartState? heartState,
+}) {
+  return PlayerProfile(
+    coins: coins,
+    currentLevel: currentLevel,
+    highestCompleted: highestCompleted,
+    pendingChests: pendingChests,
+    chestsOpened: chestsOpened,
+    streakDay: streakDay ?? 0,
+    lastClaimLocalDate: lastClaimLocalDate,
+    recentGrants: recentGrants,
+    level1TutorialSeen: level1TutorialSeen,
+    clearDecoysTutorialSeen: clearDecoysTutorialSeen,
+    clearDecoysFreeUsed: clearDecoysFreeUsed,
+    boosters: boosters ??
+        const {
+          BoosterKind.undo: 3,
+          BoosterKind.clearDecoys: 1,
+          BoosterKind.reveal: 1,
+        },
+    hearts: heartState ?? HeartState(count: hearts),
+    firstLaunchUtcMillis: 1,
+  );
+}
+
+/// A hearts state with a running 30 minute timer from [nowUtc].
+HeartState heartsWithTimer(int count, DateTime nowUtc) => HeartState(
+  count: count,
+  nextRefillAtUtc: nowUtc
+          .add(const Duration(minutes: 30))
+          .millisecondsSinceEpoch,
+  lastSeenUtc: nowUtc.millisecondsSinceEpoch,
+);
+
+/// A mutable time source for page tests. [clock] reads [now].
+class TestClockSource {
+  TestClockSource(this.now);
+
+  DateTime now;
+
+  void elapse(Duration duration) => now = now.add(duration);
+
+  Clock get clock => Clock(() => now);
+}

@@ -4,7 +4,9 @@ import 'package:disedoku/features/game/domain/domain.dart';
 import 'package:disedoku/features/game/presentation/widgets/clear_decoys_tutorial.dart';
 import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
 import 'package:disedoku/features/home/presentation/pages/home_page.dart';
-import 'package:disedoku/main.dart' as app;
+import 'dart:io';
+
+import 'app_harness.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,9 +31,18 @@ void main() {
     }
   }
 
+  late Directory saveDir;
+
+  setUp(() async {
+    saveDir = await Directory.systemTemp.createTemp('dicedoku_flow_');
+  });
+
+  tearDown(() async {
+    if (await saveDir.exists()) await saveDir.delete(recursive: true);
+  });
+
   Future<void> start(WidgetTester tester) async {
-    app.main();
-    await pumpFor(tester, const Duration(seconds: 3));
+    await pumpApp(tester, directory: saveDir);
   }
 
   Future<void> go(WidgetTester tester, String location) async {

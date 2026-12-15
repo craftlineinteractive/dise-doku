@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/dev_gallery/dev_gallery_screen.dart';
 import '../../features/dev_gallery/level_lab_page.dart';
 import '../../features/dev_gallery/preview/game_preview_screen.dart';
+import '../../features/dev_gallery/save_lab_page.dart';
 import '../../features/game/presentation/pages/game_page.dart';
 import '../../features/game/presentation/pages/level_complete_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
@@ -89,6 +90,11 @@ GoRouter buildAppRouter({String? initialLocation}) {
           path: AppRoutes.levelLabPath,
           name: AppRoutes.levelLab,
           builder: (context) => const LevelLabPage(),
+        ),
+        gameRoute(
+          path: AppRoutes.saveLabPath,
+          name: AppRoutes.saveLab,
+          builder: (context) => const SaveLabPage(),
         ),
       ],
     ],
