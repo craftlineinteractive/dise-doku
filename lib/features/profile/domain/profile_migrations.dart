@@ -1,0 +1,54 @@
+import '../../../core/config/game_economy_config.dart';
+
+/// Migration chain for the profile save file.
+///
+/// Each step moves one schema version up. Version 1 is the first shipped
+/// version; the v0 step reads the legacy flat fixture (`coins`, `hearts` as
+/// an int, `level`, `boosters`) so the next version can bump safely.
+abstract final class ProfileMigrations {
+  static const int currentVersion = GameEconomyConfig.schemaVersion;
+
+  /// Returns a migrated copy. A newer version passes through untouched.
+  static Map<String, dynamic> migrate(Map<String, dynamic> json) {
+    var data = Map<String, dynamic>.of(json);
+    final raw = data['schemaVersion'];
+    final version = raw is int ? raw : 0;
+    if (version >= currentVersion) return data;
+
+    var v = version;
+    while (v < currentVersion) {
+      data = switch (v) {
+        0 => _v0ToV1(data),
+        _ => data,
+      };
+      v++;
+      data['schemaVersion'] = v;
+    }
+    return data;
+  }
+
+  /// v0 legacy shape -> v1 nested shape. Unknown keys are kept.
+  static Map<String, dynamic> _v0ToV1(Map<String, dynamic> json) {
+    final next = Map<String, dynamic>.of(json);
+
+    // level -> currentLevel
+    if (!next.containsKey('currentLevel') && next['level'] is int) {
+      next['currentLevel'] = next['level'];
+    }
+    next.remove('level');
+
+    // hearts as a plain count -> heart object
+    if (next['hearts'] is int) {
+      next['hearts'] = {'count': next['hearts']};
+    }
+
+    // flat boosters stay the same keys inside the boosters object
+    final stars = next['starsByLevel'];
+    if (stars is Map && next['bestStars'] == null) {
+      next['bestStars'] = '';
+    }
+    next.remove('starsByLevel');
+    next['schemaVersion'] = 1;
+    return next;
+  }
+}
