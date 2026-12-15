@@ -1,4 +1,4 @@
-import '../../home/data/mock/player_mock.dart';
+import '../../profile/domain/booster_kind.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/models/action_result.dart';
 

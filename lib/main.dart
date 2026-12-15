@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'app/bootstrap.dart';
 import 'core/feedback/haptic_ui_feedback.dart';
 import 'core/feedback/ui_feedback_provider.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/game/application/game_controller.dart';
 import 'features/levels/data/asset_level_repository.dart';
-import 'features/settings/data/mock/settings_mock.dart';
+import 'features/profile/application/profile_controller.dart';
+import 'features/settings/application/settings_controller.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/locale_override.dart';
 import 'l10n/locale_resolution.dart';
@@ -20,15 +22,16 @@ Future<void> main() async {
   // from the first frame. Later sections load while the player thinks.
   final levels = AssetLevelRepository();
   await levels.preload(1);
+  // Load the store, profile, settings and locale before the first frame.
+  final boot = await bootstrap();
   runApp(
     ProviderScope(
       overrides: [
+        ...boot.overrides(),
         levelRepositoryProvider.overrideWithValue(levels),
         // Real haptics, on only while the Settings switch is on.
         uiFeedbackProvider.overrideWith((ref) {
-          final haptics = ref.watch(
-            settingsMockProvider.select((s) => s.haptics),
-          );
+          final haptics = ref.watch(settingsProvider.select((s) => s.haptics));
           return HapticUiFeedback(hapticsEnabled: haptics);
         }),
       ],
@@ -44,10 +47,31 @@ class DiceDokuApp extends ConsumerStatefulWidget {
   ConsumerState<DiceDokuApp> createState() => _DiceDokuAppState();
 }
 
-class _DiceDokuAppState extends ConsumerState<DiceDokuApp> {
+class _DiceDokuAppState extends ConsumerState<DiceDokuApp>
+    with WidgetsBindingObserver {
   /// One router for the whole app, so the banner host keeps its state when
   /// routes change.
   late final GoRouter _router = buildAppRouter();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Going to the background: put every pending save on disk now.
+    if (state != AppLifecycleState.resumed) {
+      ref.read(writeQueueProvider).flushNow();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

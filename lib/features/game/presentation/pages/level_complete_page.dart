@@ -16,10 +16,15 @@ import '../../../../shared_widgets/backgrounds/flat_background.dart';
 import '../../../../shared_widgets/dialogs/reward_dialog.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/panels/game_panel.dart';
-import '../../../home/data/mock/player_mock.dart';
+import '../../../../core/time/clock_provider.dart';
+import '../../../../shared_widgets/dialogs/no_hearts_dialog.dart';
+import '../../../hearts/application/hearts_controller.dart';
+import '../../../hearts/domain/heart_rules.dart';
+import '../../../profile/application/economy_service.dart';
+import '../../../profile/application/profile_controller.dart';
 import '../../../rewards/data/chest_rewards.dart';
 import '../../../rewards/presentation/widgets/chest_art.dart';
-import '../../../settings/data/mock/settings_mock.dart';
+import '../../../settings/application/settings_controller.dart';
 import '../../data/level_repository.dart';
 import '../widgets/dice_widget.dart';
 
@@ -61,7 +66,7 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
   @override
   void initState() {
     super.initState();
-    final reduceMotion = ref.read(settingsMockProvider).reduceMotion;
+    final reduceMotion = ref.read(settingsProvider).reduceMotion;
     if (reduceMotion) {
       _diceIn.value = 1;
     } else {
@@ -72,12 +77,8 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
 
   void _startChestBob() {
     if (!mounted) return;
-    if (ref.read(settingsMockProvider).reduceMotion) return;
-    final player = ref.read(playerMockProvider);
-    final ready =
-        ChestRewards.isChestLevel(widget.level) &&
-        !player.openedChests.contains(ChestRewards.numberFor(widget.level));
-    if (ready) _chestBob.repeat(reverse: true);
+    if (ref.read(settingsProvider).reduceMotion) return;
+    if (_chestReady) _chestBob.repeat(reverse: true);
   }
 
   @override
@@ -90,6 +91,11 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
 
   bool get _isLastLevel => widget.level >= totalLevels;
 
+  bool get _chestReady {
+    if (!ChestRewards.isChestLevel(widget.level)) return false;
+    return ref.read(profileProvider).pendingChests > 0;
+  }
+
   List<int> get _dice {
     final values = widget.dice.take(3).toList();
     const fallback = [3, 5, 6];
@@ -101,51 +107,45 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
 
   void _home() => context.go(AppRoutes.homePath);
 
-  void _continue() {
-    ref
-        .read(playerMockProvider.notifier)
-        .setCurrentLevel((widget.level + 1).clamp(1, totalLevels));
-    context.pushReplacement(AppRoutes.gameFor(widget.level + 1));
+  Future<void> _continue() async {
+    final next = widget.level + 1;
+    // Starting a level from 11 up needs a heart.
+    final hearts = ref.read(heartsProvider);
+    final now = ref.read(clockProvider).now().toUtc();
+    if (!HeartRules.canStartLevel(hearts, next, now)) {
+      await showNoHeartsDialog(
+        context,
+        level: next,
+        onStart: () {
+          if (mounted) context.pushReplacement(AppRoutes.gameFor(next));
+        },
+      );
+      return;
+    }
+    context.pushReplacement(AppRoutes.gameFor(next));
   }
 
   Future<void> _openChest() async {
     if (_opening) return;
-    final player = ref.read(playerMockProvider);
-    final number = ChestRewards.numberFor(widget.level);
     if (!ChestRewards.isChestLevel(widget.level)) return;
-    if (player.openedChests.contains(number)) return;
+    if (ref.read(profileProvider).pendingChests <= 0) return;
 
     _chestBob.stop();
     setState(() => _opening = true);
-    if (!ref.read(settingsMockProvider).reduceMotion) {
+    if (!ref.read(settingsProvider).reduceMotion) {
       await _open.forward(from: 0);
     }
     if (!mounted) return;
 
-    final reward = ChestRewards.forChest(number);
-    // Credit the reward first, then say what it was.
-    ref.read(playerMockProvider.notifier)
-      ..addCoins(reward.coins)
-      ..markChestOpened(number);
-    if (reward.undo > 0) {
-      ref.read(playerMockProvider.notifier).addBoosters(
-        BoosterKind.undo,
-        reward.undo,
-      );
+    // One atomic transaction: consumes one pending chest, credits the reward
+    // and increments chestsOpened.
+    final result = ref.read(economyServiceProvider).openChest(widget.level);
+    if (result is! Success) {
+      if (mounted) setState(() => _opening = false);
+      return;
     }
-    if (reward.clearDecoys > 0) {
-      ref.read(playerMockProvider.notifier).addBoosters(
-        BoosterKind.clearDecoys,
-        reward.clearDecoys,
-      );
-    }
-    if (reward.reveal > 0) {
-      ref.read(playerMockProvider.notifier).addBoosters(
-        BoosterKind.reveal,
-        reward.reveal,
-      );
-    }
-
+    final reward = ChestRewards.forChest(ChestRewards.numberFor(widget.level));
+    if (!mounted) return;
     await RewardDialog.show(
       context,
       title: context.l10n.chestTitle,
@@ -161,12 +161,13 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final player = ref.watch(playerMockProvider);
-    final opened = player.openedChests.contains(
-      ChestRewards.numberFor(widget.level),
-    );
+    final profile = ref.watch(profileProvider);
     final chestReady =
-        ChestRewards.isChestLevel(widget.level) && !opened;
+        ChestRewards.isChestLevel(widget.level) && profile.pendingChests > 0;
+    final opened =
+        ChestRewards.isChestLevel(widget.level) &&
+        !chestReady &&
+        profile.chestsOpened >= ChestRewards.numberFor(widget.level);
 
     return PopScope(
       canPop: false,
@@ -191,7 +192,7 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
                     values: _dice,
                     animation: _diceIn,
                     reduceMotion: ref.watch(
-                      settingsMockProvider.select((s) => s.reduceMotion),
+                      settingsProvider.select((s) => s.reduceMotion),
                     ),
                   ),
                   _ChestCard(

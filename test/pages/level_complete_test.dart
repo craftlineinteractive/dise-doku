@@ -1,7 +1,8 @@
 import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/features/game/application/game_controller.dart';
 import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
-import 'package:disedoku/features/home/data/mock/player_mock.dart';
+import 'package:disedoku/features/profile/application/profile_controller.dart';
+import 'package:disedoku/features/profile/domain/booster_kind.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,7 +35,13 @@ void main() {
   });
 
   testWidgets('level 20 has a chest ready to open', (tester) async {
-    await pumpRoute(tester, AppRoutes.levelCompleteFor(20));
+    await pumpRoute(
+      tester,
+      AppRoutes.levelCompleteFor(20),
+      overrides: [
+        initialProfileProvider.overrideWithValue(testProfile(pendingChests: 1)),
+      ],
+    );
     expect(find.text('Tap to open'), findsOne);
   });
 
@@ -59,7 +66,6 @@ void main() {
       tester.element(find.byType(GameHud)),
     );
     expect(container.read(gameControllerProvider).levelNumber, 6);
-    expect(container.read(playerMockProvider).currentLevel, 6);
   });
 
   testWidgets('Home returns to the home screen', (tester) async {
@@ -75,11 +81,17 @@ void main() {
   testWidgets('opening the level 20 chest credits the reward and resets the bar', (
     tester,
   ) async {
-    await pumpRoute(tester, AppRoutes.levelCompleteFor(20));
+    await pumpRoute(
+      tester,
+      AppRoutes.levelCompleteFor(20),
+      overrides: [
+        initialProfileProvider.overrideWithValue(testProfile(pendingChests: 1)),
+      ],
+    );
     final container = ProviderScope.containerOf(
       tester.element(find.text('Tap to open')),
     );
-    final coinsBefore = container.read(playerMockProvider).coins;
+    final coinsBefore = container.read(profileProvider).coins;
 
     await tester.tap(find.byKey(const ValueKey('chest-tap')));
     await tester.pump();
@@ -93,10 +105,11 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    final player = container.read(playerMockProvider);
+    final player = container.read(profileProvider);
     expect(player.coins, coinsBefore + 120);
-    expect(player.openedChests, contains(1));
-    expect(player.boosterCount(BoosterKind.undo), 3);
+    expect(player.pendingChests, 0);
+    expect(player.chestsOpened, 1);
+    expect(player.boosterCount(BoosterKind.undo), 4);
     expect(find.text('10 levels to the chest'), findsOne);
   });
 

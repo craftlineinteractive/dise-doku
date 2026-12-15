@@ -20,7 +20,7 @@ ProviderContainer containerFor([LevelDefinition? level]) {
 }
 
 void main() {
-  test('nothing is loaded before start', () {
+  test('nothing is loaded before start', () async {
     final container = containerFor();
     addTearDown(container.dispose);
 
@@ -29,12 +29,12 @@ void main() {
     expect(session.game, isNull);
   });
 
-  test('start loads the level from the repository', () {
+  test('start loads the level from the repository', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
 
-    controller.start(1);
+    await controller.start(1);
 
     final session = container.read(gameControllerProvider);
     expect(session.levelNumber, 1);
@@ -43,11 +43,11 @@ void main() {
     expect(session.game!.movesUsed, 0);
   });
 
-  test('tap a tray stack, then an empty cell', () {
+  test('tap a tray stack, then an empty cell', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.two);
     expect(container.read(gameControllerProvider).selectedValue, DieValue.two);
@@ -63,11 +63,11 @@ void main() {
     expect(session.selectedValue, DieValue.two);
   });
 
-  test('selecting the same stack twice clears the selection', () {
+  test('selecting the same stack twice clears the selection', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.two);
     controller.selectTray(DieValue.two);
@@ -75,11 +75,11 @@ void main() {
     expect(container.read(gameControllerProvider).selectedValue, isNull);
   });
 
-  test('an empty cell without a selection does nothing', () {
+  test('an empty cell without a selection does nothing', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.tapCell(0, 0);
 
@@ -89,11 +89,11 @@ void main() {
     expect(session.rejectionTrigger, 0);
   });
 
-  test('tapping a placed die picks it up, not removes it', () {
+  test('tapping a placed die picks it up, not removes it', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
@@ -108,11 +108,11 @@ void main() {
     expect(session.game!.movesUsed, 1);
   });
 
-  test('a picked up die moves to the next empty cell', () {
+  test('a picked up die moves to the next empty cell', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
@@ -129,11 +129,11 @@ void main() {
     expect(session.game!.movesUsed, 2);
   });
 
-  test('tapping a picked up die again returns it to the tray', () {
+  test('tapping a picked up die again returns it to the tray', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
@@ -148,11 +148,11 @@ void main() {
     expect(session.game!.movesUsed, 2);
   });
 
-  test('undo puts a lifted die down', () {
+  test('undo puts a lifted die down', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
@@ -164,11 +164,11 @@ void main() {
     expect(container.read(gameControllerProvider).heldCell, isNull);
   });
 
-  test('a cleared lift leaves the die in its cell', () {
+  test('a cleared lift leaves the die in its cell', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
@@ -182,26 +182,26 @@ void main() {
     expect(session.game!.movesUsed, 1);
   });
 
-  test('restart clears a lifted die', () {
+  test('restart clears a lifted die', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
-    controller.restart();
+    await controller.restart();
 
     expect(container.read(gameControllerProvider).heldCell, isNull);
   });
 
-  test('a locked die refuses with a shake', () {
+  test('a locked die refuses with a shake', () async {
     final container = containerFor(SampleLevels.all[2]);
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.tapCell(0, 0);
 
@@ -211,11 +211,11 @@ void main() {
     expect(session.shakeTrigger, 1);
   });
 
-  test('the first hint places a hint die and waits for an ad after it', () {
+  test('the first hint places a hint die and waits for an ad after it', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
     expect(container.read(gameControllerProvider).canUseFreeHint, isTrue);
 
     expect(controller.useHint(), isTrue);
@@ -234,11 +234,11 @@ void main() {
     expect(container.read(gameControllerProvider).hintsUsed, 2);
   });
 
-  test('a hint blocks undo until the next player move', () {
+  test('a hint blocks undo until the next player move', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
@@ -249,11 +249,11 @@ void main() {
     expect(controller.useUndo(), isFalse);
   });
 
-  test('a tray die replaces a placed die in one move', () {
+  test('a tray die replaces a placed die in one move', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
@@ -272,11 +272,11 @@ void main() {
     );
   });
 
-  test('undo takes the last die back', () {
+  test('undo takes the last die back', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
@@ -288,11 +288,11 @@ void main() {
     expect(session.game!.trayCount(DieValue.two), 3);
   });
 
-  test('undo at the start is refused', () {
+  test('undo at the start is refused', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     expect(controller.useUndo(), isFalse);
     expect(
@@ -301,11 +301,11 @@ void main() {
     );
   });
 
-  test('reveal flips a hidden clue and bumps the trigger', () {
+  test('reveal flips a hidden clue and bumps the trigger', () async {
     final container = containerFor(SampleLevels.all[3]);
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     expect(controller.useReveal(), isTrue);
 
@@ -314,11 +314,11 @@ void main() {
     expect(session.revealTrigger, 1);
   });
 
-  test('clear decoys empties the tray and the board', () {
+  test('clear decoys empties the tray and the board', () async {
     final container = containerFor(SampleLevels.all[4]);
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.six, isDecoy: true);
     controller.tapCell(0, 0);
@@ -331,11 +331,11 @@ void main() {
     expect(session.game!.dice, isEmpty);
   });
 
-  test('a win ends the level and the caller can read the stars', () {
+  test('a win ends the level and the caller can read the stars', () async {
     final container = containerFor(tinyWin());
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.three);
     controller.tapCell(0, 1);
@@ -352,11 +352,11 @@ void main() {
     );
   });
 
-  test('the debug solve ends a sample level', () {
+  test('the debug solve ends a sample level', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.debugSolve();
 
@@ -365,11 +365,11 @@ void main() {
     expect(session.clues.every((clue) => clue.isSatisfied), isTrue);
   });
 
-  test('the debug move spender loses the level', () {
+  test('the debug move spender loses the level', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.debugExpendMoves();
 
@@ -378,11 +378,11 @@ void main() {
     expect(session.game!.isLost, isTrue);
   });
 
-  test('a hint puts a fixed die on a free cell', () {
+  test('a hint puts a fixed die on a free cell', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     expect(controller.useHint(), isTrue);
 
@@ -398,7 +398,7 @@ void main() {
     expect(session.game!.movesUsed, 0);
   });
 
-  test('a hint works from a board that has a wrong die on it', () {
+  test('a hint works from a board that has a wrong die on it', () async {
     final container = containerFor(
       levelFrom(
         id: 'dead',
@@ -408,7 +408,7 @@ void main() {
     );
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.three);
     controller.tapCell(0, 0);
@@ -422,11 +422,11 @@ void main() {
     expect(session.game!.movesUsed, 1);
   });
 
-  test('a hint is refused after the level is over', () {
+  test('a hint is refused after the level is over', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
     controller.debugSolve();
 
     expect(controller.useHint(), isFalse);
@@ -436,26 +436,26 @@ void main() {
     );
   });
 
-  test('the hint clears when the player taps', () {
+  test('the hint clears when the player taps', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
     controller.useHint();
 
     controller.selectTray(DieValue.one);
     expect(container.read(gameControllerProvider).hintCell, isNull);
   });
 
-  test('restart returns to a fresh board of the same level', () {
+  test('restart returns to a fresh board of the same level', () async {
     final container = containerFor();
     addTearDown(container.dispose);
     final controller = container.read(gameControllerProvider.notifier);
-    controller.start(1);
+    await controller.start(1);
 
     controller.selectTray(DieValue.two);
     controller.tapCell(0, 0);
-    controller.restart();
+    await controller.restart();
 
     final session = container.read(gameControllerProvider);
     expect(session.game!.dice, isEmpty);

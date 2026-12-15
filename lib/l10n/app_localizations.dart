@@ -1213,6 +1213,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chest reward'**
   String get chestTitle;
+
+  /// Toast after the player resets progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress reset'**
+  String get toastProgressReset;
+
+  /// Toast when the player cannot pay in coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough coins'**
+  String get toastNotEnoughCoins;
+
+  /// Shown in the no-hearts dialog when a heart is available.
+  ///
+  /// In en, this message translates to:
+  /// **'A heart is back'**
+  String get noHeartsReady;
 }
 
 class _AppLocalizationsDelegate

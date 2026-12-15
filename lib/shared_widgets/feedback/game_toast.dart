@@ -36,48 +36,67 @@ class GameToastQueue {
 
   static final GameToastQueue instance = GameToastQueue._();
 
-  Future<void> _tail = Future<void>.value();
+  final List<_ToastRequest> _pending = [];
+  bool _busy = false;
 
   Future<void> enqueue(
     OverlayState overlay, {
     required String message,
-    GameToastTone tone = GameToastTone.info,
-    AppIconType? icon,
-  }) {
-    final next = _tail.then<void>(
-      (_) => _present(overlay, message: message, tone: tone, icon: icon),
-    );
-    _tail = next;
-    return next;
-  }
-
-  Future<void> _present(
-    OverlayState overlay, {
-    required String message,
     required GameToastTone tone,
-    AppIconType? icon,
+    required AppIconType? icon,
   }) {
     final completer = Completer<void>();
+    _pending.add(_ToastRequest(overlay, message, tone, icon, completer));
+    _showNext();
+    return completer.future;
+  }
+
+  void _showNext() {
+    if (_busy || _pending.isEmpty) return;
+    final request = _pending.removeAt(0);
+    if (!request.overlay.mounted) {
+      if (!request.completer.isCompleted) request.completer.complete();
+      _showNext();
+      return;
+    }
+    _busy = true;
     late final OverlayEntry entry;
     var removed = false;
+    void finish() {
+      if (removed) return;
+      removed = true;
+      entry.remove();
+      if (!request.completer.isCompleted) request.completer.complete();
+      _busy = false;
+      _showNext();
+    }
 
     entry = OverlayEntry(
       builder: (context) => _ToastBubble(
-        message: message,
-        tone: tone,
-        icon: icon,
-        onDismissed: () {
-          if (removed) return;
-          removed = true;
-          entry.remove();
-          if (!completer.isCompleted) completer.complete();
-        },
+        message: request.message,
+        tone: request.tone,
+        icon: request.icon,
+        onDismissed: finish,
       ),
     );
-
-    overlay.insert(entry);
-    return completer.future;
+    request.overlay.insert(entry);
   }
+}
+
+class _ToastRequest {
+  const _ToastRequest(
+    this.overlay,
+    this.message,
+    this.tone,
+    this.icon,
+    this.completer,
+  );
+
+  final OverlayState overlay;
+  final String message;
+  final GameToastTone tone;
+  final AppIconType? icon;
+  final Completer<void> completer;
 }
 
 class _ToastBubble extends StatefulWidget {
@@ -110,19 +129,28 @@ class _ToastBubbleState extends State<_ToastBubble>
     _run();
   }
 
+  bool _finished = false;
+
   Future<void> _run() async {
     await _controller.forward();
     await Future<void>.delayed(AppDurations.toastVisible);
     if (!mounted) {
-      widget.onDismissed();
+      _finish();
       return;
     }
     await _controller.reverse();
+    _finish();
+  }
+
+  void _finish() {
+    if (_finished) return;
+    _finished = true;
     widget.onDismissed();
   }
 
   @override
   void dispose() {
+    _finish();
     _controller.dispose();
     super.dispose();
   }

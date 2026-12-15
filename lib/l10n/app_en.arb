@@ -455,5 +455,11 @@
   "chestTapToOpen": "Tap to open",
   "@chestTapToOpen": {"description": "The chest is ready."},
   "chestTitle": "Chest reward",
-  "@chestTitle": {"description": "Title of the reward dialog after a chest opens."}
+  "@chestTitle": {"description": "Title of the reward dialog after a chest opens."},
+  "toastProgressReset": "Progress reset",
+  "@toastProgressReset": {"description":"Toast after the player resets progress."},
+  "toastNotEnoughCoins": "Not enough coins",
+  "@toastNotEnoughCoins": {"description":"Toast when the player cannot pay in coins."},
+  "noHeartsReady": "A heart is back",
+  "@noHeartsReady": {"description":"Shown in the no-hearts dialog when a heart is available."}
 }

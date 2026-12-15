@@ -4,7 +4,7 @@ import '../../../../shared_widgets/buttons/booster_button.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/locale_override.dart';
-import '../../../home/data/mock/player_mock.dart';
+import '../../../profile/domain/booster_kind.dart';
 import '../../../levels/domain/section_features.dart';
 import '../../application/booster_unlock_config.dart';
 

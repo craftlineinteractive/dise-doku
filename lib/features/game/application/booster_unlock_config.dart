@@ -1,4 +1,4 @@
-import '../../home/data/mock/player_mock.dart';
+import '../../profile/domain/booster_kind.dart';
 
 /// The one place that says at which level each booster unlocks.
 ///

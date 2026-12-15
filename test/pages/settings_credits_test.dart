@@ -1,5 +1,5 @@
 import 'package:disedoku/core/routing/app_routes.dart';
-import 'package:disedoku/features/settings/data/mock/settings_mock.dart';
+import 'package:disedoku/features/settings/application/settings_controller.dart';
 import 'package:disedoku/features/settings/presentation/pages/credits_page.dart';
 import 'package:disedoku/shared_widgets/controls/game_switch.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,13 +8,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'pages_test_helpers.dart';
 
 void main() {
-  testWidgets('music toggle flips the mock setting', (tester) async {
+  testWidgets('music toggle flips the setting', (tester) async {
     await pumpRoute(tester, AppRoutes.settingsPath);
 
     final container = ProviderScope.containerOf(
       tester.element(find.byType(GameSwitch).first),
     );
-    expect(container.read(settingsMockProvider).music, isTrue);
+    expect(container.read(settingsProvider).music, isTrue);
 
     final musicSwitch = find.byWidgetPredicate(
       (widget) => widget is GameSwitch && widget.label == 'Music',
@@ -22,7 +22,7 @@ void main() {
     await tester.tap(musicSwitch);
     await tester.pump();
 
-    expect(container.read(settingsMockProvider).music, isFalse);
+    expect(container.read(settingsProvider).music, isFalse);
   });
 
   testWidgets('reduce motion toggle is available', (tester) async {

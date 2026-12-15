@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/config/game_economy_config.dart';
 import '../../../../core/feedback/ui_feedback.dart';
 import '../../../../core/feedback/ui_feedback_provider.dart';
 import '../../../../core/routing/app_navigation.dart';
@@ -10,25 +11,32 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/time/clock_provider.dart';
 import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/backgrounds/flat_background.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/dialogs/confirm_dialog.dart';
+import '../../../../shared_widgets/dialogs/no_hearts_dialog.dart';
 import '../../../../shared_widgets/feedback/game_toast.dart';
 import '../../../../shared_widgets/indicators/game_loader.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/overlays/tutorial_overlay.dart';
-import '../../../home/data/mock/player_mock.dart';
+import '../../../hearts/application/hearts_controller.dart';
+import '../../../hearts/domain/heart_rules.dart';
 import '../../../levels/domain/section_features.dart';
+import '../../../profile/application/economy_service.dart';
+import '../../../profile/application/profile_controller.dart';
+import '../../../profile/domain/booster_kind.dart';
+import '../../../settings/application/settings_controller.dart';
 import '../../application/game_controller.dart';
 import '../../application/game_state_mapper.dart';
+import '../../data/in_progress_store.dart';
 import '../../domain/domain.dart';
 import '../booster_names.dart';
-import '../feature_labels.dart';
 import '../dialogs/booster_empty_dialog.dart';
 import '../dialogs/hint_ad_dialog.dart';
 import '../dialogs/lose_dialog.dart';
-import '../../../settings/data/mock/settings_mock.dart';
+import '../feature_labels.dart';
 import '../models/die_drag.dart';
 import '../models/die_visual.dart';
 import '../painters/board_metrics.dart';
@@ -38,9 +46,9 @@ import '../widgets/board_view.dart';
 import '../widgets/booster_bar.dart';
 import '../widgets/clear_decoys_tutorial.dart';
 import '../widgets/dice_tray.dart';
-import '../widgets/new_feature_chip.dart';
 import '../widgets/game_hud.dart';
 import '../widgets/lifted_die.dart';
+import '../widgets/new_feature_chip.dart';
 
 /// The real game screen: HUD, board, tray and boosters on the rules engine.
 class GamePage extends ConsumerStatefulWidget {
@@ -69,8 +77,11 @@ class _GamePageState extends ConsumerState<GamePage>
   /// True while the board celebrates a finished level.
   bool _finishing = false;
 
-  /// Set while a win is being shown, so one win opens one dialog.
+  /// Set while a win is being shown, so one win opens one screen.
   bool _winInProgress = false;
+
+  /// Set when the loss was handled, so one loss deducts one heart.
+  bool _loseHandled = false;
 
   GameController get _controller => ref.read(gameControllerProvider.notifier);
 
@@ -81,13 +92,30 @@ class _GamePageState extends ConsumerState<GamePage>
     // Starting the level touches a provider, so it waits for the first frame.
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
-      await _controller.start(widget.level);
+      final saved = await _controller.start(widget.level);
       if (!mounted) return;
-      if (widget.level == 1 && !ref.read(playerMockProvider).tutorialSeen) {
-        setState(() => _tutorialActive = true);
-      }
-      _maybeStartClearTutorial();
+      _afterStart(saved);
     });
+  }
+
+  /// Sets the tutorial overlays after a start or a resume.
+  void _afterStart(InProgressGame? saved) {
+    final profile = ref.read(profileProvider);
+    if (widget.level == 1 &&
+        !profile.level1TutorialSeen &&
+        (saved == null || saved.level1TutorialActive) &&
+        !_tutorialActive) {
+      setState(() => _tutorialActive = true);
+    }
+    _maybeStartClearTutorial();
+    _syncTutorialFlags();
+  }
+
+  void _syncTutorialFlags() {
+    _controller.setTutorialFlags(
+      level1TutorialActive: _tutorialActive,
+      clearDecoysTutorialActive: _clearTutorialActive,
+    );
   }
 
   @override
@@ -98,8 +126,11 @@ class _GamePageState extends ConsumerState<GamePage>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // A paused app never leaves a die in the air.
-    if (state != AppLifecycleState.resumed) _cancelDrag();
+    // A paused app never leaves a die in the air, and saves right away.
+    if (state != AppLifecycleState.resumed) {
+      _cancelDrag();
+      ref.read(profileProvider.notifier).flush();
+    }
   }
 
   // ---- Drag ---------------------------------------------------------------
@@ -215,35 +246,41 @@ class _GamePageState extends ConsumerState<GamePage>
     super.didUpdateWidget(oldWidget);
     // "Next level" reuses this state with a new level number.
     if (oldWidget.level != widget.level) {
+      _loseHandled = false;
+      _winInProgress = false;
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (!mounted) return;
         if (widget.level != 12) setState(() => _clearTutorialActive = false);
-        await _controller.start(widget.level);
+        if (widget.level != 1) setState(() => _tutorialActive = false);
+        final saved = await _controller.start(widget.level);
         if (!mounted) return;
-        _maybeStartClearTutorial();
+        _afterStart(saved);
       });
     }
   }
 
-  void _restart() {
+  Future<void> _restart() async {
     _cancelDrag();
-    _controller.restart();
-    // Restarting level 12 before the tutorial use shows it again.
+    _loseHandled = false;
+    await _controller.restart();
+    if (!mounted) return;
     _maybeStartClearTutorial();
+    _syncTutorialFlags();
   }
 
   /// Level 12 runs the forced Clear Decoys tutorial once per player.
   void _maybeStartClearTutorial() {
     if (widget.level != 12) return;
-    if (ref.read(playerMockProvider).clearDecoysTutorialSeen) return;
+    if (ref.read(profileProvider).clearDecoysTutorialSeen) return;
     if (_clearTutorialActive) return;
     setState(() => _clearTutorialActive = true);
   }
 
   void _useClearTutorial() {
     _useBooster(BoosterKind.clearDecoys);
-    ref.read(playerMockProvider.notifier).markClearDecoysTutorialSeen();
+    ref.read(profileProvider.notifier).markClearDecoysTutorialSeen();
     if (mounted) setState(() => _clearTutorialActive = false);
+    _syncTutorialFlags();
   }
 
   /// Up to two NEW chips: the feature's unlock level and the next two.
@@ -291,7 +328,9 @@ class _GamePageState extends ConsumerState<GamePage>
       title: context.l10n.gameRestartTitle,
       message: context.l10n.gameRestartBody,
       confirmLabel: context.l10n.gameRestartConfirm,
-      onConfirm: _restart,
+      onConfirm: () {
+        _restart();
+      },
     );
   }
 
@@ -318,18 +357,16 @@ class _GamePageState extends ConsumerState<GamePage>
       return;
     }
 
+    final profile = ref.read(profileProvider);
+    // Clear Decoys: the first use ever is free, later uses consume inventory.
     final freeClear =
-        kind == BoosterKind.clearDecoys &&
-        !ref.read(gameControllerProvider).clearUsedFree;
-    final count = ref.read(playerMockProvider).boosterCount(kind);
+        kind == BoosterKind.clearDecoys && !profile.clearDecoysFreeUsed;
+    final count = profile.boosterCount(kind);
     if (count <= 0 && !freeClear) {
       showBoosterEmptyDialog(
         context,
         kind: kind,
-        onWatchAd: () =>
-            showGameToast(context, context.l10n.toastAdNotConnected),
-        onBuy: () =>
-            showGameToast(context, context.l10n.toastShopNotConnected),
+        onAcquired: () => _useBooster(kind),
       );
       return;
     }
@@ -338,13 +375,16 @@ class _GamePageState extends ConsumerState<GamePage>
     final worked = switch (kind) {
       BoosterKind.hint => controller.useHint(),
       BoosterKind.undo => controller.useUndo(),
-      BoosterKind.clearDecoys => controller.useClearDecoys(),
+      BoosterKind.clearDecoys => controller.useClearDecoys(free: freeClear),
       BoosterKind.reveal => controller.useReveal(),
     };
     if (!worked) return;
 
-    // The first Clear Decoys of a level spends nothing.
-    if (!freeClear) ref.read(playerMockProvider.notifier).useBooster(kind);
+    if (freeClear) {
+      ref.read(profileProvider.notifier).markClearDecoysFreeUsed();
+    } else {
+      ref.read(economyServiceProvider).consumeBooster(kind);
+    }
     final l10n = context.l10n;
     showGameToast(
       context,
@@ -388,19 +428,16 @@ class _GamePageState extends ConsumerState<GamePage>
       movesUsed: game.movesUsed,
       parMoves: game.level.parMoves,
     );
-    final coins = LevelScore.coins(stars: stars);
 
-    // The reward and the unlock happen on the win itself, not on "Next
-    // level": leaving through Home must not lose the coins or the progress.
-    ref
-        .read(playerMockProvider.notifier)
-      ..recordStars(session.levelNumber, stars)
-      ..addCoins(coins)
-      ..unlockNextLevel(session.levelNumber + 1);
+    // One atomic profile transaction: stars, level progress, win reward once
+    // and a pending chest on chest levels. The saved board is deleted.
+    ref.read(economyServiceProvider).completeLevel(session.levelNumber, stars);
+    await _controller.clearSaved();
+    await ref.read(profileProvider.notifier).flush();
 
     // Every die hops once before the completed screen covers the board.
     final feedback = ref.read(uiFeedbackProvider);
-    if (ref.read(settingsMockProvider).reduceMotion) {
+    if (ref.read(settingsProvider).reduceMotion) {
       // No stagger: one success bump.
       feedback.heavyImpact();
     } else {
@@ -420,15 +457,39 @@ class _GamePageState extends ConsumerState<GamePage>
     );
   }
 
+  Future<void> _retry() async {
+    final level = widget.level;
+    final hearts = ref.read(heartsProvider);
+    final now = ref.read(clockProvider).now().toUtc();
+    if (!HeartRules.canStartLevel(hearts, level, now)) {
+      await showNoHeartsDialog(context, level: level, onStart: _restart);
+      return;
+    }
+    await _restart();
+  }
+
   Future<void> _handleLose(GameSessionState session) async {
-    final player = ref.read(playerMockProvider);
+    if (_loseHandled) return;
+    _loseHandled = true;
+
+    // The heart is lost and the saved board deleted together and flushed to
+    // disk BEFORE the dialog is drawn, so killing the app on the lose screen
+    // cannot undo the loss.
+    ref.read(heartsProvider.notifier).loseHeart();
+    await _controller.clearSaved();
+    await ref.read(profileProvider.notifier).flush();
+    if (!mounted) return;
+
+    final hearts = ref.read(heartsProvider);
+    final now = ref.read(clockProvider).now().toUtc();
     await LoseDialog.show(
       context,
-      hearts: player.hearts,
-      maxHearts: player.maxHearts,
+      hearts: hearts.isUnlimitedAt(now)
+          ? GameEconomyConfig.maxHearts
+          : hearts.count,
+      maxHearts: GameEconomyConfig.maxHearts,
       onRetry: () {
-        ref.read(playerMockProvider.notifier).loseHeart();
-        _restart();
+        _retry();
       },
       onWatchAd: () =>
           showGameToast(context, context.l10n.toastAdNotConnected),
@@ -441,7 +502,10 @@ class _GamePageState extends ConsumerState<GamePage>
 
   @override
   Widget build(BuildContext context) {
-    final player = ref.watch(playerMockProvider);
+    final profile = ref.watch(profileProvider);
+    final hearts = ref.watch(heartsProvider);
+    final now = ref.read(clockProvider).now().toUtc();
+    final unlimited = hearts.isUnlimitedAt(now);
     final session = ref.watch(gameControllerProvider);
     final controller = _controller;
     // The session may still hold the previous level for one frame.
@@ -492,8 +556,8 @@ class _GamePageState extends ConsumerState<GamePage>
         topBar: GameHud(
           title: context.l10n.commonLevelTitle(widget.level),
           moves: game?.movesLeft,
-          hearts: player.hearts,
-          maxHearts: player.maxHearts,
+          hearts: unlimited ? null : hearts.count,
+          maxHearts: GameEconomyConfig.maxHearts,
           onHome: _confirmLeave,
           onRestart: _confirmRestart,
           features: view == null ? null : _featureRow(),
@@ -557,15 +621,15 @@ class _GamePageState extends ConsumerState<GamePage>
                   KeyedSubtree(
                     key: _boosterKey,
                     child: BoosterBar(
-                      hints: player.boosterCount(BoosterKind.hint),
-                      undos: player.boosterCount(BoosterKind.undo),
-                      clearDecoys: player.boosterCount(BoosterKind.clearDecoys),
-                      reveals: player.boosterCount(BoosterKind.reveal),
+                      hints: profile.boosterCount(BoosterKind.hint),
+                      undos: profile.boosterCount(BoosterKind.undo),
+                      clearDecoys: profile.boosterCount(BoosterKind.clearDecoys),
+                      reveals: profile.boosterCount(BoosterKind.reveal),
                       buttonSize: 50,
                       allowEmptyTaps: true,
                       level: widget.level,
                       freeHint: session.canUseFreeHint,
-                      freeClearDecoys: !session.clearUsedFree,
+                      freeClearDecoys: !profile.clearDecoysFreeUsed,
                       clearDecoysKey: _clearDecoysKey,
                       onLocked: (unlockLevel) => showGameToast(
                         context,
@@ -603,8 +667,9 @@ class _GamePageState extends ConsumerState<GamePage>
                     ),
                   ],
                   onDone: () {
-                    ref.read(playerMockProvider.notifier).markTutorialSeen();
+                    ref.read(profileProvider.notifier).markLevel1TutorialSeen();
                     setState(() => _tutorialActive = false);
+                    _syncTutorialFlags();
                   },
                 ),
               )
@@ -640,4 +705,3 @@ class _GamePageState extends ConsumerState<GamePage>
     );
   }
 }
-

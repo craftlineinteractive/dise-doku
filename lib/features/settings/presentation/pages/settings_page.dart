@@ -17,8 +17,8 @@ import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/layout/page_header.dart';
 import '../../../../shared_widgets/motion/staggered_entrance.dart';
 import '../../../../shared_widgets/panels/game_panel.dart';
-import '../../../home/data/mock/player_mock.dart';
-import '../../data/mock/settings_mock.dart';
+import '../../../profile/application/profile_controller.dart';
+import '../../application/settings_controller.dart';
 import '../widgets/language_sheet.dart';
 import '../widgets/settings_row.dart';
 
@@ -28,8 +28,8 @@ class SettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final settings = ref.watch(settingsMockProvider);
-    final controller = ref.read(settingsMockProvider.notifier);
+    final settings = ref.watch(settingsProvider);
+    final controller = ref.read(settingsProvider.notifier);
     final animate = !settings.reduceMotion;
     final l10n = context.l10n;
     final locale = ref.watch(localeOverrideProvider);
@@ -164,10 +164,10 @@ class SettingsPage extends ConsumerWidget {
                 confirmLabel: l10n.commonReset,
                 confirmVariant: GameButtonVariant.danger,
                 onConfirm: () {
-                  ref.read(playerMockProvider.notifier).reset();
+                  ref.read(profileProvider.notifier).resetProgress();
                   showGameToast(
                     context,
-                    l10n.toastMockReset,
+                    l10n.toastProgressReset,
                     tone: GameToastTone.info,
                   );
                 },

@@ -649,4 +649,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get chestTitle => 'Chest reward';
+
+  @override
+  String get toastProgressReset => 'Progress reset';
+
+  @override
+  String get toastNotEnoughCoins => 'Not enough coins';
+
+  @override
+  String get noHeartsReady => 'A heart is back';
 }

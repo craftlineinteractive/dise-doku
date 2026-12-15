@@ -6,6 +6,7 @@ import '../../levels/data/asset_level_repository.dart';
 import '../../levels/data/generated_level_repository.dart';
 import '../../levels/data/level_prewarmer.dart';
 import '../../levels/domain/solver/hint_provider.dart';
+import '../data/in_progress_store.dart';
 import '../data/level_repository.dart';
 import '../domain/domain.dart';
 
@@ -29,6 +30,8 @@ class GameSessionState extends Equatable {
     this.placedCell,
     this.hintsUsed = 0,
     this.clearUsedFree = false,
+    this.level1TutorialActive = false,
+    this.clearDecoysTutorialActive = false,
     this.landTrigger = 0,
     this.shakeTrigger = 0,
     this.revealTrigger = 0,
@@ -62,8 +65,12 @@ class GameSessionState extends Equatable {
   /// Hints used on this level attempt. The first one is free.
   final int hintsUsed;
 
-  /// True once the level's free Clear Decoys use is spent.
+  /// True once a free Clear Decoys use was spent on this attempt.
   final bool clearUsedFree;
+
+  /// Tutorial overlay flags, saved with the game in progress.
+  final bool level1TutorialActive;
+  final bool clearDecoysTutorialActive;
 
   bool get canUseFreeHint => hintsUsed == 0;
 
@@ -96,6 +103,8 @@ class GameSessionState extends Equatable {
     bool clearPlaced = false,
     int? hintsUsed,
     bool? clearUsedFree,
+    bool? level1TutorialActive,
+    bool? clearDecoysTutorialActive,
     int? landTrigger,
     int? shakeTrigger,
     int? revealTrigger,
@@ -118,6 +127,10 @@ class GameSessionState extends Equatable {
     placedCell: clearPlaced ? null : (placedCell ?? this.placedCell),
     hintsUsed: hintsUsed ?? this.hintsUsed,
     clearUsedFree: clearUsedFree ?? this.clearUsedFree,
+    level1TutorialActive:
+        level1TutorialActive ?? this.level1TutorialActive,
+    clearDecoysTutorialActive:
+        clearDecoysTutorialActive ?? this.clearDecoysTutorialActive,
     landTrigger: landTrigger ?? this.landTrigger,
     shakeTrigger: shakeTrigger ?? this.shakeTrigger,
     revealTrigger: revealTrigger ?? this.revealTrigger,
@@ -140,6 +153,8 @@ class GameSessionState extends Equatable {
     placedCell,
     hintsUsed,
     clearUsedFree,
+    level1TutorialActive,
+    clearDecoysTutorialActive,
     landTrigger,
     shakeTrigger,
     revealTrigger,
@@ -148,9 +163,9 @@ class GameSessionState extends Equatable {
   ];
 }
 
-/// Owns the running level. Tap only: pick a tray stack, tap an empty cell;
-/// tap a placed die to pick it up and tap a new cell to move it. Every rule
-/// lives in [GameEngine].
+/// Owns the running level. Every accepted action is saved (debounced) to the
+/// game-in-progress file, and [start] restores a saved board for the same
+/// level. Undo history is never restored.
 class GameController extends Notifier<GameSessionState> {
   /// The game screen runs with neutral under-target lines: a half-built line
   /// stays calm, and only a line that went past its target turns red. The
@@ -159,20 +174,31 @@ class GameController extends Notifier<GameSessionState> {
     rules: RuleSet(underTargetShowsMismatch: false),
   );
 
+  /// True while a restart is loading a fresh board, so start does not resume.
+  bool _skipResume = false;
+
   @override
   GameSessionState build() => const GameSessionState();
 
+  InProgressStore get _store => ref.read(inProgressStoreProvider);
+
   // ---- Lifecycle ----------------------------------------------------------
 
-  /// Loads [levelNumber] from the repository and starts it.
+  /// Loads [levelNumber] and starts it, or resumes its saved board.
   ///
-  /// The section is awaited, so a level above section 1 shows the loader and
-  /// then the real board, never a sample board on a cold start.
-  Future<void> start(int levelNumber) async {
+  /// Returns the resumed save, or null for a fresh board. A save for another
+  /// level or a corrupt save is deleted.
+  Future<InProgressGame?> start(int levelNumber) async {
     final repository = ref.read(levelRepositoryProvider);
+    final skipResume = _skipResume;
+    _skipResume = false;
+
     // A fresh session with no game: the page shows its loader until the
     // level is in.
     state = GameSessionState(levelNumber: levelNumber);
+
+    final store = _store;
+    final saved = skipResume ? null : await store.loadFor(levelNumber);
 
     LevelDefinition? level;
     if (repository is AssetLevelRepository) {
@@ -183,20 +209,81 @@ class GameController extends Notifier<GameSessionState> {
     }
 
     // A newer start owns the session now.
-    if (!ref.mounted || state.levelNumber != levelNumber) return;
+    if (!ref.mounted || state.levelNumber != levelNumber) return null;
     // Past the last level there is no board: the completed screen says so.
-    if (level == null) return;
+    if (level == null) return null;
+
+    if (saved != null && saved.game.level.id != level.id) {
+      // The level changed under an old save: start fresh.
+      await store.delete();
+    } else if (saved != null) {
+      final restored = saved.gameWithoutHistory;
+      state = state.copyWith(
+        game: restored,
+        clues: engine.evaluate(restored),
+        hintsUsed: saved.freeHintUsed ? 1 : 0,
+        clearUsedFree: saved.clearUsedFree,
+        level1TutorialActive: saved.level1TutorialActive,
+        clearDecoysTutorialActive: saved.clearDecoysTutorialActive,
+      );
+      _prewarm(repository, levelNumber);
+      return saved;
+    }
 
     final game = engine.newGame(level);
     state = state.copyWith(game: game, clues: engine.evaluate(game));
-    // Make the next levels while the player thinks, so Next level is instant.
-    final prewarmer = repository is LevelPrewarmer
-        ? repository as LevelPrewarmer
-        : null;
-    prewarmer?.prewarmFrom(levelNumber + 1, count: 3);
+    _prewarm(repository, levelNumber);
+    return null;
   }
 
-  void restart() => start(state.levelNumber);
+  void _prewarm(LevelRepository repository, int levelNumber) {
+    // Make the next levels while the player thinks, so Next level is instant.
+    if (repository is LevelPrewarmer) {
+      (repository as LevelPrewarmer).prewarmFrom(levelNumber + 1, count: 3);
+    }
+  }
+
+  /// Restart deletes the saved game and starts the same level fresh.
+  Future<void> restart() async {
+    await _store.delete();
+    _skipResume = true;
+    await start(state.levelNumber);
+  }
+
+  /// Deletes the saved game (win, lose, reset).
+  Future<void> clearSaved() => _store.delete();
+
+  /// Saves the current board through the write queue (debounced).
+  void _persist() {
+    final game = state.game;
+    if (game == null || game.isOver) return;
+    _store.save(
+      InProgressGame(
+        level: state.levelNumber,
+        game: game,
+        freeHintUsed: state.hintsUsed > 0,
+        clearUsedFree: state.clearUsedFree,
+        level1TutorialActive: state.level1TutorialActive,
+        clearDecoysTutorialActive: state.clearDecoysTutorialActive,
+      ),
+    );
+  }
+
+  /// Remember whether a tutorial is on screen, for resume.
+  void setTutorialFlags({
+    required bool level1TutorialActive,
+    required bool clearDecoysTutorialActive,
+  }) {
+    if (state.level1TutorialActive == level1TutorialActive &&
+        state.clearDecoysTutorialActive == clearDecoysTutorialActive) {
+      return;
+    }
+    state = state.copyWith(
+      level1TutorialActive: level1TutorialActive,
+      clearDecoysTutorialActive: clearDecoysTutorialActive,
+    );
+    _persist();
+  }
 
   // ---- Taps ---------------------------------------------------------------
 
@@ -365,6 +452,7 @@ class GameController extends Notifier<GameSessionState> {
       hintValue: plan.value,
       hintIsRemoval: plan.returned != null,
     );
+    _persist();
     return true;
   }
 
@@ -382,17 +470,20 @@ class GameController extends Notifier<GameSessionState> {
         clearInvalid: true,
         clearHeld: true,
       );
+      _persist();
       return true;
     }
     _reject(null, _reasonOf(result));
     return false;
   }
 
-  bool useClearDecoys() {
+  /// Clear Decoys. [free] uses the first-ever free allowance when it is still
+  /// unspent on this attempt.
+  bool useClearDecoys({bool free = false}) {
     final game = state.game;
     if (game == null) return false;
-    final free = !state.clearUsedFree;
-    final (next, result) = engine.clearDecoys(game, useFreeAllowance: free);
+    final useFree = free && !state.clearUsedFree;
+    final (next, result) = engine.clearDecoys(game, useFreeAllowance: useFree);
     if (result is DecoysCleared) {
       final usedFree = result.usedFreeAllowance;
       state = state.copyWith(
@@ -540,6 +631,7 @@ class GameController extends Notifier<GameSessionState> {
           ? state.revealTrigger + 1
           : state.revealTrigger,
     );
+    _persist();
   }
 
   void _reject(Position? cell, RejectReason reason) {

@@ -645,6 +645,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get chestTitle => 'Chest reward';
+
+  @override
+  String get toastProgressReset => 'Progress reset';
+
+  @override
+  String get toastNotEnoughCoins => 'Not enough coins';
+
+  @override
+  String get noHeartsReady => 'A heart is back';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -1288,6 +1297,15 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get chestTitle => 'Chest reward';
+
+  @override
+  String get toastProgressReset => 'Progress reset';
+
+  @override
+  String get toastNotEnoughCoins => 'Not enough coins';
+
+  @override
+  String get noHeartsReady => 'A heart is back';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1931,4 +1949,13 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get chestTitle => 'Chest reward';
+
+  @override
+  String get toastProgressReset => 'Progress reset';
+
+  @override
+  String get toastNotEnoughCoins => 'Not enough coins';
+
+  @override
+  String get noHeartsReady => 'A heart is back';
 }

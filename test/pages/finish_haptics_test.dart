@@ -2,7 +2,7 @@ import 'package:disedoku/core/feedback/ui_feedback_provider.dart';
 import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/features/game/application/game_controller.dart';
 import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
-import 'package:disedoku/features/settings/data/mock/settings_mock.dart';
+import 'package:disedoku/features/settings/application/settings_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -42,7 +42,7 @@ void main() {
     final container = ProviderScope.containerOf(
       tester.element(find.byType(GameHud)),
     );
-    container.read(settingsMockProvider.notifier).setReduceMotion(true);
+    container.read(settingsProvider.notifier).setReduceMotion(true);
 
     container.read(gameControllerProvider.notifier).debugSolve();
     await tester.pump();

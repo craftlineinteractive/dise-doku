@@ -943,5 +943,8 @@
   "chestLevelsToChest": "{count, plural, =1{1 level to the chest} other{{count} levels to the chest}}",
   "chestTapToOpen": "Tap to open",
   "chestTitle": "Chest reward",
-  "rewardClaimReward": "Claim reward"
+  "rewardClaimReward": "Claim reward",
+  "toastProgressReset": "Progress reset",
+  "toastNotEnoughCoins": "Not enough coins",
+  "noHeartsReady": "A heart is back"
 }
