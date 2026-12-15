@@ -1,0 +1,64 @@
+import 'jingle.dart';
+import 'music_track.dart';
+import 'sfx.dart';
+
+/// The audio API the rest of the app uses.
+abstract class AudioService {
+  /// Prepares the platform context and preloads players. Safe to call twice.
+  Future<void> preload();
+
+  /// Starts a sound effect. Never blocks and never throws.
+  void playSfx(Sfx sfx);
+
+  /// Ducks music, plays the jingle, then restores the music.
+  Future<void> playJingle(Jingle jingle);
+
+  /// Cross-fades to the track for the current screen. Null fades out.
+  void setScreenMusic(MusicTrack? track);
+
+  /// Pauses music and silences SFX (for example while an ad runs).
+  void suspend();
+
+  /// Restores audio after [suspend].
+  void resume();
+
+  void dispose();
+
+  /// True when audio is unavailable and the game runs silent.
+  bool get degraded => false;
+
+  /// Debug switch used by the Sound lab to test degraded handling.
+  void simulateDegraded(bool value) {}
+}
+
+/// Silent default for tests and any host that does not start real audio.
+class NoopAudioService implements AudioService {
+  const NoopAudioService();
+
+  @override
+  Future<void> preload() async {}
+
+  @override
+  void playSfx(Sfx sfx) {}
+
+  @override
+  Future<void> playJingle(Jingle jingle) async {}
+
+  @override
+  void setScreenMusic(MusicTrack? track) {}
+
+  @override
+  void suspend() {}
+
+  @override
+  void resume() {}
+
+  @override
+  void dispose() {}
+
+  @override
+  bool get degraded => false;
+
+  @override
+  void simulateDegraded(bool value) {}
+}

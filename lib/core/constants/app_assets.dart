@@ -7,6 +7,7 @@ final class AppAssets {
   const AppAssets._();
 
   static const Sfx sfx = Sfx();
+  static const SfxAlternates sfxAlternates = SfxAlternates();
   static const Music music = Music();
   static const Jingles jingles = Jingles();
   static const Icons icons = Icons();
@@ -56,6 +57,60 @@ final class Sfx {
         dialogClose,
         rewardClaim,
         diceRoll,
+      ];
+}
+
+/// Alternate one-shot sound effects used only when selected in
+/// `sfx_choices.dart` or auditioned in the Sound lab.
+final class SfxAlternates {
+  const SfxAlternates();
+
+  final String tapAlt1 = 'assets/audio/sfx_alternates/tap_alt1.wav';
+  final String tapAlt2 = 'assets/audio/sfx_alternates/tap_alt2.wav';
+  final String placeDieAlt1 = 'assets/audio/sfx_alternates/place_die_alt1.wav';
+  final String placeDieAlt2 = 'assets/audio/sfx_alternates/place_die_alt2.wav';
+  final String pickupDieAlt1 = 'assets/audio/sfx_alternates/pickup_die_alt1.wav';
+  final String pickupDieAlt2 = 'assets/audio/sfx_alternates/pickup_die_alt2.wav';
+  final String invalidAlt1 = 'assets/audio/sfx_alternates/invalid_alt1.wav';
+  final String invalidAlt2 = 'assets/audio/sfx_alternates/invalid_alt2.wav';
+  final String tileGreenAlt1 = 'assets/audio/sfx_alternates/tile_green_alt1.wav';
+  final String tileGreenAlt2 = 'assets/audio/sfx_alternates/tile_green_alt2.wav';
+  final String winAlt1 = 'assets/audio/sfx_alternates/win_alt1.wav';
+  final String winAlt2 = 'assets/audio/sfx_alternates/win_alt2.wav';
+  final String loseAlt1 = 'assets/audio/sfx_alternates/lose_alt1.wav';
+  final String loseAlt2 = 'assets/audio/sfx_alternates/lose_alt2.wav';
+  final String coinAlt1 = 'assets/audio/sfx_alternates/coin_alt1.wav';
+  final String coinAlt2 = 'assets/audio/sfx_alternates/coin_alt2.wav';
+  final String heartLostAlt1 = 'assets/audio/sfx_alternates/heart_lost_alt1.wav';
+  final String heartLostAlt2 = 'assets/audio/sfx_alternates/heart_lost_alt2.wav';
+  final String heartRefillAlt1 = 'assets/audio/sfx_alternates/heart_refill_alt1.wav';
+  final String heartRefillAlt2 = 'assets/audio/sfx_alternates/heart_refill_alt2.wav';
+  final String hintAlt1 = 'assets/audio/sfx_alternates/hint_alt1.wav';
+  final String hintAlt2 = 'assets/audio/sfx_alternates/hint_alt2.wav';
+  final String undoAlt1 = 'assets/audio/sfx_alternates/undo_alt1.wav';
+  final String undoAlt2 = 'assets/audio/sfx_alternates/undo_alt2.wav';
+  final String whooshAlt1 = 'assets/audio/sfx_alternates/whoosh_alt1.wav';
+  final String whooshAlt2 = 'assets/audio/sfx_alternates/whoosh_alt2.wav';
+  final String toggleAlt1 = 'assets/audio/sfx_alternates/toggle_alt1.wav';
+  final String toggleAlt2 = 'assets/audio/sfx_alternates/toggle_alt2.wav';
+  final String dialogOpenAlt1 = 'assets/audio/sfx_alternates/dialog_open_alt1.wav';
+  final String dialogOpenAlt2 = 'assets/audio/sfx_alternates/dialog_open_alt2.wav';
+  final String dialogCloseAlt1 = 'assets/audio/sfx_alternates/dialog_close_alt1.wav';
+  final String dialogCloseAlt2 = 'assets/audio/sfx_alternates/dialog_close_alt2.wav';
+  final String rewardClaimAlt1 = 'assets/audio/sfx_alternates/reward_claim_alt1.wav';
+  final String rewardClaimAlt2 = 'assets/audio/sfx_alternates/reward_claim_alt2.wav';
+  final String diceRollAlt1 = 'assets/audio/sfx_alternates/dice_roll_alt1.wav';
+  final String diceRollAlt2 = 'assets/audio/sfx_alternates/dice_roll_alt2.wav';
+
+  List<String> get all => [
+        tapAlt1, tapAlt2, placeDieAlt1, placeDieAlt2,
+        pickupDieAlt1, pickupDieAlt2, invalidAlt1, invalidAlt2,
+        tileGreenAlt1, tileGreenAlt2, winAlt1, winAlt2, loseAlt1, loseAlt2,
+        coinAlt1, coinAlt2, heartLostAlt1, heartLostAlt2,
+        heartRefillAlt1, heartRefillAlt2, hintAlt1, hintAlt2,
+        undoAlt1, undoAlt2, whooshAlt1, whooshAlt2, toggleAlt1, toggleAlt2,
+        dialogOpenAlt1, dialogOpenAlt2, dialogCloseAlt1, dialogCloseAlt2,
+        rewardClaimAlt1, rewardClaimAlt2, diceRollAlt1, diceRollAlt2,
       ];
 }
 
