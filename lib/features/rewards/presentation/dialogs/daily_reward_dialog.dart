@@ -8,15 +8,15 @@ import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/dialogs/game_dialog.dart';
 import '../../../../shared_widgets/dialogs/reward_dialog.dart';
-import '../../../game/presentation/booster_names.dart';
-import '../../../home/data/mock/player_mock.dart';
-import '../../../settings/data/mock/settings_mock.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
-import '../../data/mock/daily_reward_mock.dart';
+import '../../../game/presentation/booster_names.dart';
+import '../../../profile/domain/booster_kind.dart';
+import '../../../settings/application/settings_controller.dart';
+import '../../application/daily_reward_controller.dart';
+import '../../domain/daily_reward_table.dart';
 import '../widgets/reward_cell.dart';
 
-/// 7-day reward calendar. The claim flips today to claimed and shows the
-/// RewardDialog with the amount (mock, no backend).
+/// 7-day reward calendar driven by the real claim date and streak.
 class DailyRewardDialog extends ConsumerStatefulWidget {
   const DailyRewardDialog({super.key});
 
@@ -34,7 +34,7 @@ class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
   @override
   void initState() {
     super.initState();
-    if (!ref.read(settingsMockProvider).reduceMotion) {
+    if (!ref.read(settingsProvider).reduceMotion) {
       _pulse.repeat(reverse: true);
     } else {
       _pulse.value = 0.5;
@@ -48,35 +48,13 @@ class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
   }
 
   void _claim() {
-    final state = ref.read(dailyRewardMockProvider);
-    final today = state.today;
-    if (today == null) return;
-
-    final claimed = ref.read(dailyRewardMockProvider.notifier).claimToday();
+    final claimed = ref.read(dailyRewardProvider.notifier).claim();
     if (claimed == null) return;
-
-    // Credit the mock player state first, then say what it was.
-    final entry = claimed.reward;
-    final player = ref.read(playerMockProvider.notifier);
-    if (entry.coins > 0) player.addCoins(entry.coins);
-    switch (entry.kind) {
-      case DailyRewardKind.coins:
-        break;
-      case DailyRewardKind.undo:
-        player.addBoosters(BoosterKind.undo, entry.amount);
-      case DailyRewardKind.clearDecoys:
-        player.addBoosters(BoosterKind.clearDecoys, entry.amount);
-      case DailyRewardKind.reveal:
-        player.addBoosters(BoosterKind.reveal, entry.amount);
-      case DailyRewardKind.chest:
-        player.addChests(entry.amount);
-    }
-
     RewardDialog.show(
       context,
-      title: context.l10n.rewardDayTitle(today.day),
-      amount: _rewardText(context, entry),
-      icon: _iconFor(entry.kind),
+      title: context.l10n.rewardDayTitle(claimed.day),
+      amount: _rewardText(context, claimed.reward),
+      icon: _iconFor(claimed.reward.kind),
     );
   }
 
@@ -84,7 +62,8 @@ class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
     final l10n = context.l10n;
     return switch (entry.kind) {
       DailyRewardKind.coins => '+${entry.amount}',
-      DailyRewardKind.undo => '+${entry.amount} ${boosterName(l10n, BoosterKind.undo)}',
+      DailyRewardKind.undo =>
+        '+${entry.amount} ${boosterName(l10n, BoosterKind.undo)}',
       DailyRewardKind.clearDecoys =>
         '+${entry.amount} ${boosterName(l10n, BoosterKind.clearDecoys)}',
       DailyRewardKind.reveal =>
@@ -110,7 +89,7 @@ class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(dailyRewardMockProvider);
+    final state = ref.watch(dailyRewardProvider);
     final today = state.today;
 
     return Column(

@@ -7,7 +7,7 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
 import '../../../../shared_widgets/icons/coin_shape.dart';
-import '../../data/mock/daily_reward_mock.dart';
+import '../../domain/daily_reward_table.dart';
 import 'chest_art.dart';
 
 /// One day in the 7-day calendar: claimed, today or locked.

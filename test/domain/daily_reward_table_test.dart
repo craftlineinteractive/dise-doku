@@ -1,5 +1,4 @@
-import 'package:disedoku/features/rewards/data/mock/daily_reward_mock.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:disedoku/features/rewards/domain/daily_reward_table.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -28,18 +27,5 @@ void main() {
     expect(days[6].kind, DailyRewardKind.chest);
     expect(days[6].amount, 1);
     expect(days[6].coins, 300);
-  });
-
-  test('claiming moves to the next day', () {
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    final notifier = container.read(dailyRewardMockProvider.notifier);
-    final claimed = notifier.claimToday();
-    expect(claimed, isNotNull);
-    expect(claimed!.day, 3);
-    expect(claimed.reward.kind, DailyRewardKind.coins);
-    expect(claimed.reward.amount, 100);
-    expect(notifier.state.today!.day, 4);
-    expect(notifier.state.days[2].state, RewardDayState.claimed);
   });
 }
