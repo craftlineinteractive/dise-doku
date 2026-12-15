@@ -506,3 +506,8 @@ Verification:
 - Remaining MOCK markers: shop catalog, ads (`rewarded_ad_seam.dart`,
   `banner_slot.dart`); the replaced player, settings and daily reward mocks
   are deleted.
+
+## Phase 13 — audio system (step 0)
+
+- Added `audioplayers` 6.8.1 and read its source for the API and limits.
+- Wrote `docs/audio_plan.md`, `docs/audio_events.md`, `docs/sound_choices.md`.

@@ -202,3 +202,16 @@ debug-only `/dev/ui-gallery` is the only screen.
 107. **Wiring and cleanup** — replaced mocks removed, save lab at
      `/dev/save-lab`.
 108. **Tests** — unit, widget, layout and integration tests; goldens updated.
+
+## Phase 13 — sound, music, haptics and Sound lab
+
+109. **Plan and docs** — add `audioplayers` 6.8.1; `docs/audio_plan.md`,
+     `docs/audio_events.md`, `docs/sound_choices.md`.
+110. **Audio engine** — config, SFX pools, two-player music controller with
+     cross-fade/duck, jingles, lifecycle and settings, degraded mode.
+111. **Music director** — pure route mapping, router observer, splash preload.
+112. **Game events** — `GameEvents` + `AppGameEvents`, `AudioUiFeedback`,
+     controller helpers and all wiring.
+113. **Credits and assets** — register alternates, credits unit test.
+114. **Sound lab** — debug route `/dev/sound-lab`, linked from the gallery.
+115. **Tests and device check** — unit, widget, integration, screenshots.
