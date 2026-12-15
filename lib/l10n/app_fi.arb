@@ -1,931 +1,343 @@
 {
   "@@locale": "fi",
   "appTitle": "DiceDoku",
-  "@appTitle": {
-    "description": "The app name. It is the same in every language."
-  },
+  "@appTitle": {"description":"The app name. It is the same in every language."},
   "commonCancel": "Peruuta",
-  "@commonCancel": {
-    "description": "The no button of a confirm dialog."
-  },
+  "@commonCancel": {"description":"The no button of a confirm dialog."},
   "commonClose": "Sulje",
-  "@commonClose": {
-    "description": "Closes a dialog."
-  },
+  "@commonClose": {"description":"Closes a dialog."},
   "commonYes": "Kyllä",
-  "@commonYes": {
-    "description": "The yes button of a confirm dialog."
-  },
+  "@commonYes": {"description":"The yes button of a confirm dialog."},
   "commonReset": "Nollaa",
-  "@commonReset": {
-    "description": "Confirms a reset."
-  },
+  "@commonReset": {"description":"Confirms a reset."},
   "commonRetry": "Yritä uudelleen",
-  "@commonRetry": {
-    "description": "Tries to load a page again."
-  },
+  "@commonRetry": {"description":"Tries to load a page again."},
   "commonBack": "Takaisin",
-  "@commonBack": {
-    "description": "Back arrow tooltip."
-  },
+  "@commonBack": {"description":"Back arrow tooltip."},
   "commonHome": "Kotiin",
-  "@commonHome": {
-    "description": "Home button tooltip."
-  },
+  "@commonHome": {"description":"Home button tooltip."},
   "commonNext": "Seuraavaksi",
-  "@commonNext": {
-    "description": "Moves to the next tutorial step."
-  },
+  "@commonNext": {"description":"Moves to the next tutorial step."},
   "commonGotIt": "Selvä",
-  "@commonGotIt": {
-    "description": "Closes the last tutorial step."
-  },
+  "@commonGotIt": {"description":"Closes the last tutorial step."},
   "commonLoading": "Ladataan",
-  "@commonLoading": {
-    "description": "Spoken while a screen loads."
-  },
+  "@commonLoading": {"description":"Spoken while a screen loads."},
   "commonWatchAd": "Katso mainos",
-  "@commonWatchAd": {
-    "description": "Button that plays a rewarded ad."
-  },
+  "@commonWatchAd": {"description":"Button that plays a rewarded ad."},
   "commonAdPlaying": "Mainosta ei ole yhdistetty tähän koontiversioon",
-  "@commonAdPlaying": {
-    "description": "Toast when the ad layer is still a mock."
-  },
+  "@commonAdPlaying": {"description":"Toast when the ad layer is still a mock."},
   "commonNotNow": "Ei nyt",
-  "@commonNotNow": {
-    "description": "Dismisses an offer."
-  },
+  "@commonNotNow": {"description":"Dismisses an offer."},
   "commonLevelTitle": "Taso {level}",
-  "@commonLevelTitle": {
-    "description": "The level title in the game HUD.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@commonLevelTitle": {"description":"The level title in the game HUD.","placeholders":{"level":{"type":"int"}}},
   "homePlay": "PELAA",
-  "@homePlay": {
-    "description": "The big play button on the home screen."
-  },
+  "@homePlay": {"description":"The big play button on the home screen."},
   "homeReward": "Palkkio",
-  "@homeReward": {
-    "description": "Home button that opens the daily reward."
-  },
+  "@homeReward": {"description":"Home button that opens the daily reward."},
   "homeShop": "Kauppa",
-  "@homeShop": {
-    "description": "Home button that opens the shop."
-  },
+  "@homeShop": {"description":"Home button that opens the shop."},
   "homeNoAds": "Ei mainoksia",
-  "@homeNoAds": {
-    "description": "Home button that opens the shop's remove ads item."
-  },
+  "@homeNoAds": {"description":"Home button that opens the shop's remove ads item."},
   "homeSettings": "Asetukset",
-  "@homeSettings": {
-    "description": "Settings button tooltip on the home screen."
-  },
+  "@homeSettings": {"description":"Settings button tooltip on the home screen."},
   "homeNextHeartIn": "Seuraava sydän {time}:ssä",
-  "@homeNextHeartIn": {
-    "description": "Countdown until the next heart comes back.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
+  "@homeNextHeartIn": {"description":"Countdown until the next heart comes back.","placeholders":{"time":{"type":"String"}}},
   "homeExitHint": "Poistu painamalla takaisin",
-  "@homeExitHint": {
-    "description": "Toast shown on the first back press on home."
-  },
+  "@homeExitHint": {"description":"Toast shown on the first back press on home."},
   "settingsTitle": "Asetukset",
-  "@settingsTitle": {
-    "description": "Settings page title."
-  },
+  "@settingsTitle": {"description":"Settings page title."},
   "settingsMusic": "Musiikki",
-  "@settingsMusic": {
-    "description": "Music switch label."
-  },
+  "@settingsMusic": {"description":"Music switch label."},
   "settingsSfx": "Äänitehosteet",
-  "@settingsSfx": {
-    "description": "Sound effects switch label."
-  },
+  "@settingsSfx": {"description":"Sound effects switch label."},
   "settingsHaptics": "Haptiikka",
-  "@settingsHaptics": {
-    "description": "Vibration switch label."
-  },
+  "@settingsHaptics": {"description":"Vibration switch label."},
   "settingsHapticsSub": "Värinä hanoissa ja tulitikkuissa",
-  "@settingsHapticsSub": {
-    "description": "Vibration switch subtitle."
-  },
+  "@settingsHapticsSub": {"description":"Vibration switch subtitle."},
   "settingsReduceMotion": "Vähennä liikettä",
-  "@settingsReduceMotion": {
-    "description": "Reduce motion switch label."
-  },
+  "@settingsReduceMotion": {"description":"Reduce motion switch label."},
   "settingsReduceMotionSub": "Ohita sivun sisäänkäyntianimaatiot",
-  "@settingsReduceMotionSub": {
-    "description": "Reduce motion switch subtitle."
-  },
+  "@settingsReduceMotionSub": {"description":"Reduce motion switch subtitle."},
   "settingsRestore": "Palauta ostokset",
-  "@settingsRestore": {
-    "description": "Restores store purchases."
-  },
+  "@settingsRestore": {"description":"Restores store purchases."},
   "settingsPrivacy": "Tietosuojakäytäntö",
-  "@settingsPrivacy": {
-    "description": "Privacy policy row."
-  },
+  "@settingsPrivacy": {"description":"Privacy policy row."},
   "settingsPrivacyTitle": "Yksityisyys",
-  "@settingsPrivacyTitle": {
-    "description": "Privacy policy dialog title."
-  },
+  "@settingsPrivacyTitle": {"description":"Privacy policy dialog title."},
   "settingsPrivacyBody": "Valhe politiikkateksti. Todellinen käytäntösivu lisätään myöhemmässä vaiheessa.",
-  "@settingsPrivacyBody": {
-    "description": "Placeholder privacy text."
-  },
+  "@settingsPrivacyBody": {"description":"Placeholder privacy text."},
   "settingsTerms": "Palveluehdot",
-  "@settingsTerms": {
-    "description": "Terms of service row."
-  },
+  "@settingsTerms": {"description":"Terms of service row."},
   "settingsTermsTitle": "Ehdot",
-  "@settingsTermsTitle": {
-    "description": "Terms dialog title."
-  },
+  "@settingsTermsTitle": {"description":"Terms dialog title."},
   "settingsTermsBody": "Pilatermiteksti. Oikeat ehdot -sivu lisätään myöhemmässä vaiheessa.",
-  "@settingsTermsBody": {
-    "description": "Placeholder terms text."
-  },
+  "@settingsTermsBody": {"description":"Placeholder terms text."},
   "settingsRate": "Arvioi peli",
-  "@settingsRate": {
-    "description": "Opens the store rating."
-  },
+  "@settingsRate": {"description":"Opens the store rating."},
   "settingsResetProgress": "Nollaa edistyminen",
-  "@settingsResetProgress": {
-    "description": "Reset progress button."
-  },
+  "@settingsResetProgress": {"description":"Reset progress button."},
   "settingsResetTitle": "Nollataanko edistyminen?",
-  "@settingsResetTitle": {
-    "description": "Reset confirmation title."
-  },
+  "@settingsResetTitle": {"description":"Reset confirmation title."},
   "settingsResetBody": "Mock reset. Kaikki valekolikot, sydämet ja tähdet palaavat alkuarvoihinsa.",
-  "@settingsResetBody": {
-    "description": "Reset confirmation body."
-  },
+  "@settingsResetBody": {"description":"Reset confirmation body."},
   "settingsLanguage": "Kieli",
-  "@settingsLanguage": {
-    "description": "Opens the language picker."
-  },
+  "@settingsLanguage": {"description":"Opens the language picker."},
   "settingsLanguageTitle": "Valitse kieli",
-  "@settingsLanguageTitle": {
-    "description": "Title of the language picker sheet."
-  },
+  "@settingsLanguageTitle": {"description":"Title of the language picker sheet."},
   "settingsLanguageSystem": "Laitteen kieli",
-  "@settingsLanguageSystem": {
-    "description": "The picker option that follows the phone language."
-  },
+  "@settingsLanguageSystem": {"description":"The picker option that follows the phone language."},
   "settingsLanguageChanged": "Kieli muuttunut",
-  "@settingsLanguageChanged": {
-    "description": "Toast after a language is picked."
-  },
+  "@settingsLanguageChanged": {"description":"Toast after a language is picked."},
   "hintFreeUsedTitle": "Ilmainen vihje käytetty",
-  "@hintFreeUsedTitle": {
-    "description": "Title of the dialog that offers a hint for an ad."
-  },
+  "@hintFreeUsedTitle": {"description":"Title of the dialog that offers a hint for an ad."},
   "hintFreeUsedBody": "Katso lyhyt mainos saadaksesi vielä yhden vihjeen tälle tasolle.",
-  "@hintFreeUsedBody": {
-    "description": "Body of the dialog that offers a hint for an ad."
-  },
+  "@hintFreeUsedBody": {"description":"Body of the dialog that offers a hint for an ad."},
   "hintUnlocked": "Vihje laitettu",
-  "@hintUnlocked": {
-    "description": "Toast after a hint die lands on the board."
-  },
+  "@hintUnlocked": {"description":"Toast after a hint die lands on the board."},
   "boosterFreeUse": "Ilmainen käyttö",
-  "@boosterFreeUse": {
-    "description": "Spoken label on a booster that costs nothing this time."
-  },
+  "@boosterFreeUse": {"description":"Spoken label on a booster that costs nothing this time."},
   "settingsVersion": "DiceDoku v1.0.0 (pila)",
-  "@settingsVersion": {
-    "description": "Version label at the bottom of settings."
-  },
+  "@settingsVersion": {"description":"Version label at the bottom of settings."},
   "creditsTitle": "Krediitit",
-  "@creditsTitle": {
-    "description": "Credits page title."
-  },
+  "@creditsTitle": {"description":"Credits page title."},
   "creditsErrorTitle": "Krediittejä ei voitu ladata",
-  "@creditsErrorTitle": {
-    "description": "Shown when the credits file fails to load."
-  },
+  "@creditsErrorTitle": {"description":"Shown when the credits file fails to load."},
   "creditsErrorBody": "Tekijätiedosto puuttuu tai sitä ei voi lukea.",
-  "@creditsErrorBody": {
-    "description": "Explains the credits load failure."
-  },
+  "@creditsErrorBody": {"description":"Explains the credits load failure."},
   "shopTitle": "Kauppa",
-  "@shopTitle": {
-    "description": "Shop page title."
-  },
+  "@shopTitle": {"description":"Shop page title."},
   "shopTabCoins": "Kolikot",
-  "@shopTabCoins": {
-    "description": "Shop tab with coin packs."
-  },
+  "@shopTabCoins": {"description":"Shop tab with coin packs."},
   "shopTabBoosters": "Boosterit",
-  "@shopTabBoosters": {
-    "description": "Shop tab with booster bundles."
-  },
+  "@shopTabBoosters": {"description":"Shop tab with booster bundles."},
   "shopTabSpecial": "Erityinen",
-  "@shopTabSpecial": {
-    "description": "Shop tab with remove ads and hearts."
-  },
+  "@shopTabSpecial": {"description":"Shop tab with remove ads and hearts."},
   "shopRestore": "Palauta ostokset",
-  "@shopRestore": {
-    "description": "Restore purchases button in the shop."
-  },
+  "@shopRestore": {"description":"Restore purchases button in the shop."},
   "shopBadgeBest": "PARAS ARVO",
-  "@shopBadgeBest": {
-    "description": "Corner badge on the best shop offer."
-  },
+  "@shopBadgeBest": {"description":"Corner badge on the best shop offer."},
   "shopBadgeDiscount": "-30%",
-  "@shopBadgeDiscount": {
-    "description": "Corner badge with a discount."
-  },
+  "@shopBadgeDiscount": {"description":"Corner badge with a discount."},
   "shopCoins500Title": "500 kolikot",
-  "@shopCoins500Title": {
-    "description": "Coin pack title."
-  },
+  "@shopCoins500Title": {"description":"Coin pack title."},
   "shopCoins500Sub": "Pieni pussi",
-  "@shopCoins500Sub": {
-    "description": "Coin pack subtitle."
-  },
+  "@shopCoins500Sub": {"description":"Coin pack subtitle."},
   "shopCoins1500Title": "1,500 kolikot",
-  "@shopCoins1500Title": {
-    "description": "Coin pack title."
-  },
+  "@shopCoins1500Title": {"description":"Coin pack title."},
   "shopCoins1500Sub": "Plus 200 bonus",
-  "@shopCoins1500Sub": {
-    "description": "Coin pack subtitle."
-  },
+  "@shopCoins1500Sub": {"description":"Coin pack subtitle."},
   "shopCoins4000Title": "4,000 kolikot",
-  "@shopCoins4000Title": {
-    "description": "Coin pack title."
-  },
+  "@shopCoins4000Title": {"description":"Coin pack title."},
   "shopCoins4000Sub": "Plus 800 bonus",
-  "@shopCoins4000Sub": {
-    "description": "Coin pack subtitle."
-  },
+  "@shopCoins4000Sub": {"description":"Coin pack subtitle."},
   "shopHintsTitle": "5 vihjeitä",
-  "@shopHintsTitle": {
-    "description": "Booster bundle title."
-  },
+  "@shopHintsTitle": {"description":"Booster bundle title."},
   "shopHintsSub": "Paljasta kuoppa",
-  "@shopHintsSub": {
-    "description": "Booster bundle subtitle."
-  },
+  "@shopHintsSub": {"description":"Booster bundle subtitle."},
   "shopClearTitle": "3 kirkkaat houkuttimet",
-  "@shopClearTitle": {
-    "description": "Booster bundle title."
-  },
+  "@shopClearTitle": {"description":"Booster bundle title."},
   "shopClearSub": "Poista väärät nopat",
-  "@shopClearSub": {
-    "description": "Booster bundle subtitle."
-  },
+  "@shopClearSub": {"description":"Booster bundle subtitle."},
   "shopNoAdsTitle": "Poista mainoksia",
-  "@shopNoAdsTitle": {
-    "description": "Remove ads product title."
-  },
+  "@shopNoAdsTitle": {"description":"Remove ads product title."},
   "shopNoAdsSub": "Pelaa ilman taukoja",
-  "@shopNoAdsSub": {
-    "description": "Remove ads product subtitle."
-  },
+  "@shopNoAdsSub": {"description":"Remove ads product subtitle."},
   "shopHeartsTitle": "Rajattomasti sydämiä",
-  "@shopHeartsTitle": {
-    "description": "Hearts product title."
-  },
+  "@shopHeartsTitle": {"description":"Hearts product title."},
   "shopHeartsSub": "7 päivän uudelleenyrityksiä",
-  "@shopHeartsSub": {
-    "description": "Hearts product subtitle."
-  },
+  "@shopHeartsSub": {"description":"Hearts product subtitle."},
   "shopPriceCoins": "{coins} kolikot",
-  "@shopPriceCoins": {
-    "description": "A price paid in coins.",
-    "placeholders": {
-      "coins": {
-        "type": "int"
-      }
-    }
-  },
+  "@shopPriceCoins": {"description":"A price paid in coins.","placeholders":{"coins":{"type":"int"}}},
   "rewardDailyTitle": "Päivittäinen palkinto",
-  "@rewardDailyTitle": {
-    "description": "Daily reward dialog title."
-  },
+  "@rewardDailyTitle": {"description":"Daily reward dialog title."},
   "rewardDailyIntro": "Tule takaisin joka päivä saadaksesi isomman palkinnon.",
-  "@rewardDailyIntro": {
-    "description": "Explains the daily reward."
-  },
+  "@rewardDailyIntro": {"description":"Explains the daily reward."},
   "rewardDayTitle": "Päivän {day} palkinto",
-  "@rewardDayTitle": {
-    "description": "Title of the reward dialog after a claim.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayTitle": {"description":"Title of the reward dialog after a claim.","placeholders":{"day":{"type":"int"}}},
   "rewardClaim": "Vaatii {amount}",
-  "@rewardClaim": {
-    "description": "Claims today's reward.",
-    "placeholders": {
-      "amount": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardClaim": {"description":"Claims today's reward.","placeholders":{"amount":{"type":"int"}}},
   "rewardComeBack": "Tule takaisin huomenna",
-  "@rewardComeBack": {
-    "description": "Shown when today's reward is already claimed."
-  },
+  "@rewardComeBack": {"description":"Shown when today's reward is already claimed."},
   "rewardDay": "Päivä {day}",
-  "@rewardDay": {
-    "description": "A day cell in the reward calendar.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDay": {"description":"A day cell in the reward calendar.","placeholders":{"day":{"type":"int"}}},
   "rewardDayClaimed": "Päivä {day}, väitetty",
-  "@rewardDayClaimed": {
-    "description": "Spoken claimed day cell.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayClaimed": {"description":"Spoken claimed day cell.","placeholders":{"day":{"type":"int"}}},
   "rewardDayToday": "Päivä {day}, tänään {amount} kolikot",
-  "@rewardDayToday": {
-    "description": "Spoken day cell for today.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      },
-      "amount": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayToday": {"description":"Spoken day cell for today.","placeholders":{"day":{"type":"int"},"amount":{"type":"int"}}},
   "rewardDayLocked": "Päivä {day}, lukittu",
-  "@rewardDayLocked": {
-    "description": "Spoken locked day cell.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayLocked": {"description":"Spoken locked day cell.","placeholders":{"day":{"type":"int"}}},
   "gameLeaveTitle": "Poistua tasolta?",
-  "@gameLeaveTitle": {
-    "description": "Leaving the level confirmation title."
-  },
+  "@gameLeaveTitle": {"description":"Leaving the level confirmation title."},
   "gameLeaveBody": "Edistymisesi tällä tasolla menetetään.",
-  "@gameLeaveBody": {
-    "description": "Leaving the level confirmation body."
-  },
+  "@gameLeaveBody": {"description":"Leaving the level confirmation body."},
   "gameLeaveConfirm": "Lähde",
-  "@gameLeaveConfirm": {
-    "description": "Confirms leaving the level."
-  },
+  "@gameLeaveConfirm": {"description":"Confirms leaving the level."},
   "gameRestartTitle": "Aloita taso uudelleen?",
-  "@gameRestartTitle": {
-    "description": "Restart confirmation title."
-  },
+  "@gameRestartTitle": {"description":"Restart confirmation title."},
   "gameRestartBody": "Menetät sydämen. (pilkka: sydäntä ei kuluta.)",
-  "@gameRestartBody": {
-    "description": "Restart confirmation body."
-  },
+  "@gameRestartBody": {"description":"Restart confirmation body."},
   "gameRestartConfirm": "Käynnistä uudelleen",
-  "@gameRestartConfirm": {
-    "description": "Confirms a restart."
-  },
+  "@gameRestartConfirm": {"description":"Confirms a restart."},
   "gameRestartTooltip": "Käynnistä taso uudelleen",
-  "@gameRestartTooltip": {
-    "description": "Restart button tooltip in the HUD."
-  },
+  "@gameRestartTooltip": {"description":"Restart button tooltip in the HUD."},
   "gameMovesCaption": "LIIKKUVAT",
-  "@gameMovesCaption": {
-    "description": "Small caption under the moves number."
-  },
+  "@gameMovesCaption": {"description":"Small caption under the moves number."},
   "gameMovesLeft": "{count} liikkuu vasemmalle",
-  "@gameMovesLeft": {
-    "description": "Spoken moves count.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameMovesLeft": {"description":"Spoken moves count.","placeholders":{"count":{"type":"int"}}},
   "gameUnlimitedMoves": "Rajoittamattomat liikkeet",
-  "@gameUnlimitedMoves": {
-    "description": "Spoken state of an unlimited level."
-  },
+  "@gameUnlimitedMoves": {"description":"Spoken state of an unlimited level."},
   "gameHeartsLeft": "{count} ja {max} sydämet jäljellä",
-  "@gameHeartsLeft": {
-    "description": "Spoken hearts count.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameHeartsLeft": {"description":"Spoken hearts count.","placeholders":{"count":{"type":"int"},"max":{"type":"int"}}},
   "gameUnlimitedHearts": "Rajattomasti sydämiä",
-  "@gameUnlimitedHearts": {
-    "description": "Spoken state when hearts are unlimited."
-  },
+  "@gameUnlimitedHearts": {"description":"Spoken state when hearts are unlimited."},
   "gameUnlocksAtLevel": "Avautuu tasolla {level}",
-  "@gameUnlocksAtLevel": {
-    "description": "Toast after tapping a locked booster.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameUnlocksAtLevel": {"description":"Toast after tapping a locked booster.","placeholders":{"level":{"type":"int"}}},
   "gameBoosterUsed": "{booster} käytetty",
-  "@gameBoosterUsed": {
-    "description": "Toast after a booster worked.",
-    "placeholders": {
-      "booster": {
-        "type": "String"
-      }
-    }
-  },
+  "@gameBoosterUsed": {"description":"Toast after a booster worked.","placeholders":{"booster":{"type":"String"}}},
   "gameHintTakeBack": "Ota tämä kuoppa takaisin",
-  "@gameHintTakeBack": {
-    "description": "Hint that asks for a die back."
-  },
+  "@gameHintTakeBack": {"description":"Hint that asks for a die back."},
   "gameTutorialPlace": "Aseta se napauttamalla noppia ja sitten tyhjää solua.",
-  "@gameTutorialPlace": {
-    "description": "First tutorial step."
-  },
+  "@gameTutorialPlace": {"description":"First tutorial step."},
   "gameTutorialBoosters": "Jumissa? Boosterit auttavat sinua ulos nurkasta.",
-  "@gameTutorialBoosters": {
-    "description": "Second tutorial step."
-  },
+  "@gameTutorialBoosters": {"description":"Second tutorial step."},
   "boosterHint": "Vihje",
-  "@boosterHint": {
-    "description": "Hint booster label."
-  },
+  "@boosterHint": {"description":"Hint booster label."},
   "boosterUndo": "Kumoa",
-  "@boosterUndo": {
-    "description": "Undo booster label."
-  },
+  "@boosterUndo": {"description":"Undo booster label."},
   "boosterClearDecoys": "Selkeät houkutusaineet",
-  "@boosterClearDecoys": {
-    "description": "Clear decoys booster label."
-  },
+  "@boosterClearDecoys": {"description":"Clear decoys booster label."},
   "boosterReveal": "Paljasta",
-  "@boosterReveal": {
-    "description": "Reveal booster label."
-  },
+  "@boosterReveal": {"description":"Reveal booster label."},
   "boosterLockBadge": "Lv{level}",
-  "@boosterLockBadge": {
-    "description": "Badge on a locked booster, for example Lv12.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@boosterLockBadge": {"description":"Badge on a locked booster, for example Lv12.","placeholders":{"level":{"type":"int"}}},
   "dialogWinTitle": "Taso valmis!",
-  "@dialogWinTitle": {
-    "description": "Win dialog title."
-  },
+  "@dialogWinTitle": {"description":"Win dialog title."},
   "dialogLoseTitle": "Liikkeet loppu",
-  "@dialogLoseTitle": {
-    "description": "Lose dialog title."
-  },
+  "@dialogLoseTitle": {"description":"Lose dialog title."},
   "dialogNoHeartsTitle": "Poissa sydämestä",
-  "@dialogNoHeartsTitle": {
-    "description": "No hearts dialog title."
-  },
+  "@dialogNoHeartsTitle": {"description":"No hearts dialog title."},
   "dialogBoosterEmptyTitle": "Ei {booster} jäljellä",
-  "@dialogBoosterEmptyTitle": {
-    "description": "Title when a booster has no uses left.",
-    "placeholders": {
-      "booster": {
-        "type": "String"
-      }
-    }
-  },
+  "@dialogBoosterEmptyTitle": {"description":"Title when a booster has no uses left.","placeholders":{"booster":{"type":"String"}}},
   "dialogBoosterEmptyBody": "Sinulla ei ole {booster}:ää jäljellä.",
-  "@dialogBoosterEmptyBody": {
-    "description": "Body when a booster has no uses left.",
-    "placeholders": {
-      "booster": {
-        "type": "String"
-      }
-    }
-  },
+  "@dialogBoosterEmptyBody": {"description":"Body when a booster has no uses left.","placeholders":{"booster":{"type":"String"}}},
   "winMoves": "LIIKKUVAT",
-  "@winMoves": {
-    "description": "Stat label in the win dialog."
-  },
+  "@winMoves": {"description":"Stat label in the win dialog."},
   "winPar": "PAR",
-  "@winPar": {
-    "description": "Stat label for the par moves."
-  },
+  "@winPar": {"description":"Stat label for the par moves."},
   "winNextLevel": "Seuraava taso",
-  "@winNextLevel": {
-    "description": "Goes to the next level."
-  },
+  "@winNextLevel": {"description":"Goes to the next level."},
   "winNextLevelSemantics": "Seuraava taso, taso {level}",
-  "@winNextLevelSemantics": {
-    "description": "Spoken label of the next level button.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@winNextLevelSemantics": {"description":"Spoken label of the next level button.","placeholders":{"level":{"type":"int"}}},
   "winDoubleCoins": "x2 kolikot · Mainos",
-  "@winDoubleCoins": {
-    "description": "Rewarded ad for double coins."
-  },
+  "@winDoubleCoins": {"description":"Rewarded ad for double coins."},
   "winDoubleCoinsSemantics": "Tuplakolikot palkitsevalla mainoksella",
-  "@winDoubleCoinsSemantics": {
-    "description": "Spoken label of the double coins button."
-  },
+  "@winDoubleCoinsSemantics": {"description":"Spoken label of the double coins button."},
   "winReplay": "Toista",
-  "@winReplay": {
-    "description": "Replay button tooltip in the win dialog."
-  },
+  "@winReplay": {"description":"Replay button tooltip in the win dialog."},
   "loseRetry": "Yritä uudelleen · 1 sydän",
-  "@loseRetry": {
-    "description": "Retry button in the lose dialog."
-  },
+  "@loseRetry": {"description":"Retry button in the lose dialog."},
   "loseExtraMoves": "+3 liikkuu · Katso mainos",
-  "@loseExtraMoves": {
-    "description": "Extra moves button in the lose dialog."
-  },
+  "@loseExtraMoves": {"description":"Extra moves button in the lose dialog."},
   "loseExtraMovesSemantics": "Saat kolme ylimääräistä liikettä palkitsevalla mainoksella",
-  "@loseExtraMovesSemantics": {
-    "description": "Spoken label of the extra moves button."
-  },
+  "@loseExtraMovesSemantics": {"description":"Spoken label of the extra moves button."},
   "buttonWatchAdPlusOne": "Katso mainos · +1",
-  "@buttonWatchAdPlusOne": {
-    "description": "Watch an ad for one more booster."
-  },
+  "@buttonWatchAdPlusOne": {"description":"Watch an ad for one more booster."},
   "buttonBuyCoins": "Osta · {coins} kolikoita",
-  "@buttonBuyCoins": {
-    "description": "Buy a booster with coins.",
-    "placeholders": {
-      "coins": {
-        "type": "int"
-      }
-    }
-  },
+  "@buttonBuyCoins": {"description":"Buy a booster with coins.","placeholders":{"coins":{"type":"int"}}},
   "noHeartsNextIn": "Seuraava sydän {time}:ssä",
-  "@noHeartsNextIn": {
-    "description": "Countdown in the no hearts dialog.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
+  "@noHeartsNextIn": {"description":"Countdown in the no hearts dialog.","placeholders":{"time":{"type":"String"}}},
   "noHeartsRefill": "Täyttö · {cost}",
-  "@noHeartsRefill": {
-    "description": "Refill hearts with coins.",
-    "placeholders": {
-      "cost": {
-        "type": "int"
-      }
-    }
-  },
+  "@noHeartsRefill": {"description":"Refill hearts with coins.","placeholders":{"cost":{"type":"int"}}},
   "noHeartsDefaultTimer": "Seuraava sydän 12:ssä:00",
-  "@noHeartsDefaultTimer": {
-    "description": "Fallback countdown text."
-  },
+  "@noHeartsDefaultTimer": {"description":"Fallback countdown text."},
   "rejectLocked": "Se kuoppi on lukittu",
-  "@rejectLocked": {
-    "description": "Refused action: locked die."
-  },
+  "@rejectLocked": {"description":"Refused action: locked die."},
   "rejectNoDice": "Ei sen arvoista noppaa jäljellä",
-  "@rejectNoDice": {
-    "description": "Refused action: no die of that value."
-  },
+  "@rejectNoDice": {"description":"Refused action: no die of that value."},
   "rejectNoMoves": "Ei liikettä jäljellä",
-  "@rejectNoMoves": {
-    "description": "Refused action: out of moves."
-  },
+  "@rejectNoMoves": {"description":"Refused action: out of moves."},
   "rejectNothingToUndo": "Ei mitään peruttavaa",
-  "@rejectNothingToUndo": {
-    "description": "Refused action: nothing to undo."
-  },
+  "@rejectNothingToUndo": {"description":"Refused action: nothing to undo."},
   "rejectNoDecoys": "Ei puhdistettavia houkutuksia",
-  "@rejectNoDecoys": {
-    "description": "Refused action: no decoys."
-  },
+  "@rejectNoDecoys": {"description":"Refused action: no decoys."},
   "rejectAllCluesVisible": "Kaikki vihjeet näkyvät",
-  "@rejectAllCluesVisible": {
-    "description": "Refused action: reveal with no hidden clue."
-  },
+  "@rejectAllCluesVisible": {"description":"Refused action: reveal with no hidden clue."},
   "rejectNoHint": "Vihjeitä ei ole saatavilla",
-  "@rejectNoHint": {
-    "description": "Refused action: no hint found."
-  },
+  "@rejectNoHint": {"description":"Refused action: no hint found."},
   "rejectHintDie": "Vihjekuppi pysyy paikallaan",
-  "@rejectHintDie": {
-    "description": "Refused action: the player tried to move or replace a hint die."
-  },
+  "@rejectHintDie": {"description":"Refused action: the player tried to move or replace a hint die."},
   "toastAdNotConnected": "Mainosvirtaa ei ole vielä yhdistetty",
-  "@toastAdNotConnected": {
-    "description": "Placeholder toast for ad buttons."
-  },
+  "@toastAdNotConnected": {"description":"Placeholder toast for ad buttons."},
   "toastShopNotConnected": "Kauppaa ei ole vielä yhdistetty",
-  "@toastShopNotConnected": {
-    "description": "Placeholder toast for shop buttons."
-  },
+  "@toastShopNotConnected": {"description":"Placeholder toast for shop buttons."},
   "toastStoreNotConnected": "Kauppaa ei ole vielä yhdistetty",
-  "@toastStoreNotConnected": {
-    "description": "Placeholder toast for store calls."
-  },
+  "@toastStoreNotConnected": {"description":"Placeholder toast for store calls."},
   "toastPurchaseNotConnected": "Ostovirtaa ei ole vielä yhdistetty",
-  "@toastPurchaseNotConnected": {
-    "description": "Placeholder toast for a purchase."
-  },
+  "@toastPurchaseNotConnected": {"description":"Placeholder toast for a purchase."},
   "toastRatingNotConnected": "Kaupan luokitusta ei ole vielä yhdistetty",
-  "@toastRatingNotConnected": {
-    "description": "Placeholder toast for the rating row."
-  },
+  "@toastRatingNotConnected": {"description":"Placeholder toast for the rating row."},
   "toastMockReset": "Näytelmän edistymisen nollaus",
-  "@toastMockReset": {
-    "description": "Toast after the mock reset."
-  },
+  "@toastMockReset": {"description":"Toast after the mock reset."},
   "dieNormal": "Die {value}",
-  "@dieNormal": {
-    "description": "Spoken die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieNormal": {"description":"Spoken die.","placeholders":{"value":{"type":"int"}}},
   "dieLocked": "Die {value}, lukittu",
-  "@dieLocked": {
-    "description": "Spoken locked die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieLocked": {"description":"Spoken locked die.","placeholders":{"value":{"type":"int"}}},
   "dieDecoy": "Houkuttelija {value}",
-  "@dieDecoy": {
-    "description": "Spoken decoy die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieDecoy": {"description":"Spoken decoy die.","placeholders":{"value":{"type":"int"}}},
   "dieUsedUp": "Die {value}, käytetty",
-  "@dieUsedUp": {
-    "description": "Spoken used-up tray die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieUsedUp": {"description":"Spoken used-up tray die.","placeholders":{"value":{"type":"int"}}},
   "trayDieLeft": "Die {value}, {count} vasemmalla",
-  "@trayDieLeft": {
-    "description": "Spoken tray die with its count.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@trayDieLeft": {"description":"Spoken tray die with its count.","placeholders":{"value":{"type":"int"},"count":{"type":"int"}}},
   "trayDieReusable": "Die {value}, uudelleenkäytettävä",
-  "@trayDieReusable": {
-    "description": "Spoken reusable tray die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@trayDieReusable": {"description":"Spoken reusable tray die.","placeholders":{"value":{"type":"int"}}},
   "boardCellEmpty": "Rivi {row}, sarake {column}, tyhjä",
-  "@boardCellEmpty": {
-    "description": "Spoken empty board cell.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "column": {
-        "type": "int"
-      }
-    }
-  },
+  "@boardCellEmpty": {"description":"Spoken empty board cell.","placeholders":{"row":{"type":"int"},"column":{"type":"int"}}},
   "boardCellDie": "Rivi {row}, sarake {column}, muotti {value}",
-  "@boardCellDie": {
-    "description": "Spoken board cell with a die.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "column": {
-        "type": "int"
-      },
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@boardCellDie": {"description":"Spoken board cell with a die.","placeholders":{"row":{"type":"int"},"column":{"type":"int"},"value":{"type":"int"}}},
   "boardCellDieLocked": "Rivi {row}, sarake {column}, muotti {value}, lukittu",
-  "@boardCellDieLocked": {
-    "description": "Spoken board cell with a locked die.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "column": {
-        "type": "int"
-      },
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@boardCellDieLocked": {"description":"Spoken board cell with a locked die.","placeholders":{"row":{"type":"int"},"column":{"type":"int"},"value":{"type":"int"}}},
   "clueRowNotMatched": "Rivi {row}, kohde {target}, nykyinen {current}, ei täsmää",
-  "@clueRowNotMatched": {
-    "description": "Spoken row clue that is not matched.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowNotMatched": {"description":"Spoken row clue that is not matched.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowMatched": "Rivi {row}, kohde {target}, nykyinen {current}, osuma",
-  "@clueRowMatched": {
-    "description": "Spoken row clue that is matched.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowMatched": {"description":"Spoken row clue that is matched.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowOver": "Rivi {row}, kohde {target}, nykyinen {current}, yli kohteen",
-  "@clueRowOver": {
-    "description": "Spoken row clue past its target.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowOver": {"description":"Spoken row clue past its target.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowUnder": "Rivi {row}, kohde {target}, nykyinen {current}, tavoitteen alapuolella",
-  "@clueRowUnder": {
-    "description": "Spoken row clue under its target.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowUnder": {"description":"Spoken row clue under its target.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowHidden": "Rivi {row}, piilotettu vihje",
-  "@clueRowHidden": {
-    "description": "Spoken hidden row clue.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowHidden": {"description":"Spoken hidden row clue.","placeholders":{"row":{"type":"int"}}},
   "clueColumnNotMatched": "Sarake {column}, kohde {target}, nykyinen {current}, ei täsmää",
-  "@clueColumnNotMatched": {
-    "description": "Spoken column clue that is not matched.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnNotMatched": {"description":"Spoken column clue that is not matched.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnMatched": "Sarake {column}, kohde {target}, nykyinen {current}, yhteensopiva",
-  "@clueColumnMatched": {
-    "description": "Spoken column clue that is matched.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnMatched": {"description":"Spoken column clue that is matched.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnOver": "Sarake {column}, kohde {target}, nykyinen {current}, yli tavoitteen",
-  "@clueColumnOver": {
-    "description": "Spoken column clue past its target.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnOver": {"description":"Spoken column clue past its target.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnUnder": "Sarake {column}, kohde {target}, nykyinen {current}, tavoitteen alapuolella",
-  "@clueColumnUnder": {
-    "description": "Spoken column clue under its target.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnUnder": {"description":"Spoken column clue under its target.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnHidden": "Pylväs {column}, piilotettu vihje",
-  "@clueColumnHidden": {
-    "description": "Spoken hidden column clue.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnHidden": {"description":"Spoken hidden column clue.","placeholders":{"column":{"type":"int"}}},
   "starsSemantics": "{value} {max}-tähdistä",
-  "@starsSemantics": {
-    "description": "Spoken star rating.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
+  "@starsSemantics": {"description":"Spoken star rating.","placeholders":{"value":{"type":"int"},"max":{"type":"int"}}},
   "coinsSemantics": "{value} kolikot",
-  "@coinsSemantics": {
-    "description": "Spoken coin count.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@coinsSemantics": {"description":"Spoken coin count.","placeholders":{"value":{"type":"int"}}},
   "addCoins": "Lisää kolikoita",
-  "@addCoins": {
-    "description": "Button that opens the shop to buy coins."
-  },
+  "@addCoins": {"description":"Button that opens the shop to buy coins."},
   "closeDialog": "Sulje valintaikkuna",
-  "@closeDialog": {
-    "description": "Close button tooltip on dialogs."
-  }
+  "@closeDialog": {"description":"Close button tooltip on dialogs."},
+  "rewardClaimReward": "Claim reward",
+  "featureNew": "NEW",
+  "featureLimitedMoves": "Limited moves",
+  "featureDecoys": "Decoys",
+  "featureChest": "Chest",
+  "featureClearDecoys": "Clear Decoys",
+  "featureReveal": "Reveal",
+  "gameClearDecoysTutorial": "Clear Decoys removes the wrong dice. Try it now, it is free.",
+  "levelCompleteWord": "Completed",
+  "levelContinue": "Continue",
+  "allLevelsCompleted": "All levels completed",
+  "chestEveryTen": "A chest every 10 levels",
+  "chestLocked": "Chest unlocks at level {level}",
+  "chestLevelsToChest": "{count, plural, =1{1 level to the chest} other{{count} levels to the chest}}",
+  "chestTapToOpen": "Tap to open",
+  "chestTitle": "Chest reward"
 }

@@ -1,931 +1,343 @@
 {
   "@@locale": "ru",
   "appTitle": "КостиДоку",
-  "@appTitle": {
-    "description": "The app name. It is the same in every language."
-  },
+  "@appTitle": {"description":"The app name. It is the same in every language."},
   "commonCancel": "Отмена",
-  "@commonCancel": {
-    "description": "The no button of a confirm dialog."
-  },
+  "@commonCancel": {"description":"The no button of a confirm dialog."},
   "commonClose": "Закрыть",
-  "@commonClose": {
-    "description": "Closes a dialog."
-  },
+  "@commonClose": {"description":"Closes a dialog."},
   "commonYes": "Да",
-  "@commonYes": {
-    "description": "The yes button of a confirm dialog."
-  },
+  "@commonYes": {"description":"The yes button of a confirm dialog."},
   "commonReset": "Сброс",
-  "@commonReset": {
-    "description": "Confirms a reset."
-  },
+  "@commonReset": {"description":"Confirms a reset."},
   "commonRetry": "Повторить попытку",
-  "@commonRetry": {
-    "description": "Tries to load a page again."
-  },
+  "@commonRetry": {"description":"Tries to load a page again."},
   "commonBack": "Назад",
-  "@commonBack": {
-    "description": "Back arrow tooltip."
-  },
+  "@commonBack": {"description":"Back arrow tooltip."},
   "commonHome": "Главная",
-  "@commonHome": {
-    "description": "Home button tooltip."
-  },
+  "@commonHome": {"description":"Home button tooltip."},
   "commonNext": "Далее",
-  "@commonNext": {
-    "description": "Moves to the next tutorial step."
-  },
+  "@commonNext": {"description":"Moves to the next tutorial step."},
   "commonGotIt": "понял",
-  "@commonGotIt": {
-    "description": "Closes the last tutorial step."
-  },
+  "@commonGotIt": {"description":"Closes the last tutorial step."},
   "commonLoading": "Загрузка",
-  "@commonLoading": {
-    "description": "Spoken while a screen loads."
-  },
+  "@commonLoading": {"description":"Spoken while a screen loads."},
   "commonWatchAd": "Посмотреть рекламу",
-  "@commonWatchAd": {
-    "description": "Button that plays a rewarded ad."
-  },
+  "@commonWatchAd": {"description":"Button that plays a rewarded ad."},
   "commonAdPlaying": "Объявление не подключено в этой сборке",
-  "@commonAdPlaying": {
-    "description": "Toast when the ad layer is still a mock."
-  },
+  "@commonAdPlaying": {"description":"Toast when the ad layer is still a mock."},
   "commonNotNow": "Не сейчас",
-  "@commonNotNow": {
-    "description": "Dismisses an offer."
-  },
+  "@commonNotNow": {"description":"Dismisses an offer."},
   "commonLevelTitle": "Уровень {level}",
-  "@commonLevelTitle": {
-    "description": "The level title in the game HUD.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@commonLevelTitle": {"description":"The level title in the game HUD.","placeholders":{"level":{"type":"int"}}},
   "homePlay": "ИГРАТЬ",
-  "@homePlay": {
-    "description": "The big play button on the home screen."
-  },
+  "@homePlay": {"description":"The big play button on the home screen."},
   "homeReward": "Награда",
-  "@homeReward": {
-    "description": "Home button that opens the daily reward."
-  },
+  "@homeReward": {"description":"Home button that opens the daily reward."},
   "homeShop": "Магазин",
-  "@homeShop": {
-    "description": "Home button that opens the shop."
-  },
+  "@homeShop": {"description":"Home button that opens the shop."},
   "homeNoAds": "Нет рекламы",
-  "@homeNoAds": {
-    "description": "Home button that opens the shop's remove ads item."
-  },
+  "@homeNoAds": {"description":"Home button that opens the shop's remove ads item."},
   "homeSettings": "Настройки",
-  "@homeSettings": {
-    "description": "Settings button tooltip on the home screen."
-  },
+  "@homeSettings": {"description":"Settings button tooltip on the home screen."},
   "homeNextHeartIn": "Следующее сердце в {time}",
-  "@homeNextHeartIn": {
-    "description": "Countdown until the next heart comes back.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
+  "@homeNextHeartIn": {"description":"Countdown until the next heart comes back.","placeholders":{"time":{"type":"String"}}},
   "homeExitHint": "Нажмите назад еще раз, чтобы выйти",
-  "@homeExitHint": {
-    "description": "Toast shown on the first back press on home."
-  },
+  "@homeExitHint": {"description":"Toast shown on the first back press on home."},
   "settingsTitle": "Настройки",
-  "@settingsTitle": {
-    "description": "Settings page title."
-  },
+  "@settingsTitle": {"description":"Settings page title."},
   "settingsMusic": "Музыка",
-  "@settingsMusic": {
-    "description": "Music switch label."
-  },
+  "@settingsMusic": {"description":"Music switch label."},
   "settingsSfx": "Звуковые эффекты",
-  "@settingsSfx": {
-    "description": "Sound effects switch label."
-  },
+  "@settingsSfx": {"description":"Sound effects switch label."},
   "settingsHaptics": "Гаптика",
-  "@settingsHaptics": {
-    "description": "Vibration switch label."
-  },
+  "@settingsHaptics": {"description":"Vibration switch label."},
   "settingsHapticsSub": "Вибрация от кранов и спичек",
-  "@settingsHapticsSub": {
-    "description": "Vibration switch subtitle."
-  },
+  "@settingsHapticsSub": {"description":"Vibration switch subtitle."},
   "settingsReduceMotion": "Уменьшите движение",
-  "@settingsReduceMotion": {
-    "description": "Reduce motion switch label."
-  },
+  "@settingsReduceMotion": {"description":"Reduce motion switch label."},
   "settingsReduceMotionSub": "Пропустить анимацию входа на страницу",
-  "@settingsReduceMotionSub": {
-    "description": "Reduce motion switch subtitle."
-  },
+  "@settingsReduceMotionSub": {"description":"Reduce motion switch subtitle."},
   "settingsRestore": "Восстановление покупок",
-  "@settingsRestore": {
-    "description": "Restores store purchases."
-  },
+  "@settingsRestore": {"description":"Restores store purchases."},
   "settingsPrivacy": "Политика конфиденциальности",
-  "@settingsPrivacy": {
-    "description": "Privacy policy row."
-  },
+  "@settingsPrivacy": {"description":"Privacy policy row."},
   "settingsPrivacyTitle": "Конфиденциальность",
-  "@settingsPrivacyTitle": {
-    "description": "Privacy policy dialog title."
-  },
+  "@settingsPrivacyTitle": {"description":"Privacy policy dialog title."},
   "settingsPrivacyBody": "Текст ложной политики. Реальная страница политики добавляется на более позднем этапе.",
-  "@settingsPrivacyBody": {
-    "description": "Placeholder privacy text."
-  },
+  "@settingsPrivacyBody": {"description":"Placeholder privacy text."},
   "settingsTerms": "Условия обслуживания",
-  "@settingsTerms": {
-    "description": "Terms of service row."
-  },
+  "@settingsTerms": {"description":"Terms of service row."},
   "settingsTermsTitle": "Условия",
-  "@settingsTermsTitle": {
-    "description": "Terms dialog title."
-  },
+  "@settingsTermsTitle": {"description":"Terms dialog title."},
   "settingsTermsBody": "Текст ложных условий. Страница реальных условий будет добавлена ​​на более позднем этапе.",
-  "@settingsTermsBody": {
-    "description": "Placeholder terms text."
-  },
+  "@settingsTermsBody": {"description":"Placeholder terms text."},
   "settingsRate": "Оцените игру",
-  "@settingsRate": {
-    "description": "Opens the store rating."
-  },
+  "@settingsRate": {"description":"Opens the store rating."},
   "settingsResetProgress": "Сбросить прогресс",
-  "@settingsResetProgress": {
-    "description": "Reset progress button."
-  },
+  "@settingsResetProgress": {"description":"Reset progress button."},
   "settingsResetTitle": "Сбросить прогресс?",
-  "@settingsResetTitle": {
-    "description": "Reset confirmation title."
-  },
+  "@settingsResetTitle": {"description":"Reset confirmation title."},
   "settingsResetBody": "Имитационный сброс. Все ложные монеты, сердца и звезды возвращаются к исходным значениям.",
-  "@settingsResetBody": {
-    "description": "Reset confirmation body."
-  },
+  "@settingsResetBody": {"description":"Reset confirmation body."},
   "settingsLanguage": "Язык",
-  "@settingsLanguage": {
-    "description": "Opens the language picker."
-  },
+  "@settingsLanguage": {"description":"Opens the language picker."},
   "settingsLanguageTitle": "Выберите свой язык",
-  "@settingsLanguageTitle": {
-    "description": "Title of the language picker sheet."
-  },
+  "@settingsLanguageTitle": {"description":"Title of the language picker sheet."},
   "settingsLanguageSystem": "Язык устройства",
-  "@settingsLanguageSystem": {
-    "description": "The picker option that follows the phone language."
-  },
+  "@settingsLanguageSystem": {"description":"The picker option that follows the phone language."},
   "settingsLanguageChanged": "Язык изменен",
-  "@settingsLanguageChanged": {
-    "description": "Toast after a language is picked."
-  },
+  "@settingsLanguageChanged": {"description":"Toast after a language is picked."},
   "hintFreeUsedTitle": "Бесплатная подсказка использована",
-  "@hintFreeUsedTitle": {
-    "description": "Title of the dialog that offers a hint for an ad."
-  },
+  "@hintFreeUsedTitle": {"description":"Title of the dialog that offers a hint for an ad."},
   "hintFreeUsedBody": "Посмотрите короткую рекламу, чтобы получить еще одну подсказку об этом уровне.",
-  "@hintFreeUsedBody": {
-    "description": "Body of the dialog that offers a hint for an ad."
-  },
+  "@hintFreeUsedBody": {"description":"Body of the dialog that offers a hint for an ad."},
   "hintUnlocked": "Подсказка размещена",
-  "@hintUnlocked": {
-    "description": "Toast after a hint die lands on the board."
-  },
+  "@hintUnlocked": {"description":"Toast after a hint die lands on the board."},
   "boosterFreeUse": "Бесплатное использование",
-  "@boosterFreeUse": {
-    "description": "Spoken label on a booster that costs nothing this time."
-  },
+  "@boosterFreeUse": {"description":"Spoken label on a booster that costs nothing this time."},
   "settingsVersion": "DiceDoku v1.0.0 (макет)",
-  "@settingsVersion": {
-    "description": "Version label at the bottom of settings."
-  },
+  "@settingsVersion": {"description":"Version label at the bottom of settings."},
   "creditsTitle": "Кредиты",
-  "@creditsTitle": {
-    "description": "Credits page title."
-  },
+  "@creditsTitle": {"description":"Credits page title."},
   "creditsErrorTitle": "Не удалось загрузить кредиты",
-  "@creditsErrorTitle": {
-    "description": "Shown when the credits file fails to load."
-  },
+  "@creditsErrorTitle": {"description":"Shown when the credits file fails to load."},
   "creditsErrorBody": "Файл кредитов отсутствует или не читается.",
-  "@creditsErrorBody": {
-    "description": "Explains the credits load failure."
-  },
+  "@creditsErrorBody": {"description":"Explains the credits load failure."},
   "shopTitle": "Магазин",
-  "@shopTitle": {
-    "description": "Shop page title."
-  },
+  "@shopTitle": {"description":"Shop page title."},
   "shopTabCoins": "Монеты",
-  "@shopTabCoins": {
-    "description": "Shop tab with coin packs."
-  },
+  "@shopTabCoins": {"description":"Shop tab with coin packs."},
   "shopTabBoosters": "Бустеры",
-  "@shopTabBoosters": {
-    "description": "Shop tab with booster bundles."
-  },
+  "@shopTabBoosters": {"description":"Shop tab with booster bundles."},
   "shopTabSpecial": "Специальный",
-  "@shopTabSpecial": {
-    "description": "Shop tab with remove ads and hearts."
-  },
+  "@shopTabSpecial": {"description":"Shop tab with remove ads and hearts."},
   "shopRestore": "Восстановление покупок",
-  "@shopRestore": {
-    "description": "Restore purchases button in the shop."
-  },
+  "@shopRestore": {"description":"Restore purchases button in the shop."},
   "shopBadgeBest": "ЛУЧШАЯ ЦЕНА",
-  "@shopBadgeBest": {
-    "description": "Corner badge on the best shop offer."
-  },
+  "@shopBadgeBest": {"description":"Corner badge on the best shop offer."},
   "shopBadgeDiscount": "-30%",
-  "@shopBadgeDiscount": {
-    "description": "Corner badge with a discount."
-  },
+  "@shopBadgeDiscount": {"description":"Corner badge with a discount."},
   "shopCoins500Title": "Монеты 500",
-  "@shopCoins500Title": {
-    "description": "Coin pack title."
-  },
+  "@shopCoins500Title": {"description":"Coin pack title."},
   "shopCoins500Sub": "Небольшой мешочек",
-  "@shopCoins500Sub": {
-    "description": "Coin pack subtitle."
-  },
+  "@shopCoins500Sub": {"description":"Coin pack subtitle."},
   "shopCoins1500Title": "Монеты 1, 500",
-  "@shopCoins1500Title": {
-    "description": "Coin pack title."
-  },
+  "@shopCoins1500Title": {"description":"Coin pack title."},
   "shopCoins1500Sub": "Плюс бонус 200",
-  "@shopCoins1500Sub": {
-    "description": "Coin pack subtitle."
-  },
+  "@shopCoins1500Sub": {"description":"Coin pack subtitle."},
   "shopCoins4000Title": "Монеты 4, 000",
-  "@shopCoins4000Title": {
-    "description": "Coin pack title."
-  },
+  "@shopCoins4000Title": {"description":"Coin pack title."},
   "shopCoins4000Sub": "Плюс бонус 800",
-  "@shopCoins4000Sub": {
-    "description": "Coin pack subtitle."
-  },
+  "@shopCoins4000Sub": {"description":"Coin pack subtitle."},
   "shopHintsTitle": "5 подсказки",
-  "@shopHintsTitle": {
-    "description": "Booster bundle title."
-  },
+  "@shopHintsTitle": {"description":"Booster bundle title."},
   "shopHintsSub": "Раскрыть кубик",
-  "@shopHintsSub": {
-    "description": "Booster bundle subtitle."
-  },
+  "@shopHintsSub": {"description":"Booster bundle subtitle."},
   "shopClearTitle": "3 очищает приманки",
-  "@shopClearTitle": {
-    "description": "Booster bundle title."
-  },
+  "@shopClearTitle": {"description":"Booster bundle title."},
   "shopClearSub": "Удалить неправильный кубик",
-  "@shopClearSub": {
-    "description": "Booster bundle subtitle."
-  },
+  "@shopClearSub": {"description":"Booster bundle subtitle."},
   "shopNoAdsTitle": "Удалить рекламу",
-  "@shopNoAdsTitle": {
-    "description": "Remove ads product title."
-  },
+  "@shopNoAdsTitle": {"description":"Remove ads product title."},
   "shopNoAdsSub": "Играйте без перерывов",
-  "@shopNoAdsSub": {
-    "description": "Remove ads product subtitle."
-  },
+  "@shopNoAdsSub": {"description":"Remove ads product subtitle."},
   "shopHeartsTitle": "Неограниченное количество сердец",
-  "@shopHeartsTitle": {
-    "description": "Hearts product title."
-  },
+  "@shopHeartsTitle": {"description":"Hearts product title."},
   "shopHeartsSub": "7 дн. повторных попыток",
-  "@shopHeartsSub": {
-    "description": "Hearts product subtitle."
-  },
+  "@shopHeartsSub": {"description":"Hearts product subtitle."},
   "shopPriceCoins": "Монеты {coins}",
-  "@shopPriceCoins": {
-    "description": "A price paid in coins.",
-    "placeholders": {
-      "coins": {
-        "type": "int"
-      }
-    }
-  },
+  "@shopPriceCoins": {"description":"A price paid in coins.","placeholders":{"coins":{"type":"int"}}},
   "rewardDailyTitle": "Ежедневная награда",
-  "@rewardDailyTitle": {
-    "description": "Daily reward dialog title."
-  },
+  "@rewardDailyTitle": {"description":"Daily reward dialog title."},
   "rewardDailyIntro": "Возвращайтесь каждый день за большей наградой.",
-  "@rewardDailyIntro": {
-    "description": "Explains the daily reward."
-  },
+  "@rewardDailyIntro": {"description":"Explains the daily reward."},
   "rewardDayTitle": "Награда за день {day}",
-  "@rewardDayTitle": {
-    "description": "Title of the reward dialog after a claim.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayTitle": {"description":"Title of the reward dialog after a claim.","placeholders":{"day":{"type":"int"}}},
   "rewardClaim": "Заявить {amount}",
-  "@rewardClaim": {
-    "description": "Claims today's reward.",
-    "placeholders": {
-      "amount": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardClaim": {"description":"Claims today's reward.","placeholders":{"amount":{"type":"int"}}},
   "rewardComeBack": "Вернись завтра",
-  "@rewardComeBack": {
-    "description": "Shown when today's reward is already claimed."
-  },
+  "@rewardComeBack": {"description":"Shown when today's reward is already claimed."},
   "rewardDay": "День {day}",
-  "@rewardDay": {
-    "description": "A day cell in the reward calendar.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDay": {"description":"A day cell in the reward calendar.","placeholders":{"day":{"type":"int"}}},
   "rewardDayClaimed": "День {day}, заявлено",
-  "@rewardDayClaimed": {
-    "description": "Spoken claimed day cell.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayClaimed": {"description":"Spoken claimed day cell.","placeholders":{"day":{"type":"int"}}},
   "rewardDayToday": "День {day}, сегодня, монеты {amount}",
-  "@rewardDayToday": {
-    "description": "Spoken day cell for today.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      },
-      "amount": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayToday": {"description":"Spoken day cell for today.","placeholders":{"day":{"type":"int"},"amount":{"type":"int"}}},
   "rewardDayLocked": "День {day}, заблокировано",
-  "@rewardDayLocked": {
-    "description": "Spoken locked day cell.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayLocked": {"description":"Spoken locked day cell.","placeholders":{"day":{"type":"int"}}},
   "gameLeaveTitle": "Покинуть уровень?",
-  "@gameLeaveTitle": {
-    "description": "Leaving the level confirmation title."
-  },
+  "@gameLeaveTitle": {"description":"Leaving the level confirmation title."},
   "gameLeaveBody": "Ваш прогресс на этом уровне будет потерян.",
-  "@gameLeaveBody": {
-    "description": "Leaving the level confirmation body."
-  },
+  "@gameLeaveBody": {"description":"Leaving the level confirmation body."},
   "gameLeaveConfirm": "Уйти",
-  "@gameLeaveConfirm": {
-    "description": "Confirms leaving the level."
-  },
+  "@gameLeaveConfirm": {"description":"Confirms leaving the level."},
   "gameRestartTitle": "Перезапустить уровень?",
-  "@gameRestartTitle": {
-    "description": "Restart confirmation title."
-  },
+  "@gameRestartTitle": {"description":"Restart confirmation title."},
   "gameRestartBody": "Ты потеряешь сердце. (Издевательство: сердце не тратится.)",
-  "@gameRestartBody": {
-    "description": "Restart confirmation body."
-  },
+  "@gameRestartBody": {"description":"Restart confirmation body."},
   "gameRestartConfirm": "Перезапустить",
-  "@gameRestartConfirm": {
-    "description": "Confirms a restart."
-  },
+  "@gameRestartConfirm": {"description":"Confirms a restart."},
   "gameRestartTooltip": "Уровень перезапуска",
-  "@gameRestartTooltip": {
-    "description": "Restart button tooltip in the HUD."
-  },
+  "@gameRestartTooltip": {"description":"Restart button tooltip in the HUD."},
   "gameMovesCaption": "ДВИЖЕНИЯ",
-  "@gameMovesCaption": {
-    "description": "Small caption under the moves number."
-  },
+  "@gameMovesCaption": {"description":"Small caption under the moves number."},
   "gameMovesLeft": "{count} движется влево",
-  "@gameMovesLeft": {
-    "description": "Spoken moves count.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameMovesLeft": {"description":"Spoken moves count.","placeholders":{"count":{"type":"int"}}},
   "gameUnlimitedMoves": "Неограниченное количество ходов",
-  "@gameUnlimitedMoves": {
-    "description": "Spoken state of an unlimited level."
-  },
+  "@gameUnlimitedMoves": {"description":"Spoken state of an unlimited level."},
   "gameHeartsLeft": "{count} из {max} осталось червов",
-  "@gameHeartsLeft": {
-    "description": "Spoken hearts count.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameHeartsLeft": {"description":"Spoken hearts count.","placeholders":{"count":{"type":"int"},"max":{"type":"int"}}},
   "gameUnlimitedHearts": "Неограниченное количество сердец",
-  "@gameUnlimitedHearts": {
-    "description": "Spoken state when hearts are unlimited."
-  },
+  "@gameUnlimitedHearts": {"description":"Spoken state when hearts are unlimited."},
   "gameUnlocksAtLevel": "Разблокируется на уровне {level}.",
-  "@gameUnlocksAtLevel": {
-    "description": "Toast after tapping a locked booster.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameUnlocksAtLevel": {"description":"Toast after tapping a locked booster.","placeholders":{"level":{"type":"int"}}},
   "gameBoosterUsed": "{booster} б/у",
-  "@gameBoosterUsed": {
-    "description": "Toast after a booster worked.",
-    "placeholders": {
-      "booster": {
-        "type": "String"
-      }
-    }
-  },
+  "@gameBoosterUsed": {"description":"Toast after a booster worked.","placeholders":{"booster":{"type":"String"}}},
   "gameHintTakeBack": "Возьмите этот кубик обратно",
-  "@gameHintTakeBack": {
-    "description": "Hint that asks for a die back."
-  },
+  "@gameHintTakeBack": {"description":"Hint that asks for a die back."},
   "gameTutorialPlace": "Нажмите кубик, затем пустую ячейку, чтобы разместить его.",
-  "@gameTutorialPlace": {
-    "description": "First tutorial step."
-  },
+  "@gameTutorialPlace": {"description":"First tutorial step."},
   "gameTutorialBoosters": "Застрявший? Бустеры помогут вам выбраться из угла.",
-  "@gameTutorialBoosters": {
-    "description": "Second tutorial step."
-  },
+  "@gameTutorialBoosters": {"description":"Second tutorial step."},
   "boosterHint": "Подсказка",
-  "@boosterHint": {
-    "description": "Hint booster label."
-  },
+  "@boosterHint": {"description":"Hint booster label."},
   "boosterUndo": "Отменить",
-  "@boosterUndo": {
-    "description": "Undo booster label."
-  },
+  "@boosterUndo": {"description":"Undo booster label."},
   "boosterClearDecoys": "Очистить приманки",
-  "@boosterClearDecoys": {
-    "description": "Clear decoys booster label."
-  },
+  "@boosterClearDecoys": {"description":"Clear decoys booster label."},
   "boosterReveal": "Раскрыть",
-  "@boosterReveal": {
-    "description": "Reveal booster label."
-  },
+  "@boosterReveal": {"description":"Reveal booster label."},
   "boosterLockBadge": "Lv{level}",
-  "@boosterLockBadge": {
-    "description": "Badge on a locked booster, for example Lv12.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@boosterLockBadge": {"description":"Badge on a locked booster, for example Lv12.","placeholders":{"level":{"type":"int"}}},
   "dialogWinTitle": "Уровень пройден!",
-  "@dialogWinTitle": {
-    "description": "Win dialog title."
-  },
+  "@dialogWinTitle": {"description":"Win dialog title."},
   "dialogLoseTitle": "Нет ходов",
-  "@dialogLoseTitle": {
-    "description": "Lose dialog title."
-  },
+  "@dialogLoseTitle": {"description":"Lose dialog title."},
   "dialogNoHeartsTitle": "Из сердца",
-  "@dialogNoHeartsTitle": {
-    "description": "No hearts dialog title."
-  },
+  "@dialogNoHeartsTitle": {"description":"No hearts dialog title."},
   "dialogBoosterEmptyTitle": "{booster} не осталось",
-  "@dialogBoosterEmptyTitle": {
-    "description": "Title when a booster has no uses left.",
-    "placeholders": {
-      "booster": {
-        "type": "String"
-      }
-    }
-  },
+  "@dialogBoosterEmptyTitle": {"description":"Title when a booster has no uses left.","placeholders":{"booster":{"type":"String"}}},
   "dialogBoosterEmptyBody": "У вас не осталось {booster}.",
-  "@dialogBoosterEmptyBody": {
-    "description": "Body when a booster has no uses left.",
-    "placeholders": {
-      "booster": {
-        "type": "String"
-      }
-    }
-  },
+  "@dialogBoosterEmptyBody": {"description":"Body when a booster has no uses left.","placeholders":{"booster":{"type":"String"}}},
   "winMoves": "ДВИЖЕНИЯ",
-  "@winMoves": {
-    "description": "Stat label in the win dialog."
-  },
+  "@winMoves": {"description":"Stat label in the win dialog."},
   "winPar": "номинальная стоимость",
-  "@winPar": {
-    "description": "Stat label for the par moves."
-  },
+  "@winPar": {"description":"Stat label for the par moves."},
   "winNextLevel": "Следующий уровень",
-  "@winNextLevel": {
-    "description": "Goes to the next level."
-  },
+  "@winNextLevel": {"description":"Goes to the next level."},
   "winNextLevelSemantics": "Следующий уровень, уровень {level}",
-  "@winNextLevelSemantics": {
-    "description": "Spoken label of the next level button.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@winNextLevelSemantics": {"description":"Spoken label of the next level button.","placeholders":{"level":{"type":"int"}}},
   "winDoubleCoins": "монеты x2 · Объявление",
-  "@winDoubleCoins": {
-    "description": "Rewarded ad for double coins."
-  },
+  "@winDoubleCoins": {"description":"Rewarded ad for double coins."},
   "winDoubleCoinsSemantics": "Двойные монеты с вознагражденной рекламой",
-  "@winDoubleCoinsSemantics": {
-    "description": "Spoken label of the double coins button."
-  },
+  "@winDoubleCoinsSemantics": {"description":"Spoken label of the double coins button."},
   "winReplay": "Повтор",
-  "@winReplay": {
-    "description": "Replay button tooltip in the win dialog."
-  },
+  "@winReplay": {"description":"Replay button tooltip in the win dialog."},
   "loseRetry": "Повторить попытку · Сердце 1",
-  "@loseRetry": {
-    "description": "Retry button in the lose dialog."
-  },
+  "@loseRetry": {"description":"Retry button in the lose dialog."},
   "loseExtraMoves": "+3 переезжает · Посмотреть объявление",
-  "@loseExtraMoves": {
-    "description": "Extra moves button in the lose dialog."
-  },
+  "@loseExtraMoves": {"description":"Extra moves button in the lose dialog."},
   "loseExtraMovesSemantics": "Получите три дополнительных хода с рекламой с вознаграждением",
-  "@loseExtraMovesSemantics": {
-    "description": "Spoken label of the extra moves button."
-  },
+  "@loseExtraMovesSemantics": {"description":"Spoken label of the extra moves button."},
   "buttonWatchAdPlusOne": "Посмотреть объявление · +1",
-  "@buttonWatchAdPlusOne": {
-    "description": "Watch an ad for one more booster."
-  },
+  "@buttonWatchAdPlusOne": {"description":"Watch an ad for one more booster."},
   "buttonBuyCoins": "Купить · монеты {coins}",
-  "@buttonBuyCoins": {
-    "description": "Buy a booster with coins.",
-    "placeholders": {
-      "coins": {
-        "type": "int"
-      }
-    }
-  },
+  "@buttonBuyCoins": {"description":"Buy a booster with coins.","placeholders":{"coins":{"type":"int"}}},
   "noHeartsNextIn": "Следующее сердце в {time}",
-  "@noHeartsNextIn": {
-    "description": "Countdown in the no hearts dialog.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
+  "@noHeartsNextIn": {"description":"Countdown in the no hearts dialog.","placeholders":{"time":{"type":"String"}}},
   "noHeartsRefill": "Заправка · {cost}",
-  "@noHeartsRefill": {
-    "description": "Refill hearts with coins.",
-    "placeholders": {
-      "cost": {
-        "type": "int"
-      }
-    }
-  },
+  "@noHeartsRefill": {"description":"Refill hearts with coins.","placeholders":{"cost":{"type":"int"}}},
   "noHeartsDefaultTimer": "Следующее сердце в 12:00",
-  "@noHeartsDefaultTimer": {
-    "description": "Fallback countdown text."
-  },
+  "@noHeartsDefaultTimer": {"description":"Fallback countdown text."},
   "rejectLocked": "Этот кубик заперт",
-  "@rejectLocked": {
-    "description": "Refused action: locked die."
-  },
+  "@rejectLocked": {"description":"Refused action: locked die."},
   "rejectNoDice": "Не осталось кубиков такого значения",
-  "@rejectNoDice": {
-    "description": "Refused action: no die of that value."
-  },
+  "@rejectNoDice": {"description":"Refused action: no die of that value."},
   "rejectNoMoves": "Не осталось ходов",
-  "@rejectNoMoves": {
-    "description": "Refused action: out of moves."
-  },
+  "@rejectNoMoves": {"description":"Refused action: out of moves."},
   "rejectNothingToUndo": "Ничего нельзя отменить",
-  "@rejectNothingToUndo": {
-    "description": "Refused action: nothing to undo."
-  },
+  "@rejectNothingToUndo": {"description":"Refused action: nothing to undo."},
   "rejectNoDecoys": "Нет приманок, которые нужно очистить",
-  "@rejectNoDecoys": {
-    "description": "Refused action: no decoys."
-  },
+  "@rejectNoDecoys": {"description":"Refused action: no decoys."},
   "rejectAllCluesVisible": "Все подсказки видны",
-  "@rejectAllCluesVisible": {
-    "description": "Refused action: reveal with no hidden clue."
-  },
+  "@rejectAllCluesVisible": {"description":"Refused action: reveal with no hidden clue."},
   "rejectNoHint": "Нет подсказки",
-  "@rejectNoHint": {
-    "description": "Refused action: no hint found."
-  },
+  "@rejectNoHint": {"description":"Refused action: no hint found."},
   "rejectHintDie": "Кубик подсказки остается на месте",
-  "@rejectHintDie": {
-    "description": "Refused action: the player tried to move or replace a hint die."
-  },
+  "@rejectHintDie": {"description":"Refused action: the player tried to move or replace a hint die."},
   "toastAdNotConnected": "Рекламный поток еще не подключен",
-  "@toastAdNotConnected": {
-    "description": "Placeholder toast for ad buttons."
-  },
+  "@toastAdNotConnected": {"description":"Placeholder toast for ad buttons."},
   "toastShopNotConnected": "Магазин еще не подключен",
-  "@toastShopNotConnected": {
-    "description": "Placeholder toast for shop buttons."
-  },
+  "@toastShopNotConnected": {"description":"Placeholder toast for shop buttons."},
   "toastStoreNotConnected": "Магазин еще не подключен",
-  "@toastStoreNotConnected": {
-    "description": "Placeholder toast for store calls."
-  },
+  "@toastStoreNotConnected": {"description":"Placeholder toast for store calls."},
   "toastPurchaseNotConnected": "Поток покупок еще не подключен",
-  "@toastPurchaseNotConnected": {
-    "description": "Placeholder toast for a purchase."
-  },
+  "@toastPurchaseNotConnected": {"description":"Placeholder toast for a purchase."},
   "toastRatingNotConnected": "Рейтинг магазина еще не подключен",
-  "@toastRatingNotConnected": {
-    "description": "Placeholder toast for the rating row."
-  },
+  "@toastRatingNotConnected": {"description":"Placeholder toast for the rating row."},
   "toastMockReset": "Сброс ложного прогресса",
-  "@toastMockReset": {
-    "description": "Toast after the mock reset."
-  },
+  "@toastMockReset": {"description":"Toast after the mock reset."},
   "dieNormal": "Матрица {value}",
-  "@dieNormal": {
-    "description": "Spoken die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieNormal": {"description":"Spoken die.","placeholders":{"value":{"type":"int"}}},
   "dieLocked": "Матрица {value}, заблокирована",
-  "@dieLocked": {
-    "description": "Spoken locked die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieLocked": {"description":"Spoken locked die.","placeholders":{"value":{"type":"int"}}},
   "dieDecoy": "Приманка {value}",
-  "@dieDecoy": {
-    "description": "Spoken decoy die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieDecoy": {"description":"Spoken decoy die.","placeholders":{"value":{"type":"int"}}},
   "dieUsedUp": "Матрица {value}, изношенная",
-  "@dieUsedUp": {
-    "description": "Spoken used-up tray die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieUsedUp": {"description":"Spoken used-up tray die.","placeholders":{"value":{"type":"int"}}},
   "trayDieLeft": "Матрица {value}, {count} левая",
-  "@trayDieLeft": {
-    "description": "Spoken tray die with its count.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@trayDieLeft": {"description":"Spoken tray die with its count.","placeholders":{"value":{"type":"int"},"count":{"type":"int"}}},
   "trayDieReusable": "Матрица {value}, многоразовая",
-  "@trayDieReusable": {
-    "description": "Spoken reusable tray die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@trayDieReusable": {"description":"Spoken reusable tray die.","placeholders":{"value":{"type":"int"}}},
   "boardCellEmpty": "Строка {row}, столбец {column}, пусто",
-  "@boardCellEmpty": {
-    "description": "Spoken empty board cell.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "column": {
-        "type": "int"
-      }
-    }
-  },
+  "@boardCellEmpty": {"description":"Spoken empty board cell.","placeholders":{"row":{"type":"int"},"column":{"type":"int"}}},
   "boardCellDie": "Строка {row}, столбец {column}, штамп {value}",
-  "@boardCellDie": {
-    "description": "Spoken board cell with a die.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "column": {
-        "type": "int"
-      },
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@boardCellDie": {"description":"Spoken board cell with a die.","placeholders":{"row":{"type":"int"},"column":{"type":"int"},"value":{"type":"int"}}},
   "boardCellDieLocked": "Строка {row}, столбец {column}, штамп {value}, заблокирован",
-  "@boardCellDieLocked": {
-    "description": "Spoken board cell with a locked die.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "column": {
-        "type": "int"
-      },
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@boardCellDieLocked": {"description":"Spoken board cell with a locked die.","placeholders":{"row":{"type":"int"},"column":{"type":"int"},"value":{"type":"int"}}},
   "clueRowNotMatched": "Строка {row}, целевой {target}, текущий {current}, не сопоставлено",
-  "@clueRowNotMatched": {
-    "description": "Spoken row clue that is not matched.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowNotMatched": {"description":"Spoken row clue that is not matched.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowMatched": "Строка {row}, целевой {target}, текущий {current}, соответствует",
-  "@clueRowMatched": {
-    "description": "Spoken row clue that is matched.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowMatched": {"description":"Spoken row clue that is matched.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowOver": "Строка {row}, цель {target}, текущая {current}, превышение цели",
-  "@clueRowOver": {
-    "description": "Spoken row clue past its target.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowOver": {"description":"Spoken row clue past its target.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowUnder": "Строка {row}, цель {target}, текущий {current}, ниже цели",
-  "@clueRowUnder": {
-    "description": "Spoken row clue under its target.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowUnder": {"description":"Spoken row clue under its target.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowHidden": "Строка {row}, скрытая подсказка.",
-  "@clueRowHidden": {
-    "description": "Spoken hidden row clue.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowHidden": {"description":"Spoken hidden row clue.","placeholders":{"row":{"type":"int"}}},
   "clueColumnNotMatched": "Столбец {column}, целевой {target}, текущий {current}, не сопоставлено",
-  "@clueColumnNotMatched": {
-    "description": "Spoken column clue that is not matched.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnNotMatched": {"description":"Spoken column clue that is not matched.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnMatched": "Столбец {column}, целевой {target}, текущий {current}, соответствует",
-  "@clueColumnMatched": {
-    "description": "Spoken column clue that is matched.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnMatched": {"description":"Spoken column clue that is matched.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnOver": "Столбец {column}, целевой {target}, текущий {current}, выше целевого значения",
-  "@clueColumnOver": {
-    "description": "Spoken column clue past its target.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnOver": {"description":"Spoken column clue past its target.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnUnder": "Столбец {column}, целевой {target}, текущий {current}, ниже целевого",
-  "@clueColumnUnder": {
-    "description": "Spoken column clue under its target.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnUnder": {"description":"Spoken column clue under its target.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnHidden": "Столбец {column}, скрытая подсказка.",
-  "@clueColumnHidden": {
-    "description": "Spoken hidden column clue.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnHidden": {"description":"Spoken hidden column clue.","placeholders":{"column":{"type":"int"}}},
   "starsSemantics": "{value} из звезд {max}",
-  "@starsSemantics": {
-    "description": "Spoken star rating.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
+  "@starsSemantics": {"description":"Spoken star rating.","placeholders":{"value":{"type":"int"},"max":{"type":"int"}}},
   "coinsSemantics": "Монеты {value}",
-  "@coinsSemantics": {
-    "description": "Spoken coin count.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@coinsSemantics": {"description":"Spoken coin count.","placeholders":{"value":{"type":"int"}}},
   "addCoins": "Добавить монеты",
-  "@addCoins": {
-    "description": "Button that opens the shop to buy coins."
-  },
+  "@addCoins": {"description":"Button that opens the shop to buy coins."},
   "closeDialog": "Закрыть диалог",
-  "@closeDialog": {
-    "description": "Close button tooltip on dialogs."
-  }
+  "@closeDialog": {"description":"Close button tooltip on dialogs."},
+  "rewardClaimReward": "Claim reward",
+  "featureNew": "NEW",
+  "featureLimitedMoves": "Limited moves",
+  "featureDecoys": "Decoys",
+  "featureChest": "Chest",
+  "featureClearDecoys": "Clear Decoys",
+  "featureReveal": "Reveal",
+  "gameClearDecoysTutorial": "Clear Decoys removes the wrong dice. Try it now, it is free.",
+  "levelCompleteWord": "Completed",
+  "levelContinue": "Continue",
+  "allLevelsCompleted": "All levels completed",
+  "chestEveryTen": "A chest every 10 levels",
+  "chestLocked": "Chest unlocks at level {level}",
+  "chestLevelsToChest": "{count, plural, =1{1 level to the chest} other{{count} levels to the chest}}",
+  "chestTapToOpen": "Tap to open",
+  "chestTitle": "Chest reward"
 }

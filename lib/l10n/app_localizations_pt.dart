@@ -897,6 +897,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
+  String get rewardClaimReward => 'Claim reward';
+
+  @override
   String rewardClaim(int amount) {
     return 'Reivindicar $amount';
   }
@@ -1229,6 +1232,62 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get closeDialog => 'Fechar caixa de diálogo';
+
+  @override
+  String get featureNew => 'NEW';
+
+  @override
+  String get featureLimitedMoves => 'Limited moves';
+
+  @override
+  String get featureDecoys => 'Decoys';
+
+  @override
+  String get featureChest => 'Chest';
+
+  @override
+  String get featureClearDecoys => 'Clear Decoys';
+
+  @override
+  String get featureReveal => 'Reveal';
+
+  @override
+  String get gameClearDecoysTutorial =>
+      'Clear Decoys removes the wrong dice. Try it now, it is free.';
+
+  @override
+  String get levelCompleteWord => 'Completed';
+
+  @override
+  String get levelContinue => 'Continue';
+
+  @override
+  String get allLevelsCompleted => 'All levels completed';
+
+  @override
+  String get chestEveryTen => 'A chest every 10 levels';
+
+  @override
+  String chestLocked(int level) {
+    return 'Chest unlocks at level $level';
+  }
+
+  @override
+  String chestLevelsToChest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count levels to the chest',
+      one: '1 level to the chest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chestTapToOpen => 'Tap to open';
+
+  @override
+  String get chestTitle => 'Chest reward';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -1481,6 +1540,9 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   }
 
   @override
+  String get rewardClaimReward => 'Claim reward';
+
+  @override
   String rewardClaim(int amount) {
     return 'Reivindicar $amount';
   }
@@ -1813,4 +1875,60 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get closeDialog => 'Fechar caixa de diálogo';
+
+  @override
+  String get featureNew => 'NEW';
+
+  @override
+  String get featureLimitedMoves => 'Limited moves';
+
+  @override
+  String get featureDecoys => 'Decoys';
+
+  @override
+  String get featureChest => 'Chest';
+
+  @override
+  String get featureClearDecoys => 'Clear Decoys';
+
+  @override
+  String get featureReveal => 'Reveal';
+
+  @override
+  String get gameClearDecoysTutorial =>
+      'Clear Decoys removes the wrong dice. Try it now, it is free.';
+
+  @override
+  String get levelCompleteWord => 'Completed';
+
+  @override
+  String get levelContinue => 'Continue';
+
+  @override
+  String get allLevelsCompleted => 'All levels completed';
+
+  @override
+  String get chestEveryTen => 'A chest every 10 levels';
+
+  @override
+  String chestLocked(int level) {
+    return 'Chest unlocks at level $level';
+  }
+
+  @override
+  String chestLevelsToChest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count levels to the chest',
+      one: '1 level to the chest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chestTapToOpen => 'Tap to open';
+
+  @override
+  String get chestTitle => 'Chest reward';
 }

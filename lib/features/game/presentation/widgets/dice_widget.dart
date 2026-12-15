@@ -78,7 +78,20 @@ class DiceWidget extends StatelessWidget {
       ),
     );
 
-    if (kind == DieKind.locked || kind == DieKind.decoy) {
+    if (kind == DieKind.locked ||
+        kind == DieKind.decoy ||
+        kind == DieKind.hint) {
+      final ratio = switch (kind) {
+        DieKind.locked => BoardMetrics.lockBadgeRatio,
+        DieKind.decoy => BoardMetrics.decoyMarkerRatio,
+        DieKind.hint => BoardMetrics.hintBadgeRatio,
+        _ => BoardMetrics.decoyMarkerRatio,
+      };
+      final painter = switch (kind) {
+        DieKind.locked => const LockBadgePainter() as CustomPainter,
+        DieKind.hint => const HintBadgePainter(),
+        _ => const DecoyMarkerPainter(),
+      };
       die = Stack(
         clipBehavior: Clip.none,
         alignment: Alignment.center,
@@ -88,16 +101,8 @@ class DiceWidget extends StatelessWidget {
             top: -size * 0.06,
             right: -size * 0.06,
             child: SizedBox.square(
-              dimension:
-                  size *
-                  (kind == DieKind.locked
-                      ? BoardMetrics.lockBadgeRatio
-                      : BoardMetrics.decoyMarkerRatio),
-              child: CustomPaint(
-                painter: kind == DieKind.locked
-                    ? const LockBadgePainter()
-                    : const DecoyMarkerPainter(),
-              ),
+              dimension: size * ratio,
+              child: CustomPaint(painter: painter),
             ),
           ),
         ],

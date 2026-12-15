@@ -47,6 +47,7 @@ abstract final class BoardMetrics {
   static const double pipRadiusRatio = 0.095;
   static const double lockBadgeRatio = 0.36;
   static const double decoyMarkerRatio = 0.32;
+  static const double hintBadgeRatio = 0.34;
 
   // ---- Clue tile ---------------------------------------------------------
   static const double clueRadiusRatio = 0.24;

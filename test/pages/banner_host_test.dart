@@ -42,6 +42,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 800));
 
+    router.go(AppRoutes.levelCompleteFor(5));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 800));
+
     expect(find.byType(BannerHost), findsOne);
     expect(
       identical(tester.state(find.byType(BannerHost)), stateBefore),

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_game_colors.dart';
 import 'board_metrics.dart';
 import 'clue_style.dart';
@@ -166,6 +167,36 @@ class LockBadgePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(LockBadgePainter old) => false;
+}
+
+/// Flat bulb badge for a hint die: a gold circle with a small bulb.
+class HintBadgePainter extends CustomPainter {
+  const HintBadgePainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.shortestSide;
+    final center = Offset(size.width / 2, size.height / 2);
+
+    canvas.drawCircle(center, s * 0.5, Paint()..color = AppColors.gold);
+
+    final ink = Paint()..color = GameColors.diePip;
+    canvas.drawCircle(center.translate(0, -s * 0.08), s * 0.17, ink);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(
+          center: center.translate(0, s * 0.18),
+          width: s * 0.14,
+          height: s * 0.1,
+        ),
+        Radius.circular(s * 0.03),
+      ),
+      ink,
+    );
+  }
+
+  @override
+  bool shouldRepaint(HintBadgePainter old) => false;
 }
 
 /// Flat crossed marker for a decoy die: a second signal besides the tint.

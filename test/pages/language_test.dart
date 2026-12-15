@@ -32,6 +32,8 @@ void main() {
     expect(find.text('Configuración'), findsOneWidget);
     expect(find.text('Idioma'), findsOneWidget);
     expect(find.text('Español'), findsOneWidget);
+    // Let the "Language changed" toast finish so no timer stays pending.
+    await flushToasts(tester);
   });
 
   testWidgets('the picker goes back to the device language', (tester) async {

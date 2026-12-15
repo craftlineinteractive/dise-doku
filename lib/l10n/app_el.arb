@@ -1,931 +1,343 @@
 {
   "@@locale": "el",
   "appTitle": "DiceDoku",
-  "@appTitle": {
-    "description": "The app name. It is the same in every language."
-  },
+  "@appTitle": {"description":"The app name. It is the same in every language."},
   "commonCancel": "Ακύρωση",
-  "@commonCancel": {
-    "description": "The no button of a confirm dialog."
-  },
+  "@commonCancel": {"description":"The no button of a confirm dialog."},
   "commonClose": "Κλείσιμο",
-  "@commonClose": {
-    "description": "Closes a dialog."
-  },
+  "@commonClose": {"description":"Closes a dialog."},
   "commonYes": "Ναι",
-  "@commonYes": {
-    "description": "The yes button of a confirm dialog."
-  },
+  "@commonYes": {"description":"The yes button of a confirm dialog."},
   "commonReset": "Επαναφορά",
-  "@commonReset": {
-    "description": "Confirms a reset."
-  },
+  "@commonReset": {"description":"Confirms a reset."},
   "commonRetry": "Επανάληψη",
-  "@commonRetry": {
-    "description": "Tries to load a page again."
-  },
+  "@commonRetry": {"description":"Tries to load a page again."},
   "commonBack": "Πίσω",
-  "@commonBack": {
-    "description": "Back arrow tooltip."
-  },
+  "@commonBack": {"description":"Back arrow tooltip."},
   "commonHome": "Σπίτι",
-  "@commonHome": {
-    "description": "Home button tooltip."
-  },
+  "@commonHome": {"description":"Home button tooltip."},
   "commonNext": "Επόμενο",
-  "@commonNext": {
-    "description": "Moves to the next tutorial step."
-  },
+  "@commonNext": {"description":"Moves to the next tutorial step."},
   "commonGotIt": "Κατάλαβα",
-  "@commonGotIt": {
-    "description": "Closes the last tutorial step."
-  },
+  "@commonGotIt": {"description":"Closes the last tutorial step."},
   "commonLoading": "Φόρτωση",
-  "@commonLoading": {
-    "description": "Spoken while a screen loads."
-  },
+  "@commonLoading": {"description":"Spoken while a screen loads."},
   "commonWatchAd": "Παρακολουθήστε τη διαφήμιση",
-  "@commonWatchAd": {
-    "description": "Button that plays a rewarded ad."
-  },
+  "@commonWatchAd": {"description":"Button that plays a rewarded ad."},
   "commonAdPlaying": "Η διαφήμιση δεν είναι συνδεδεμένη σε αυτήν την έκδοση",
-  "@commonAdPlaying": {
-    "description": "Toast when the ad layer is still a mock."
-  },
+  "@commonAdPlaying": {"description":"Toast when the ad layer is still a mock."},
   "commonNotNow": "Όχι τώρα",
-  "@commonNotNow": {
-    "description": "Dismisses an offer."
-  },
+  "@commonNotNow": {"description":"Dismisses an offer."},
   "commonLevelTitle": "Επίπεδο {level}",
-  "@commonLevelTitle": {
-    "description": "The level title in the game HUD.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@commonLevelTitle": {"description":"The level title in the game HUD.","placeholders":{"level":{"type":"int"}}},
   "homePlay": "ΠΑΙΞΤΕ",
-  "@homePlay": {
-    "description": "The big play button on the home screen."
-  },
+  "@homePlay": {"description":"The big play button on the home screen."},
   "homeReward": "Επιβράβευση",
-  "@homeReward": {
-    "description": "Home button that opens the daily reward."
-  },
+  "@homeReward": {"description":"Home button that opens the daily reward."},
   "homeShop": "Κατάστημα",
-  "@homeShop": {
-    "description": "Home button that opens the shop."
-  },
+  "@homeShop": {"description":"Home button that opens the shop."},
   "homeNoAds": "Χωρίς διαφημίσεις",
-  "@homeNoAds": {
-    "description": "Home button that opens the shop's remove ads item."
-  },
+  "@homeNoAds": {"description":"Home button that opens the shop's remove ads item."},
   "homeSettings": "Ρυθμίσεις",
-  "@homeSettings": {
-    "description": "Settings button tooltip on the home screen."
-  },
+  "@homeSettings": {"description":"Settings button tooltip on the home screen."},
   "homeNextHeartIn": "Επόμενη καρδιά στο {time}",
-  "@homeNextHeartIn": {
-    "description": "Countdown until the next heart comes back.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
+  "@homeNextHeartIn": {"description":"Countdown until the next heart comes back.","placeholders":{"time":{"type":"String"}}},
   "homeExitHint": "Πατήστε ξανά πίσω για έξοδο",
-  "@homeExitHint": {
-    "description": "Toast shown on the first back press on home."
-  },
+  "@homeExitHint": {"description":"Toast shown on the first back press on home."},
   "settingsTitle": "Ρυθμίσεις",
-  "@settingsTitle": {
-    "description": "Settings page title."
-  },
+  "@settingsTitle": {"description":"Settings page title."},
   "settingsMusic": "Μουσική",
-  "@settingsMusic": {
-    "description": "Music switch label."
-  },
+  "@settingsMusic": {"description":"Music switch label."},
   "settingsSfx": "Ηχητικά εφέ",
-  "@settingsSfx": {
-    "description": "Sound effects switch label."
-  },
+  "@settingsSfx": {"description":"Sound effects switch label."},
   "settingsHaptics": "Απτικά",
-  "@settingsHaptics": {
-    "description": "Vibration switch label."
-  },
+  "@settingsHaptics": {"description":"Vibration switch label."},
   "settingsHapticsSub": "Δόνηση σε βρύσες και σπίρτα",
-  "@settingsHapticsSub": {
-    "description": "Vibration switch subtitle."
-  },
+  "@settingsHapticsSub": {"description":"Vibration switch subtitle."},
   "settingsReduceMotion": "Μειώστε την κίνηση",
-  "@settingsReduceMotion": {
-    "description": "Reduce motion switch label."
-  },
+  "@settingsReduceMotion": {"description":"Reduce motion switch label."},
   "settingsReduceMotionSub": "Παράλειψη κινούμενων εικόνων εισόδου σελίδας",
-  "@settingsReduceMotionSub": {
-    "description": "Reduce motion switch subtitle."
-  },
+  "@settingsReduceMotionSub": {"description":"Reduce motion switch subtitle."},
   "settingsRestore": "Επαναφορά αγορών",
-  "@settingsRestore": {
-    "description": "Restores store purchases."
-  },
+  "@settingsRestore": {"description":"Restores store purchases."},
   "settingsPrivacy": "Πολιτική απορρήτου",
-  "@settingsPrivacy": {
-    "description": "Privacy policy row."
-  },
+  "@settingsPrivacy": {"description":"Privacy policy row."},
   "settingsPrivacyTitle": "Απόρρητο",
-  "@settingsPrivacyTitle": {
-    "description": "Privacy policy dialog title."
-  },
+  "@settingsPrivacyTitle": {"description":"Privacy policy dialog title."},
   "settingsPrivacyBody": "Κείμενο ψευδούς πολιτικής. Η σελίδα πραγματικής πολιτικής προστίθεται σε επόμενο βήμα.",
-  "@settingsPrivacyBody": {
-    "description": "Placeholder privacy text."
-  },
+  "@settingsPrivacyBody": {"description":"Placeholder privacy text."},
   "settingsTerms": "Όροι παροχής υπηρεσιών",
-  "@settingsTerms": {
-    "description": "Terms of service row."
-  },
+  "@settingsTerms": {"description":"Terms of service row."},
   "settingsTermsTitle": "Όροι",
-  "@settingsTermsTitle": {
-    "description": "Terms dialog title."
-  },
+  "@settingsTermsTitle": {"description":"Terms dialog title."},
   "settingsTermsBody": "Κείμενο εικονικών όρων. Η σελίδα πραγματικών όρων προστίθεται σε επόμενο βήμα.",
-  "@settingsTermsBody": {
-    "description": "Placeholder terms text."
-  },
+  "@settingsTermsBody": {"description":"Placeholder terms text."},
   "settingsRate": "Βαθμολογήστε το παιχνίδι",
-  "@settingsRate": {
-    "description": "Opens the store rating."
-  },
+  "@settingsRate": {"description":"Opens the store rating."},
   "settingsResetProgress": "Επαναφορά προόδου",
-  "@settingsResetProgress": {
-    "description": "Reset progress button."
-  },
+  "@settingsResetProgress": {"description":"Reset progress button."},
   "settingsResetTitle": "Επαναφορά προόδου;",
-  "@settingsResetTitle": {
-    "description": "Reset confirmation title."
-  },
+  "@settingsResetTitle": {"description":"Reset confirmation title."},
   "settingsResetBody": "Κλειστή επαναφορά. Όλα τα εικονικά νομίσματα, οι καρδιές και τα αστέρια επιστρέφουν στις αρχικές τιμές.",
-  "@settingsResetBody": {
-    "description": "Reset confirmation body."
-  },
+  "@settingsResetBody": {"description":"Reset confirmation body."},
   "settingsLanguage": "Γλώσσα",
-  "@settingsLanguage": {
-    "description": "Opens the language picker."
-  },
+  "@settingsLanguage": {"description":"Opens the language picker."},
   "settingsLanguageTitle": "Επιλέξτε τη γλώσσα σας",
-  "@settingsLanguageTitle": {
-    "description": "Title of the language picker sheet."
-  },
+  "@settingsLanguageTitle": {"description":"Title of the language picker sheet."},
   "settingsLanguageSystem": "Γλώσσα συσκευής",
-  "@settingsLanguageSystem": {
-    "description": "The picker option that follows the phone language."
-  },
+  "@settingsLanguageSystem": {"description":"The picker option that follows the phone language."},
   "settingsLanguageChanged": "Η γλώσσα άλλαξε",
-  "@settingsLanguageChanged": {
-    "description": "Toast after a language is picked."
-  },
+  "@settingsLanguageChanged": {"description":"Toast after a language is picked."},
   "hintFreeUsedTitle": "Χρησιμοποιείται δωρεάν υπόδειξη",
-  "@hintFreeUsedTitle": {
-    "description": "Title of the dialog that offers a hint for an ad."
-  },
+  "@hintFreeUsedTitle": {"description":"Title of the dialog that offers a hint for an ad."},
   "hintFreeUsedBody": "Παρακολουθήστε μια σύντομη διαφήμιση για να λάβετε μια ακόμη υπόδειξη σε αυτό το επίπεδο.",
-  "@hintFreeUsedBody": {
-    "description": "Body of the dialog that offers a hint for an ad."
-  },
+  "@hintFreeUsedBody": {"description":"Body of the dialog that offers a hint for an ad."},
   "hintUnlocked": "Τοποθετήθηκε υπόδειξη",
-  "@hintUnlocked": {
-    "description": "Toast after a hint die lands on the board."
-  },
+  "@hintUnlocked": {"description":"Toast after a hint die lands on the board."},
   "boosterFreeUse": "Δωρεάν χρήση",
-  "@boosterFreeUse": {
-    "description": "Spoken label on a booster that costs nothing this time."
-  },
+  "@boosterFreeUse": {"description":"Spoken label on a booster that costs nothing this time."},
   "settingsVersion": "DiceDoku v1.0.0 (ψευδή)",
-  "@settingsVersion": {
-    "description": "Version label at the bottom of settings."
-  },
+  "@settingsVersion": {"description":"Version label at the bottom of settings."},
   "creditsTitle": "Πιστώσεις",
-  "@creditsTitle": {
-    "description": "Credits page title."
-  },
+  "@creditsTitle": {"description":"Credits page title."},
   "creditsErrorTitle": "Δεν ήταν δυνατή η φόρτωση των πιστώσεων",
-  "@creditsErrorTitle": {
-    "description": "Shown when the credits file fails to load."
-  },
+  "@creditsErrorTitle": {"description":"Shown when the credits file fails to load."},
   "creditsErrorBody": "Το αρχείο πιστώσεων λείπει ή δεν είναι αναγνώσιμο.",
-  "@creditsErrorBody": {
-    "description": "Explains the credits load failure."
-  },
+  "@creditsErrorBody": {"description":"Explains the credits load failure."},
   "shopTitle": "Κατάστημα",
-  "@shopTitle": {
-    "description": "Shop page title."
-  },
+  "@shopTitle": {"description":"Shop page title."},
   "shopTabCoins": "Νομίσματα",
-  "@shopTabCoins": {
-    "description": "Shop tab with coin packs."
-  },
+  "@shopTabCoins": {"description":"Shop tab with coin packs."},
   "shopTabBoosters": "Ενισχυτές",
-  "@shopTabBoosters": {
-    "description": "Shop tab with booster bundles."
-  },
+  "@shopTabBoosters": {"description":"Shop tab with booster bundles."},
   "shopTabSpecial": "Ειδική",
-  "@shopTabSpecial": {
-    "description": "Shop tab with remove ads and hearts."
-  },
+  "@shopTabSpecial": {"description":"Shop tab with remove ads and hearts."},
   "shopRestore": "Επαναφορά αγορών",
-  "@shopRestore": {
-    "description": "Restore purchases button in the shop."
-  },
+  "@shopRestore": {"description":"Restore purchases button in the shop."},
   "shopBadgeBest": "ΚΑΛΥΤΕΡΗ ΑΞΙΑ",
-  "@shopBadgeBest": {
-    "description": "Corner badge on the best shop offer."
-  },
+  "@shopBadgeBest": {"description":"Corner badge on the best shop offer."},
   "shopBadgeDiscount": "-30%",
-  "@shopBadgeDiscount": {
-    "description": "Corner badge with a discount."
-  },
+  "@shopBadgeDiscount": {"description":"Corner badge with a discount."},
   "shopCoins500Title": "νομίσματα 500",
-  "@shopCoins500Title": {
-    "description": "Coin pack title."
-  },
+  "@shopCoins500Title": {"description":"Coin pack title."},
   "shopCoins500Sub": "Ένα μικρό πουγκί",
-  "@shopCoins500Sub": {
-    "description": "Coin pack subtitle."
-  },
+  "@shopCoins500Sub": {"description":"Coin pack subtitle."},
   "shopCoins1500Title": "νομίσματα 1,500",
-  "@shopCoins1500Title": {
-    "description": "Coin pack title."
-  },
+  "@shopCoins1500Title": {"description":"Coin pack title."},
   "shopCoins1500Sub": "Συν το μπόνους 200",
-  "@shopCoins1500Sub": {
-    "description": "Coin pack subtitle."
-  },
+  "@shopCoins1500Sub": {"description":"Coin pack subtitle."},
   "shopCoins4000Title": "νομίσματα 4,000",
-  "@shopCoins4000Title": {
-    "description": "Coin pack title."
-  },
+  "@shopCoins4000Title": {"description":"Coin pack title."},
   "shopCoins4000Sub": "Συν το μπόνους 800",
-  "@shopCoins4000Sub": {
-    "description": "Coin pack subtitle."
-  },
+  "@shopCoins4000Sub": {"description":"Coin pack subtitle."},
   "shopHintsTitle": "5 υποδείξεις",
-  "@shopHintsTitle": {
-    "description": "Booster bundle title."
-  },
+  "@shopHintsTitle": {"description":"Booster bundle title."},
   "shopHintsSub": "Αποκαλύψτε ένα ζάρι",
-  "@shopHintsSub": {
-    "description": "Booster bundle subtitle."
-  },
+  "@shopHintsSub": {"description":"Booster bundle subtitle."},
   "shopClearTitle": "3 καθαρά δολώματα",
-  "@shopClearTitle": {
-    "description": "Booster bundle title."
-  },
+  "@shopClearTitle": {"description":"Booster bundle title."},
   "shopClearSub": "Αφαιρέστε λάθος ζάρια",
-  "@shopClearSub": {
-    "description": "Booster bundle subtitle."
-  },
+  "@shopClearSub": {"description":"Booster bundle subtitle."},
   "shopNoAdsTitle": "Κατάργηση διαφημίσεων",
-  "@shopNoAdsTitle": {
-    "description": "Remove ads product title."
-  },
+  "@shopNoAdsTitle": {"description":"Remove ads product title."},
   "shopNoAdsSub": "Παίξτε χωρίς διαλείμματα",
-  "@shopNoAdsSub": {
-    "description": "Remove ads product subtitle."
-  },
+  "@shopNoAdsSub": {"description":"Remove ads product subtitle."},
   "shopHeartsTitle": "Απεριόριστες καρδιές",
-  "@shopHeartsTitle": {
-    "description": "Hearts product title."
-  },
+  "@shopHeartsTitle": {"description":"Hearts product title."},
   "shopHeartsSub": "7 ημέρες επαναλήψεων",
-  "@shopHeartsSub": {
-    "description": "Hearts product subtitle."
-  },
+  "@shopHeartsSub": {"description":"Hearts product subtitle."},
   "shopPriceCoins": "νομίσματα {coins}",
-  "@shopPriceCoins": {
-    "description": "A price paid in coins.",
-    "placeholders": {
-      "coins": {
-        "type": "int"
-      }
-    }
-  },
+  "@shopPriceCoins": {"description":"A price paid in coins.","placeholders":{"coins":{"type":"int"}}},
   "rewardDailyTitle": "Καθημερινή επιβράβευση",
-  "@rewardDailyTitle": {
-    "description": "Daily reward dialog title."
-  },
+  "@rewardDailyTitle": {"description":"Daily reward dialog title."},
   "rewardDailyIntro": "Επιστρέφετε κάθε μέρα για μεγαλύτερη ανταμοιβή.",
-  "@rewardDailyIntro": {
-    "description": "Explains the daily reward."
-  },
+  "@rewardDailyIntro": {"description":"Explains the daily reward."},
   "rewardDayTitle": "Ημέρα {day} επιβράβευση",
-  "@rewardDayTitle": {
-    "description": "Title of the reward dialog after a claim.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayTitle": {"description":"Title of the reward dialog after a claim.","placeholders":{"day":{"type":"int"}}},
   "rewardClaim": "Αξίωση {amount}",
-  "@rewardClaim": {
-    "description": "Claims today's reward.",
-    "placeholders": {
-      "amount": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardClaim": {"description":"Claims today's reward.","placeholders":{"amount":{"type":"int"}}},
   "rewardComeBack": "Ελάτε πίσω αύριο",
-  "@rewardComeBack": {
-    "description": "Shown when today's reward is already claimed."
-  },
+  "@rewardComeBack": {"description":"Shown when today's reward is already claimed."},
   "rewardDay": "Ημέρα {day}",
-  "@rewardDay": {
-    "description": "A day cell in the reward calendar.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDay": {"description":"A day cell in the reward calendar.","placeholders":{"day":{"type":"int"}}},
   "rewardDayClaimed": "Ημέρα {day}, αξιώθηκε",
-  "@rewardDayClaimed": {
-    "description": "Spoken claimed day cell.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayClaimed": {"description":"Spoken claimed day cell.","placeholders":{"day":{"type":"int"}}},
   "rewardDayToday": "Ημέρα {day}, σήμερα, νομίσματα {amount}",
-  "@rewardDayToday": {
-    "description": "Spoken day cell for today.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      },
-      "amount": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayToday": {"description":"Spoken day cell for today.","placeholders":{"day":{"type":"int"},"amount":{"type":"int"}}},
   "rewardDayLocked": "Ημέρα {day}, κλειδωμένο",
-  "@rewardDayLocked": {
-    "description": "Spoken locked day cell.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayLocked": {"description":"Spoken locked day cell.","placeholders":{"day":{"type":"int"}}},
   "gameLeaveTitle": "Αποχώρηση επιπέδου;",
-  "@gameLeaveTitle": {
-    "description": "Leaving the level confirmation title."
-  },
+  "@gameLeaveTitle": {"description":"Leaving the level confirmation title."},
   "gameLeaveBody": "Η πρόοδός σας σε αυτό το επίπεδο θα χαθεί.",
-  "@gameLeaveBody": {
-    "description": "Leaving the level confirmation body."
-  },
+  "@gameLeaveBody": {"description":"Leaving the level confirmation body."},
   "gameLeaveConfirm": "Φύγε",
-  "@gameLeaveConfirm": {
-    "description": "Confirms leaving the level."
-  },
+  "@gameLeaveConfirm": {"description":"Confirms leaving the level."},
   "gameRestartTitle": "Επίπεδο επανεκκίνησης;",
-  "@gameRestartTitle": {
-    "description": "Restart confirmation title."
-  },
+  "@gameRestartTitle": {"description":"Restart confirmation title."},
   "gameRestartBody": "Θα χάσεις μια καρδιά. (Mock: καμία καρδιά δεν ξοδεύεται.)",
-  "@gameRestartBody": {
-    "description": "Restart confirmation body."
-  },
+  "@gameRestartBody": {"description":"Restart confirmation body."},
   "gameRestartConfirm": "Επανεκκίνηση",
-  "@gameRestartConfirm": {
-    "description": "Confirms a restart."
-  },
+  "@gameRestartConfirm": {"description":"Confirms a restart."},
   "gameRestartTooltip": "Επίπεδο επανεκκίνησης",
-  "@gameRestartTooltip": {
-    "description": "Restart button tooltip in the HUD."
-  },
+  "@gameRestartTooltip": {"description":"Restart button tooltip in the HUD."},
   "gameMovesCaption": "ΚΙΝΗΣΕΙ",
-  "@gameMovesCaption": {
-    "description": "Small caption under the moves number."
-  },
+  "@gameMovesCaption": {"description":"Small caption under the moves number."},
   "gameMovesLeft": "Το {count} μετακινείται αριστερά",
-  "@gameMovesLeft": {
-    "description": "Spoken moves count.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameMovesLeft": {"description":"Spoken moves count.","placeholders":{"count":{"type":"int"}}},
   "gameUnlimitedMoves": "Απεριόριστες κινήσεις",
-  "@gameUnlimitedMoves": {
-    "description": "Spoken state of an unlimited level."
-  },
+  "@gameUnlimitedMoves": {"description":"Spoken state of an unlimited level."},
   "gameHeartsLeft": "Απομένουν {count} από {max} καρδιές",
-  "@gameHeartsLeft": {
-    "description": "Spoken hearts count.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameHeartsLeft": {"description":"Spoken hearts count.","placeholders":{"count":{"type":"int"},"max":{"type":"int"}}},
   "gameUnlimitedHearts": "Απεριόριστες καρδιές",
-  "@gameUnlimitedHearts": {
-    "description": "Spoken state when hearts are unlimited."
-  },
+  "@gameUnlimitedHearts": {"description":"Spoken state when hearts are unlimited."},
   "gameUnlocksAtLevel": "Ξεκλειδώνει στο επίπεδο {level}",
-  "@gameUnlocksAtLevel": {
-    "description": "Toast after tapping a locked booster.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameUnlocksAtLevel": {"description":"Toast after tapping a locked booster.","placeholders":{"level":{"type":"int"}}},
   "gameBoosterUsed": "Χρησιμοποιείται {booster}",
-  "@gameBoosterUsed": {
-    "description": "Toast after a booster worked.",
-    "placeholders": {
-      "booster": {
-        "type": "String"
-      }
-    }
-  },
+  "@gameBoosterUsed": {"description":"Toast after a booster worked.","placeholders":{"booster":{"type":"String"}}},
   "gameHintTakeBack": "Πάρτε αυτό το ζάρι πίσω",
-  "@gameHintTakeBack": {
-    "description": "Hint that asks for a die back."
-  },
+  "@gameHintTakeBack": {"description":"Hint that asks for a die back."},
   "gameTutorialPlace": "Πατήστε ένα ζάρι και μετά ένα άδειο κελί για να το τοποθετήσετε.",
-  "@gameTutorialPlace": {
-    "description": "First tutorial step."
-  },
+  "@gameTutorialPlace": {"description":"First tutorial step."},
   "gameTutorialBoosters": "Κολλήθηκε; Οι ενισχυτές σας βοηθούν να βγείτε από τη γωνία.",
-  "@gameTutorialBoosters": {
-    "description": "Second tutorial step."
-  },
+  "@gameTutorialBoosters": {"description":"Second tutorial step."},
   "boosterHint": "Υπόδειξη",
-  "@boosterHint": {
-    "description": "Hint booster label."
-  },
+  "@boosterHint": {"description":"Hint booster label."},
   "boosterUndo": "Αναίρεση",
-  "@boosterUndo": {
-    "description": "Undo booster label."
-  },
+  "@boosterUndo": {"description":"Undo booster label."},
   "boosterClearDecoys": "Clear Decoys",
-  "@boosterClearDecoys": {
-    "description": "Clear decoys booster label."
-  },
+  "@boosterClearDecoys": {"description":"Clear decoys booster label."},
   "boosterReveal": "Αποκάλυψη",
-  "@boosterReveal": {
-    "description": "Reveal booster label."
-  },
+  "@boosterReveal": {"description":"Reveal booster label."},
   "boosterLockBadge": "Lv{level}",
-  "@boosterLockBadge": {
-    "description": "Badge on a locked booster, for example Lv12.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@boosterLockBadge": {"description":"Badge on a locked booster, for example Lv12.","placeholders":{"level":{"type":"int"}}},
   "dialogWinTitle": "Το επίπεδο ολοκληρώθηκε!",
-  "@dialogWinTitle": {
-    "description": "Win dialog title."
-  },
+  "@dialogWinTitle": {"description":"Win dialog title."},
   "dialogLoseTitle": "Εκτός κινήσεων",
-  "@dialogLoseTitle": {
-    "description": "Lose dialog title."
-  },
+  "@dialogLoseTitle": {"description":"Lose dialog title."},
   "dialogNoHeartsTitle": "Έξω από την καρδιά",
-  "@dialogNoHeartsTitle": {
-    "description": "No hearts dialog title."
-  },
+  "@dialogNoHeartsTitle": {"description":"No hearts dialog title."},
   "dialogBoosterEmptyTitle": "Δεν έχει απομείνει {booster}",
-  "@dialogBoosterEmptyTitle": {
-    "description": "Title when a booster has no uses left.",
-    "placeholders": {
-      "booster": {
-        "type": "String"
-      }
-    }
-  },
+  "@dialogBoosterEmptyTitle": {"description":"Title when a booster has no uses left.","placeholders":{"booster":{"type":"String"}}},
   "dialogBoosterEmptyBody": "Δεν σας έχει απομείνει {booster}.",
-  "@dialogBoosterEmptyBody": {
-    "description": "Body when a booster has no uses left.",
-    "placeholders": {
-      "booster": {
-        "type": "String"
-      }
-    }
-  },
+  "@dialogBoosterEmptyBody": {"description":"Body when a booster has no uses left.","placeholders":{"booster":{"type":"String"}}},
   "winMoves": "ΚΙΝΗΣΕΙ",
-  "@winMoves": {
-    "description": "Stat label in the win dialog."
-  },
+  "@winMoves": {"description":"Stat label in the win dialog."},
   "winPar": "ΠΑΡ",
-  "@winPar": {
-    "description": "Stat label for the par moves."
-  },
+  "@winPar": {"description":"Stat label for the par moves."},
   "winNextLevel": "Επόμενο επίπεδο",
-  "@winNextLevel": {
-    "description": "Goes to the next level."
-  },
+  "@winNextLevel": {"description":"Goes to the next level."},
   "winNextLevelSemantics": "Επόμενο επίπεδο, επίπεδο {level}",
-  "@winNextLevelSemantics": {
-    "description": "Spoken label of the next level button.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@winNextLevelSemantics": {"description":"Spoken label of the next level button.","placeholders":{"level":{"type":"int"}}},
   "winDoubleCoins": "κέρματα x2 · Διαφήμιση",
-  "@winDoubleCoins": {
-    "description": "Rewarded ad for double coins."
-  },
+  "@winDoubleCoins": {"description":"Rewarded ad for double coins."},
   "winDoubleCoinsSemantics": "Διπλά νομίσματα με διαφήμιση με ανταμοιβή",
-  "@winDoubleCoinsSemantics": {
-    "description": "Spoken label of the double coins button."
-  },
+  "@winDoubleCoinsSemantics": {"description":"Spoken label of the double coins button."},
   "winReplay": "Επανάληψη",
-  "@winReplay": {
-    "description": "Replay button tooltip in the win dialog."
-  },
+  "@winReplay": {"description":"Replay button tooltip in the win dialog."},
   "loseRetry": "Επανάληψη · 1 καρδιά",
-  "@loseRetry": {
-    "description": "Retry button in the lose dialog."
-  },
+  "@loseRetry": {"description":"Retry button in the lose dialog."},
   "loseExtraMoves": "+3 κινήσεις · Παρακολούθηση διαφήμισης",
-  "@loseExtraMoves": {
-    "description": "Extra moves button in the lose dialog."
-  },
+  "@loseExtraMoves": {"description":"Extra moves button in the lose dialog."},
   "loseExtraMovesSemantics": "Λάβετε τρεις επιπλέον κινήσεις με μια διαφήμιση με ανταμοιβή",
-  "@loseExtraMovesSemantics": {
-    "description": "Spoken label of the extra moves button."
-  },
+  "@loseExtraMovesSemantics": {"description":"Spoken label of the extra moves button."},
   "buttonWatchAdPlusOne": "Παρακολούθηση διαφήμισης · +1",
-  "@buttonWatchAdPlusOne": {
-    "description": "Watch an ad for one more booster."
-  },
+  "@buttonWatchAdPlusOne": {"description":"Watch an ad for one more booster."},
   "buttonBuyCoins": "Αγορά · νομίσματα {coins}",
-  "@buttonBuyCoins": {
-    "description": "Buy a booster with coins.",
-    "placeholders": {
-      "coins": {
-        "type": "int"
-      }
-    }
-  },
+  "@buttonBuyCoins": {"description":"Buy a booster with coins.","placeholders":{"coins":{"type":"int"}}},
   "noHeartsNextIn": "Επόμενη καρδιά στο {time}",
-  "@noHeartsNextIn": {
-    "description": "Countdown in the no hearts dialog.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
+  "@noHeartsNextIn": {"description":"Countdown in the no hearts dialog.","placeholders":{"time":{"type":"String"}}},
   "noHeartsRefill": "Ανταλλακτικό · {cost}",
-  "@noHeartsRefill": {
-    "description": "Refill hearts with coins.",
-    "placeholders": {
-      "cost": {
-        "type": "int"
-      }
-    }
-  },
+  "@noHeartsRefill": {"description":"Refill hearts with coins.","placeholders":{"cost":{"type":"int"}}},
   "noHeartsDefaultTimer": "Επόμενη καρδιά σε 12:00",
-  "@noHeartsDefaultTimer": {
-    "description": "Fallback countdown text."
-  },
+  "@noHeartsDefaultTimer": {"description":"Fallback countdown text."},
   "rejectLocked": "Αυτό το ζάρι είναι κλειδωμένο",
-  "@rejectLocked": {
-    "description": "Refused action: locked die."
-  },
+  "@rejectLocked": {"description":"Refused action: locked die."},
   "rejectNoDice": "Δεν έχει μείνει κανένα ζάρι αυτής της αξίας",
-  "@rejectNoDice": {
-    "description": "Refused action: no die of that value."
-  },
+  "@rejectNoDice": {"description":"Refused action: no die of that value."},
   "rejectNoMoves": "Δεν έμεινε καμία κίνηση",
-  "@rejectNoMoves": {
-    "description": "Refused action: out of moves."
-  },
+  "@rejectNoMoves": {"description":"Refused action: out of moves."},
   "rejectNothingToUndo": "Δεν υπάρχει τίποτα για αναίρεση",
-  "@rejectNothingToUndo": {
-    "description": "Refused action: nothing to undo."
-  },
+  "@rejectNothingToUndo": {"description":"Refused action: nothing to undo."},
   "rejectNoDecoys": "Χωρίς δόλωμα για να καθαρίσετε",
-  "@rejectNoDecoys": {
-    "description": "Refused action: no decoys."
-  },
+  "@rejectNoDecoys": {"description":"Refused action: no decoys."},
   "rejectAllCluesVisible": "Όλες οι ενδείξεις είναι ορατές",
-  "@rejectAllCluesVisible": {
-    "description": "Refused action: reveal with no hidden clue."
-  },
+  "@rejectAllCluesVisible": {"description":"Refused action: reveal with no hidden clue."},
   "rejectNoHint": "Δεν υπάρχει διαθέσιμη υπόδειξη",
-  "@rejectNoHint": {
-    "description": "Refused action: no hint found."
-  },
+  "@rejectNoHint": {"description":"Refused action: no hint found."},
   "rejectHintDie": "Μια υπόδειξη μένει εκεί που είναι",
-  "@rejectHintDie": {
-    "description": "Refused action: the player tried to move or replace a hint die."
-  },
+  "@rejectHintDie": {"description":"Refused action: the player tried to move or replace a hint die."},
   "toastAdNotConnected": "Η ροή διαφημίσεων δεν έχει συνδεθεί ακόμα",
-  "@toastAdNotConnected": {
-    "description": "Placeholder toast for ad buttons."
-  },
+  "@toastAdNotConnected": {"description":"Placeholder toast for ad buttons."},
   "toastShopNotConnected": "Το κατάστημα δεν έχει συνδεθεί ακόμα",
-  "@toastShopNotConnected": {
-    "description": "Placeholder toast for shop buttons."
-  },
+  "@toastShopNotConnected": {"description":"Placeholder toast for shop buttons."},
   "toastStoreNotConnected": "Το κατάστημα δεν έχει συνδεθεί ακόμα",
-  "@toastStoreNotConnected": {
-    "description": "Placeholder toast for store calls."
-  },
+  "@toastStoreNotConnected": {"description":"Placeholder toast for store calls."},
   "toastPurchaseNotConnected": "Η ροή αγορών δεν έχει συνδεθεί ακόμα",
-  "@toastPurchaseNotConnected": {
-    "description": "Placeholder toast for a purchase."
-  },
+  "@toastPurchaseNotConnected": {"description":"Placeholder toast for a purchase."},
   "toastRatingNotConnected": "Η αξιολόγηση καταστήματος δεν έχει συνδεθεί ακόμα",
-  "@toastRatingNotConnected": {
-    "description": "Placeholder toast for the rating row."
-  },
+  "@toastRatingNotConnected": {"description":"Placeholder toast for the rating row."},
   "toastMockReset": "Κλειστή επαναφορά προόδου",
-  "@toastMockReset": {
-    "description": "Toast after the mock reset."
-  },
+  "@toastMockReset": {"description":"Toast after the mock reset."},
   "dieNormal": "Die {value}",
-  "@dieNormal": {
-    "description": "Spoken die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieNormal": {"description":"Spoken die.","placeholders":{"value":{"type":"int"}}},
   "dieLocked": "Die {value}, κλειδωμένο",
-  "@dieLocked": {
-    "description": "Spoken locked die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieLocked": {"description":"Spoken locked die.","placeholders":{"value":{"type":"int"}}},
   "dieDecoy": "Δόλωμα μήτρα {value}",
-  "@dieDecoy": {
-    "description": "Spoken decoy die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieDecoy": {"description":"Spoken decoy die.","placeholders":{"value":{"type":"int"}}},
   "dieUsedUp": "Ζάρι {value}, εξαντλημένο",
-  "@dieUsedUp": {
-    "description": "Spoken used-up tray die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieUsedUp": {"description":"Spoken used-up tray die.","placeholders":{"value":{"type":"int"}}},
   "trayDieLeft": "Die {value}, {count} αριστερά",
-  "@trayDieLeft": {
-    "description": "Spoken tray die with its count.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@trayDieLeft": {"description":"Spoken tray die with its count.","placeholders":{"value":{"type":"int"},"count":{"type":"int"}}},
   "trayDieReusable": "Ζήτα {value}, επαναχρησιμοποιήσιμη",
-  "@trayDieReusable": {
-    "description": "Spoken reusable tray die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@trayDieReusable": {"description":"Spoken reusable tray die.","placeholders":{"value":{"type":"int"}}},
   "boardCellEmpty": "Σειρά {row}, στήλη {column}, κενή",
-  "@boardCellEmpty": {
-    "description": "Spoken empty board cell.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "column": {
-        "type": "int"
-      }
-    }
-  },
+  "@boardCellEmpty": {"description":"Spoken empty board cell.","placeholders":{"row":{"type":"int"},"column":{"type":"int"}}},
   "boardCellDie": "Σειρά {row}, στήλη {column}, μήτρα {value}",
-  "@boardCellDie": {
-    "description": "Spoken board cell with a die.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "column": {
-        "type": "int"
-      },
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@boardCellDie": {"description":"Spoken board cell with a die.","placeholders":{"row":{"type":"int"},"column":{"type":"int"},"value":{"type":"int"}}},
   "boardCellDieLocked": "Σειρά {row}, στήλη {column}, μήτρα {value}, κλειδωμένη",
-  "@boardCellDieLocked": {
-    "description": "Spoken board cell with a locked die.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "column": {
-        "type": "int"
-      },
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@boardCellDieLocked": {"description":"Spoken board cell with a locked die.","placeholders":{"row":{"type":"int"},"column":{"type":"int"},"value":{"type":"int"}}},
   "clueRowNotMatched": "Σειρά {row}, στόχος {target}, τρέχον {current}, δεν αντιστοιχεί",
-  "@clueRowNotMatched": {
-    "description": "Spoken row clue that is not matched.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowNotMatched": {"description":"Spoken row clue that is not matched.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowMatched": "Σειρά {row}, στόχος {target}, τρέχον {current}, αντιστοιχισμένο",
-  "@clueRowMatched": {
-    "description": "Spoken row clue that is matched.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowMatched": {"description":"Spoken row clue that is matched.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowOver": "Σειρά {row}, στόχος {target}, τρέχον {current}, πάνω από τον στόχο",
-  "@clueRowOver": {
-    "description": "Spoken row clue past its target.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowOver": {"description":"Spoken row clue past its target.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowUnder": "Σειρά {row}, στόχος {target}, τρέχον {current}, κάτω από τον στόχο",
-  "@clueRowUnder": {
-    "description": "Spoken row clue under its target.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowUnder": {"description":"Spoken row clue under its target.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowHidden": "Σειρά {row}, κρυφή ένδειξη",
-  "@clueRowHidden": {
-    "description": "Spoken hidden row clue.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowHidden": {"description":"Spoken hidden row clue.","placeholders":{"row":{"type":"int"}}},
   "clueColumnNotMatched": "Στήλη {column}, στόχος {target}, τρέχον {current}, δεν αντιστοιχεί",
-  "@clueColumnNotMatched": {
-    "description": "Spoken column clue that is not matched.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnNotMatched": {"description":"Spoken column clue that is not matched.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnMatched": "Στήλη {column}, στόχος {target}, τρέχον {current}, αντιστοιχισμένο",
-  "@clueColumnMatched": {
-    "description": "Spoken column clue that is matched.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnMatched": {"description":"Spoken column clue that is matched.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnOver": "Στήλη {column}, στόχος {target}, τρέχον {current}, πάνω από τον στόχο",
-  "@clueColumnOver": {
-    "description": "Spoken column clue past its target.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnOver": {"description":"Spoken column clue past its target.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnUnder": "Στήλη {column}, στόχος {target}, τρέχον {current}, κάτω από τον στόχο",
-  "@clueColumnUnder": {
-    "description": "Spoken column clue under its target.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnUnder": {"description":"Spoken column clue under its target.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnHidden": "Στήλη {column}, κρυφή ένδειξη",
-  "@clueColumnHidden": {
-    "description": "Spoken hidden column clue.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnHidden": {"description":"Spoken hidden column clue.","placeholders":{"column":{"type":"int"}}},
   "starsSemantics": "{value} από {max} αστέρια",
-  "@starsSemantics": {
-    "description": "Spoken star rating.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
+  "@starsSemantics": {"description":"Spoken star rating.","placeholders":{"value":{"type":"int"},"max":{"type":"int"}}},
   "coinsSemantics": "νομίσματα {value}",
-  "@coinsSemantics": {
-    "description": "Spoken coin count.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@coinsSemantics": {"description":"Spoken coin count.","placeholders":{"value":{"type":"int"}}},
   "addCoins": "Προσθέστε νομίσματα",
-  "@addCoins": {
-    "description": "Button that opens the shop to buy coins."
-  },
+  "@addCoins": {"description":"Button that opens the shop to buy coins."},
   "closeDialog": "Κλείσιμο διαλόγου",
-  "@closeDialog": {
-    "description": "Close button tooltip on dialogs."
-  }
+  "@closeDialog": {"description":"Close button tooltip on dialogs."},
+  "rewardClaimReward": "Claim reward",
+  "featureNew": "NEW",
+  "featureLimitedMoves": "Limited moves",
+  "featureDecoys": "Decoys",
+  "featureChest": "Chest",
+  "featureClearDecoys": "Clear Decoys",
+  "featureReveal": "Reveal",
+  "gameClearDecoysTutorial": "Clear Decoys removes the wrong dice. Try it now, it is free.",
+  "levelCompleteWord": "Completed",
+  "levelContinue": "Continue",
+  "allLevelsCompleted": "All levels completed",
+  "chestEveryTen": "A chest every 10 levels",
+  "chestLocked": "Chest unlocks at level {level}",
+  "chestLevelsToChest": "{count, plural, =1{1 level to the chest} other{{count} levels to the chest}}",
+  "chestTapToOpen": "Tap to open",
+  "chestTitle": "Chest reward"
 }

@@ -28,9 +28,9 @@ void main() {
     expect(_chipNames(tester), ['Limited moves', 'Decoys']);
   });
 
-  testWidgets('level 13 keeps the chips of levels 11 to 13', (tester) async {
+  testWidgets('level 13 shows the newest chip first', (tester) async {
     await pumpRoute(tester, AppRoutes.gameFor(13));
-    expect(_chipNames(tester), ['Limited moves', 'Decoys']);
+    expect(_chipNames(tester), ['Clear Decoys', 'Limited moves']);
   });
 
   testWidgets('level 14 shows the Clear Decoys chip', (tester) async {

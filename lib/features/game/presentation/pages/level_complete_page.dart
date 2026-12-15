@@ -304,8 +304,8 @@ class _DiceParade extends StatelessWidget {
   final Animation<double> animation;
   final bool reduceMotion;
 
-  static const double _die = 54;
-  static const double _step = 40;
+  static const double _die = 56;
+  static const double _step = 48;
   static const List<double> _tilt = [-0.16, 0.08, 0.18];
 
   @override

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -214,8 +215,12 @@ class _GamePageState extends ConsumerState<GamePage>
     super.didUpdateWidget(oldWidget);
     // "Next level" reuses this state with a new level number.
     if (oldWidget.level != widget.level) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _controller.start(widget.level);
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) return;
+        if (widget.level != 12) setState(() => _clearTutorialActive = false);
+        await _controller.start(widget.level);
+        if (!mounted) return;
+        _maybeStartClearTutorial();
       });
     }
   }
@@ -242,18 +247,28 @@ class _GamePageState extends ConsumerState<GamePage>
   }
 
   /// Up to two NEW chips: the feature's unlock level and the next two.
+  /// The newest unlock comes first, so level 12 shows Clear Decoys.
   Widget? _featureRow() {
-    final features = SectionFeatureConfig.newAt(widget.level).take(2).toList();
+    final all = SectionFeatureConfig.newAt(widget.level);
+    final features = [...all]..sort((a, b) {
+      final byLevel = b.unlockLevel.compareTo(a.unlockLevel);
+      if (byLevel != 0) return byLevel;
+      return all.indexOf(a).compareTo(all.indexOf(b));
+    });
+    if (features.length > 2) features.removeRange(2, features.length);
     if (features.isEmpty) return null;
     final l10n = context.l10n;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var i = 0; i < features.length; i++) ...[
-          if (i > 0) const SizedBox(width: AppSpacing.xs),
-          NewFeatureChip(name: featureLabel(l10n, features[i].nameKey)),
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < features.length; i++) ...[
+            if (i > 0) const SizedBox(width: AppSpacing.xs),
+            NewFeatureChip(name: featureLabel(l10n, features[i].nameKey)),
+          ],
         ],
-      ],
+      ),
     );
   }
 
@@ -291,6 +306,12 @@ class _GamePageState extends ConsumerState<GamePage>
       showHintAdDialog(
         context,
         onWatchAd: () {
+          // Debug builds fake the ad and hand over the hint. Release builds
+          // have no ad layer yet, so they say that the ad is not available.
+          if (kReleaseMode) {
+            showGameToast(context, context.l10n.commonAdPlaying);
+            return;
+          }
           if (_controller.useHintAfterReward()) _hintPlaced();
         },
       );

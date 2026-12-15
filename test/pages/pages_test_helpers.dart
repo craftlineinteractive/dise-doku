@@ -87,10 +87,15 @@ Future<void> pumpRoute(
   addTearDown(tester.view.reset);
 
   await tester.pumpWidget(
-    routerApp(
-      initialLocation: location,
-      textScale: textScale,
-      overrides: overrides,
+    // A new key gives every pump a fresh app state, so a second route really
+    // starts on its route (a router keeps its first location).
+    KeyedSubtree(
+      key: ValueKey<String>('test-route-$location-$textScale'),
+      child: routerApp(
+        initialLocation: location,
+        textScale: textScale,
+        overrides: overrides,
+      ),
     ),
   );
   await tester.pump();

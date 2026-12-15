@@ -1,931 +1,343 @@
 {
   "@@locale": "ro",
   "appTitle": "DiceDoku",
-  "@appTitle": {
-    "description": "The app name. It is the same in every language."
-  },
+  "@appTitle": {"description":"The app name. It is the same in every language."},
   "commonCancel": "Anulează",
-  "@commonCancel": {
-    "description": "The no button of a confirm dialog."
-  },
+  "@commonCancel": {"description":"The no button of a confirm dialog."},
   "commonClose": "Închide",
-  "@commonClose": {
-    "description": "Closes a dialog."
-  },
+  "@commonClose": {"description":"Closes a dialog."},
   "commonYes": "Da",
-  "@commonYes": {
-    "description": "The yes button of a confirm dialog."
-  },
+  "@commonYes": {"description":"The yes button of a confirm dialog."},
   "commonReset": "Resetați",
-  "@commonReset": {
-    "description": "Confirms a reset."
-  },
+  "@commonReset": {"description":"Confirms a reset."},
   "commonRetry": "Reîncercați",
-  "@commonRetry": {
-    "description": "Tries to load a page again."
-  },
+  "@commonRetry": {"description":"Tries to load a page again."},
   "commonBack": "Înapoi",
-  "@commonBack": {
-    "description": "Back arrow tooltip."
-  },
+  "@commonBack": {"description":"Back arrow tooltip."},
   "commonHome": "Acasă",
-  "@commonHome": {
-    "description": "Home button tooltip."
-  },
+  "@commonHome": {"description":"Home button tooltip."},
   "commonNext": "În continuare",
-  "@commonNext": {
-    "description": "Moves to the next tutorial step."
-  },
+  "@commonNext": {"description":"Moves to the next tutorial step."},
   "commonGotIt": "Am înțeles",
-  "@commonGotIt": {
-    "description": "Closes the last tutorial step."
-  },
+  "@commonGotIt": {"description":"Closes the last tutorial step."},
   "commonLoading": "Încărcare",
-  "@commonLoading": {
-    "description": "Spoken while a screen loads."
-  },
+  "@commonLoading": {"description":"Spoken while a screen loads."},
   "commonWatchAd": "Urmăriți anunțul",
-  "@commonWatchAd": {
-    "description": "Button that plays a rewarded ad."
-  },
+  "@commonWatchAd": {"description":"Button that plays a rewarded ad."},
   "commonAdPlaying": "Anunțul nu este conectat în această versiune",
-  "@commonAdPlaying": {
-    "description": "Toast when the ad layer is still a mock."
-  },
+  "@commonAdPlaying": {"description":"Toast when the ad layer is still a mock."},
   "commonNotNow": "Nu acum",
-  "@commonNotNow": {
-    "description": "Dismisses an offer."
-  },
+  "@commonNotNow": {"description":"Dismisses an offer."},
   "commonLevelTitle": "Nivelul {level}",
-  "@commonLevelTitle": {
-    "description": "The level title in the game HUD.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@commonLevelTitle": {"description":"The level title in the game HUD.","placeholders":{"level":{"type":"int"}}},
   "homePlay": "JOACĂ",
-  "@homePlay": {
-    "description": "The big play button on the home screen."
-  },
+  "@homePlay": {"description":"The big play button on the home screen."},
   "homeReward": "Recompensa",
-  "@homeReward": {
-    "description": "Home button that opens the daily reward."
-  },
+  "@homeReward": {"description":"Home button that opens the daily reward."},
   "homeShop": "Magazin",
-  "@homeShop": {
-    "description": "Home button that opens the shop."
-  },
+  "@homeShop": {"description":"Home button that opens the shop."},
   "homeNoAds": "Fără reclame",
-  "@homeNoAds": {
-    "description": "Home button that opens the shop's remove ads item."
-  },
+  "@homeNoAds": {"description":"Home button that opens the shop's remove ads item."},
   "homeSettings": "Setări",
-  "@homeSettings": {
-    "description": "Settings button tooltip on the home screen."
-  },
+  "@homeSettings": {"description":"Settings button tooltip on the home screen."},
   "homeNextHeartIn": "Următoarea inimă în {time}",
-  "@homeNextHeartIn": {
-    "description": "Countdown until the next heart comes back.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
+  "@homeNextHeartIn": {"description":"Countdown until the next heart comes back.","placeholders":{"time":{"type":"String"}}},
   "homeExitHint": "Apăsați înapoi din nou pentru a ieși",
-  "@homeExitHint": {
-    "description": "Toast shown on the first back press on home."
-  },
+  "@homeExitHint": {"description":"Toast shown on the first back press on home."},
   "settingsTitle": "Setări",
-  "@settingsTitle": {
-    "description": "Settings page title."
-  },
+  "@settingsTitle": {"description":"Settings page title."},
   "settingsMusic": "Muzica",
-  "@settingsMusic": {
-    "description": "Music switch label."
-  },
+  "@settingsMusic": {"description":"Music switch label."},
   "settingsSfx": "Efecte sonore",
-  "@settingsSfx": {
-    "description": "Sound effects switch label."
-  },
+  "@settingsSfx": {"description":"Sound effects switch label."},
   "settingsHaptics": "Haptică",
-  "@settingsHaptics": {
-    "description": "Vibration switch label."
-  },
+  "@settingsHaptics": {"description":"Vibration switch label."},
   "settingsHapticsSub": "Vibrați la robinete și chibrituri",
-  "@settingsHapticsSub": {
-    "description": "Vibration switch subtitle."
-  },
+  "@settingsHapticsSub": {"description":"Vibration switch subtitle."},
   "settingsReduceMotion": "Reduceți mișcarea",
-  "@settingsReduceMotion": {
-    "description": "Reduce motion switch label."
-  },
+  "@settingsReduceMotion": {"description":"Reduce motion switch label."},
   "settingsReduceMotionSub": "Sariți animații de intrare în pagină",
-  "@settingsReduceMotionSub": {
-    "description": "Reduce motion switch subtitle."
-  },
+  "@settingsReduceMotionSub": {"description":"Reduce motion switch subtitle."},
   "settingsRestore": "Restabiliți achizițiile",
-  "@settingsRestore": {
-    "description": "Restores store purchases."
-  },
+  "@settingsRestore": {"description":"Restores store purchases."},
   "settingsPrivacy": "Politica de confidențialitate",
-  "@settingsPrivacy": {
-    "description": "Privacy policy row."
-  },
+  "@settingsPrivacy": {"description":"Privacy policy row."},
   "settingsPrivacyTitle": "Confidențialitate",
-  "@settingsPrivacyTitle": {
-    "description": "Privacy policy dialog title."
-  },
+  "@settingsPrivacyTitle": {"description":"Privacy policy dialog title."},
   "settingsPrivacyBody": "Text de politică simulat. Pagina de politică reală este adăugată într-un pas ulterior.",
-  "@settingsPrivacyBody": {
-    "description": "Placeholder privacy text."
-  },
+  "@settingsPrivacyBody": {"description":"Placeholder privacy text."},
   "settingsTerms": "Termeni și condiții",
-  "@settingsTerms": {
-    "description": "Terms of service row."
-  },
+  "@settingsTerms": {"description":"Terms of service row."},
   "settingsTermsTitle": "Termeni",
-  "@settingsTermsTitle": {
-    "description": "Terms dialog title."
-  },
+  "@settingsTermsTitle": {"description":"Terms dialog title."},
   "settingsTermsBody": "Text cu termeni simulați. Pagina cu termeni reali este adăugată într-un pas ulterior.",
-  "@settingsTermsBody": {
-    "description": "Placeholder terms text."
-  },
+  "@settingsTermsBody": {"description":"Placeholder terms text."},
   "settingsRate": "Evaluează jocul",
-  "@settingsRate": {
-    "description": "Opens the store rating."
-  },
+  "@settingsRate": {"description":"Opens the store rating."},
   "settingsResetProgress": "Resetați progresul",
-  "@settingsResetProgress": {
-    "description": "Reset progress button."
-  },
+  "@settingsResetProgress": {"description":"Reset progress button."},
   "settingsResetTitle": "Resetarea progresului?",
-  "@settingsResetTitle": {
-    "description": "Reset confirmation title."
-  },
+  "@settingsResetTitle": {"description":"Reset confirmation title."},
   "settingsResetBody": "Resetare simulată. Toate monedele simulate, inimile și stelele revin la valorile inițiale.",
-  "@settingsResetBody": {
-    "description": "Reset confirmation body."
-  },
+  "@settingsResetBody": {"description":"Reset confirmation body."},
   "settingsLanguage": "Limba",
-  "@settingsLanguage": {
-    "description": "Opens the language picker."
-  },
+  "@settingsLanguage": {"description":"Opens the language picker."},
   "settingsLanguageTitle": "Alegeți limba dvs",
-  "@settingsLanguageTitle": {
-    "description": "Title of the language picker sheet."
-  },
+  "@settingsLanguageTitle": {"description":"Title of the language picker sheet."},
   "settingsLanguageSystem": "Limba dispozitivului",
-  "@settingsLanguageSystem": {
-    "description": "The picker option that follows the phone language."
-  },
+  "@settingsLanguageSystem": {"description":"The picker option that follows the phone language."},
   "settingsLanguageChanged": "Limba sa schimbat",
-  "@settingsLanguageChanged": {
-    "description": "Toast after a language is picked."
-  },
+  "@settingsLanguageChanged": {"description":"Toast after a language is picked."},
   "hintFreeUsedTitle": "Sugestie gratuită folosită",
-  "@hintFreeUsedTitle": {
-    "description": "Title of the dialog that offers a hint for an ad."
-  },
+  "@hintFreeUsedTitle": {"description":"Title of the dialog that offers a hint for an ad."},
   "hintFreeUsedBody": "Urmăriți un scurt anunț pentru a obține încă un indiciu la acest nivel.",
-  "@hintFreeUsedBody": {
-    "description": "Body of the dialog that offers a hint for an ad."
-  },
+  "@hintFreeUsedBody": {"description":"Body of the dialog that offers a hint for an ad."},
   "hintUnlocked": "Sugestie plasată",
-  "@hintUnlocked": {
-    "description": "Toast after a hint die lands on the board."
-  },
+  "@hintUnlocked": {"description":"Toast after a hint die lands on the board."},
   "boosterFreeUse": "Utilizare gratuită",
-  "@boosterFreeUse": {
-    "description": "Spoken label on a booster that costs nothing this time."
-  },
+  "@boosterFreeUse": {"description":"Spoken label on a booster that costs nothing this time."},
   "settingsVersion": "DiceDoku v1.0.0 (simulat)",
-  "@settingsVersion": {
-    "description": "Version label at the bottom of settings."
-  },
+  "@settingsVersion": {"description":"Version label at the bottom of settings."},
   "creditsTitle": "Credite",
-  "@creditsTitle": {
-    "description": "Credits page title."
-  },
+  "@creditsTitle": {"description":"Credits page title."},
   "creditsErrorTitle": "Nu s-au putut încărca creditele",
-  "@creditsErrorTitle": {
-    "description": "Shown when the credits file fails to load."
-  },
+  "@creditsErrorTitle": {"description":"Shown when the credits file fails to load."},
   "creditsErrorBody": "Fișierul creditelor lipsește sau nu poate fi citit.",
-  "@creditsErrorBody": {
-    "description": "Explains the credits load failure."
-  },
+  "@creditsErrorBody": {"description":"Explains the credits load failure."},
   "shopTitle": "Magazin",
-  "@shopTitle": {
-    "description": "Shop page title."
-  },
+  "@shopTitle": {"description":"Shop page title."},
   "shopTabCoins": "Monede",
-  "@shopTabCoins": {
-    "description": "Shop tab with coin packs."
-  },
+  "@shopTabCoins": {"description":"Shop tab with coin packs."},
   "shopTabBoosters": "Boosters",
-  "@shopTabBoosters": {
-    "description": "Shop tab with booster bundles."
-  },
+  "@shopTabBoosters": {"description":"Shop tab with booster bundles."},
   "shopTabSpecial": "Special",
-  "@shopTabSpecial": {
-    "description": "Shop tab with remove ads and hearts."
-  },
+  "@shopTabSpecial": {"description":"Shop tab with remove ads and hearts."},
   "shopRestore": "Restabiliți achizițiile",
-  "@shopRestore": {
-    "description": "Restore purchases button in the shop."
-  },
+  "@shopRestore": {"description":"Restore purchases button in the shop."},
   "shopBadgeBest": "CEL MAI BUN VALOARE",
-  "@shopBadgeBest": {
-    "description": "Corner badge on the best shop offer."
-  },
+  "@shopBadgeBest": {"description":"Corner badge on the best shop offer."},
   "shopBadgeDiscount": "-30%",
-  "@shopBadgeDiscount": {
-    "description": "Corner badge with a discount."
-  },
+  "@shopBadgeDiscount": {"description":"Corner badge with a discount."},
   "shopCoins500Title": "Monede 500",
-  "@shopCoins500Title": {
-    "description": "Coin pack title."
-  },
+  "@shopCoins500Title": {"description":"Coin pack title."},
   "shopCoins500Sub": "O pungă mică",
-  "@shopCoins500Sub": {
-    "description": "Coin pack subtitle."
-  },
+  "@shopCoins500Sub": {"description":"Coin pack subtitle."},
   "shopCoins1500Title": "Monede 1,500",
-  "@shopCoins1500Title": {
-    "description": "Coin pack title."
-  },
+  "@shopCoins1500Title": {"description":"Coin pack title."},
   "shopCoins1500Sub": "Plus 200 bonus",
-  "@shopCoins1500Sub": {
-    "description": "Coin pack subtitle."
-  },
+  "@shopCoins1500Sub": {"description":"Coin pack subtitle."},
   "shopCoins4000Title": "Monede 4,000",
-  "@shopCoins4000Title": {
-    "description": "Coin pack title."
-  },
+  "@shopCoins4000Title": {"description":"Coin pack title."},
   "shopCoins4000Sub": "Plus 800 bonus",
-  "@shopCoins4000Sub": {
-    "description": "Coin pack subtitle."
-  },
+  "@shopCoins4000Sub": {"description":"Coin pack subtitle."},
   "shopHintsTitle": "Sugestii 5",
-  "@shopHintsTitle": {
-    "description": "Booster bundle title."
-  },
+  "@shopHintsTitle": {"description":"Booster bundle title."},
   "shopHintsSub": "Dezvăluie un zar",
-  "@shopHintsSub": {
-    "description": "Booster bundle subtitle."
-  },
+  "@shopHintsSub": {"description":"Booster bundle subtitle."},
   "shopClearTitle": "3 momeli clare",
-  "@shopClearTitle": {
-    "description": "Booster bundle title."
-  },
+  "@shopClearTitle": {"description":"Booster bundle title."},
   "shopClearSub": "Scoateți zarurile greșite",
-  "@shopClearSub": {
-    "description": "Booster bundle subtitle."
-  },
+  "@shopClearSub": {"description":"Booster bundle subtitle."},
   "shopNoAdsTitle": "Eliminați reclamele",
-  "@shopNoAdsTitle": {
-    "description": "Remove ads product title."
-  },
+  "@shopNoAdsTitle": {"description":"Remove ads product title."},
   "shopNoAdsSub": "Joacă fără pauze",
-  "@shopNoAdsSub": {
-    "description": "Remove ads product subtitle."
-  },
+  "@shopNoAdsSub": {"description":"Remove ads product subtitle."},
   "shopHeartsTitle": "Inimi nelimitate",
-  "@shopHeartsTitle": {
-    "description": "Hearts product title."
-  },
+  "@shopHeartsTitle": {"description":"Hearts product title."},
   "shopHeartsSub": "7 zile de reîncercări",
-  "@shopHeartsSub": {
-    "description": "Hearts product subtitle."
-  },
+  "@shopHeartsSub": {"description":"Hearts product subtitle."},
   "shopPriceCoins": "Monede {coins}",
-  "@shopPriceCoins": {
-    "description": "A price paid in coins.",
-    "placeholders": {
-      "coins": {
-        "type": "int"
-      }
-    }
-  },
+  "@shopPriceCoins": {"description":"A price paid in coins.","placeholders":{"coins":{"type":"int"}}},
   "rewardDailyTitle": "Recompensa zilnică",
-  "@rewardDailyTitle": {
-    "description": "Daily reward dialog title."
-  },
+  "@rewardDailyTitle": {"description":"Daily reward dialog title."},
   "rewardDailyIntro": "Întoarce-te în fiecare zi pentru o recompensă mai mare.",
-  "@rewardDailyIntro": {
-    "description": "Explains the daily reward."
-  },
+  "@rewardDailyIntro": {"description":"Explains the daily reward."},
   "rewardDayTitle": "Ziua {day} recompensă",
-  "@rewardDayTitle": {
-    "description": "Title of the reward dialog after a claim.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayTitle": {"description":"Title of the reward dialog after a claim.","placeholders":{"day":{"type":"int"}}},
   "rewardClaim": "Revendicați {amount}",
-  "@rewardClaim": {
-    "description": "Claims today's reward.",
-    "placeholders": {
-      "amount": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardClaim": {"description":"Claims today's reward.","placeholders":{"amount":{"type":"int"}}},
   "rewardComeBack": "Întoarce-te mâine",
-  "@rewardComeBack": {
-    "description": "Shown when today's reward is already claimed."
-  },
+  "@rewardComeBack": {"description":"Shown when today's reward is already claimed."},
   "rewardDay": "Ziua {day}",
-  "@rewardDay": {
-    "description": "A day cell in the reward calendar.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDay": {"description":"A day cell in the reward calendar.","placeholders":{"day":{"type":"int"}}},
   "rewardDayClaimed": "Ziua {day}, revendicată",
-  "@rewardDayClaimed": {
-    "description": "Spoken claimed day cell.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayClaimed": {"description":"Spoken claimed day cell.","placeholders":{"day":{"type":"int"}}},
   "rewardDayToday": "Ziua {day}, astăzi, monede {amount}",
-  "@rewardDayToday": {
-    "description": "Spoken day cell for today.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      },
-      "amount": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayToday": {"description":"Spoken day cell for today.","placeholders":{"day":{"type":"int"},"amount":{"type":"int"}}},
   "rewardDayLocked": "Ziua {day}, blocată",
-  "@rewardDayLocked": {
-    "description": "Spoken locked day cell.",
-    "placeholders": {
-      "day": {
-        "type": "int"
-      }
-    }
-  },
+  "@rewardDayLocked": {"description":"Spoken locked day cell.","placeholders":{"day":{"type":"int"}}},
   "gameLeaveTitle": "Lasă nivelul?",
-  "@gameLeaveTitle": {
-    "description": "Leaving the level confirmation title."
-  },
+  "@gameLeaveTitle": {"description":"Leaving the level confirmation title."},
   "gameLeaveBody": "Progresul tău la acest nivel va fi pierdut.",
-  "@gameLeaveBody": {
-    "description": "Leaving the level confirmation body."
-  },
+  "@gameLeaveBody": {"description":"Leaving the level confirmation body."},
   "gameLeaveConfirm": "Pleacă",
-  "@gameLeaveConfirm": {
-    "description": "Confirms leaving the level."
-  },
+  "@gameLeaveConfirm": {"description":"Confirms leaving the level."},
   "gameRestartTitle": "Nivel de repornire?",
-  "@gameRestartTitle": {
-    "description": "Restart confirmation title."
-  },
+  "@gameRestartTitle": {"description":"Restart confirmation title."},
   "gameRestartBody": "Îți vei pierde o inimă. (Mock: nicio inimă nu este cheltuită.)",
-  "@gameRestartBody": {
-    "description": "Restart confirmation body."
-  },
+  "@gameRestartBody": {"description":"Restart confirmation body."},
   "gameRestartConfirm": "Reporniți",
-  "@gameRestartConfirm": {
-    "description": "Confirms a restart."
-  },
+  "@gameRestartConfirm": {"description":"Confirms a restart."},
   "gameRestartTooltip": "Nivel de repornire",
-  "@gameRestartTooltip": {
-    "description": "Restart button tooltip in the HUD."
-  },
+  "@gameRestartTooltip": {"description":"Restart button tooltip in the HUD."},
   "gameMovesCaption": "MISCĂRI",
-  "@gameMovesCaption": {
-    "description": "Small caption under the moves number."
-  },
+  "@gameMovesCaption": {"description":"Small caption under the moves number."},
   "gameMovesLeft": "{count} se deplasează spre stânga",
-  "@gameMovesLeft": {
-    "description": "Spoken moves count.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameMovesLeft": {"description":"Spoken moves count.","placeholders":{"count":{"type":"int"}}},
   "gameUnlimitedMoves": "Mișcări nelimitate",
-  "@gameUnlimitedMoves": {
-    "description": "Spoken state of an unlimited level."
-  },
+  "@gameUnlimitedMoves": {"description":"Spoken state of an unlimited level."},
   "gameHeartsLeft": "{count} din {max} inimi rămase",
-  "@gameHeartsLeft": {
-    "description": "Spoken hearts count.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameHeartsLeft": {"description":"Spoken hearts count.","placeholders":{"count":{"type":"int"},"max":{"type":"int"}}},
   "gameUnlimitedHearts": "Inimi nelimitate",
-  "@gameUnlimitedHearts": {
-    "description": "Spoken state when hearts are unlimited."
-  },
+  "@gameUnlimitedHearts": {"description":"Spoken state when hearts are unlimited."},
   "gameUnlocksAtLevel": "Se deblochează la nivelul {level}",
-  "@gameUnlocksAtLevel": {
-    "description": "Toast after tapping a locked booster.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameUnlocksAtLevel": {"description":"Toast after tapping a locked booster.","placeholders":{"level":{"type":"int"}}},
   "gameBoosterUsed": "{booster} folosit",
-  "@gameBoosterUsed": {
-    "description": "Toast after a booster worked.",
-    "placeholders": {
-      "booster": {
-        "type": "String"
-      }
-    }
-  },
+  "@gameBoosterUsed": {"description":"Toast after a booster worked.","placeholders":{"booster":{"type":"String"}}},
   "gameHintTakeBack": "Luați această matriță înapoi",
-  "@gameHintTakeBack": {
-    "description": "Hint that asks for a die back."
-  },
+  "@gameHintTakeBack": {"description":"Hint that asks for a die back."},
   "gameTutorialPlace": "Atingeți o matriță, apoi o celulă goală pentru a o plasa.",
-  "@gameTutorialPlace": {
-    "description": "First tutorial step."
-  },
+  "@gameTutorialPlace": {"description":"First tutorial step."},
   "gameTutorialBoosters": "Blocat? Booster-urile te ajută să ieși dintr-un colț.",
-  "@gameTutorialBoosters": {
-    "description": "Second tutorial step."
-  },
+  "@gameTutorialBoosters": {"description":"Second tutorial step."},
   "boosterHint": "Sugestie",
-  "@boosterHint": {
-    "description": "Hint booster label."
-  },
+  "@boosterHint": {"description":"Hint booster label."},
   "boosterUndo": "Anulați",
-  "@boosterUndo": {
-    "description": "Undo booster label."
-  },
+  "@boosterUndo": {"description":"Undo booster label."},
   "boosterClearDecoys": "Momeli clare",
-  "@boosterClearDecoys": {
-    "description": "Clear decoys booster label."
-  },
+  "@boosterClearDecoys": {"description":"Clear decoys booster label."},
   "boosterReveal": "Dezvăluie",
-  "@boosterReveal": {
-    "description": "Reveal booster label."
-  },
+  "@boosterReveal": {"description":"Reveal booster label."},
   "boosterLockBadge": "Lv{level}",
-  "@boosterLockBadge": {
-    "description": "Badge on a locked booster, for example Lv12.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@boosterLockBadge": {"description":"Badge on a locked booster, for example Lv12.","placeholders":{"level":{"type":"int"}}},
   "dialogWinTitle": "Nivel complet!",
-  "@dialogWinTitle": {
-    "description": "Win dialog title."
-  },
+  "@dialogWinTitle": {"description":"Win dialog title."},
   "dialogLoseTitle": "Din mișcări",
-  "@dialogLoseTitle": {
-    "description": "Lose dialog title."
-  },
+  "@dialogLoseTitle": {"description":"Lose dialog title."},
   "dialogNoHeartsTitle": "Din inimi",
-  "@dialogNoHeartsTitle": {
-    "description": "No hearts dialog title."
-  },
+  "@dialogNoHeartsTitle": {"description":"No hearts dialog title."},
   "dialogBoosterEmptyTitle": "Nu a mai rămas {booster}",
-  "@dialogBoosterEmptyTitle": {
-    "description": "Title when a booster has no uses left.",
-    "placeholders": {
-      "booster": {
-        "type": "String"
-      }
-    }
-  },
+  "@dialogBoosterEmptyTitle": {"description":"Title when a booster has no uses left.","placeholders":{"booster":{"type":"String"}}},
   "dialogBoosterEmptyBody": "Nu mai aveți {booster}.",
-  "@dialogBoosterEmptyBody": {
-    "description": "Body when a booster has no uses left.",
-    "placeholders": {
-      "booster": {
-        "type": "String"
-      }
-    }
-  },
+  "@dialogBoosterEmptyBody": {"description":"Body when a booster has no uses left.","placeholders":{"booster":{"type":"String"}}},
   "winMoves": "MISCĂRI",
-  "@winMoves": {
-    "description": "Stat label in the win dialog."
-  },
+  "@winMoves": {"description":"Stat label in the win dialog."},
   "winPar": "PAR",
-  "@winPar": {
-    "description": "Stat label for the par moves."
-  },
+  "@winPar": {"description":"Stat label for the par moves."},
   "winNextLevel": "Următorul nivel",
-  "@winNextLevel": {
-    "description": "Goes to the next level."
-  },
+  "@winNextLevel": {"description":"Goes to the next level."},
   "winNextLevelSemantics": "Următorul nivel, nivelul {level}",
-  "@winNextLevelSemantics": {
-    "description": "Spoken label of the next level button.",
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
+  "@winNextLevelSemantics": {"description":"Spoken label of the next level button.","placeholders":{"level":{"type":"int"}}},
   "winDoubleCoins": "monede x2 · Ad",
-  "@winDoubleCoins": {
-    "description": "Rewarded ad for double coins."
-  },
+  "@winDoubleCoins": {"description":"Rewarded ad for double coins."},
   "winDoubleCoinsSemantics": "Monede duble cu un anunț recompensat",
-  "@winDoubleCoinsSemantics": {
-    "description": "Spoken label of the double coins button."
-  },
+  "@winDoubleCoinsSemantics": {"description":"Spoken label of the double coins button."},
   "winReplay": "Reluare",
-  "@winReplay": {
-    "description": "Replay button tooltip in the win dialog."
-  },
+  "@winReplay": {"description":"Replay button tooltip in the win dialog."},
   "loseRetry": "Reîncercați · 1 inimă",
-  "@loseRetry": {
-    "description": "Retry button in the lose dialog."
-  },
+  "@loseRetry": {"description":"Retry button in the lose dialog."},
   "loseExtraMoves": "+3 mișcări · Vizionați anunțul",
-  "@loseExtraMoves": {
-    "description": "Extra moves button in the lose dialog."
-  },
+  "@loseExtraMoves": {"description":"Extra moves button in the lose dialog."},
   "loseExtraMovesSemantics": "Obțineți trei mișcări suplimentare cu un anunț cu recompensă",
-  "@loseExtraMovesSemantics": {
-    "description": "Spoken label of the extra moves button."
-  },
+  "@loseExtraMovesSemantics": {"description":"Spoken label of the extra moves button."},
   "buttonWatchAdPlusOne": "Urmăriți anunțul · +1",
-  "@buttonWatchAdPlusOne": {
-    "description": "Watch an ad for one more booster."
-  },
+  "@buttonWatchAdPlusOne": {"description":"Watch an ad for one more booster."},
   "buttonBuyCoins": "Cumpărați · monede {coins}",
-  "@buttonBuyCoins": {
-    "description": "Buy a booster with coins.",
-    "placeholders": {
-      "coins": {
-        "type": "int"
-      }
-    }
-  },
+  "@buttonBuyCoins": {"description":"Buy a booster with coins.","placeholders":{"coins":{"type":"int"}}},
   "noHeartsNextIn": "Următoarea inimă în {time}",
-  "@noHeartsNextIn": {
-    "description": "Countdown in the no hearts dialog.",
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
+  "@noHeartsNextIn": {"description":"Countdown in the no hearts dialog.","placeholders":{"time":{"type":"String"}}},
   "noHeartsRefill": "Umplere · {cost}",
-  "@noHeartsRefill": {
-    "description": "Refill hearts with coins.",
-    "placeholders": {
-      "cost": {
-        "type": "int"
-      }
-    }
-  },
+  "@noHeartsRefill": {"description":"Refill hearts with coins.","placeholders":{"cost":{"type":"int"}}},
   "noHeartsDefaultTimer": "Următoarea inimă în 12:00",
-  "@noHeartsDefaultTimer": {
-    "description": "Fallback countdown text."
-  },
+  "@noHeartsDefaultTimer": {"description":"Fallback countdown text."},
   "rejectLocked": "Moarul este blocat",
-  "@rejectLocked": {
-    "description": "Refused action: locked die."
-  },
+  "@rejectLocked": {"description":"Refused action: locked die."},
   "rejectNoDice": "Nu a mai rămas niciun zar cu acea valoare",
-  "@rejectNoDice": {
-    "description": "Refused action: no die of that value."
-  },
+  "@rejectNoDice": {"description":"Refused action: no die of that value."},
   "rejectNoMoves": "Nicio mișcare rămasă",
-  "@rejectNoMoves": {
-    "description": "Refused action: out of moves."
-  },
+  "@rejectNoMoves": {"description":"Refused action: out of moves."},
   "rejectNothingToUndo": "Nimic de anulat",
-  "@rejectNothingToUndo": {
-    "description": "Refused action: nothing to undo."
-  },
+  "@rejectNothingToUndo": {"description":"Refused action: nothing to undo."},
   "rejectNoDecoys": "Fără momeli de curățat",
-  "@rejectNoDecoys": {
-    "description": "Refused action: no decoys."
-  },
+  "@rejectNoDecoys": {"description":"Refused action: no decoys."},
   "rejectAllCluesVisible": "Toate indiciile sunt vizibile",
-  "@rejectAllCluesVisible": {
-    "description": "Refused action: reveal with no hidden clue."
-  },
+  "@rejectAllCluesVisible": {"description":"Refused action: reveal with no hidden clue."},
   "rejectNoHint": "Nu există indicii disponibile",
-  "@rejectNoHint": {
-    "description": "Refused action: no hint found."
-  },
+  "@rejectNoHint": {"description":"Refused action: no hint found."},
   "rejectHintDie": "Un indiciu moarul rămâne acolo unde este",
-  "@rejectHintDie": {
-    "description": "Refused action: the player tried to move or replace a hint die."
-  },
+  "@rejectHintDie": {"description":"Refused action: the player tried to move or replace a hint die."},
   "toastAdNotConnected": "Fluxul de anunțuri nu este încă conectat",
-  "@toastAdNotConnected": {
-    "description": "Placeholder toast for ad buttons."
-  },
+  "@toastAdNotConnected": {"description":"Placeholder toast for ad buttons."},
   "toastShopNotConnected": "Magazinul nu este conectat încă",
-  "@toastShopNotConnected": {
-    "description": "Placeholder toast for shop buttons."
-  },
+  "@toastShopNotConnected": {"description":"Placeholder toast for shop buttons."},
   "toastStoreNotConnected": "Magazinul nu este încă conectat",
-  "@toastStoreNotConnected": {
-    "description": "Placeholder toast for store calls."
-  },
+  "@toastStoreNotConnected": {"description":"Placeholder toast for store calls."},
   "toastPurchaseNotConnected": "Fluxul de achiziții nu este încă conectat",
-  "@toastPurchaseNotConnected": {
-    "description": "Placeholder toast for a purchase."
-  },
+  "@toastPurchaseNotConnected": {"description":"Placeholder toast for a purchase."},
   "toastRatingNotConnected": "Evaluarea magazinului nu este conectată încă",
-  "@toastRatingNotConnected": {
-    "description": "Placeholder toast for the rating row."
-  },
+  "@toastRatingNotConnected": {"description":"Placeholder toast for the rating row."},
   "toastMockReset": "Resetare simulare a progresului",
-  "@toastMockReset": {
-    "description": "Toast after the mock reset."
-  },
+  "@toastMockReset": {"description":"Toast after the mock reset."},
   "dieNormal": "Die {value}",
-  "@dieNormal": {
-    "description": "Spoken die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieNormal": {"description":"Spoken die.","placeholders":{"value":{"type":"int"}}},
   "dieLocked": "Die {value}, blocat",
-  "@dieLocked": {
-    "description": "Spoken locked die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieLocked": {"description":"Spoken locked die.","placeholders":{"value":{"type":"int"}}},
   "dieDecoy": "Mola de momeală {value}",
-  "@dieDecoy": {
-    "description": "Spoken decoy die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieDecoy": {"description":"Spoken decoy die.","placeholders":{"value":{"type":"int"}}},
   "dieUsedUp": "Die {value}, epuizat",
-  "@dieUsedUp": {
-    "description": "Spoken used-up tray die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@dieUsedUp": {"description":"Spoken used-up tray die.","placeholders":{"value":{"type":"int"}}},
   "trayDieLeft": "Die {value}, {count} stânga",
-  "@trayDieLeft": {
-    "description": "Spoken tray die with its count.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@trayDieLeft": {"description":"Spoken tray die with its count.","placeholders":{"value":{"type":"int"},"count":{"type":"int"}}},
   "trayDieReusable": "Die {value}, reutilizabil",
-  "@trayDieReusable": {
-    "description": "Spoken reusable tray die.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@trayDieReusable": {"description":"Spoken reusable tray die.","placeholders":{"value":{"type":"int"}}},
   "boardCellEmpty": "Rândul {row}, coloana {column}, goală",
-  "@boardCellEmpty": {
-    "description": "Spoken empty board cell.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "column": {
-        "type": "int"
-      }
-    }
-  },
+  "@boardCellEmpty": {"description":"Spoken empty board cell.","placeholders":{"row":{"type":"int"},"column":{"type":"int"}}},
   "boardCellDie": "Rând {row}, coloană {column}, matriță {value}",
-  "@boardCellDie": {
-    "description": "Spoken board cell with a die.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "column": {
-        "type": "int"
-      },
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@boardCellDie": {"description":"Spoken board cell with a die.","placeholders":{"row":{"type":"int"},"column":{"type":"int"},"value":{"type":"int"}}},
   "boardCellDieLocked": "Rând {row}, coloană {column}, matriță {value}, blocată",
-  "@boardCellDieLocked": {
-    "description": "Spoken board cell with a locked die.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "column": {
-        "type": "int"
-      },
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@boardCellDieLocked": {"description":"Spoken board cell with a locked die.","placeholders":{"row":{"type":"int"},"column":{"type":"int"},"value":{"type":"int"}}},
   "clueRowNotMatched": "Rând {row}, țintă {target}, actual {current}, nepotrivit",
-  "@clueRowNotMatched": {
-    "description": "Spoken row clue that is not matched.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowNotMatched": {"description":"Spoken row clue that is not matched.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowMatched": "Rândul {row}, țintă {target}, actual {current}, potrivit",
-  "@clueRowMatched": {
-    "description": "Spoken row clue that is matched.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowMatched": {"description":"Spoken row clue that is matched.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowOver": "Rând {row}, țintă {target}, actual {current}, peste țintă",
-  "@clueRowOver": {
-    "description": "Spoken row clue past its target.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowOver": {"description":"Spoken row clue past its target.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowUnder": "Rândul {row}, țintă {target}, actual {current}, sub țintă",
-  "@clueRowUnder": {
-    "description": "Spoken row clue under its target.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowUnder": {"description":"Spoken row clue under its target.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueRowHidden": "Rândul {row}, indiciu ascuns",
-  "@clueRowHidden": {
-    "description": "Spoken hidden row clue.",
-    "placeholders": {
-      "row": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueRowHidden": {"description":"Spoken hidden row clue.","placeholders":{"row":{"type":"int"}}},
   "clueColumnNotMatched": "Coloana {column}, țintă {target}, {current} actuală, nu se potrivește",
-  "@clueColumnNotMatched": {
-    "description": "Spoken column clue that is not matched.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnNotMatched": {"description":"Spoken column clue that is not matched.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnMatched": "Coloana {column}, țintă {target}, actuală {current}, potrivită",
-  "@clueColumnMatched": {
-    "description": "Spoken column clue that is matched.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnMatched": {"description":"Spoken column clue that is matched.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnOver": "Coloana {column}, țintă {target}, actual {current}, peste țintă",
-  "@clueColumnOver": {
-    "description": "Spoken column clue past its target.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnOver": {"description":"Spoken column clue past its target.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnUnder": "Coloana {column}, țintă {target}, actual {current}, sub țintă",
-  "@clueColumnUnder": {
-    "description": "Spoken column clue under its target.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      },
-      "target": {
-        "type": "int"
-      },
-      "current": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnUnder": {"description":"Spoken column clue under its target.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
   "clueColumnHidden": "Coloana {column}, indiciu ascuns",
-  "@clueColumnHidden": {
-    "description": "Spoken hidden column clue.",
-    "placeholders": {
-      "column": {
-        "type": "int"
-      }
-    }
-  },
+  "@clueColumnHidden": {"description":"Spoken hidden column clue.","placeholders":{"column":{"type":"int"}}},
   "starsSemantics": "Stele {value} din {max}",
-  "@starsSemantics": {
-    "description": "Spoken star rating.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
+  "@starsSemantics": {"description":"Spoken star rating.","placeholders":{"value":{"type":"int"},"max":{"type":"int"}}},
   "coinsSemantics": "Monede {value}",
-  "@coinsSemantics": {
-    "description": "Spoken coin count.",
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
+  "@coinsSemantics": {"description":"Spoken coin count.","placeholders":{"value":{"type":"int"}}},
   "addCoins": "Adăugați monede",
-  "@addCoins": {
-    "description": "Button that opens the shop to buy coins."
-  },
+  "@addCoins": {"description":"Button that opens the shop to buy coins."},
   "closeDialog": "Închide caseta de dialog",
-  "@closeDialog": {
-    "description": "Close button tooltip on dialogs."
-  }
+  "@closeDialog": {"description":"Close button tooltip on dialogs."},
+  "rewardClaimReward": "Claim reward",
+  "featureNew": "NEW",
+  "featureLimitedMoves": "Limited moves",
+  "featureDecoys": "Decoys",
+  "featureChest": "Chest",
+  "featureClearDecoys": "Clear Decoys",
+  "featureReveal": "Reveal",
+  "gameClearDecoysTutorial": "Clear Decoys removes the wrong dice. Try it now, it is free.",
+  "levelCompleteWord": "Completed",
+  "levelContinue": "Continue",
+  "allLevelsCompleted": "All levels completed",
+  "chestEveryTen": "A chest every 10 levels",
+  "chestLocked": "Chest unlocks at level {level}",
+  "chestLevelsToChest": "{count, plural, =1{1 level to the chest} other{{count} levels to the chest}}",
+  "chestTapToOpen": "Tap to open",
+  "chestTitle": "Chest reward"
 }
