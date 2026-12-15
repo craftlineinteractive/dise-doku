@@ -37,7 +37,7 @@ class FakeUiFeedback implements UiFeedback {
   void pop() => pops++;
 
   @override
-  void toggle() => toggles++;
+  void toggle({bool? on}) => toggles++;
 
   @override
   void dialogOpen() => dialogsOpened++;

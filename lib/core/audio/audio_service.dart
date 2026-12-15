@@ -24,6 +24,16 @@ abstract class AudioService {
   /// Restores audio after [suspend].
   void resume();
 
+  /// Runs [action] while audio is suspended, then resumes audio.
+  Future<T> runSuspended<T>(Future<T> Function() action) async {
+    suspend();
+    try {
+      return await action();
+    } finally {
+      resume();
+    }
+  }
+
   void dispose();
 
   /// Pause/resume entry for the app lifecycle observer.
@@ -57,6 +67,16 @@ class NoopAudioService implements AudioService {
 
   @override
   void resume() {}
+
+  @override
+  Future<T> runSuspended<T>(Future<T> Function() action) async {
+    suspend();
+    try {
+      return await action();
+    } finally {
+      resume();
+    }
+  }
 
   @override
   void dispose() {}

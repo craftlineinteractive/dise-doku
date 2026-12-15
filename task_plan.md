@@ -210,7 +210,7 @@ debug-only `/dev/ui-gallery` is the only screen.
 110. **Audio engine** — config, SFX pools, two-player music controller with
      cross-fade/duck, jingles, lifecycle and settings, degraded mode.
 111. **Music director** — pure route mapping, router observer, splash preload.
-112. **Game events** — `GameEvents` + `AppGameEvents`, `AudioUiFeedback`,
+112. **Game events (done)** — `GameEvents` + `AppGameEvents`, `AudioUiFeedback`,
      controller helpers and all wiring.
 113. **Credits and assets** — register alternates, credits unit test.
 114. **Sound lab** — debug route `/dev/sound-lab`, linked from the gallery.

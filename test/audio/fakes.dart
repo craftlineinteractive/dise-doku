@@ -5,6 +5,7 @@ import 'package:disedoku/core/audio/jingle.dart';
 import 'package:disedoku/core/audio/music_track.dart';
 import 'package:disedoku/core/audio/sfx.dart';
 import 'package:disedoku/core/audio/sound_player.dart';
+import 'package:disedoku/core/feedback/game_events.dart';
 
 /// Recorded player used by every audio test. No real audio starts.
 class FakeSoundPlayer implements SoundPlayer {
@@ -239,4 +240,55 @@ class FakeAudioService extends AudioService {
 
   @override
   void dispose() => disposes++;
+}
+
+/// Records each game event name in call order.
+class FakeGameEvents implements GameEvents {
+  final List<String> log = [];
+
+  @override
+  void dieLifted() => log.add('dieLifted');
+
+  @override
+  void dieDropped() => log.add('dieDropped');
+
+  @override
+  void dieReturnedToTray() => log.add('dieReturnedToTray');
+
+  @override
+  void placeRejected() => log.add('placeRejected');
+
+  @override
+  void clueMatched() => log.add('clueMatched');
+
+  @override
+  void hintPlaced() => log.add('hintPlaced');
+
+  @override
+  void undoUsed() => log.add('undoUsed');
+
+  @override
+  void clearDecoysUsed() => log.add('clearDecoysUsed');
+
+  @override
+  void revealUsed() => log.add('revealUsed');
+
+  @override
+  void levelFinished(int diceCount) => log.add('levelFinished:$diceCount');
+
+  @override
+  void levelLost() => log.add('levelLost');
+
+  @override
+  void heartRefilled() => log.add('heartRefilled');
+
+  @override
+  void rewardClaimed({required bool includesCoins}) =>
+      log.add('rewardClaimed:$includesCoins');
+
+  @override
+  void coinsEarned() => log.add('coinsEarned');
+
+  @override
+  void restartOrHomeConfirm() => log.add('restartOrHomeConfirm');
 }

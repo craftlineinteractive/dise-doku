@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/feedback/app_game_events.dart';
 import '../../../core/time/clock_provider.dart';
 import '../../profile/application/profile_controller.dart';
 import '../domain/heart_rules.dart';
@@ -27,9 +28,16 @@ class HeartsController extends Notifier<HeartState> {
   }
 
   /// Applies refill rules from timestamps. Call on start, resume and ticks.
-  HeartState sync() {
-    final next = HeartRules.sync(state, _nowUtc);
+  ///
+  /// [announceRefill] is true only from the foreground ticker, so
+  /// `heartRefilled` never fires at startup or on a resume sync.
+  HeartState sync({bool announceRefill = false}) {
+    final before = state;
+    final next = HeartRules.sync(before, _nowUtc);
     _commit(next, flush: false);
+    if (announceRefill && next.count > before.count) {
+      ref.read(gameEventsProvider).heartRefilled();
+    }
     return next;
   }
 
@@ -121,7 +129,7 @@ class HeartTicker extends Notifier<int> with WidgetsBindingObserver {
     _timer ??= Timer.periodic(const Duration(seconds: 1), (_) {
       if (!_listening) return;
       state = state + 1;
-      ref.read(heartsProvider.notifier).sync();
+      ref.read(heartsProvider.notifier).sync(announceRefill: true);
     });
   }
 

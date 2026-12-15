@@ -1,5 +1,8 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/audio/audio_config.dart';
+import '../../../../core/audio/audio_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
@@ -42,9 +45,18 @@ Future<void> showHintAdDialog(
               variant: GameButtonVariant.gold,
               expand: true,
               semanticLabel: l10n.commonWatchAd,
-              onPressed: () {
+              onPressed: () async {
+                final audio = ProviderScope.containerOf(
+                  dialogContext,
+                  listen: false,
+                ).read(audioServiceProvider);
                 close();
-                onWatchAd();
+                // The debug fake ad stands in for a rewarded ad: audio stays
+                // suspended for its short run, then the reward is handed over.
+                await audio.runSuspended(() async {
+                  await Future<void>.delayed(AudioConfig.debugAdDuration);
+                  onWatchAd();
+                });
               },
             ),
             const SizedBox(height: AppSpacing.sm),

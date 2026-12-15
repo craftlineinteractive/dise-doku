@@ -6,6 +6,7 @@ import 'app/bootstrap.dart';
 import 'core/audio/app_audio_service.dart';
 import 'core/audio/audio_providers.dart';
 import 'core/audio/music_director.dart';
+import 'core/feedback/audio_ui_feedback.dart';
 import 'core/feedback/haptic_ui_feedback.dart';
 import 'core/feedback/ui_feedback_provider.dart';
 import 'core/routing/app_router.dart';
@@ -47,10 +48,13 @@ Future<void> main() async {
           ref.onDispose(audio.dispose);
           return audio;
         }),
-        // Real haptics, on only while the Settings switch is on.
+        // Audio plus real haptics, each respecting its Settings switch.
         uiFeedbackProvider.overrideWith((ref) {
           final haptics = ref.watch(settingsProvider.select((s) => s.haptics));
-          return HapticUiFeedback(hapticsEnabled: haptics);
+          return AudioUiFeedback(
+            audio: ref.watch(audioServiceProvider),
+            haptics: HapticUiFeedback(hapticsEnabled: haptics),
+          );
         }),
       ],
       child: const DiceDokuApp(),

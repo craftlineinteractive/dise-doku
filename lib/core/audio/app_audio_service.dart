@@ -320,6 +320,7 @@ class AppAudioService implements AudioService {
   }
 
   /// Runs [action] while audio is suspended (used around the debug fake ad).
+  @override
   Future<T> runSuspended<T>(Future<T> Function() action) async {
     suspend();
     try {

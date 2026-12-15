@@ -63,7 +63,7 @@ class GameTabBar extends ConsumerWidget {
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
                             if (i == selectedIndex) return;
-                            ref.read(uiFeedbackProvider).toggle();
+                            ref.read(uiFeedbackProvider).toggle(on: true);
                             onSelected(i);
                           },
                           child: Center(

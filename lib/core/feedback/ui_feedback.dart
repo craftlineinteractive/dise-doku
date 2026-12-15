@@ -9,7 +9,10 @@ abstract interface class UiFeedback {
   void success();
   void error();
   void pop();
-  void toggle();
+
+  /// [on] tells whether a switch turned on (true) or off (false). A tab
+  /// change passes null and gets the toggle sound.
+  void toggle({bool? on});
   void dialogOpen();
   void dialogClose();
 
@@ -43,7 +46,7 @@ class NoopUiFeedback implements UiFeedback {
   void pop() {}
 
   @override
-  void toggle() {}
+  void toggle({bool? on}) {}
 
   @override
   void dialogOpen() {}

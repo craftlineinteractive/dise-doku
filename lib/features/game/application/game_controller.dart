@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/feedback/app_game_events.dart';
+import '../../../core/feedback/game_events.dart';
 import '../../../core/theme/app_durations.dart';
 import '../../levels/data/asset_level_repository.dart';
 import '../../levels/data/generated_level_repository.dart';
@@ -9,6 +11,7 @@ import '../../levels/domain/solver/hint_provider.dart';
 import '../data/in_progress_store.dart';
 import '../data/level_repository.dart';
 import '../domain/domain.dart';
+import 'clue_match_detector.dart';
 
 /// Where the current level comes from. Override it in tests.
 final Provider<LevelRepository> levelRepositoryProvider =
@@ -181,6 +184,7 @@ class GameController extends Notifier<GameSessionState> {
   GameSessionState build() => const GameSessionState();
 
   InProgressStore get _store => ref.read(inProgressStoreProvider);
+  GameEvents get _events => ref.read(gameEventsProvider);
 
   // ---- Lifecycle ----------------------------------------------------------
 
@@ -304,6 +308,7 @@ class GameController extends Notifier<GameSessionState> {
       clearHeld: true,
       clearHint: true,
     );
+    _events.dieLifted();
   }
 
   void tapCell(int row, int col) {
@@ -314,11 +319,11 @@ class GameController extends Notifier<GameSessionState> {
 
     if (die != null) {
       if (die.isHint) {
-        _reject(position, RejectReason.hintDie);
+        _reject(position, RejectReason.hintDie, placement: true);
         return;
       }
       if (die.isLocked) {
-        _reject(position, RejectReason.lockedDie);
+        _reject(position, RejectReason.lockedDie, placement: true);
         return;
       }
       // A second tap on the die the player holds puts it back in the tray.
@@ -353,6 +358,7 @@ class GameController extends Notifier<GameSessionState> {
         clearInvalid: true,
         clearPlaced: true,
       );
+      _events.dieLifted();
       return;
     }
 
@@ -471,6 +477,7 @@ class GameController extends Notifier<GameSessionState> {
         clearHeld: true,
       );
       _persist();
+      _events.undoUsed();
       return true;
     }
     _reject(null, _reasonOf(result));
@@ -490,6 +497,7 @@ class GameController extends Notifier<GameSessionState> {
         clearUsedFree: state.clearUsedFree || usedFree,
       );
       _apply(next, result);
+      _events.clearDecoysUsed();
       return true;
     }
     _reject(null, _reasonOf(result));
@@ -600,7 +608,7 @@ class GameController extends Notifier<GameSessionState> {
 
   void _apply(GameState next, ActionResult result) {
     if (result is Rejected) {
-      _reject(null, result.reason);
+      _reject(null, result.reason, placement: true);
       return;
     }
 
@@ -615,10 +623,12 @@ class GameController extends Notifier<GameSessionState> {
     final keep =
         selected != null &&
         next.trayCanPlace(selected, isDecoy: state.selectedIsDecoy);
+    final beforeClues = state.clues;
+    final nextClues = engine.evaluate(next);
 
     state = state.copyWith(
       game: next,
-      clues: engine.evaluate(next),
+      clues: nextClues,
       placedCell: placed,
       clearPlaced: placed == null,
       landTrigger: placed != null ? state.landTrigger + 1 : state.landTrigger,
@@ -632,9 +642,21 @@ class GameController extends Notifier<GameSessionState> {
           : state.revealTrigger,
     );
     _persist();
+    if (result is Placed || result is Moved || result is Replaced) {
+      _events.dieDropped();
+      if (ClueMatchDetector.becameMatched(beforeClues, nextClues)) {
+        _events.clueMatched();
+      }
+    } else if (result is Hinted) {
+      _events.hintPlaced();
+    } else if (result is Revealed) {
+      _events.revealUsed();
+    } else if (result is Removed) {
+      _events.dieReturnedToTray();
+    }
   }
 
-  void _reject(Position? cell, RejectReason reason) {
+  void _reject(Position? cell, RejectReason reason, {bool placement = false}) {
     state = state.copyWith(
       invalidCell: cell,
       clearInvalid: cell == null,
@@ -642,6 +664,7 @@ class GameController extends Notifier<GameSessionState> {
       rejection: reason,
       rejectionTrigger: state.rejectionTrigger + 1,
     );
+    if (placement) _events.placeRejected();
     if (cell == null) return;
     final target = cell;
     Future<void>.delayed(AppDurations.slow, () {

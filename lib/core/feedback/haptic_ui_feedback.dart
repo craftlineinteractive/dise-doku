@@ -5,27 +5,27 @@ import 'ui_feedback.dart';
 /// Real platform haptics, behind the existing [UiFeedback] seam.
 ///
 /// Every impact checks [hapticsEnabled], so the Settings switch is respected
-/// without touching a widget. Sound hooks stay silent until the audio service
-/// ships.
+/// without touching a widget. Sound comes from `AudioUiFeedback`, which wraps
+/// this class.
 class HapticUiFeedback implements UiFeedback {
   const HapticUiFeedback({this.hapticsEnabled = true});
 
   final bool hapticsEnabled;
 
   @override
-  void tap() {}
+  void tap() => lightImpact();
 
   @override
-  void success() {}
+  void success() => mediumImpact();
 
   @override
-  void error() {}
+  void error() => heavyImpact();
 
   @override
-  void pop() {}
+  void pop() => selectionClick();
 
   @override
-  void toggle() {}
+  void toggle({bool? on}) => selectionClick();
 
   @override
   void dialogOpen() {}

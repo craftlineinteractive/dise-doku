@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/feedback/app_game_events.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_game_colors.dart';
@@ -146,6 +147,9 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
     }
     final reward = ChestRewards.forChest(ChestRewards.numberFor(widget.level));
     if (!mounted) return;
+    final includesCoins = reward.coins > 0;
+    ref.read(gameEventsProvider).rewardClaimed(includesCoins: includesCoins);
+    if (includesCoins) ref.read(gameEventsProvider).coinsEarned();
     await RewardDialog.show(
       context,
       title: context.l10n.chestTitle,

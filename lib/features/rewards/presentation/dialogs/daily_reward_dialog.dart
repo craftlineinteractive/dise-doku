@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/feedback/app_game_events.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -50,6 +51,9 @@ class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
   void _claim() {
     final claimed = ref.read(dailyRewardProvider.notifier).claim();
     if (claimed == null) return;
+    final includesCoins = claimed.reward.coins > 0;
+    ref.read(gameEventsProvider).rewardClaimed(includesCoins: includesCoins);
+    if (includesCoins) ref.read(gameEventsProvider).coinsEarned();
     RewardDialog.show(
       context,
       title: context.l10n.rewardDayTitle(claimed.day),

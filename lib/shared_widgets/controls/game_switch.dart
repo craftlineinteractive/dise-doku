@@ -37,7 +37,7 @@ class GameSwitch extends ConsumerWidget {
           behavior: HitTestBehavior.opaque,
           onTap: enabled
               ? () {
-                  ref.read(uiFeedbackProvider).toggle();
+                  ref.read(uiFeedbackProvider).toggle(on: !value);
                   onChanged!(!value);
                 }
               : null,

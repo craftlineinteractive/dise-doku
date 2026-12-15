@@ -4,8 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/game_economy_config.dart';
-import '../../../../core/feedback/ui_feedback.dart';
-import '../../../../core/feedback/ui_feedback_provider.dart';
+import '../../../../core/feedback/app_game_events.dart';
 import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -163,6 +162,7 @@ class _GamePageState extends ConsumerState<GamePage>
     if (game == null) return;
     final die = game.dieAt(Position(row, col));
     if (die == null || die.isLocked) return;
+    ref.read(gameEventsProvider).dieLifted();
     final cell = _geometry?.cell ?? 48;
     _startDrag(
       value: die.value.value,
@@ -185,6 +185,7 @@ class _GamePageState extends ConsumerState<GamePage>
     if (index < 0 || index >= slots.length) return;
     final slot = slots[index];
     if (slot.isUsedUp) return;
+    ref.read(gameEventsProvider).dieLifted();
     setState(() {
       _drag = DieDrag(
         value: slot.value,
@@ -317,6 +318,7 @@ class _GamePageState extends ConsumerState<GamePage>
       confirmLabel: context.l10n.gameLeaveConfirm,
       confirmVariant: GameButtonVariant.danger,
       onConfirm: () {
+        ref.read(gameEventsProvider).restartOrHomeConfirm();
         if (mounted) context.backOrHome();
       },
     );
@@ -329,6 +331,7 @@ class _GamePageState extends ConsumerState<GamePage>
       message: context.l10n.gameRestartBody,
       confirmLabel: context.l10n.gameRestartConfirm,
       onConfirm: () {
+        ref.read(gameEventsProvider).restartOrHomeConfirm();
         _restart();
       },
     );
@@ -401,24 +404,6 @@ class _GamePageState extends ConsumerState<GamePage>
     );
   }
 
-  /// A light tick per die (every other die above 12), then one success bump
-  /// on the last one.
-  void _playFinishHaptics(UiFeedback feedback, int dice) {
-    final ticks = dice > 12 ? (dice / 2).ceil() : dice;
-    if (ticks <= 0) return;
-    for (var i = 0; i < ticks; i++) {
-      final last = i == ticks - 1;
-      Future<void>.delayed(Duration(milliseconds: 40 + i * 30), () {
-        if (!mounted) return;
-        if (last) {
-          feedback.heavyImpact();
-        } else {
-          feedback.lightImpact();
-        }
-      });
-    }
-  }
-
   Future<void> _handleWin(GameSessionState session) async {
     if (_winInProgress) return;
     _winInProgress = true;
@@ -435,13 +420,10 @@ class _GamePageState extends ConsumerState<GamePage>
     await _controller.clearSaved();
     await ref.read(profileProvider.notifier).flush();
 
-    // Every die hops once before the completed screen covers the board.
-    final feedback = ref.read(uiFeedbackProvider);
-    if (ref.read(settingsProvider).reduceMotion) {
-      // No stagger: one success bump.
-      feedback.heavyImpact();
-    } else {
-      _playFinishHaptics(feedback, game.dice.length);
+    // Win jingle and the finish-hop haptics live behind one event.
+    ref.read(gameEventsProvider).levelFinished(game.dice.length);
+    if (!ref.read(settingsProvider).reduceMotion) {
+      // Every die hops once before the completed screen covers the board.
       setState(() => _finishing = true);
       await Future<void>.delayed(const Duration(milliseconds: 620));
       if (!mounted) return;
@@ -471,6 +453,7 @@ class _GamePageState extends ConsumerState<GamePage>
   Future<void> _handleLose(GameSessionState session) async {
     if (_loseHandled) return;
     _loseHandled = true;
+    ref.read(gameEventsProvider).levelLost();
 
     // The heart is lost and the saved board deleted together and flushed to
     // disk BEFORE the dialog is drawn, so killing the app on the lose screen
