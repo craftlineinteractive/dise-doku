@@ -1,15 +1,24 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/config/game_economy_config.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../core/time/clock_provider.dart';
+import '../../features/hearts/application/hearts_controller.dart';
+import '../../features/hearts/domain/heart_rules.dart';
+import '../../features/profile/application/economy_service.dart';
+import '../../core/ads/rewarded_ad_seam.dart';
 import '../../l10n/locale_override.dart';
 import '../buttons/game_button.dart';
+import '../feedback/game_toast.dart';
 import '../icons/app_icon.dart';
 import '../icons/heart_shape.dart';
 import 'game_dialog.dart';
 
 /// Out-of-lives layout shell: hearts row, countdown slot, refill options.
+/// Presentational; the live dialog is [showNoHeartsDialog].
 class NoHeartsDialog extends StatelessWidget {
   const NoHeartsDialog({
     super.key,
@@ -20,7 +29,7 @@ class NoHeartsDialog extends StatelessWidget {
     this.onWatchAd,
     this.onRefill,
     this.onClose,
-    this.refillCost = 50,
+    this.refillCost = GameEconomyConfig.heartRefillPrice,
   });
 
   final String? title;
@@ -37,19 +46,7 @@ class NoHeartsDialog extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (var i = 0; i < maxHearts; i++)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3),
-                child: HeartShape(
-                  size: 30,
-                  filled: i < hearts,
-                ),
-              ),
-          ],
-        ),
+        _HeartsRow(hearts: hearts, maxHearts: maxHearts),
         const SizedBox(height: AppSpacing.md),
         Text(
           timerText ?? context.l10n.noHeartsDefaultTimer,
@@ -83,40 +80,139 @@ class NoHeartsDialog extends StatelessWidget {
   }
 }
 
-/// Convenience launcher for [NoHeartsDialog].
+class _HeartsRow extends StatelessWidget {
+  const _HeartsRow({required this.hearts, required this.maxHearts});
+
+  final int hearts;
+  final int maxHearts;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < maxHearts; i++)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            child: HeartShape(size: 30, filled: i < hearts),
+          ),
+      ],
+    );
+  }
+}
+
+/// Live no-hearts dialog: counts down, refills by rewarded ad or coins, and
+/// lets the player start as soon as a heart arrives.
 Future<void> showNoHeartsDialog(
   BuildContext context, {
-  String? title,
-  int hearts = 0,
-  int maxHearts = 5,
-  String? timerText,
-  VoidCallback? onWatchAd,
-  VoidCallback? onRefill,
-  int refillCost = 50,
+  required int level,
+  VoidCallback? onStart,
 }) {
-  final heading = title ?? context.l10n.dialogNoHeartsTitle;
   return showGameDialog<void>(
     context,
-    title: heading,
-    child: NoHeartsDialog(
-      title: heading,
-      hearts: hearts,
-      maxHearts: maxHearts,
-      timerText: timerText,
-      refillCost: refillCost,
-      onWatchAd: onWatchAd == null
-          ? null
-          : () {
-              Navigator.of(context).maybePop();
-              onWatchAd();
-            },
-      onRefill: onRefill == null
-          ? null
-          : () {
-              Navigator.of(context).maybePop();
-              onRefill();
-            },
-      onClose: () => Navigator.of(context).maybePop(),
-    ),
+    title: context.l10n.dialogNoHeartsTitle,
+    child: _LiveNoHeartsDialog(level: level, onStart: onStart),
   );
+}
+
+class _LiveNoHeartsDialog extends ConsumerStatefulWidget {
+  const _LiveNoHeartsDialog({required this.level, this.onStart});
+
+  final int level;
+  final VoidCallback? onStart;
+
+  @override
+  ConsumerState<_LiveNoHeartsDialog> createState() =>
+      _LiveNoHeartsDialogState();
+}
+
+class _LiveNoHeartsDialogState extends ConsumerState<_LiveNoHeartsDialog> {
+  bool _busy = false;
+
+  Future<void> _watchAd() async {
+    if (_busy) return;
+    _busy = true;
+    final ok = await ref
+        .read(rewardedAdProvider)
+        .show(placement: 'heartRefill');
+    if (!mounted) return;
+    _busy = false;
+    if (!ok) {
+      showGameToast(context, context.l10n.commonAdPlaying);
+      return;
+    }
+    ref.read(heartsProvider.notifier).addHeart();
+  }
+
+  void _refill() {
+    final result = ref.read(economyServiceProvider).refillHeartsWithCoins();
+    if (result is InsufficientCoins) {
+      showGameToast(context, context.l10n.toastNotEnoughCoins);
+    }
+  }
+
+  void _start() {
+    Navigator.of(context).pop();
+    widget.onStart?.call();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    // The ticker rebuilds the countdown once per second while this dialog is
+    // on screen, and only in the foreground.
+    ref.watch(heartTickerProvider);
+    final hearts = ref.watch(heartsProvider);
+    final now = ref.watch(clockProvider).now().toUtc();
+    final unlimited = hearts.isUnlimitedAt(now);
+    final canStart = HeartRules.canStartLevel(hearts, widget.level, now);
+    final count = unlimited ? GameEconomyConfig.maxHearts : hearts.count;
+    final remaining = HeartRules.timeToNext(hearts, now);
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _HeartsRow(hearts: count, maxHearts: GameEconomyConfig.maxHearts),
+        const SizedBox(height: AppSpacing.md),
+        Text(
+          canStart
+              ? l10n.noHeartsReady
+              : l10n.noHeartsNextIn(
+                  HeartRules.formatCountdown(
+                    remaining ?? GameEconomyConfig.heartRefillInterval,
+                  ),
+                ),
+          style: AppTextStyles.body.copyWith(
+            fontWeight: FontWeight.w700,
+            color: AppColors.navy,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xl),
+        if (canStart)
+          GameButton(
+            label: l10n.homePlay,
+            expand: true,
+            onPressed: _start,
+          )
+        else ...[
+          GameButton.watchAd(expand: true, onPressed: _watchAd),
+          const SizedBox(height: AppSpacing.md),
+          GameButton(
+            label: l10n.noHeartsRefill(GameEconomyConfig.heartRefillPrice),
+            icon: AppIconType.coinOrStar,
+            variant: GameButtonVariant.primary,
+            expand: true,
+            onPressed: _refill,
+          ),
+        ],
+        const SizedBox(height: AppSpacing.md),
+        GameButton(
+          label: l10n.commonNotNow,
+          variant: GameButtonVariant.ghost,
+          expand: true,
+          onPressed: () => Navigator.of(context).maybePop(),
+        ),
+      ],
+    );
+  }
 }
