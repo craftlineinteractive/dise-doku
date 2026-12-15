@@ -1,330 +1,933 @@
 {
   "@@locale": "fr",
   "appTitle": "DésDoku",
-  "@appTitle": {"description":"The app name. It is the same in every language."},
+  "@appTitle": {
+    "description": "The app name. It is the same in every language."
+  },
   "commonCancel": "Annuler",
-  "@commonCancel": {"description":"The no button of a confirm dialog."},
+  "@commonCancel": {
+    "description": "The no button of a confirm dialog."
+  },
   "commonClose": "Fermer",
-  "@commonClose": {"description":"Closes a dialog."},
+  "@commonClose": {
+    "description": "Closes a dialog."
+  },
   "commonYes": "Oui",
-  "@commonYes": {"description":"The yes button of a confirm dialog."},
+  "@commonYes": {
+    "description": "The yes button of a confirm dialog."
+  },
   "commonReset": "Réinitialiser",
-  "@commonReset": {"description":"Confirms a reset."},
+  "@commonReset": {
+    "description": "Confirms a reset."
+  },
   "commonRetry": "Réessayer",
-  "@commonRetry": {"description":"Tries to load a page again."},
+  "@commonRetry": {
+    "description": "Tries to load a page again."
+  },
   "commonBack": "Retour",
-  "@commonBack": {"description":"Back arrow tooltip."},
+  "@commonBack": {
+    "description": "Back arrow tooltip."
+  },
   "commonHome": "Accueil",
-  "@commonHome": {"description":"Home button tooltip."},
+  "@commonHome": {
+    "description": "Home button tooltip."
+  },
   "commonNext": "Suivant",
-  "@commonNext": {"description":"Moves to the next tutorial step."},
+  "@commonNext": {
+    "description": "Moves to the next tutorial step."
+  },
   "commonGotIt": "Je l'ai compris",
-  "@commonGotIt": {"description":"Closes the last tutorial step."},
+  "@commonGotIt": {
+    "description": "Closes the last tutorial step."
+  },
   "commonLoading": "Chargement",
-  "@commonLoading": {"description":"Spoken while a screen loads."},
+  "@commonLoading": {
+    "description": "Spoken while a screen loads."
+  },
   "commonWatchAd": "Regarder l'annonce",
-  "@commonWatchAd": {"description":"Button that plays a rewarded ad."},
+  "@commonWatchAd": {
+    "description": "Button that plays a rewarded ad."
+  },
   "commonAdPlaying": "L'annonce n'est pas connectée dans cette version",
-  "@commonAdPlaying": {"description":"Toast when the ad layer is still a mock."},
+  "@commonAdPlaying": {
+    "description": "Toast when the ad layer is still a mock."
+  },
   "commonNotNow": "Pas maintenant",
-  "@commonNotNow": {"description":"Dismisses an offer."},
+  "@commonNotNow": {
+    "description": "Dismisses an offer."
+  },
   "commonLevelTitle": "Niveau {level}",
-  "@commonLevelTitle": {"description":"The level title in the game HUD.","placeholders":{"level":{"type":"int"}}},
+  "@commonLevelTitle": {
+    "description": "The level title in the game HUD.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "homePlay": "JOUER",
-  "@homePlay": {"description":"The big play button on the home screen."},
+  "@homePlay": {
+    "description": "The big play button on the home screen."
+  },
   "homeReward": "Récompense",
-  "@homeReward": {"description":"Home button that opens the daily reward."},
+  "@homeReward": {
+    "description": "Home button that opens the daily reward."
+  },
   "homeShop": "Boutique",
-  "@homeShop": {"description":"Home button that opens the shop."},
+  "@homeShop": {
+    "description": "Home button that opens the shop."
+  },
   "homeNoAds": "Aucune publicité",
-  "@homeNoAds": {"description":"Home button that opens the shop's remove ads item."},
+  "@homeNoAds": {
+    "description": "Home button that opens the shop's remove ads item."
+  },
   "homeSettings": "Paramètres",
-  "@homeSettings": {"description":"Settings button tooltip on the home screen."},
+  "@homeSettings": {
+    "description": "Settings button tooltip on the home screen."
+  },
   "homeNextHeartIn": "Coeur suivant dans {time}",
-  "@homeNextHeartIn": {"description":"Countdown until the next heart comes back.","placeholders":{"time":{"type":"String"}}},
+  "@homeNextHeartIn": {
+    "description": "Countdown until the next heart comes back.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "homeExitHint": "Appuyez à nouveau pour quitter",
-  "@homeExitHint": {"description":"Toast shown on the first back press on home."},
+  "@homeExitHint": {
+    "description": "Toast shown on the first back press on home."
+  },
   "settingsTitle": "Paramètres",
-  "@settingsTitle": {"description":"Settings page title."},
+  "@settingsTitle": {
+    "description": "Settings page title."
+  },
   "settingsMusic": "Musique",
-  "@settingsMusic": {"description":"Music switch label."},
+  "@settingsMusic": {
+    "description": "Music switch label."
+  },
   "settingsSfx": "Effets sonores",
-  "@settingsSfx": {"description":"Sound effects switch label."},
+  "@settingsSfx": {
+    "description": "Sound effects switch label."
+  },
   "settingsHaptics": "Haptique",
-  "@settingsHaptics": {"description":"Vibration switch label."},
+  "@settingsHaptics": {
+    "description": "Vibration switch label."
+  },
   "settingsHapticsSub": "Vibrez sur les robinets et les allumettes",
-  "@settingsHapticsSub": {"description":"Vibration switch subtitle."},
+  "@settingsHapticsSub": {
+    "description": "Vibration switch subtitle."
+  },
   "settingsReduceMotion": "Réduire les mouvements",
-  "@settingsReduceMotion": {"description":"Reduce motion switch label."},
+  "@settingsReduceMotion": {
+    "description": "Reduce motion switch label."
+  },
   "settingsReduceMotionSub": "Animations d'entrée de page sautée",
-  "@settingsReduceMotionSub": {"description":"Reduce motion switch subtitle."},
+  "@settingsReduceMotionSub": {
+    "description": "Reduce motion switch subtitle."
+  },
   "settingsRestore": "Restaurer les achats",
-  "@settingsRestore": {"description":"Restores store purchases."},
+  "@settingsRestore": {
+    "description": "Restores store purchases."
+  },
   "settingsPrivacy": "Politique de confidentialité",
-  "@settingsPrivacy": {"description":"Privacy policy row."},
+  "@settingsPrivacy": {
+    "description": "Privacy policy row."
+  },
   "settingsPrivacyTitle": "Confidentialité",
-  "@settingsPrivacyTitle": {"description":"Privacy policy dialog title."},
+  "@settingsPrivacyTitle": {
+    "description": "Privacy policy dialog title."
+  },
   "settingsPrivacyBody": "Texte de politique simulé. La véritable page de politique est ajoutée ultérieurement.",
-  "@settingsPrivacyBody": {"description":"Placeholder privacy text."},
+  "@settingsPrivacyBody": {
+    "description": "Placeholder privacy text."
+  },
   "settingsTerms": "Conditions d'utilisation",
-  "@settingsTerms": {"description":"Terms of service row."},
+  "@settingsTerms": {
+    "description": "Terms of service row."
+  },
   "settingsTermsTitle": "Conditions",
-  "@settingsTermsTitle": {"description":"Terms dialog title."},
+  "@settingsTermsTitle": {
+    "description": "Terms dialog title."
+  },
   "settingsTermsBody": "Texte de termes simulés. La page des conditions réelles est ajoutée ultérieurement.",
-  "@settingsTermsBody": {"description":"Placeholder terms text."},
+  "@settingsTermsBody": {
+    "description": "Placeholder terms text."
+  },
   "settingsRate": "Notez le jeu",
-  "@settingsRate": {"description":"Opens the store rating."},
+  "@settingsRate": {
+    "description": "Opens the store rating."
+  },
   "settingsResetProgress": "Réinitialiser la progression",
-  "@settingsResetProgress": {"description":"Reset progress button."},
+  "@settingsResetProgress": {
+    "description": "Reset progress button."
+  },
   "settingsResetTitle": "Réinitialiser la progression ?",
-  "@settingsResetTitle": {"description":"Reset confirmation title."},
+  "@settingsResetTitle": {
+    "description": "Reset confirmation title."
+  },
   "settingsResetBody": "Réinitialisation simulée. Toutes les fausses pièces, cœurs et étoiles reviennent aux valeurs de départ.",
-  "@settingsResetBody": {"description":"Reset confirmation body."},
+  "@settingsResetBody": {
+    "description": "Reset confirmation body."
+  },
   "settingsLanguage": "Langue",
-  "@settingsLanguage": {"description":"Opens the language picker."},
+  "@settingsLanguage": {
+    "description": "Opens the language picker."
+  },
   "settingsLanguageTitle": "Choisissez votre langue",
-  "@settingsLanguageTitle": {"description":"Title of the language picker sheet."},
+  "@settingsLanguageTitle": {
+    "description": "Title of the language picker sheet."
+  },
   "settingsLanguageSystem": "Langue de l'appareil",
-  "@settingsLanguageSystem": {"description":"The picker option that follows the phone language."},
+  "@settingsLanguageSystem": {
+    "description": "The picker option that follows the phone language."
+  },
   "settingsLanguageChanged": "Langue modifiée",
-  "@settingsLanguageChanged": {"description":"Toast after a language is picked."},
+  "@settingsLanguageChanged": {
+    "description": "Toast after a language is picked."
+  },
   "hintFreeUsedTitle": "Indice gratuit utilisé",
-  "@hintFreeUsedTitle": {"description":"Title of the dialog that offers a hint for an ad."},
+  "@hintFreeUsedTitle": {
+    "description": "Title of the dialog that offers a hint for an ad."
+  },
   "hintFreeUsedBody": "Regardez une courte publicité pour obtenir un indice supplémentaire à ce niveau.",
-  "@hintFreeUsedBody": {"description":"Body of the dialog that offers a hint for an ad."},
+  "@hintFreeUsedBody": {
+    "description": "Body of the dialog that offers a hint for an ad."
+  },
   "hintUnlocked": "Indice placé",
-  "@hintUnlocked": {"description":"Toast after a hint die lands on the board."},
+  "@hintUnlocked": {
+    "description": "Toast after a hint die lands on the board."
+  },
   "boosterFreeUse": "Utilisation gratuite",
-  "@boosterFreeUse": {"description":"Spoken label on a booster that costs nothing this time."},
+  "@boosterFreeUse": {
+    "description": "Spoken label on a booster that costs nothing this time."
+  },
   "settingsVersion": "DiceDoku v1.0.0 (simulé)",
-  "@settingsVersion": {"description":"Version label at the bottom of settings."},
+  "@settingsVersion": {
+    "description": "Version label at the bottom of settings."
+  },
   "creditsTitle": "Crédits",
-  "@creditsTitle": {"description":"Credits page title."},
+  "@creditsTitle": {
+    "description": "Credits page title."
+  },
   "creditsErrorTitle": "Impossible de charger les crédits",
-  "@creditsErrorTitle": {"description":"Shown when the credits file fails to load."},
+  "@creditsErrorTitle": {
+    "description": "Shown when the credits file fails to load."
+  },
   "creditsErrorBody": "Le fichier des crédits est manquant ou illisible.",
-  "@creditsErrorBody": {"description":"Explains the credits load failure."},
+  "@creditsErrorBody": {
+    "description": "Explains the credits load failure."
+  },
   "shopTitle": "Boutique",
-  "@shopTitle": {"description":"Shop page title."},
+  "@shopTitle": {
+    "description": "Shop page title."
+  },
   "shopTabCoins": "Pièces de monnaie",
-  "@shopTabCoins": {"description":"Shop tab with coin packs."},
+  "@shopTabCoins": {
+    "description": "Shop tab with coin packs."
+  },
   "shopTabBoosters": "Boosters",
-  "@shopTabBoosters": {"description":"Shop tab with booster bundles."},
+  "@shopTabBoosters": {
+    "description": "Shop tab with booster bundles."
+  },
   "shopTabSpecial": "Spécial",
-  "@shopTabSpecial": {"description":"Shop tab with remove ads and hearts."},
+  "@shopTabSpecial": {
+    "description": "Shop tab with remove ads and hearts."
+  },
   "shopRestore": "Restaurer les achats",
-  "@shopRestore": {"description":"Restore purchases button in the shop."},
+  "@shopRestore": {
+    "description": "Restore purchases button in the shop."
+  },
   "shopBadgeBest": "MEILLEURE VALEUR",
-  "@shopBadgeBest": {"description":"Corner badge on the best shop offer."},
+  "@shopBadgeBest": {
+    "description": "Corner badge on the best shop offer."
+  },
   "shopBadgeDiscount": "-30%",
-  "@shopBadgeDiscount": {"description":"Corner badge with a discount."},
+  "@shopBadgeDiscount": {
+    "description": "Corner badge with a discount."
+  },
   "shopCoins500Title": "Pièces 500",
-  "@shopCoins500Title": {"description":"Coin pack title."},
+  "@shopCoins500Title": {
+    "description": "Coin pack title."
+  },
   "shopCoins500Sub": "Une petite pochette",
-  "@shopCoins500Sub": {"description":"Coin pack subtitle."},
+  "@shopCoins500Sub": {
+    "description": "Coin pack subtitle."
+  },
   "shopCoins1500Title": "Pièces 1,500",
-  "@shopCoins1500Title": {"description":"Coin pack title."},
+  "@shopCoins1500Title": {
+    "description": "Coin pack title."
+  },
   "shopCoins1500Sub": "Plus le bonus 200",
-  "@shopCoins1500Sub": {"description":"Coin pack subtitle."},
+  "@shopCoins1500Sub": {
+    "description": "Coin pack subtitle."
+  },
   "shopCoins4000Title": "Pièces 4,000",
-  "@shopCoins4000Title": {"description":"Coin pack title."},
+  "@shopCoins4000Title": {
+    "description": "Coin pack title."
+  },
   "shopCoins4000Sub": "Plus le bonus 800",
-  "@shopCoins4000Sub": {"description":"Coin pack subtitle."},
+  "@shopCoins4000Sub": {
+    "description": "Coin pack subtitle."
+  },
   "shopHintsTitle": "Indices 5",
-  "@shopHintsTitle": {"description":"Booster bundle title."},
+  "@shopHintsTitle": {
+    "description": "Booster bundle title."
+  },
   "shopHintsSub": "Révéler un dé",
-  "@shopHintsSub": {"description":"Booster bundle subtitle."},
+  "@shopHintsSub": {
+    "description": "Booster bundle subtitle."
+  },
   "shopClearTitle": "Leurres transparents 3",
-  "@shopClearTitle": {"description":"Booster bundle title."},
+  "@shopClearTitle": {
+    "description": "Booster bundle title."
+  },
   "shopClearSub": "Supprimer les mauvais dés",
-  "@shopClearSub": {"description":"Booster bundle subtitle."},
+  "@shopClearSub": {
+    "description": "Booster bundle subtitle."
+  },
   "shopNoAdsTitle": "Supprimer les publicités",
-  "@shopNoAdsTitle": {"description":"Remove ads product title."},
+  "@shopNoAdsTitle": {
+    "description": "Remove ads product title."
+  },
   "shopNoAdsSub": "Jouez sans pause",
-  "@shopNoAdsSub": {"description":"Remove ads product subtitle."},
+  "@shopNoAdsSub": {
+    "description": "Remove ads product subtitle."
+  },
   "shopHeartsTitle": "Coeurs illimités",
-  "@shopHeartsTitle": {"description":"Hearts product title."},
+  "@shopHeartsTitle": {
+    "description": "Hearts product title."
+  },
   "shopHeartsSub": "7 jours de tentatives",
-  "@shopHeartsSub": {"description":"Hearts product subtitle."},
+  "@shopHeartsSub": {
+    "description": "Hearts product subtitle."
+  },
   "shopPriceCoins": "Pièces {coins}",
-  "@shopPriceCoins": {"description":"A price paid in coins.","placeholders":{"coins":{"type":"int"}}},
+  "@shopPriceCoins": {
+    "description": "A price paid in coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
   "rewardDailyTitle": "Récompense quotidienne",
-  "@rewardDailyTitle": {"description":"Daily reward dialog title."},
+  "@rewardDailyTitle": {
+    "description": "Daily reward dialog title."
+  },
   "rewardDailyIntro": "Revenez chaque jour pour une plus grande récompense.",
-  "@rewardDailyIntro": {"description":"Explains the daily reward."},
+  "@rewardDailyIntro": {
+    "description": "Explains the daily reward."
+  },
   "rewardDayTitle": "Récompense du jour {day}",
-  "@rewardDayTitle": {"description":"Title of the reward dialog after a claim.","placeholders":{"day":{"type":"int"}}},
+  "@rewardDayTitle": {
+    "description": "Title of the reward dialog after a claim.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "rewardClaim": "Réclamation {amount}",
-  "@rewardClaim": {"description":"Claims today's reward.","placeholders":{"amount":{"type":"int"}}},
+  "@rewardClaim": {
+    "description": "Claims today's reward.",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
   "rewardComeBack": "Reviens demain",
-  "@rewardComeBack": {"description":"Shown when today's reward is already claimed."},
+  "@rewardComeBack": {
+    "description": "Shown when today's reward is already claimed."
+  },
   "rewardDay": "Jour {day}",
-  "@rewardDay": {"description":"A day cell in the reward calendar.","placeholders":{"day":{"type":"int"}}},
+  "@rewardDay": {
+    "description": "A day cell in the reward calendar.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "rewardDayClaimed": "Jour {day}, revendiqué",
-  "@rewardDayClaimed": {"description":"Spoken claimed day cell.","placeholders":{"day":{"type":"int"}}},
+  "@rewardDayClaimed": {
+    "description": "Spoken claimed day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "rewardDayToday": "Jour {day}, aujourd'hui, pièces {amount}",
-  "@rewardDayToday": {"description":"Spoken day cell for today.","placeholders":{"day":{"type":"int"},"amount":{"type":"int"}}},
+  "@rewardDayToday": {
+    "description": "Spoken day cell for today.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
   "rewardDayLocked": "Jour {day}, verrouillé",
-  "@rewardDayLocked": {"description":"Spoken locked day cell.","placeholders":{"day":{"type":"int"}}},
+  "@rewardDayLocked": {
+    "description": "Spoken locked day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "gameLeaveTitle": "Quitter le niveau ?",
-  "@gameLeaveTitle": {"description":"Leaving the level confirmation title."},
+  "@gameLeaveTitle": {
+    "description": "Leaving the level confirmation title."
+  },
   "gameLeaveBody": "Votre progression dans ce niveau sera perdue.",
-  "@gameLeaveBody": {"description":"Leaving the level confirmation body."},
+  "@gameLeaveBody": {
+    "description": "Leaving the level confirmation body."
+  },
   "gameLeaveConfirm": "Partir",
-  "@gameLeaveConfirm": {"description":"Confirms leaving the level."},
+  "@gameLeaveConfirm": {
+    "description": "Confirms leaving the level."
+  },
   "gameRestartTitle": "Niveau de redémarrage ?",
-  "@gameRestartTitle": {"description":"Restart confirmation title."},
+  "@gameRestartTitle": {
+    "description": "Restart confirmation title."
+  },
   "gameRestartBody": "Vous perdrez un cœur. (Mock : aucun cœur n’est dépensé.)",
-  "@gameRestartBody": {"description":"Restart confirmation body."},
+  "@gameRestartBody": {
+    "description": "Restart confirmation body."
+  },
   "gameRestartConfirm": "Redémarrer",
-  "@gameRestartConfirm": {"description":"Confirms a restart."},
+  "@gameRestartConfirm": {
+    "description": "Confirms a restart."
+  },
   "gameRestartTooltip": "Niveau de redémarrage",
-  "@gameRestartTooltip": {"description":"Restart button tooltip in the HUD."},
+  "@gameRestartTooltip": {
+    "description": "Restart button tooltip in the HUD."
+  },
   "gameMovesCaption": "DÉPLACEMENTS",
-  "@gameMovesCaption": {"description":"Small caption under the moves number."},
+  "@gameMovesCaption": {
+    "description": "Small caption under the moves number."
+  },
   "gameMovesLeft": "{count} se déplace vers la gauche",
-  "@gameMovesLeft": {"description":"Spoken moves count.","placeholders":{"count":{"type":"int"}}},
+  "@gameMovesLeft": {
+    "description": "Spoken moves count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "gameUnlimitedMoves": "Déplacements illimités",
-  "@gameUnlimitedMoves": {"description":"Spoken state of an unlimited level."},
+  "@gameUnlimitedMoves": {
+    "description": "Spoken state of an unlimited level."
+  },
   "gameHeartsLeft": "Coeurs {count} des {max} restants",
-  "@gameHeartsLeft": {"description":"Spoken hearts count.","placeholders":{"count":{"type":"int"},"max":{"type":"int"}}},
+  "@gameHeartsLeft": {
+    "description": "Spoken hearts count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "gameUnlimitedHearts": "Coeurs illimités",
-  "@gameUnlimitedHearts": {"description":"Spoken state when hearts are unlimited."},
+  "@gameUnlimitedHearts": {
+    "description": "Spoken state when hearts are unlimited."
+  },
   "gameUnlocksAtLevel": "Se débloque au niveau {level}",
-  "@gameUnlocksAtLevel": {"description":"Toast after tapping a locked booster.","placeholders":{"level":{"type":"int"}}},
+  "@gameUnlocksAtLevel": {
+    "description": "Toast after tapping a locked booster.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "gameBoosterUsed": "{booster} d'occasion",
-  "@gameBoosterUsed": {"description":"Toast after a booster worked.","placeholders":{"booster":{"type":"String"}}},
+  "@gameBoosterUsed": {
+    "description": "Toast after a booster worked.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
   "gameHintTakeBack": "Reprends ce dé",
-  "@gameHintTakeBack": {"description":"Hint that asks for a die back."},
+  "@gameHintTakeBack": {
+    "description": "Hint that asks for a die back."
+  },
   "gameTutorialPlace": "Appuyez sur un dé, puis sur une cellule vide pour le placer.",
-  "@gameTutorialPlace": {"description":"First tutorial step."},
+  "@gameTutorialPlace": {
+    "description": "First tutorial step."
+  },
   "gameTutorialBoosters": "Bloqué? Les boosters vous aident à sortir d'un coin.",
-  "@gameTutorialBoosters": {"description":"Second tutorial step."},
+  "@gameTutorialBoosters": {
+    "description": "Second tutorial step."
+  },
   "boosterHint": "Indice",
-  "@boosterHint": {"description":"Hint booster label."},
+  "@boosterHint": {
+    "description": "Hint booster label."
+  },
   "boosterUndo": "Annuler",
-  "@boosterUndo": {"description":"Undo booster label."},
+  "@boosterUndo": {
+    "description": "Undo booster label."
+  },
   "boosterClearDecoys": "Leurres clairs",
-  "@boosterClearDecoys": {"description":"Clear decoys booster label."},
+  "@boosterClearDecoys": {
+    "description": "Clear decoys booster label."
+  },
   "boosterReveal": "Révéler",
-  "@boosterReveal": {"description":"Reveal booster label."},
+  "@boosterReveal": {
+    "description": "Reveal booster label."
+  },
   "boosterLockBadge": "Lv{level}",
-  "@boosterLockBadge": {"description":"Badge on a locked booster, for example Lv12.","placeholders":{"level":{"type":"int"}}},
+  "@boosterLockBadge": {
+    "description": "Badge on a locked booster, for example Lv12.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "dialogWinTitle": "Niveau terminé !",
-  "@dialogWinTitle": {"description":"Win dialog title."},
+  "@dialogWinTitle": {
+    "description": "Win dialog title."
+  },
   "dialogLoseTitle": "Hors de mouvements",
-  "@dialogLoseTitle": {"description":"Lose dialog title."},
+  "@dialogLoseTitle": {
+    "description": "Lose dialog title."
+  },
   "dialogNoHeartsTitle": "Hors de coeur",
-  "@dialogNoHeartsTitle": {"description":"No hearts dialog title."},
+  "@dialogNoHeartsTitle": {
+    "description": "No hearts dialog title."
+  },
   "dialogBoosterEmptyTitle": "Il ne reste plus de {booster}",
-  "@dialogBoosterEmptyTitle": {"description":"Title when a booster has no uses left.","placeholders":{"booster":{"type":"String"}}},
+  "@dialogBoosterEmptyTitle": {
+    "description": "Title when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
   "dialogBoosterEmptyBody": "Il ne vous reste plus de {booster}.",
-  "@dialogBoosterEmptyBody": {"description":"Body when a booster has no uses left.","placeholders":{"booster":{"type":"String"}}},
+  "@dialogBoosterEmptyBody": {
+    "description": "Body when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
   "winMoves": "DÉPLACEMENTS",
-  "@winMoves": {"description":"Stat label in the win dialog."},
+  "@winMoves": {
+    "description": "Stat label in the win dialog."
+  },
   "winPar": "PAR",
-  "@winPar": {"description":"Stat label for the par moves."},
+  "@winPar": {
+    "description": "Stat label for the par moves."
+  },
   "winNextLevel": "Niveau suivant",
-  "@winNextLevel": {"description":"Goes to the next level."},
+  "@winNextLevel": {
+    "description": "Goes to the next level."
+  },
   "winNextLevelSemantics": "Niveau suivant, niveau {level}",
-  "@winNextLevelSemantics": {"description":"Spoken label of the next level button.","placeholders":{"level":{"type":"int"}}},
+  "@winNextLevelSemantics": {
+    "description": "Spoken label of the next level button.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "winDoubleCoins": "Pièces x2 · Annonce",
-  "@winDoubleCoins": {"description":"Rewarded ad for double coins."},
+  "@winDoubleCoins": {
+    "description": "Rewarded ad for double coins."
+  },
   "winDoubleCoinsSemantics": "Doublez les pièces avec une annonce récompensée",
-  "@winDoubleCoinsSemantics": {"description":"Spoken label of the double coins button."},
+  "@winDoubleCoinsSemantics": {
+    "description": "Spoken label of the double coins button."
+  },
   "winReplay": "Rejouer",
-  "@winReplay": {"description":"Replay button tooltip in the win dialog."},
+  "@winReplay": {
+    "description": "Replay button tooltip in the win dialog."
+  },
   "loseRetry": "Réessayer · Coeur 1",
-  "@loseRetry": {"description":"Retry button in the lose dialog."},
+  "@loseRetry": {
+    "description": "Retry button in the lose dialog."
+  },
   "loseExtraMoves": "+3 se déplace · Regarder l'annonce",
-  "@loseExtraMoves": {"description":"Extra moves button in the lose dialog."},
+  "@loseExtraMoves": {
+    "description": "Extra moves button in the lose dialog."
+  },
   "loseExtraMovesSemantics": "Obtenez trois mouvements supplémentaires avec une annonce récompensée",
-  "@loseExtraMovesSemantics": {"description":"Spoken label of the extra moves button."},
+  "@loseExtraMovesSemantics": {
+    "description": "Spoken label of the extra moves button."
+  },
   "buttonWatchAdPlusOne": "Regarder l'annonce · +1",
-  "@buttonWatchAdPlusOne": {"description":"Watch an ad for one more booster."},
+  "@buttonWatchAdPlusOne": {
+    "description": "Watch an ad for one more booster."
+  },
   "buttonBuyCoins": "Acheter · Pièces {coins}",
-  "@buttonBuyCoins": {"description":"Buy a booster with coins.","placeholders":{"coins":{"type":"int"}}},
+  "@buttonBuyCoins": {
+    "description": "Buy a booster with coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
   "noHeartsNextIn": "Coeur suivant dans {time}",
-  "@noHeartsNextIn": {"description":"Countdown in the no hearts dialog.","placeholders":{"time":{"type":"String"}}},
+  "@noHeartsNextIn": {
+    "description": "Countdown in the no hearts dialog.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "noHeartsRefill": "Recharge · {cost}",
-  "@noHeartsRefill": {"description":"Refill hearts with coins.","placeholders":{"cost":{"type":"int"}}},
+  "@noHeartsRefill": {
+    "description": "Refill hearts with coins.",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
   "noHeartsDefaultTimer": "Coeur suivant dans 12 : 00",
-  "@noHeartsDefaultTimer": {"description":"Fallback countdown text."},
+  "@noHeartsDefaultTimer": {
+    "description": "Fallback countdown text."
+  },
   "rejectLocked": "Ce dé est verrouillé",
-  "@rejectLocked": {"description":"Refused action: locked die."},
+  "@rejectLocked": {
+    "description": "Refused action: locked die."
+  },
   "rejectNoDice": "Il ne reste plus aucun dé de cette valeur",
-  "@rejectNoDice": {"description":"Refused action: no die of that value."},
+  "@rejectNoDice": {
+    "description": "Refused action: no die of that value."
+  },
   "rejectNoMoves": "Il ne reste plus aucun mouvement",
-  "@rejectNoMoves": {"description":"Refused action: out of moves."},
+  "@rejectNoMoves": {
+    "description": "Refused action: out of moves."
+  },
   "rejectNothingToUndo": "Rien à défaire",
-  "@rejectNothingToUndo": {"description":"Refused action: nothing to undo."},
+  "@rejectNothingToUndo": {
+    "description": "Refused action: nothing to undo."
+  },
   "rejectNoDecoys": "Aucun leurre à éliminer",
-  "@rejectNoDecoys": {"description":"Refused action: no decoys."},
+  "@rejectNoDecoys": {
+    "description": "Refused action: no decoys."
+  },
   "rejectAllCluesVisible": "Tous les indices sont visibles",
-  "@rejectAllCluesVisible": {"description":"Refused action: reveal with no hidden clue."},
+  "@rejectAllCluesVisible": {
+    "description": "Refused action: reveal with no hidden clue."
+  },
   "rejectNoHint": "Aucun indice disponible",
-  "@rejectNoHint": {"description":"Refused action: no hint found."},
+  "@rejectNoHint": {
+    "description": "Refused action: no hint found."
+  },
   "rejectHintDie": "Un dé d'indice reste là où il est",
-  "@rejectHintDie": {"description":"Refused action: the player tried to move or replace a hint die."},
+  "@rejectHintDie": {
+    "description": "Refused action: the player tried to move or replace a hint die."
+  },
   "toastAdNotConnected": "Flux publicitaire pas encore connecté",
-  "@toastAdNotConnected": {"description":"Placeholder toast for ad buttons."},
+  "@toastAdNotConnected": {
+    "description": "Placeholder toast for ad buttons."
+  },
   "toastShopNotConnected": "Boutique pas encore connectée",
-  "@toastShopNotConnected": {"description":"Placeholder toast for shop buttons."},
+  "@toastShopNotConnected": {
+    "description": "Placeholder toast for shop buttons."
+  },
   "toastStoreNotConnected": "Magasin pas encore connecté",
-  "@toastStoreNotConnected": {"description":"Placeholder toast for store calls."},
+  "@toastStoreNotConnected": {
+    "description": "Placeholder toast for store calls."
+  },
   "toastPurchaseNotConnected": "Flux d'achat pas encore connecté",
-  "@toastPurchaseNotConnected": {"description":"Placeholder toast for a purchase."},
+  "@toastPurchaseNotConnected": {
+    "description": "Placeholder toast for a purchase."
+  },
   "toastRatingNotConnected": "L'évaluation du magasin n'est pas encore connectée",
-  "@toastRatingNotConnected": {"description":"Placeholder toast for the rating row."},
+  "@toastRatingNotConnected": {
+    "description": "Placeholder toast for the rating row."
+  },
   "toastMockReset": "Réinitialisation de la progression simulée",
-  "@toastMockReset": {"description":"Toast after the mock reset."},
+  "@toastMockReset": {
+    "description": "Toast after the mock reset."
+  },
   "dieNormal": "Matrice {value}",
-  "@dieNormal": {"description":"Spoken die.","placeholders":{"value":{"type":"int"}}},
+  "@dieNormal": {
+    "description": "Spoken die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "dieLocked": "Matrice {value}, verrouillée",
-  "@dieLocked": {"description":"Spoken locked die.","placeholders":{"value":{"type":"int"}}},
+  "@dieLocked": {
+    "description": "Spoken locked die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "dieDecoy": "Matrice de leurre {value}",
-  "@dieDecoy": {"description":"Spoken decoy die.","placeholders":{"value":{"type":"int"}}},
+  "@dieDecoy": {
+    "description": "Spoken decoy die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "dieUsedUp": "Matrice {value}, épuisée",
-  "@dieUsedUp": {"description":"Spoken used-up tray die.","placeholders":{"value":{"type":"int"}}},
+  "@dieUsedUp": {
+    "description": "Spoken used-up tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "trayDieLeft": "Matrice {value}, {count} gauche",
-  "@trayDieLeft": {"description":"Spoken tray die with its count.","placeholders":{"value":{"type":"int"},"count":{"type":"int"}}},
+  "@trayDieLeft": {
+    "description": "Spoken tray die with its count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "trayDieReusable": "Matrice {value}, réutilisable",
-  "@trayDieReusable": {"description":"Spoken reusable tray die.","placeholders":{"value":{"type":"int"}}},
+  "@trayDieReusable": {
+    "description": "Spoken reusable tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "boardCellEmpty": "Ligne {row}, colonne {column}, vide",
-  "@boardCellEmpty": {"description":"Spoken empty board cell.","placeholders":{"row":{"type":"int"},"column":{"type":"int"}}},
+  "@boardCellEmpty": {
+    "description": "Spoken empty board cell.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
   "boardCellDie": "Ligne {row}, colonne {column}, matrice {value}",
-  "@boardCellDie": {"description":"Spoken board cell with a die.","placeholders":{"row":{"type":"int"},"column":{"type":"int"},"value":{"type":"int"}}},
+  "@boardCellDie": {
+    "description": "Spoken board cell with a die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "boardCellDieLocked": "Rangée {row}, colonne {column}, filière {value}, verrouillée",
-  "@boardCellDieLocked": {"description":"Spoken board cell with a locked die.","placeholders":{"row":{"type":"int"},"column":{"type":"int"},"value":{"type":"int"}}},
+  "@boardCellDieLocked": {
+    "description": "Spoken board cell with a locked die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowNotMatched": "Ligne {row}, cible {target}, {current} actuelle, sans correspondance",
-  "@clueRowNotMatched": {"description":"Spoken row clue that is not matched.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueRowNotMatched": {
+    "description": "Spoken row clue that is not matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowMatched": "Rangée {row}, cible {target}, {current} actuelle, correspondante",
-  "@clueRowMatched": {"description":"Spoken row clue that is matched.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueRowMatched": {
+    "description": "Spoken row clue that is matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowOver": "Rangée {row}, cible {target}, {current} actuelle, au-dessus de la cible",
-  "@clueRowOver": {"description":"Spoken row clue past its target.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueRowOver": {
+    "description": "Spoken row clue past its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowUnder": "Rangée {row}, cible {target}, {current} actuelle, sous la cible",
-  "@clueRowUnder": {"description":"Spoken row clue under its target.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueRowUnder": {
+    "description": "Spoken row clue under its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowHidden": "Rangée {row}, indice caché",
-  "@clueRowHidden": {"description":"Spoken hidden row clue.","placeholders":{"row":{"type":"int"}}},
+  "@clueRowHidden": {
+    "description": "Spoken hidden row clue.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnNotMatched": "Colonne {column}, cible {target}, {current} actuelle, sans correspondance",
-  "@clueColumnNotMatched": {"description":"Spoken column clue that is not matched.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueColumnNotMatched": {
+    "description": "Spoken column clue that is not matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnMatched": "Colonne {column}, cible {target}, {current} actuelle, correspondante",
-  "@clueColumnMatched": {"description":"Spoken column clue that is matched.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueColumnMatched": {
+    "description": "Spoken column clue that is matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnOver": "Colonne {column}, cible {target}, {current} actuelle, au-dessus de la cible",
-  "@clueColumnOver": {"description":"Spoken column clue past its target.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueColumnOver": {
+    "description": "Spoken column clue past its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnUnder": "Colonne {column}, cible {target}, {current} actuelle, sous la cible",
-  "@clueColumnUnder": {"description":"Spoken column clue under its target.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueColumnUnder": {
+    "description": "Spoken column clue under its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnHidden": "Colonne {column}, indice caché",
-  "@clueColumnHidden": {"description":"Spoken hidden column clue.","placeholders":{"column":{"type":"int"}}},
+  "@clueColumnHidden": {
+    "description": "Spoken hidden column clue.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      }
+    }
+  },
   "starsSemantics": "{value} des étoiles {max}",
-  "@starsSemantics": {"description":"Spoken star rating.","placeholders":{"value":{"type":"int"},"max":{"type":"int"}}},
+  "@starsSemantics": {
+    "description": "Spoken star rating.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "coinsSemantics": "Pièces {value}",
-  "@coinsSemantics": {"description":"Spoken coin count.","placeholders":{"value":{"type":"int"}}},
+  "@coinsSemantics": {
+    "description": "Spoken coin count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "addCoins": "Ajouter des pièces",
-  "@addCoins": {"description":"Button that opens the shop to buy coins."},
+  "@addCoins": {
+    "description": "Button that opens the shop to buy coins."
+  },
   "closeDialog": "Fermer la boîte de dialogue",
-  "@closeDialog": {"description":"Close button tooltip on dialogs."},
-  "rewardClaimReward": "Claim reward",
+  "@closeDialog": {
+    "description": "Close button tooltip on dialogs."
+  },
   "featureNew": "NEW",
   "featureLimitedMoves": "Limited moves",
   "featureDecoys": "Decoys",
@@ -339,5 +942,6 @@
   "chestLocked": "Chest unlocks at level {level}",
   "chestLevelsToChest": "{count, plural, =1{1 level to the chest} other{{count} levels to the chest}}",
   "chestTapToOpen": "Tap to open",
-  "chestTitle": "Chest reward"
+  "chestTitle": "Chest reward",
+  "rewardClaimReward": "Claim reward"
 }

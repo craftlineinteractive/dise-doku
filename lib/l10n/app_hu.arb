@@ -1,330 +1,933 @@
 {
   "@@locale": "hu",
   "appTitle": "DiceDoku",
-  "@appTitle": {"description":"The app name. It is the same in every language."},
+  "@appTitle": {
+    "description": "The app name. It is the same in every language."
+  },
   "commonCancel": "Mégsem",
-  "@commonCancel": {"description":"The no button of a confirm dialog."},
+  "@commonCancel": {
+    "description": "The no button of a confirm dialog."
+  },
   "commonClose": "Bezárás",
-  "@commonClose": {"description":"Closes a dialog."},
+  "@commonClose": {
+    "description": "Closes a dialog."
+  },
   "commonYes": "Igen",
-  "@commonYes": {"description":"The yes button of a confirm dialog."},
+  "@commonYes": {
+    "description": "The yes button of a confirm dialog."
+  },
   "commonReset": "Reset",
-  "@commonReset": {"description":"Confirms a reset."},
+  "@commonReset": {
+    "description": "Confirms a reset."
+  },
   "commonRetry": "Próbálja újra",
-  "@commonRetry": {"description":"Tries to load a page again."},
+  "@commonRetry": {
+    "description": "Tries to load a page again."
+  },
   "commonBack": "Vissza",
-  "@commonBack": {"description":"Back arrow tooltip."},
+  "@commonBack": {
+    "description": "Back arrow tooltip."
+  },
   "commonHome": "Otthon",
-  "@commonHome": {"description":"Home button tooltip."},
+  "@commonHome": {
+    "description": "Home button tooltip."
+  },
   "commonNext": "Következő",
-  "@commonNext": {"description":"Moves to the next tutorial step."},
+  "@commonNext": {
+    "description": "Moves to the next tutorial step."
+  },
   "commonGotIt": "Értem",
-  "@commonGotIt": {"description":"Closes the last tutorial step."},
+  "@commonGotIt": {
+    "description": "Closes the last tutorial step."
+  },
   "commonLoading": "Betöltés",
-  "@commonLoading": {"description":"Spoken while a screen loads."},
+  "@commonLoading": {
+    "description": "Spoken while a screen loads."
+  },
   "commonWatchAd": "Nézze meg a hirdetést",
-  "@commonWatchAd": {"description":"Button that plays a rewarded ad."},
+  "@commonWatchAd": {
+    "description": "Button that plays a rewarded ad."
+  },
   "commonAdPlaying": "A hirdetés nincs összekapcsolva ebben a buildben",
-  "@commonAdPlaying": {"description":"Toast when the ad layer is still a mock."},
+  "@commonAdPlaying": {
+    "description": "Toast when the ad layer is still a mock."
+  },
   "commonNotNow": "Most nem",
-  "@commonNotNow": {"description":"Dismisses an offer."},
+  "@commonNotNow": {
+    "description": "Dismisses an offer."
+  },
   "commonLevelTitle": "{level} szint",
-  "@commonLevelTitle": {"description":"The level title in the game HUD.","placeholders":{"level":{"type":"int"}}},
+  "@commonLevelTitle": {
+    "description": "The level title in the game HUD.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "homePlay": "JÁTÉK",
-  "@homePlay": {"description":"The big play button on the home screen."},
+  "@homePlay": {
+    "description": "The big play button on the home screen."
+  },
   "homeReward": "Jutalom",
-  "@homeReward": {"description":"Home button that opens the daily reward."},
+  "@homeReward": {
+    "description": "Home button that opens the daily reward."
+  },
   "homeShop": "Bolt",
-  "@homeShop": {"description":"Home button that opens the shop."},
+  "@homeShop": {
+    "description": "Home button that opens the shop."
+  },
   "homeNoAds": "Nincsenek hirdetések",
-  "@homeNoAds": {"description":"Home button that opens the shop's remove ads item."},
+  "@homeNoAds": {
+    "description": "Home button that opens the shop's remove ads item."
+  },
   "homeSettings": "Beállítások elemre",
-  "@homeSettings": {"description":"Settings button tooltip on the home screen."},
+  "@homeSettings": {
+    "description": "Settings button tooltip on the home screen."
+  },
   "homeNextHeartIn": "Következő szív a {time}-ben",
-  "@homeNextHeartIn": {"description":"Countdown until the next heart comes back.","placeholders":{"time":{"type":"String"}}},
+  "@homeNextHeartIn": {
+    "description": "Countdown until the next heart comes back.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "homeExitHint": "Nyomja meg ismét a vissza gombot a kilépéshez",
-  "@homeExitHint": {"description":"Toast shown on the first back press on home."},
+  "@homeExitHint": {
+    "description": "Toast shown on the first back press on home."
+  },
   "settingsTitle": "Beállítások elemre",
-  "@settingsTitle": {"description":"Settings page title."},
+  "@settingsTitle": {
+    "description": "Settings page title."
+  },
   "settingsMusic": "Zene",
-  "@settingsMusic": {"description":"Music switch label."},
+  "@settingsMusic": {
+    "description": "Music switch label."
+  },
   "settingsSfx": "Hangeffektusok",
-  "@settingsSfx": {"description":"Sound effects switch label."},
+  "@settingsSfx": {
+    "description": "Sound effects switch label."
+  },
   "settingsHaptics": "Haptics",
-  "@settingsHaptics": {"description":"Vibration switch label."},
+  "@settingsHaptics": {
+    "description": "Vibration switch label."
+  },
   "settingsHapticsSub": "Rezgés a csapokon és a gyufán",
-  "@settingsHapticsSub": {"description":"Vibration switch subtitle."},
+  "@settingsHapticsSub": {
+    "description": "Vibration switch subtitle."
+  },
   "settingsReduceMotion": "Csökkentse a mozgást",
-  "@settingsReduceMotion": {"description":"Reduce motion switch label."},
+  "@settingsReduceMotion": {
+    "description": "Reduce motion switch label."
+  },
   "settingsReduceMotionSub": "Az oldalbelépő animációk kihagyása",
-  "@settingsReduceMotionSub": {"description":"Reduce motion switch subtitle."},
+  "@settingsReduceMotionSub": {
+    "description": "Reduce motion switch subtitle."
+  },
   "settingsRestore": "Vásárlások visszaállítása",
-  "@settingsRestore": {"description":"Restores store purchases."},
+  "@settingsRestore": {
+    "description": "Restores store purchases."
+  },
   "settingsPrivacy": "Adatvédelmi szabályzat",
-  "@settingsPrivacy": {"description":"Privacy policy row."},
+  "@settingsPrivacy": {
+    "description": "Privacy policy row."
+  },
   "settingsPrivacyTitle": "Adatvédelem",
-  "@settingsPrivacyTitle": {"description":"Privacy policy dialog title."},
+  "@settingsPrivacyTitle": {
+    "description": "Privacy policy dialog title."
+  },
   "settingsPrivacyBody": "Hamis politika szövege. A valódi irányelv oldalt egy későbbi lépésben adjuk hozzá.",
-  "@settingsPrivacyBody": {"description":"Placeholder privacy text."},
+  "@settingsPrivacyBody": {
+    "description": "Placeholder privacy text."
+  },
   "settingsTerms": "Szolgáltatási feltételek",
-  "@settingsTerms": {"description":"Terms of service row."},
+  "@settingsTerms": {
+    "description": "Terms of service row."
+  },
   "settingsTermsTitle": "Feltételek",
-  "@settingsTermsTitle": {"description":"Terms dialog title."},
+  "@settingsTermsTitle": {
+    "description": "Terms dialog title."
+  },
   "settingsTermsBody": "Hamis kifejezések szövege. A valódi feltételek oldala egy későbbi lépésben kerül hozzáadásra.",
-  "@settingsTermsBody": {"description":"Placeholder terms text."},
+  "@settingsTermsBody": {
+    "description": "Placeholder terms text."
+  },
   "settingsRate": "Értékeld a játékot",
-  "@settingsRate": {"description":"Opens the store rating."},
+  "@settingsRate": {
+    "description": "Opens the store rating."
+  },
   "settingsResetProgress": "Állítsa vissza a folyamatot",
-  "@settingsResetProgress": {"description":"Reset progress button."},
+  "@settingsResetProgress": {
+    "description": "Reset progress button."
+  },
   "settingsResetTitle": "Visszaállítja a folyamatot?",
-  "@settingsResetTitle": {"description":"Reset confirmation title."},
+  "@settingsResetTitle": {
+    "description": "Reset confirmation title."
+  },
   "settingsResetBody": "Mock reset. Minden álérme, szív és csillag visszatér a kiindulási értékre.",
-  "@settingsResetBody": {"description":"Reset confirmation body."},
+  "@settingsResetBody": {
+    "description": "Reset confirmation body."
+  },
   "settingsLanguage": "Nyelv",
-  "@settingsLanguage": {"description":"Opens the language picker."},
+  "@settingsLanguage": {
+    "description": "Opens the language picker."
+  },
   "settingsLanguageTitle": "Válassza ki a nyelvet",
-  "@settingsLanguageTitle": {"description":"Title of the language picker sheet."},
+  "@settingsLanguageTitle": {
+    "description": "Title of the language picker sheet."
+  },
   "settingsLanguageSystem": "Az eszköz nyelve",
-  "@settingsLanguageSystem": {"description":"The picker option that follows the phone language."},
+  "@settingsLanguageSystem": {
+    "description": "The picker option that follows the phone language."
+  },
   "settingsLanguageChanged": "A nyelv megváltozott",
-  "@settingsLanguageChanged": {"description":"Toast after a language is picked."},
+  "@settingsLanguageChanged": {
+    "description": "Toast after a language is picked."
+  },
   "hintFreeUsedTitle": "Ingyenes tipp használt",
-  "@hintFreeUsedTitle": {"description":"Title of the dialog that offers a hint for an ad."},
+  "@hintFreeUsedTitle": {
+    "description": "Title of the dialog that offers a hint for an ad."
+  },
   "hintFreeUsedBody": "Nézzen meg egy rövid hirdetést, hogy még egy tippet kapjon ezen a szinten.",
-  "@hintFreeUsedBody": {"description":"Body of the dialog that offers a hint for an ad."},
+  "@hintFreeUsedBody": {
+    "description": "Body of the dialog that offers a hint for an ad."
+  },
   "hintUnlocked": "Tipp elhelyezve",
-  "@hintUnlocked": {"description":"Toast after a hint die lands on the board."},
+  "@hintUnlocked": {
+    "description": "Toast after a hint die lands on the board."
+  },
   "boosterFreeUse": "Ingyenes használat",
-  "@boosterFreeUse": {"description":"Spoken label on a booster that costs nothing this time."},
+  "@boosterFreeUse": {
+    "description": "Spoken label on a booster that costs nothing this time."
+  },
   "settingsVersion": "DiceDoku v1.0.0 (ál)",
-  "@settingsVersion": {"description":"Version label at the bottom of settings."},
+  "@settingsVersion": {
+    "description": "Version label at the bottom of settings."
+  },
   "creditsTitle": "Kredit",
-  "@creditsTitle": {"description":"Credits page title."},
+  "@creditsTitle": {
+    "description": "Credits page title."
+  },
   "creditsErrorTitle": "Nem sikerült betölteni a krediteket",
-  "@creditsErrorTitle": {"description":"Shown when the credits file fails to load."},
+  "@creditsErrorTitle": {
+    "description": "Shown when the credits file fails to load."
+  },
   "creditsErrorBody": "A kreditfájl hiányzik vagy olvashatatlan.",
-  "@creditsErrorBody": {"description":"Explains the credits load failure."},
+  "@creditsErrorBody": {
+    "description": "Explains the credits load failure."
+  },
   "shopTitle": "Bolt",
-  "@shopTitle": {"description":"Shop page title."},
+  "@shopTitle": {
+    "description": "Shop page title."
+  },
   "shopTabCoins": "Érmék",
-  "@shopTabCoins": {"description":"Shop tab with coin packs."},
+  "@shopTabCoins": {
+    "description": "Shop tab with coin packs."
+  },
   "shopTabBoosters": "Boosterek",
-  "@shopTabBoosters": {"description":"Shop tab with booster bundles."},
+  "@shopTabBoosters": {
+    "description": "Shop tab with booster bundles."
+  },
   "shopTabSpecial": "Különleges",
-  "@shopTabSpecial": {"description":"Shop tab with remove ads and hearts."},
+  "@shopTabSpecial": {
+    "description": "Shop tab with remove ads and hearts."
+  },
   "shopRestore": "Vásárlások visszaállítása",
-  "@shopRestore": {"description":"Restore purchases button in the shop."},
+  "@shopRestore": {
+    "description": "Restore purchases button in the shop."
+  },
   "shopBadgeBest": "LEGJOBB ÉRTÉK",
-  "@shopBadgeBest": {"description":"Corner badge on the best shop offer."},
+  "@shopBadgeBest": {
+    "description": "Corner badge on the best shop offer."
+  },
   "shopBadgeDiscount": "-30%",
-  "@shopBadgeDiscount": {"description":"Corner badge with a discount."},
+  "@shopBadgeDiscount": {
+    "description": "Corner badge with a discount."
+  },
   "shopCoins500Title": "500 érmék",
-  "@shopCoins500Title": {"description":"Coin pack title."},
+  "@shopCoins500Title": {
+    "description": "Coin pack title."
+  },
   "shopCoins500Sub": "Egy kis tasak",
-  "@shopCoins500Sub": {"description":"Coin pack subtitle."},
+  "@shopCoins500Sub": {
+    "description": "Coin pack subtitle."
+  },
   "shopCoins1500Title": "1,500 érmék",
-  "@shopCoins1500Title": {"description":"Coin pack title."},
+  "@shopCoins1500Title": {
+    "description": "Coin pack title."
+  },
   "shopCoins1500Sub": "Plusz 200 bónusz",
-  "@shopCoins1500Sub": {"description":"Coin pack subtitle."},
+  "@shopCoins1500Sub": {
+    "description": "Coin pack subtitle."
+  },
   "shopCoins4000Title": "4,000 érmék",
-  "@shopCoins4000Title": {"description":"Coin pack title."},
+  "@shopCoins4000Title": {
+    "description": "Coin pack title."
+  },
   "shopCoins4000Sub": "Plusz 800 bónusz",
-  "@shopCoins4000Sub": {"description":"Coin pack subtitle."},
+  "@shopCoins4000Sub": {
+    "description": "Coin pack subtitle."
+  },
   "shopHintsTitle": "5 tippek",
-  "@shopHintsTitle": {"description":"Booster bundle title."},
+  "@shopHintsTitle": {
+    "description": "Booster bundle title."
+  },
   "shopHintsSub": "Mutass fel egy kockát",
-  "@shopHintsSub": {"description":"Booster bundle subtitle."},
+  "@shopHintsSub": {
+    "description": "Booster bundle subtitle."
+  },
   "shopClearTitle": "3 átlátszó csali",
-  "@shopClearTitle": {"description":"Booster bundle title."},
+  "@shopClearTitle": {
+    "description": "Booster bundle title."
+  },
   "shopClearSub": "Távolítsa el a rossz kockát",
-  "@shopClearSub": {"description":"Booster bundle subtitle."},
+  "@shopClearSub": {
+    "description": "Booster bundle subtitle."
+  },
   "shopNoAdsTitle": "Távolítsa el a hirdetéseket",
-  "@shopNoAdsTitle": {"description":"Remove ads product title."},
+  "@shopNoAdsTitle": {
+    "description": "Remove ads product title."
+  },
   "shopNoAdsSub": "Játssz szünetek nélkül",
-  "@shopNoAdsSub": {"description":"Remove ads product subtitle."},
+  "@shopNoAdsSub": {
+    "description": "Remove ads product subtitle."
+  },
   "shopHeartsTitle": "Korlátlan szívek",
-  "@shopHeartsTitle": {"description":"Hearts product title."},
+  "@shopHeartsTitle": {
+    "description": "Hearts product title."
+  },
   "shopHeartsSub": "7 napos újrapróbálkozás",
-  "@shopHeartsSub": {"description":"Hearts product subtitle."},
+  "@shopHeartsSub": {
+    "description": "Hearts product subtitle."
+  },
   "shopPriceCoins": "{coins} érmék",
-  "@shopPriceCoins": {"description":"A price paid in coins.","placeholders":{"coins":{"type":"int"}}},
+  "@shopPriceCoins": {
+    "description": "A price paid in coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
   "rewardDailyTitle": "Napi jutalom",
-  "@rewardDailyTitle": {"description":"Daily reward dialog title."},
+  "@rewardDailyTitle": {
+    "description": "Daily reward dialog title."
+  },
   "rewardDailyIntro": "Gyere vissza minden nap egy nagyobb jutalomért.",
-  "@rewardDailyIntro": {"description":"Explains the daily reward."},
+  "@rewardDailyIntro": {
+    "description": "Explains the daily reward."
+  },
   "rewardDayTitle": "Napi {day} jutalom",
-  "@rewardDayTitle": {"description":"Title of the reward dialog after a claim.","placeholders":{"day":{"type":"int"}}},
+  "@rewardDayTitle": {
+    "description": "Title of the reward dialog after a claim.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "rewardClaim": "Igényelje a {amount}-et",
-  "@rewardClaim": {"description":"Claims today's reward.","placeholders":{"amount":{"type":"int"}}},
+  "@rewardClaim": {
+    "description": "Claims today's reward.",
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
   "rewardComeBack": "Gyere vissza holnap",
-  "@rewardComeBack": {"description":"Shown when today's reward is already claimed."},
+  "@rewardComeBack": {
+    "description": "Shown when today's reward is already claimed."
+  },
   "rewardDay": "{day} nap",
-  "@rewardDay": {"description":"A day cell in the reward calendar.","placeholders":{"day":{"type":"int"}}},
+  "@rewardDay": {
+    "description": "A day cell in the reward calendar.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "rewardDayClaimed": "{day} nap, azt állította",
-  "@rewardDayClaimed": {"description":"Spoken claimed day cell.","placeholders":{"day":{"type":"int"}}},
+  "@rewardDayClaimed": {
+    "description": "Spoken claimed day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "rewardDayToday": "Nap {day}, ma {amount} érmék",
-  "@rewardDayToday": {"description":"Spoken day cell for today.","placeholders":{"day":{"type":"int"},"amount":{"type":"int"}}},
+  "@rewardDayToday": {
+    "description": "Spoken day cell for today.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
   "rewardDayLocked": "{day} nap, zárva",
-  "@rewardDayLocked": {"description":"Spoken locked day cell.","placeholders":{"day":{"type":"int"}}},
+  "@rewardDayLocked": {
+    "description": "Spoken locked day cell.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "gameLeaveTitle": "Elhagyja a szintet?",
-  "@gameLeaveTitle": {"description":"Leaving the level confirmation title."},
+  "@gameLeaveTitle": {
+    "description": "Leaving the level confirmation title."
+  },
   "gameLeaveBody": "Az ezen a szinten elért haladás elveszik.",
-  "@gameLeaveBody": {"description":"Leaving the level confirmation body."},
+  "@gameLeaveBody": {
+    "description": "Leaving the level confirmation body."
+  },
   "gameLeaveConfirm": "Hagyja",
-  "@gameLeaveConfirm": {"description":"Confirms leaving the level."},
+  "@gameLeaveConfirm": {
+    "description": "Confirms leaving the level."
+  },
   "gameRestartTitle": "Újraindítás szintje?",
-  "@gameRestartTitle": {"description":"Restart confirmation title."},
+  "@gameRestartTitle": {
+    "description": "Restart confirmation title."
+  },
   "gameRestartBody": "El fogsz veszíteni egy szívet. (Gúny: nem költik el a szívet.)",
-  "@gameRestartBody": {"description":"Restart confirmation body."},
+  "@gameRestartBody": {
+    "description": "Restart confirmation body."
+  },
   "gameRestartConfirm": "Indítsa újra",
-  "@gameRestartConfirm": {"description":"Confirms a restart."},
+  "@gameRestartConfirm": {
+    "description": "Confirms a restart."
+  },
   "gameRestartTooltip": "Újraindítás szintje",
-  "@gameRestartTooltip": {"description":"Restart button tooltip in the HUD."},
+  "@gameRestartTooltip": {
+    "description": "Restart button tooltip in the HUD."
+  },
   "gameMovesCaption": "MOZGÁSOK",
-  "@gameMovesCaption": {"description":"Small caption under the moves number."},
+  "@gameMovesCaption": {
+    "description": "Small caption under the moves number."
+  },
   "gameMovesLeft": "A {count} balra mozog",
-  "@gameMovesLeft": {"description":"Spoken moves count.","placeholders":{"count":{"type":"int"}}},
+  "@gameMovesLeft": {
+    "description": "Spoken moves count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "gameUnlimitedMoves": "Korlátlan mozgás",
-  "@gameUnlimitedMoves": {"description":"Spoken state of an unlimited level."},
+  "@gameUnlimitedMoves": {
+    "description": "Spoken state of an unlimited level."
+  },
   "gameHeartsLeft": "{count} a {max} szívekből maradt",
-  "@gameHeartsLeft": {"description":"Spoken hearts count.","placeholders":{"count":{"type":"int"},"max":{"type":"int"}}},
+  "@gameHeartsLeft": {
+    "description": "Spoken hearts count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "gameUnlimitedHearts": "Korlátlan szívek",
-  "@gameUnlimitedHearts": {"description":"Spoken state when hearts are unlimited."},
+  "@gameUnlimitedHearts": {
+    "description": "Spoken state when hearts are unlimited."
+  },
   "gameUnlocksAtLevel": "{level} szinten oldja fel",
-  "@gameUnlocksAtLevel": {"description":"Toast after tapping a locked booster.","placeholders":{"level":{"type":"int"}}},
+  "@gameUnlocksAtLevel": {
+    "description": "Toast after tapping a locked booster.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "gameBoosterUsed": "{booster} használt",
-  "@gameBoosterUsed": {"description":"Toast after a booster worked.","placeholders":{"booster":{"type":"String"}}},
+  "@gameBoosterUsed": {
+    "description": "Toast after a booster worked.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
   "gameHintTakeBack": "Vedd vissza ezt a kockát",
-  "@gameHintTakeBack": {"description":"Hint that asks for a die back."},
+  "@gameHintTakeBack": {
+    "description": "Hint that asks for a die back."
+  },
   "gameTutorialPlace": "Koppintson egy kockára, majd egy üres cellára az elhelyezéséhez.",
-  "@gameTutorialPlace": {"description":"First tutorial step."},
+  "@gameTutorialPlace": {
+    "description": "First tutorial step."
+  },
   "gameTutorialBoosters": "Elakadt? A boosterek segítenek kijutni a sarokból.",
-  "@gameTutorialBoosters": {"description":"Second tutorial step."},
+  "@gameTutorialBoosters": {
+    "description": "Second tutorial step."
+  },
   "boosterHint": "Tipp",
-  "@boosterHint": {"description":"Hint booster label."},
+  "@boosterHint": {
+    "description": "Hint booster label."
+  },
   "boosterUndo": "Visszavonás",
-  "@boosterUndo": {"description":"Undo booster label."},
+  "@boosterUndo": {
+    "description": "Undo booster label."
+  },
   "boosterClearDecoys": "Tiszta csalétek",
-  "@boosterClearDecoys": {"description":"Clear decoys booster label."},
+  "@boosterClearDecoys": {
+    "description": "Clear decoys booster label."
+  },
   "boosterReveal": "Felfedni",
-  "@boosterReveal": {"description":"Reveal booster label."},
+  "@boosterReveal": {
+    "description": "Reveal booster label."
+  },
   "boosterLockBadge": "Lv{level}",
-  "@boosterLockBadge": {"description":"Badge on a locked booster, for example Lv12.","placeholders":{"level":{"type":"int"}}},
+  "@boosterLockBadge": {
+    "description": "Badge on a locked booster, for example Lv12.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "dialogWinTitle": "Szint kész!",
-  "@dialogWinTitle": {"description":"Win dialog title."},
+  "@dialogWinTitle": {
+    "description": "Win dialog title."
+  },
   "dialogLoseTitle": "Elfogyott a mozgás",
-  "@dialogLoseTitle": {"description":"Lose dialog title."},
+  "@dialogLoseTitle": {
+    "description": "Lose dialog title."
+  },
   "dialogNoHeartsTitle": "Szívből",
-  "@dialogNoHeartsTitle": {"description":"No hearts dialog title."},
+  "@dialogNoHeartsTitle": {
+    "description": "No hearts dialog title."
+  },
   "dialogBoosterEmptyTitle": "Nem maradt {booster}",
-  "@dialogBoosterEmptyTitle": {"description":"Title when a booster has no uses left.","placeholders":{"booster":{"type":"String"}}},
+  "@dialogBoosterEmptyTitle": {
+    "description": "Title when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
   "dialogBoosterEmptyBody": "Már nem maradt {booster}.",
-  "@dialogBoosterEmptyBody": {"description":"Body when a booster has no uses left.","placeholders":{"booster":{"type":"String"}}},
+  "@dialogBoosterEmptyBody": {
+    "description": "Body when a booster has no uses left.",
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
   "winMoves": "MOZGÁSOK",
-  "@winMoves": {"description":"Stat label in the win dialog."},
+  "@winMoves": {
+    "description": "Stat label in the win dialog."
+  },
   "winPar": "PAR",
-  "@winPar": {"description":"Stat label for the par moves."},
+  "@winPar": {
+    "description": "Stat label for the par moves."
+  },
   "winNextLevel": "Következő szint",
-  "@winNextLevel": {"description":"Goes to the next level."},
+  "@winNextLevel": {
+    "description": "Goes to the next level."
+  },
   "winNextLevelSemantics": "Következő szint, {level} szint",
-  "@winNextLevelSemantics": {"description":"Spoken label of the next level button.","placeholders":{"level":{"type":"int"}}},
+  "@winNextLevelSemantics": {
+    "description": "Spoken label of the next level button.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "winDoubleCoins": "x2 érmék · Ad",
-  "@winDoubleCoins": {"description":"Rewarded ad for double coins."},
+  "@winDoubleCoins": {
+    "description": "Rewarded ad for double coins."
+  },
   "winDoubleCoinsSemantics": "Dupla érmék jutalommal járó hirdetéssel",
-  "@winDoubleCoinsSemantics": {"description":"Spoken label of the double coins button."},
+  "@winDoubleCoinsSemantics": {
+    "description": "Spoken label of the double coins button."
+  },
   "winReplay": "Újrajátszás",
-  "@winReplay": {"description":"Replay button tooltip in the win dialog."},
+  "@winReplay": {
+    "description": "Replay button tooltip in the win dialog."
+  },
   "loseRetry": "Próbáld újra · 1 szív",
-  "@loseRetry": {"description":"Retry button in the lose dialog."},
+  "@loseRetry": {
+    "description": "Retry button in the lose dialog."
+  },
   "loseExtraMoves": "+3 mozog · Nézze meg a hirdetést",
-  "@loseExtraMoves": {"description":"Extra moves button in the lose dialog."},
+  "@loseExtraMoves": {
+    "description": "Extra moves button in the lose dialog."
+  },
   "loseExtraMovesSemantics": "Három extra lépést kaphat egy jutalommal járó hirdetéssel",
-  "@loseExtraMovesSemantics": {"description":"Spoken label of the extra moves button."},
+  "@loseExtraMovesSemantics": {
+    "description": "Spoken label of the extra moves button."
+  },
   "buttonWatchAdPlusOne": "Nézze meg a hirdetést · +1",
-  "@buttonWatchAdPlusOne": {"description":"Watch an ad for one more booster."},
+  "@buttonWatchAdPlusOne": {
+    "description": "Watch an ad for one more booster."
+  },
   "buttonBuyCoins": "Vásároljon · {coins} érméket",
-  "@buttonBuyCoins": {"description":"Buy a booster with coins.","placeholders":{"coins":{"type":"int"}}},
+  "@buttonBuyCoins": {
+    "description": "Buy a booster with coins.",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
   "noHeartsNextIn": "Következő szív a {time}-ben",
-  "@noHeartsNextIn": {"description":"Countdown in the no hearts dialog.","placeholders":{"time":{"type":"String"}}},
+  "@noHeartsNextIn": {
+    "description": "Countdown in the no hearts dialog.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "noHeartsRefill": "Utántöltés · {cost}",
-  "@noHeartsRefill": {"description":"Refill hearts with coins.","placeholders":{"cost":{"type":"int"}}},
+  "@noHeartsRefill": {
+    "description": "Refill hearts with coins.",
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
   "noHeartsDefaultTimer": "Következő szív a 12-ben: 00",
-  "@noHeartsDefaultTimer": {"description":"Fallback countdown text."},
+  "@noHeartsDefaultTimer": {
+    "description": "Fallback countdown text."
+  },
   "rejectLocked": "Az a kocka le van zárva",
-  "@rejectLocked": {"description":"Refused action: locked die."},
+  "@rejectLocked": {
+    "description": "Refused action: locked die."
+  },
   "rejectNoDice": "Nem maradt ilyen értékű kocka",
-  "@rejectNoDice": {"description":"Refused action: no die of that value."},
+  "@rejectNoDice": {
+    "description": "Refused action: no die of that value."
+  },
   "rejectNoMoves": "Nincs hátra mozgás",
-  "@rejectNoMoves": {"description":"Refused action: out of moves."},
+  "@rejectNoMoves": {
+    "description": "Refused action: out of moves."
+  },
   "rejectNothingToUndo": "Nincs mit visszavonni",
-  "@rejectNothingToUndo": {"description":"Refused action: nothing to undo."},
+  "@rejectNothingToUndo": {
+    "description": "Refused action: nothing to undo."
+  },
   "rejectNoDecoys": "Nincs csali, amit törölni kell",
-  "@rejectNoDecoys": {"description":"Refused action: no decoys."},
+  "@rejectNoDecoys": {
+    "description": "Refused action: no decoys."
+  },
   "rejectAllCluesVisible": "Minden nyom látható",
-  "@rejectAllCluesVisible": {"description":"Refused action: reveal with no hidden clue."},
+  "@rejectAllCluesVisible": {
+    "description": "Refused action: reveal with no hidden clue."
+  },
   "rejectNoHint": "Nincs tipp",
-  "@rejectNoHint": {"description":"Refused action: no hint found."},
+  "@rejectNoHint": {
+    "description": "Refused action: no hint found."
+  },
   "rejectHintDie": "A hint kocka ott marad, ahol van",
-  "@rejectHintDie": {"description":"Refused action: the player tried to move or replace a hint die."},
+  "@rejectHintDie": {
+    "description": "Refused action: the player tried to move or replace a hint die."
+  },
   "toastAdNotConnected": "A hirdetési folyamat még nincs csatlakoztatva",
-  "@toastAdNotConnected": {"description":"Placeholder toast for ad buttons."},
+  "@toastAdNotConnected": {
+    "description": "Placeholder toast for ad buttons."
+  },
   "toastShopNotConnected": "Az üzlet még nem kapcsolódik",
-  "@toastShopNotConnected": {"description":"Placeholder toast for shop buttons."},
+  "@toastShopNotConnected": {
+    "description": "Placeholder toast for shop buttons."
+  },
   "toastStoreNotConnected": "Az üzlet még nincs csatlakoztatva",
-  "@toastStoreNotConnected": {"description":"Placeholder toast for store calls."},
+  "@toastStoreNotConnected": {
+    "description": "Placeholder toast for store calls."
+  },
   "toastPurchaseNotConnected": "A vásárlási folyamat még nincs összekapcsolva",
-  "@toastPurchaseNotConnected": {"description":"Placeholder toast for a purchase."},
+  "@toastPurchaseNotConnected": {
+    "description": "Placeholder toast for a purchase."
+  },
   "toastRatingNotConnected": "Az üzlet értékelése még nincs összekapcsolva",
-  "@toastRatingNotConnected": {"description":"Placeholder toast for the rating row."},
+  "@toastRatingNotConnected": {
+    "description": "Placeholder toast for the rating row."
+  },
   "toastMockReset": "Hamis folyamat visszaállítása",
-  "@toastMockReset": {"description":"Toast after the mock reset."},
+  "@toastMockReset": {
+    "description": "Toast after the mock reset."
+  },
   "dieNormal": "Die {value}",
-  "@dieNormal": {"description":"Spoken die.","placeholders":{"value":{"type":"int"}}},
+  "@dieNormal": {
+    "description": "Spoken die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "dieLocked": "Die {value}, zárva",
-  "@dieLocked": {"description":"Spoken locked die.","placeholders":{"value":{"type":"int"}}},
+  "@dieLocked": {
+    "description": "Spoken locked die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "dieDecoy": "{value} csali",
-  "@dieDecoy": {"description":"Spoken decoy die.","placeholders":{"value":{"type":"int"}}},
+  "@dieDecoy": {
+    "description": "Spoken decoy die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "dieUsedUp": "Die {value}, elhasználódott",
-  "@dieUsedUp": {"description":"Spoken used-up tray die.","placeholders":{"value":{"type":"int"}}},
+  "@dieUsedUp": {
+    "description": "Spoken used-up tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "trayDieLeft": "Die {value}, {count} balra",
-  "@trayDieLeft": {"description":"Spoken tray die with its count.","placeholders":{"value":{"type":"int"},"count":{"type":"int"}}},
+  "@trayDieLeft": {
+    "description": "Spoken tray die with its count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "trayDieReusable": "Die {value}, újrafelhasználható",
-  "@trayDieReusable": {"description":"Spoken reusable tray die.","placeholders":{"value":{"type":"int"}}},
+  "@trayDieReusable": {
+    "description": "Spoken reusable tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "boardCellEmpty": "{row} sor, {column} oszlop, üres",
-  "@boardCellEmpty": {"description":"Spoken empty board cell.","placeholders":{"row":{"type":"int"},"column":{"type":"int"}}},
+  "@boardCellEmpty": {
+    "description": "Spoken empty board cell.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
   "boardCellDie": "{row} sor, {column} oszlop, {value} matrica",
-  "@boardCellDie": {"description":"Spoken board cell with a die.","placeholders":{"row":{"type":"int"},"column":{"type":"int"},"value":{"type":"int"}}},
+  "@boardCellDie": {
+    "description": "Spoken board cell with a die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "boardCellDieLocked": "{row} sor, {column} oszlop, {value} matrica, zárva",
-  "@boardCellDieLocked": {"description":"Spoken board cell with a locked die.","placeholders":{"row":{"type":"int"},"column":{"type":"int"},"value":{"type":"int"}}},
+  "@boardCellDieLocked": {
+    "description": "Spoken board cell with a locked die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowNotMatched": "{row} sor, cél {target}, jelenlegi {current}, nem egyezik",
-  "@clueRowNotMatched": {"description":"Spoken row clue that is not matched.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueRowNotMatched": {
+    "description": "Spoken row clue that is not matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowMatched": "{row} sor, cél {target}, jelenlegi {current}, egyező",
-  "@clueRowMatched": {"description":"Spoken row clue that is matched.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueRowMatched": {
+    "description": "Spoken row clue that is matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowOver": "{row} sor, cél {target}, jelenlegi {current}, cél felett",
-  "@clueRowOver": {"description":"Spoken row clue past its target.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueRowOver": {
+    "description": "Spoken row clue past its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowUnder": "{row} sor, cél {target}, jelenlegi {current}, cél alatt",
-  "@clueRowUnder": {"description":"Spoken row clue under its target.","placeholders":{"row":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueRowUnder": {
+    "description": "Spoken row clue under its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowHidden": "{row} sor, rejtett nyom",
-  "@clueRowHidden": {"description":"Spoken hidden row clue.","placeholders":{"row":{"type":"int"}}},
+  "@clueRowHidden": {
+    "description": "Spoken hidden row clue.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnNotMatched": "{column} oszlop, cél {target}, jelenlegi {current}, nem egyezik",
-  "@clueColumnNotMatched": {"description":"Spoken column clue that is not matched.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueColumnNotMatched": {
+    "description": "Spoken column clue that is not matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnMatched": "Oszlop {column}, cél {target}, jelenlegi {current}, illeszkedik",
-  "@clueColumnMatched": {"description":"Spoken column clue that is matched.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueColumnMatched": {
+    "description": "Spoken column clue that is matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnOver": "{column} oszlop, cél {target}, jelenlegi {current}, cél felett",
-  "@clueColumnOver": {"description":"Spoken column clue past its target.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueColumnOver": {
+    "description": "Spoken column clue past its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnUnder": "{column} oszlop, cél {target}, jelenlegi {current}, cél alatt",
-  "@clueColumnUnder": {"description":"Spoken column clue under its target.","placeholders":{"column":{"type":"int"},"target":{"type":"int"},"current":{"type":"int"}}},
+  "@clueColumnUnder": {
+    "description": "Spoken column clue under its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnHidden": "{column} oszlop, rejtett nyom",
-  "@clueColumnHidden": {"description":"Spoken hidden column clue.","placeholders":{"column":{"type":"int"}}},
+  "@clueColumnHidden": {
+    "description": "Spoken hidden column clue.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      }
+    }
+  },
   "starsSemantics": "{value} a {max} csillagokból",
-  "@starsSemantics": {"description":"Spoken star rating.","placeholders":{"value":{"type":"int"},"max":{"type":"int"}}},
+  "@starsSemantics": {
+    "description": "Spoken star rating.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "coinsSemantics": "{value} érmék",
-  "@coinsSemantics": {"description":"Spoken coin count.","placeholders":{"value":{"type":"int"}}},
+  "@coinsSemantics": {
+    "description": "Spoken coin count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "addCoins": "Adjon hozzá érméket",
-  "@addCoins": {"description":"Button that opens the shop to buy coins."},
+  "@addCoins": {
+    "description": "Button that opens the shop to buy coins."
+  },
   "closeDialog": "Párbeszéd bezárása",
-  "@closeDialog": {"description":"Close button tooltip on dialogs."},
-  "rewardClaimReward": "Claim reward",
+  "@closeDialog": {
+    "description": "Close button tooltip on dialogs."
+  },
   "featureNew": "NEW",
   "featureLimitedMoves": "Limited moves",
   "featureDecoys": "Decoys",
@@ -339,5 +942,6 @@
   "chestLocked": "Chest unlocks at level {level}",
   "chestLevelsToChest": "{count, plural, =1{1 level to the chest} other{{count} levels to the chest}}",
   "chestTapToOpen": "Tap to open",
-  "chestTitle": "Chest reward"
+  "chestTitle": "Chest reward",
+  "rewardClaimReward": "Claim reward"
 }
