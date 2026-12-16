@@ -179,6 +179,7 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
       context,
       title: context.l10n.chestTitle,
       amount: '+${reward.coins}',
+      coinBurst: includesCoins,
       claimLabel: context.l10n.commonGotIt,
     );
     if (!mounted) return;

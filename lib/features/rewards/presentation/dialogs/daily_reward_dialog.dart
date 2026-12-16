@@ -59,6 +59,7 @@ class _DailyRewardDialogState extends ConsumerState<DailyRewardDialog>
       title: context.l10n.rewardDayTitle(claimed.day),
       amount: _rewardText(context, claimed.reward),
       icon: _iconFor(claimed.reward.kind),
+      coinBurst: includesCoins,
     );
   }
 

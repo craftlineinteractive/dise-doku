@@ -7,6 +7,8 @@ import '../../core/theme/app_text_styles.dart';
 import '../buttons/game_button.dart';
 import '../icons/app_icon.dart';
 import '../icons/coin_shape.dart';
+import '../lottie/game_lottie.dart';
+import '../lottie/lottie_role.dart';
 import 'game_dialog.dart';
 
 /// Reward claim dialog: amount + a slot reserved for a Lottie celebration.
@@ -17,6 +19,7 @@ class RewardDialog extends StatelessWidget {
     required this.amount,
     this.icon = AppIconType.coinOrStar,
     this.celebrateWidget,
+    this.coinBurst = false,
     this.onClaim,
     this.claimLabel = 'Claim',
   });
@@ -24,6 +27,9 @@ class RewardDialog extends StatelessWidget {
   final String title;
   final String amount;
   final AppIconType icon;
+
+  /// Plays `coins_burst` once behind the reward icon (rewards with coins).
+  final bool coinBurst;
 
   /// Space reserved for the Lottie celebration layer (added later).
   final Widget? celebrateWidget;
@@ -35,6 +41,7 @@ class RewardDialog extends StatelessWidget {
     required String title,
     required String amount,
     AppIconType icon = AppIconType.coinOrStar,
+    bool coinBurst = false,
     VoidCallback? onClaim,
     String claimLabel = 'Claim',
   }) {
@@ -46,6 +53,7 @@ class RewardDialog extends StatelessWidget {
           title: title,
           amount: amount,
           icon: icon,
+          coinBurst: coinBurst,
           claimLabel: claimLabel,
           onClaim: () {
             Navigator.of(dialogContext).pop();
@@ -72,17 +80,41 @@ class RewardDialog extends StatelessWidget {
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
+            SizedBox(
               width: 88,
               height: 88,
-              decoration: const BoxDecoration(
-                color: AppColors.gold,
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: icon == AppIconType.coinOrStar
-                    ? const CoinShape(size: 50)
-                    : AppIcon(icon, size: 44, color: AppColors.navy),
+              child: Stack(
+                clipBehavior: Clip.none,
+                alignment: Alignment.center,
+                children: [
+                  // Coins burst behind the icon; empty fallback keeps the
+                  // reserved slot. Never changes the dialog layout.
+                  if (coinBurst)
+                    Positioned(
+                      left: -36,
+                      top: -36,
+                      width: 160,
+                      height: 160,
+                      child: GameLottie(
+                        key: const ValueKey('reward-coins-burst'),
+                        role: LottieRole.coinsBurst,
+                        fallbackBuilder: (_) => const SizedBox.shrink(),
+                      ),
+                    ),
+                  Container(
+                    width: 88,
+                    height: 88,
+                    decoration: const BoxDecoration(
+                      color: AppColors.gold,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Center(
+                      child: icon == AppIconType.coinOrStar
+                          ? const CoinShape(size: 50)
+                          : AppIcon(icon, size: 44, color: AppColors.navy),
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: AppSpacing.md),

@@ -90,10 +90,8 @@ class _GamePageState extends ConsumerState<GamePage>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // Warm the completed-screen animations; never blocks the screen.
-    ref
-        .read(lottieCacheProvider)
-        .preload(const [LottieRole.confettiBurst, LottieRole.chestOpen]);
+    // Warm the animation files this level can show; never blocks.
+    _preloadLottie(widget.level);
     // Starting the level touches a provider, so it waits for the first frame.
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
@@ -101,6 +99,15 @@ class _GamePageState extends ConsumerState<GamePage>
       if (!mounted) return;
       _afterStart(saved);
     });
+  }
+
+  void _preloadLottie(int level) {
+    ref.read(lottieCacheProvider).preload([
+      LottieRole.confettiBurst,
+      LottieRole.chestOpen,
+      if (level >= 11) LottieRole.coinsBurst,
+      if (level >= 11) LottieRole.heartBreak,
+    ]);
   }
 
   /// Sets the tutorial overlays after a start or a resume.
@@ -255,6 +262,7 @@ class _GamePageState extends ConsumerState<GamePage>
     if (oldWidget.level != widget.level) {
       _loseHandled = false;
       _winInProgress = false;
+      _preloadLottie(widget.level);
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (!mounted) return;
         if (widget.level != 12) setState(() => _clearTutorialActive = false);
