@@ -7,7 +7,9 @@ Future<void> main() async {
   await integrationDriver(
     onScreenshot: (String name, List<int> bytes, [Map<String, Object?>? _]) async {
       final file = File(
-        name.startsWith('save_') ? 'docs/reference/$name.png' : 'docs/reference/part_b_$name.png',
+        name.startsWith('save_') || name.startsWith('audio_')
+            ? 'docs/reference/$name.png'
+            : 'docs/reference/part_b_$name.png',
       );
       await file.parent.create(recursive: true);
       await file.writeAsBytes(bytes);
