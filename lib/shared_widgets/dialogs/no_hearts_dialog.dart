@@ -15,6 +15,9 @@ import '../buttons/game_button.dart';
 import '../feedback/game_toast.dart';
 import '../icons/app_icon.dart';
 import '../icons/heart_shape.dart';
+import '../lottie/game_lottie.dart';
+import '../lottie/lottie_cache.dart';
+import '../lottie/lottie_role.dart';
 import 'game_dialog.dart';
 
 /// Out-of-lives layout shell: hearts row, countdown slot, refill options.
@@ -128,6 +131,13 @@ class _LiveNoHeartsDialog extends ConsumerStatefulWidget {
 
 class _LiveNoHeartsDialogState extends ConsumerState<_LiveNoHeartsDialog> {
   bool _busy = false;
+  int _refillCount = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    ref.read(lottieCacheProvider).preload(const [LottieRole.heartRefill]);
+  }
 
   Future<void> _watchAd() async {
     if (_busy) return;
@@ -162,6 +172,14 @@ class _LiveNoHeartsDialogState extends ConsumerState<_LiveNoHeartsDialog> {
     // The ticker rebuilds the countdown once per second while this dialog is
     // on screen, and only in the foreground.
     ref.watch(heartTickerProvider);
+    // A heart that arrives while the dialog is open plays heart_refill once.
+    ref.listen(heartsProvider, (previous, next) {
+      if (previous == null) return;
+      final nowUtc = ref.read(clockProvider).now().toUtc();
+      final gained = next.count > previous.count ||
+          (next.isUnlimitedAt(nowUtc) && !previous.isUnlimitedAt(nowUtc));
+      if (gained && mounted) setState(() => _refillCount++);
+    });
     final hearts = ref.watch(heartsProvider);
     final now = ref.watch(clockProvider).now().toUtc();
     final unlimited = hearts.isUnlimitedAt(now);
@@ -172,7 +190,20 @@ class _LiveNoHeartsDialogState extends ConsumerState<_LiveNoHeartsDialog> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _HeartsRow(hearts: count, maxHearts: GameEconomyConfig.maxHearts),
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            _HeartsRow(hearts: count, maxHearts: GameEconomyConfig.maxHearts),
+            if (_refillCount > 0)
+              Positioned.fill(
+                child: GameLottie(
+                  key: ValueKey('no-hearts-refill-$_refillCount'),
+                  role: LottieRole.heartRefill,
+                  fallbackBuilder: (_) => const SizedBox.shrink(),
+                ),
+              ),
+          ],
+        ),
         const SizedBox(height: AppSpacing.md),
         Text(
           canStart

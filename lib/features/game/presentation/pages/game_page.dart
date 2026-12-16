@@ -472,7 +472,7 @@ class _GamePageState extends ConsumerState<GamePage>
     // The heart is lost and the saved board deleted together and flushed to
     // disk BEFORE the dialog is drawn, so killing the app on the lose screen
     // cannot undo the loss.
-    ref.read(heartsProvider.notifier).loseHeart();
+    final heartLost = ref.read(heartsProvider.notifier).loseHeart();
     await _controller.clearSaved();
     await ref.read(profileProvider.notifier).flush();
     if (!mounted) return;
@@ -485,6 +485,8 @@ class _GamePageState extends ConsumerState<GamePage>
           ? GameEconomyConfig.maxHearts
           : hearts.count,
       maxHearts: GameEconomyConfig.maxHearts,
+      heartLost:
+          heartLost && widget.level >= GameEconomyConfig.firstHeartLevel,
       onRetry: () {
         _retry();
       },

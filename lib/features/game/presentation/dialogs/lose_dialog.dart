@@ -8,6 +8,8 @@ import '../../../../shared_widgets/buttons/icon_game_button.dart';
 import '../../../../shared_widgets/dialogs/game_dialog.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
 import '../../../../shared_widgets/indicators/heart_indicator.dart';
+import '../../../../shared_widgets/lottie/game_lottie.dart';
+import '../../../../shared_widgets/lottie/lottie_role.dart';
 import '../widgets/dice_widget.dart';
 
 /// Out of moves: sad die, hearts left (with a break animation) and the retry,
@@ -17,6 +19,7 @@ class LoseDialog extends StatefulWidget {
     super.key,
     required this.hearts,
     required this.maxHearts,
+    this.heartLost = false,
     this.onRetry,
     this.onWatchAd,
     this.onHome,
@@ -24,6 +27,9 @@ class LoseDialog extends StatefulWidget {
 
   final int hearts;
   final int maxHearts;
+
+  /// True only when this loss consumed a heart (levels 11 and up).
+  final bool heartLost;
   final VoidCallback? onRetry;
   final VoidCallback? onWatchAd;
   final VoidCallback? onHome;
@@ -32,6 +38,7 @@ class LoseDialog extends StatefulWidget {
     BuildContext context, {
     required int hearts,
     required int maxHearts,
+    bool heartLost = false,
     VoidCallback? onRetry,
     VoidCallback? onWatchAd,
     VoidCallback? onHome,
@@ -51,6 +58,7 @@ class LoseDialog extends StatefulWidget {
           return LoseDialog(
             hearts: hearts,
             maxHearts: maxHearts,
+            heartLost: heartLost,
             onRetry: () => close(onRetry),
             onWatchAd: () => close(onWatchAd),
             onHome: () => close(onHome),
@@ -104,12 +112,25 @@ class _LoseDialogState extends State<LoseDialog> {
           ),
         ),
         const SizedBox(height: AppSpacing.md),
-        HeartIndicator(
-          count: widget.hearts,
-          max: widget.maxHearts,
-          controller: _hearts,
-          size: 22,
-          timerText: context.l10n.homeNextHeartIn('12:34'),
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            HeartIndicator(
+              count: widget.hearts,
+              max: widget.maxHearts,
+              controller: _hearts,
+              size: 22,
+              timerText: context.l10n.homeNextHeartIn('12:34'),
+            ),
+            if (widget.heartLost)
+              Positioned.fill(
+                child: GameLottie(
+                  key: const ValueKey('lose-heart-break'),
+                  role: LottieRole.heartBreak,
+                  fallbackBuilder: (_) => const SizedBox.shrink(),
+                ),
+              ),
+          ],
         ),
         const SizedBox(height: AppSpacing.lg),
         GameButton(
