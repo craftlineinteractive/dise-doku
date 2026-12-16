@@ -528,3 +528,4 @@ Verification:
   warnings exist for expressions, matte/blend types, text range units, old
   bodymovin and >4 images. `row_assets/` has no Lottie JSON at all, so all seven
   roles start on their code-drawn fallbacks.
+- **Step 1 assets and validator**: no Lottie JSON in `row_assets/`, so zero files ship and all roles keep their fallbacks. Added `AppAssets.lottie` paths, `LottieRole` table, pure Dart `tool/check_lottie.dart` (prints a table, rules for JSON, keys, size, images, duration cap, fps, expressions, 3D layers), validator and credits tests, and the Lottie section in `CREDITS.md`. `flutter test test/lottie test/app_assets_test.dart`: 22 pass; `dart run tool/check_lottie.dart`: no files, exit 0.

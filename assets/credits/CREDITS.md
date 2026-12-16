@@ -65,3 +65,12 @@ reserved font names.
 - `puzzle-1-a.mp3` (loose file in the raw library) — unverified provenance, not bundled, no attribution needed.
 - `kenney_ui-pack (1)` — not used; the DiceDoku UI is drawn in code.
 - `Zip/` — duplicate archives of the packs above, not used.
+
+---
+
+## Lottie animations
+
+No Lottie animation file is shipped yet: `assets/lottie/` holds only `.gitkeep`.
+Every role uses its code-drawn fallback. Each Lottie file added later must get a
+credit entry here with author, license and source URL, and include its
+`assets/lottie/<file>.json` path (checked by `test/lottie/credits_lottie_test.dart`).

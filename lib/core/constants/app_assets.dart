@@ -195,11 +195,26 @@ final class FontFamilies {
   final String lilitaOne = 'LilitaOne';
 }
 
-/// Lottie animations (JSON) live in `assets/lottie/`;
-/// entries to be added once the animations exist.
+/// Lottie animations (JSON) live in `assets/lottie/`.
+/// All roles are optional: a missing file falls back to the code-drawn visual.
 final class Lottie {
   const Lottie();
 
-  // to be added
-  // final String diceIdle = 'assets/lottie/dice_idle.json';
+  final String confettiBurst = 'assets/lottie/confetti_burst.json';
+  final String sparkles = 'assets/lottie/sparkles.json';
+  final String chestOpen = 'assets/lottie/chest_open.json';
+  final String coinsBurst = 'assets/lottie/coins_burst.json';
+  final String heartBreak = 'assets/lottie/heart_break.json';
+  final String heartRefill = 'assets/lottie/heart_refill.json';
+  final String tutorialHand = 'assets/lottie/tutorial_hand.json';
+
+  List<String> get all => [
+        confettiBurst,
+        sparkles,
+        chestOpen,
+        coinsBurst,
+        heartBreak,
+        heartRefill,
+        tutorialHand,
+      ];
 }
