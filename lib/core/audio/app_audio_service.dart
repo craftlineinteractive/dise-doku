@@ -54,11 +54,12 @@ class AppAudioService implements AudioService {
   bool get isSuspended => _suspended;
   Duration? get preloadDuration => _preloadDuration;
   String? get degradedReason => _degradedReason;
-  Map<Jingle, Duration?> get jingleDurations =>
-      Map.unmodifiable(_jingleDurations);
-
   @override
   bool get degraded => _degraded || _simulatedDegraded;
+
+  @override
+  Map<Jingle, Duration?> get jingleDurations =>
+      Map.unmodifiable(_jingleDurations);
 
   bool get _canPlayMusic =>
       _initialized &&
@@ -328,6 +329,12 @@ class AppAudioService implements AudioService {
     } finally {
       resume();
     }
+  }
+
+  @override
+  Future<void> jumpMusicNearEnd(Duration beforeEnd) async {
+    if (!_canPlayMusic) return;
+    await _music?.jumpNearEnd(beforeEnd);
   }
 
   @override

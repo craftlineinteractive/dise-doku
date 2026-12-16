@@ -202,7 +202,17 @@ class FakeAudioService extends AudioService {
   int suspends = 0;
   int resumes = 0;
   int disposes = 0;
+  final List<Duration> musicJumps = [];
   bool _degraded = false;
+
+  @override
+  Map<Jingle, Duration?> jingleDurations = const {};
+
+  @override
+  Future<void> jumpMusicNearEnd(Duration beforeEnd) async {
+    if (_degraded) return;
+    musicJumps.add(beforeEnd);
+  }
 
   @override
   bool get degraded => _degraded;

@@ -280,6 +280,29 @@ void main() {
     });
   });
 
+  test('jumpNearEnd seeks the active track to duration minus beforeEnd', () {
+    fakeAsync((async) {
+      make(async);
+      controller.setTrack(MusicTrack.menu);
+      async.flushMicrotasks();
+      advance(async, AudioConfig.crossfade);
+
+      b.duration = const Duration(seconds: 10);
+      controller.jumpNearEnd(const Duration(seconds: 2));
+      async.flushMicrotasks();
+      expect(b.seeks, 1);
+      expect(b.lastSeek, const Duration(seconds: 8));
+
+      // A player with no duration reports no seek, and never throws.
+      b.duration = null;
+      controller.jumpNearEnd(const Duration(seconds: 2));
+      async.flushMicrotasks();
+      expect(b.seeks, 1);
+      controller.dispose();
+      async.flushMicrotasks();
+    });
+  });
+
   test('dispose stops fades and disposes both players', () {
     fakeAsync((async) {
       make(async);

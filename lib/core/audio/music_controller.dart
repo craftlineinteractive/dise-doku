@@ -187,6 +187,22 @@ class MusicController {
     _fade(_activePlayer, _targetVolume, stopFade, updateActive: true);
   }
 
+  /// Seeks the active track to [beforeEnd] before its end. Does nothing when
+  /// no track plays or the player does not report a duration.
+  Future<void> jumpNearEnd(Duration beforeEnd) async {
+    if (_disposed || !_hasSource || _paused) return;
+    try {
+      final duration = await _activePlayer.getDuration();
+      if (duration == null) return;
+      final target = duration - beforeEnd;
+      await _activePlayer.seek(
+        target < Duration.zero ? Duration.zero : target,
+      );
+    } catch (error) {
+      onError?.call(error);
+    }
+  }
+
   Future<void> duck() async {
     if (_disposed) return;
     _ducked = true;

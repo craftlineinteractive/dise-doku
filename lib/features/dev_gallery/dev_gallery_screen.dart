@@ -1,8 +1,11 @@
 import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../../shared_widgets/buttons/game_button.dart';
 import '../../shared_widgets/buttons/icon_game_button.dart';
 import '../../shared_widgets/controls/game_slider.dart';
 import '../../shared_widgets/feedback/game_toast.dart';
@@ -100,6 +103,17 @@ class _DevGalleryScreenState extends State<DevGalleryScreen> {
               OverlaysSection(),
               IconsSection(),
               const GameVisualsSection(),
+              GallerySection(
+                title: 'Dev labs',
+                children: [
+                  GameButton(
+                    label: 'Sound lab',
+                    size: GameButtonSize.small,
+                    expand: true,
+                    onPressed: () => context.push(AppRoutes.soundLabPath),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

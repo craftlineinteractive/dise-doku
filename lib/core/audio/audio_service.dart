@@ -44,6 +44,12 @@ abstract class AudioService {
 
   /// Debug switch used by the Sound lab to test degraded handling.
   void simulateDegraded(bool value) {}
+
+  /// Known jingle lengths from preload. Missing entries use the fallback.
+  Map<Jingle, Duration?> get jingleDurations => const {};
+
+  /// Seeks the active music track to [beforeEnd] before its end (Sound lab).
+  Future<void> jumpMusicNearEnd(Duration beforeEnd) async {}
 }
 
 /// Silent default for tests and any host that does not start real audio.
@@ -89,4 +95,10 @@ class NoopAudioService implements AudioService {
 
   @override
   void simulateDegraded(bool value) {}
+
+  @override
+  Map<Jingle, Duration?> get jingleDurations => const {};
+
+  @override
+  Future<void> jumpMusicNearEnd(Duration beforeEnd) async {}
 }
