@@ -224,3 +224,8 @@ debug-only `/dev/ui-gallery` is the only screen.
 119. **Lottie lab (done)** — `/dev/lottie-lab` with status, metadata, preview, play/loop/scrub, force fallback, reduce motion, background, live counter.
 120. **Tests (done)** — role table test, lab split below 300 lines, full `flutter test` (one golden regenerated and viewed), emulator integration with and without `FORCE_LOTTIE_FALLBACK`.
 121. **Performance check (done)** — profile-mode probe, two runs (normal and `FORCE_LOTTIE_FALLBACK=true`); no file ships so the with-file column is not applicable; `docs/lottie_performance.md` records the fallback numbers and states the emulator GPU limit.
+
+## Phase 15 — real ads (AdMob), consent and "+3 moves"
+
+122. **Plan and docs (done)** — `docs/ads_plan.md`, `docs/ads_setup_for_owner.md`; added `google_mobile_ads` 9.3.0 and `app_tracking_transparency` 2.0.7; documented limits and sample IDs from the official docs; commit `docs: ads plan`.
+123. **Platform setup, consent and SDK init (done)** — `AdsMode` fake/test/live, sample/test/live IDs, `AdSdk`/`GoogleAdSdk`, UMP consent service, `AdsGate` and runtime, startup after first frame with 2 s step timeouts and one resume retry, ATT after UMP on iOS, Android manifest placeholder from git-ignored `local.properties`, iOS xcconfig/Info.plist with sample defaults and SKAdNetworkItems, Settings "Privacy settings" row only when UMP requires it, three new l10n keys with English fallback in every ARB.

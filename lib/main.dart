@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'app/bootstrap.dart';
+import 'core/ads/ads_providers.dart';
 import 'core/audio/app_audio_service.dart';
 import 'core/audio/audio_providers.dart';
 import 'core/audio/music_director.dart';
@@ -84,6 +85,13 @@ class _DiceDokuAppState extends ConsumerState<DiceDokuApp>
         MusicNavigatorObserver(audio: ref.read(audioServiceProvider)),
       ],
     );
+    // Ads start after the first frame, so they never block the splash.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final view = WidgetsBinding.instance.platformDispatcher.views.first;
+      final widthDp = (view.physicalSize.width / view.devicePixelRatio).round();
+      ref.read(adsStartupProvider).start(widthDp: widthDp);
+    });
   }
 
   @override
@@ -95,8 +103,12 @@ class _DiceDokuAppState extends ConsumerState<DiceDokuApp>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     ref.read(audioServiceProvider).handleLifecycle(state);
+    final foreground = state == AppLifecycleState.resumed;
+    ref.read(rewardedAdServiceProvider).handleLifecycle(foreground);
+    ref.read(interstitialServiceProvider).handleLifecycle(state);
+    ref.read(adsStartupProvider).handleLifecycle(foreground);
     // Going to the background: put every pending save on disk now.
-    if (state != AppLifecycleState.resumed) {
+    if (!foreground) {
       ref.read(writeQueueProvider).flushNow();
     }
   }

@@ -47,6 +47,9 @@ app.*.map.json
 # Raw downloaded asset library (kept out of the repo; copied selections live in assets/)
 row_assets/
 
+# Local AdMob app ID override (iOS xcconfig)
+ios/Flutter/AdMob.local.xcconfig
+
 # Golden failure artifacts
 test/**/failures/
 

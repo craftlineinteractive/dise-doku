@@ -946,5 +946,8 @@
   "rewardClaimReward": "Claim reward",
   "toastProgressReset": "Progress reset",
   "toastNotEnoughCoins": "Not enough coins",
-  "noHeartsReady": "A heart is back"
+  "noHeartsReady": "A heart is back",
+  "settingsPrivacyOptions": "Privacy settings",
+  "adLoading": "Loading ad...",
+  "toastAdNotAvailable": "Ad not available, try again later"
 }

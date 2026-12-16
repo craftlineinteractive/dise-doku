@@ -106,6 +106,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsPrivacy => 'Política de privacidade';
 
   @override
+  String get settingsPrivacyOptions => 'Privacy settings';
+
+  @override
+  String get adLoading => 'Loading ad...';
+
+  @override
+  String get toastAdNotAvailable => 'Ad not available, try again later';
+
+  @override
   String get settingsPrivacyTitle => 'Privacidade';
 
   @override
@@ -758,6 +767,15 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get settingsPrivacy => 'Política de privacidade';
 
   @override
+  String get settingsPrivacyOptions => 'Privacy settings';
+
+  @override
+  String get adLoading => 'Loading ad...';
+
+  @override
+  String get toastAdNotAvailable => 'Ad not available, try again later';
+
+  @override
   String get settingsPrivacyTitle => 'Privacidade';
 
   @override
@@ -1408,6 +1426,15 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get settingsPrivacy => 'Política de privacidade';
+
+  @override
+  String get settingsPrivacyOptions => 'Privacy settings';
+
+  @override
+  String get adLoading => 'Loading ad...';
+
+  @override
+  String get toastAdNotAvailable => 'Ad not available, try again later';
 
   @override
   String get settingsPrivacyTitle => 'Privacidade';

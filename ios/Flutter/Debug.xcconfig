@@ -1,1 +1,4 @@
 #include "Generated.xcconfig"
+// Sample App ID by default; AdMob.local.xcconfig (git-ignored) overrides it.
+ADMOB_APP_ID = ca-app-pub-3940256099942544~1458002511
+#include? "AdMob.local.xcconfig"

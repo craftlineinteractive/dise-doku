@@ -332,6 +332,24 @@ abstract class AppLocalizations {
   /// **'Privacy policy'**
   String get settingsPrivacy;
 
+  /// Row that opens the AdMob privacy options form.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy settings'**
+  String get settingsPrivacyOptions;
+
+  /// Non-dismissable message while a rewarded ad loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading ad...'**
+  String get adLoading;
+
+  /// Toast when a rewarded ad did not return a reward.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad not available, try again later'**
+  String get toastAdNotAvailable;
+
   /// Privacy policy dialog title.
   ///
   /// In en, this message translates to:

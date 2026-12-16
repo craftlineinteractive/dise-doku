@@ -106,6 +106,15 @@ class AppLocalizationsNb extends AppLocalizations {
   String get settingsPrivacy => 'Personvernerklæring';
 
   @override
+  String get settingsPrivacyOptions => 'Privacy settings';
+
+  @override
+  String get adLoading => 'Loading ad...';
+
+  @override
+  String get toastAdNotAvailable => 'Ad not available, try again later';
+
+  @override
   String get settingsPrivacyTitle => 'Personvern';
 
   @override

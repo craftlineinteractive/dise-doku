@@ -106,6 +106,15 @@ class AppLocalizationsSk extends AppLocalizations {
   String get settingsPrivacy => 'Zásady ochrany osobných údajov';
 
   @override
+  String get settingsPrivacyOptions => 'Privacy settings';
+
+  @override
+  String get adLoading => 'Loading ad...';
+
+  @override
+  String get toastAdNotAvailable => 'Ad not available, try again later';
+
+  @override
   String get settingsPrivacyTitle => 'Ochrana osobných údajov';
 
   @override

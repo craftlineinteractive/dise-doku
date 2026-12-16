@@ -42,3 +42,15 @@ Three more keys were added with English fallback in every ARB:
 minutes (the endpoint is still throttled) and was stopped. It is not retried
 in a loop. The 3 keys above and the Part B keys show English until the
 translator runs again.
+
+## Ads additions
+
+Three new keys were added to the English template and given the English
+fallback in every shipped ARB (not retried against the throttled endpoint):
+
+- `settingsPrivacyOptions`
+- `adLoading`
+- `toastAdNotAvailable`
+
+Run `C:/flutter/bin/dart run tool/translate_l10n.dart` when the endpoint works,
+then `C:/flutter/bin/flutter gen-l10n` and `flutter test`.

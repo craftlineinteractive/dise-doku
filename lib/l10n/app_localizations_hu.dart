@@ -107,6 +107,15 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settingsPrivacy => 'Adatvédelmi szabályzat';
 
   @override
+  String get settingsPrivacyOptions => 'Privacy settings';
+
+  @override
+  String get adLoading => 'Loading ad...';
+
+  @override
+  String get toastAdNotAvailable => 'Ad not available, try again later';
+
+  @override
   String get settingsPrivacyTitle => 'Adatvédelem';
 
   @override

@@ -107,6 +107,15 @@ class AppLocalizationsBg extends AppLocalizations {
   String get settingsPrivacy => 'Политика за поверителност';
 
   @override
+  String get settingsPrivacyOptions => 'Privacy settings';
+
+  @override
+  String get adLoading => 'Loading ad...';
+
+  @override
+  String get toastAdNotAvailable => 'Ad not available, try again later';
+
+  @override
   String get settingsPrivacyTitle => 'Поверителност';
 
   @override

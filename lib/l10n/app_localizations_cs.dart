@@ -106,6 +106,15 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settingsPrivacy => 'Zásady ochrany osobních údajů';
 
   @override
+  String get settingsPrivacyOptions => 'Privacy settings';
+
+  @override
+  String get adLoading => 'Loading ad...';
+
+  @override
+  String get toastAdNotAvailable => 'Ad not available, try again later';
+
+  @override
   String get settingsPrivacyTitle => 'soukromí';
 
   @override

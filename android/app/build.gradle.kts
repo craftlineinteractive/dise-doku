@@ -4,9 +4,19 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Real AdMob App ID: put `admobAppId=...` in the git-ignored local.properties.
+// The committed default is Google's sample App ID so debug builds need no setup.
+val admobLocalProperties = java.util.Properties()
+val admobLocalFile = rootProject.file("local.properties")
+if (admobLocalFile.exists()) {
+    admobLocalFile.inputStream().use { admobLocalProperties.load(it) }
+}
+val admobAppId = admobLocalProperties.getProperty("admobAppId")
+    ?: "ca-app-pub-3940256099942544~3347511713"
+
 android {
     namespace = "com.craftlineinteractive.disedoku"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = maxOf(flutter.compileSdkVersion, 36)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -19,8 +29,10 @@ android {
         applicationId = "com.craftlineinteractive.disedoku"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // google_mobile_ads 9.3.0 requires minSdk 24 (package docs say 23+).
+        minSdk = maxOf(flutter.minSdkVersion, 24)
         targetSdk = flutter.targetSdkVersion
+        manifestPlaceholders["admobAppId"] = admobAppId
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }

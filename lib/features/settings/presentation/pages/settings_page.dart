@@ -20,6 +20,7 @@ import '../../../../shared_widgets/panels/game_panel.dart';
 import '../../../profile/application/profile_controller.dart';
 import '../../application/settings_controller.dart';
 import '../widgets/language_sheet.dart';
+import '../widgets/privacy_options_row.dart';
 import '../widgets/settings_row.dart';
 
 /// Settings: audio toggles, legal links, credits and reset.
@@ -119,6 +120,7 @@ class SettingsPage extends ConsumerWidget {
                       l10n.toastStoreNotConnected,
                     ),
                   ),
+                  const PrivacyOptionsRow(),
                   SettingsRow(
                     icon: AppIconType.info,
                     label: l10n.settingsPrivacy,
