@@ -219,3 +219,4 @@ debug-only `/dev/ui-gallery` is the only screen.
 ## Phase 14 — Lottie animation layer
 
 116. **Plan and docs (done)** — `docs/lottie_plan.md`, `docs/lottie_assets.md`; lottie 3.7.0 was already a dependency; no JSON in `row_assets/`, all roles on fallback.
+117. **GameLottie widget and cache (done)** — `LottieCache`, `LottiePolicy`, `GameLottie` and their unit/widget tests.
