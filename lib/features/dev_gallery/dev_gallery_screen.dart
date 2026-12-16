@@ -112,6 +112,13 @@ class _DevGalleryScreenState extends State<DevGalleryScreen> {
                     expand: true,
                     onPressed: () => context.push(AppRoutes.soundLabPath),
                   ),
+                  GameButton(
+                    label: 'Lottie lab',
+                    size: GameButtonSize.small,
+                    expand: true,
+                    variant: GameButtonVariant.secondary,
+                    onPressed: () => context.push(AppRoutes.lottieLabPath),
+                  ),
                 ],
               ),
             ],

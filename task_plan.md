@@ -220,3 +220,5 @@ debug-only `/dev/ui-gallery` is the only screen.
 
 116. **Plan and docs (done)** — `docs/lottie_plan.md`, `docs/lottie_assets.md`; lottie 3.7.0 was already a dependency; no JSON in `row_assets/`, all roles on fallback.
 117. **GameLottie widget and cache (done)** — `LottieCache`, `LottiePolicy`, `GameLottie` and their unit/widget tests.
+118. **Integration points (done)** — confetti/sparkles, chest, reward coins, heart break/refill, tutorial hand; each keeps its code-drawn fallback.
+119. **Lottie lab (done)** — `/dev/lottie-lab` with status, metadata, preview, play/loop/scrub, force fallback, reduce motion, background, live counter.

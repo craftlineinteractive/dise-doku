@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/dev_gallery/dev_gallery_screen.dart';
 import '../../features/dev_gallery/level_lab_page.dart';
+import '../../features/dev_gallery/lottie_lab_page.dart';
 import '../../features/dev_gallery/preview/game_preview_screen.dart';
 import '../../features/dev_gallery/save_lab_page.dart';
 import '../../features/dev_gallery/sound_lab_page.dart';
@@ -106,6 +107,11 @@ GoRouter buildAppRouter({
           path: AppRoutes.soundLabPath,
           name: AppRoutes.soundLab,
           builder: (context) => const SoundLabPage(),
+        ),
+        gameRoute(
+          path: AppRoutes.lottieLabPath,
+          name: AppRoutes.lottieLab,
+          builder: (context) => const LottieLabPage(),
         ),
       ],
     ],
