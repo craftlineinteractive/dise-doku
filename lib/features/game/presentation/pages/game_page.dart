@@ -19,6 +19,8 @@ import '../../../../shared_widgets/dialogs/no_hearts_dialog.dart';
 import '../../../../shared_widgets/feedback/game_toast.dart';
 import '../../../../shared_widgets/indicators/game_loader.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
+import '../../../../shared_widgets/lottie/lottie_cache.dart';
+import '../../../../shared_widgets/lottie/lottie_role.dart';
 import '../../../../shared_widgets/overlays/tutorial_overlay.dart';
 import '../../../hearts/application/hearts_controller.dart';
 import '../../../hearts/domain/heart_rules.dart';
@@ -88,6 +90,10 @@ class _GamePageState extends ConsumerState<GamePage>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // Warm the completed-screen animations; never blocks the screen.
+    ref
+        .read(lottieCacheProvider)
+        .preload(const [LottieRole.confettiBurst, LottieRole.chestOpen]);
     // Starting the level touches a provider, so it waits for the first frame.
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;

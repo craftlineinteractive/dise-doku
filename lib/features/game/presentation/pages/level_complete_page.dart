@@ -15,7 +15,10 @@ import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/backgrounds/flat_background.dart';
 import '../../../../shared_widgets/dialogs/reward_dialog.dart';
+import '../../../../shared_widgets/feedback/confetti_layer.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
+import '../../../../shared_widgets/lottie/game_lottie.dart';
+import '../../../../shared_widgets/lottie/lottie_role.dart';
 import '../../../../shared_widgets/panels/game_panel.dart';
 import '../../../../core/time/clock_provider.dart';
 import '../../../../shared_widgets/dialogs/no_hearts_dialog.dart';
@@ -184,7 +187,10 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.sm,
         ),
-        body: LayoutBuilder(
+        body: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            LayoutBuilder(
           builder: (context, constraints) => SingleChildScrollView(
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: constraints.maxHeight),
@@ -245,6 +251,20 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
               ),
             ),
           ),
+        ),
+            // One-shot confetti across the top area, above the content.
+            Positioned(
+              top: -AppSpacing.sm,
+              left: -AppSpacing.lg,
+              right: -AppSpacing.lg,
+              height: 220,
+              child: GameLottie(
+                key: const ValueKey('level-complete-confetti'),
+                role: LottieRole.confettiBurst,
+                fallbackBuilder: (_) => const ConfettiLayer(),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -323,8 +343,13 @@ class _DiceParade extends StatelessWidget {
           builder: (context, _) => Stack(
             alignment: Alignment.center,
             children: [
-              const Positioned.fill(
-                child: CustomPaint(painter: _SparklesPainter()),
+              Positioned.fill(
+                child: GameLottie(
+                  key: const ValueKey('level-complete-sparkles'),
+                  role: LottieRole.sparkles,
+                  fallbackBuilder: (_) =>
+                      const CustomPaint(painter: _SparklesPainter()),
+                ),
               ),
               for (var i = 0; i < values.length; i++)
                 Transform.translate(
