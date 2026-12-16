@@ -291,10 +291,13 @@ class AppAudioService implements AudioService {
   }
 
   Future<void> _stopSfxAndJingles() async {
-    for (final pool in _pools.values) {
+    // Snapshot first: dispose can clear the maps while a stop is awaited.
+    final pools = List<SfxPool>.of(_pools.values);
+    final jingles = List<SoundPlayer>.of(_jingles.values);
+    for (final pool in pools) {
       await pool.stopAll();
     }
-    for (final player in _jingles.values) {
+    for (final player in jingles) {
       try {
         await player.stop();
       } catch (error) {

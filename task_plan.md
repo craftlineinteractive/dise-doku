@@ -214,4 +214,4 @@ debug-only `/dev/ui-gallery` is the only screen.
      controller helpers and all wiring.
 113. **Credits and assets (done)** — register alternates, credits unit test; release APK +1,066,900 bytes.
 114. **Sound lab (done)** — debug route `/dev/sound-lab`, linked from the gallery.
-115. **Tests and device check** — unit, widget, integration, screenshots.
+115. **Tests and device check (in progress)** — unit and widget tests done; integration audio flow done; screenshots and loop gap left.

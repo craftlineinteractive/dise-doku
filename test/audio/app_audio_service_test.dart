@@ -463,6 +463,18 @@ void main() {
       expect(music.playing, isTrue);
     });
 
+    test('dispose during a pending suspend stop does not throw', () async {
+      final factory = FakeSoundPlayerFactory();
+      final service = AppAudioService(playerFactory: factory);
+      await service.preload();
+      service.playSfx(Sfx.tap);
+      service.suspend();
+      service.dispose();
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(factory.players.every((p) => p.disposed), isTrue);
+      expect(service.degraded, isFalse);
+    });
+
     test('dispose is safe twice and stops further sound', () async {
       final factory = FakeSoundPlayerFactory();
       final service = AppAudioService(playerFactory: factory);

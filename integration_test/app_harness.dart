@@ -21,6 +21,7 @@ Future<ProviderContainer> pumpApp(
   required Directory directory,
   Clock? clock,
   Duration settle = const Duration(seconds: 3),
+  List<dynamic> overrides = const [],
 }) async {
   final key = UniqueKey();
   final levels = AssetLevelRepository();
@@ -31,6 +32,7 @@ Future<ProviderContainer> pumpApp(
       key: key,
       overrides: [
         ...boot.overrides(),
+        ...overrides,
         levelRepositoryProvider.overrideWithValue(levels),
         if (clock != null) clockProvider.overrideWithValue(clock),
       ],
