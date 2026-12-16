@@ -215,3 +215,7 @@ debug-only `/dev/ui-gallery` is the only screen.
 113. **Credits and assets (done)** — register alternates, credits unit test; release APK +1,066,900 bytes.
 114. **Sound lab (done)** — debug route `/dev/sound-lab`, linked from the gallery.
 115. **Tests and device check (done)** — unit, widget and integration tests; Sound lab screenshots; loop gap about 86 ms on the emulator.
+
+## Phase 14 — Lottie animation layer
+
+116. **Plan and docs (done)** — `docs/lottie_plan.md`, `docs/lottie_assets.md`; lottie 3.7.0 was already a dependency; no JSON in `row_assets/`, all roles on fallback.
