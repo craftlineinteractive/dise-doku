@@ -110,6 +110,10 @@ class _GamePageState extends ConsumerState<GamePage>
     ]);
   }
 
+  void _preloadTutorialHand() {
+    ref.read(lottieCacheProvider).preload(const [LottieRole.tutorialHand]);
+  }
+
   /// Sets the tutorial overlays after a start or a resume.
   void _afterStart(InProgressGame? saved) {
     final profile = ref.read(profileProvider);
@@ -117,6 +121,7 @@ class _GamePageState extends ConsumerState<GamePage>
         !profile.level1TutorialSeen &&
         (saved == null || saved.level1TutorialActive) &&
         !_tutorialActive) {
+      _preloadTutorialHand();
       setState(() => _tutorialActive = true);
     }
     _maybeStartClearTutorial();
@@ -288,6 +293,7 @@ class _GamePageState extends ConsumerState<GamePage>
     if (widget.level != 12) return;
     if (ref.read(profileProvider).clearDecoysTutorialSeen) return;
     if (_clearTutorialActive) return;
+    _preloadTutorialHand();
     setState(() => _clearTutorialActive = true);
   }
 

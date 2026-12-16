@@ -10,6 +10,8 @@ import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../buttons/game_button.dart';
+import '../lottie/game_lottie.dart';
+import '../lottie/lottie_role.dart';
 import '../panels/game_panel.dart';
 
 /// One spot in the tutorial: a widget to highlight and what to say about it.
@@ -21,8 +23,8 @@ class TutorialStep {
 }
 
 /// Dims the screen, cuts a spotlight around the current target and shows a
-/// speech bubble with a "Got it" button. Hand pointer is drawn in code; the
-/// Lottie slot stays free for the animated hand later.
+/// speech bubble with a "Got it" button. The pointer loops `tutorial_hand`;
+/// the code-drawn bobbing hand is its fallback.
 class TutorialOverlay extends ConsumerStatefulWidget {
   const TutorialOverlay({
     super.key,
@@ -95,7 +97,7 @@ class _TutorialOverlayState extends ConsumerState<TutorialOverlay> {
             Positioned(
               left: spotlight.center.dx - 22,
               top: spotlight.bottom - 6,
-              child: const _BobbingHand(size: 44),
+              child: const TutorialHandPointer(size: 44),
             ),
           Positioned(
             left: AppSpacing.xl,
@@ -154,6 +156,25 @@ class _SpotlightPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SpotlightPainter old) => old.spotlight != spotlight;
+}
+
+/// The tutorial pointer: `tutorial_hand` loops at the spotlight target.
+/// The code-drawn bobbing hand is the fallback. Never takes input.
+class TutorialHandPointer extends StatelessWidget {
+  const TutorialHandPointer({super.key, this.size = 44});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return GameLottie(
+      key: const ValueKey('tutorial-hand'),
+      role: LottieRole.tutorialHand,
+      width: size,
+      height: size,
+      fallbackBuilder: (_) => _BobbingHand(size: size),
+    );
+  }
 }
 
 /// Code-drawn pointing hand, bobbing up and down.

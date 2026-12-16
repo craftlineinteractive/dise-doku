@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../shared_widgets/overlays/tutorial_overlay.dart';
 import '../../../../shared_widgets/panels/game_panel.dart';
 
 /// The forced tutorial of level 12.
@@ -73,6 +74,12 @@ class _ClearDecoysTutorialState extends State<ClearDecoysTutorial> {
                 onTap: widget.onUse,
                 child: const SizedBox.expand(),
               ),
+            ),
+          if (spotlight != null)
+            Positioned(
+              left: spotlight.center.dx - 22,
+              top: spotlight.bottom - 6,
+              child: const TutorialHandPointer(size: 44),
             ),
           Positioned(
             left: AppSpacing.xl,
