@@ -1,8 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/audio/audio_config.dart';
-import '../../../../core/audio/audio_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
@@ -11,11 +8,11 @@ import '../../../../shared_widgets/icons/app_icon.dart';
 
 /// Offers one more hint for a rewarded ad, after the free hint is spent.
 ///
-/// [onWatchAd] runs when the player accepts. The ad layer is still a mock, so
-/// the caller applies the hint at once and says that the ad is not connected.
+/// The dialog closes and [onWatchAd] runs; the caller shows the ad and grants
+/// the hint only when the rewarded ad returns true.
 Future<void> showHintAdDialog(
   BuildContext context, {
-  required VoidCallback onWatchAd,
+  required Future<void> Function() onWatchAd,
 }) {
   return showGameDialog<void>(
     context,
@@ -45,18 +42,9 @@ Future<void> showHintAdDialog(
               variant: GameButtonVariant.gold,
               expand: true,
               semanticLabel: l10n.commonWatchAd,
-              onPressed: () async {
-                final audio = ProviderScope.containerOf(
-                  dialogContext,
-                  listen: false,
-                ).read(audioServiceProvider);
+              onPressed: () {
                 close();
-                // The debug fake ad stands in for a rewarded ad: audio stays
-                // suspended for its short run, then the reward is handed over.
-                await audio.runSuspended(() async {
-                  await Future<void>.delayed(AudioConfig.debugAdDuration);
-                  onWatchAd();
-                });
+                onWatchAd();
               },
             ),
             const SizedBox(height: AppSpacing.sm),

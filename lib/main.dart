@@ -11,6 +11,8 @@ import 'core/feedback/audio_ui_feedback.dart';
 import 'core/feedback/haptic_ui_feedback.dart';
 import 'core/feedback/ui_feedback_provider.dart';
 import 'core/routing/app_router.dart';
+import 'core/theme/app_colors.dart';
+import 'core/theme/app_spacing.dart';
 import 'core/theme/app_theme.dart';
 import 'core/time/clock_provider.dart';
 import 'features/game/application/game_controller.dart';
@@ -21,6 +23,8 @@ import 'l10n/app_localizations.dart';
 import 'l10n/locale_override.dart';
 import 'l10n/locale_resolution.dart';
 import 'shared_widgets/ads/banner_host.dart';
+import 'shared_widgets/buttons/game_button.dart';
+import 'shared_widgets/panels/game_panel.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -129,13 +133,58 @@ class _DiceDokuAppState extends ConsumerState<DiceDokuApp>
         return MediaQuery.withClampedTextScaling(
           minScaleFactor: 1.0,
           maxScaleFactor: 1.5,
-          child: Column(
+          child: Stack(
             children: [
-              Expanded(child: child ?? const SizedBox.shrink()),
-              // The one banner of the app: above the navigator, below every
-              // route, dialog and sheet.
-              BannerHost(router: _router),
+              Column(
+                children: [
+                  Expanded(child: child ?? const SizedBox.shrink()),
+                  // The one banner of the app: above the navigator, below
+                  // every route, dialog and sheet.
+                  BannerHost(router: _router),
+                ],
+              ),
+              const _AdLoadingOverlay(),
             ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Non-dismissable "Loading ad..." layer while a rewarded ad is not ready.
+class _AdLoadingOverlay extends ConsumerWidget {
+  const _AdLoadingOverlay();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final controller = ref.watch(adLoadingProvider);
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        if (!controller.visible) return const SizedBox.shrink();
+        final l10n = context.l10n;
+        return Positioned.fill(
+          child: ColoredBox(
+            color: AppColors.barrier,
+            child: Center(
+              child: GamePanel(
+                padding: const EdgeInsets.all(AppSpacing.xl),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(l10n.adLoading),
+                    const SizedBox(height: AppSpacing.md),
+                    GameButton(
+                      label: l10n.commonCancel,
+                      variant: GameButtonVariant.ghost,
+                      size: GameButtonSize.small,
+                      onPressed: controller.cancel,
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         );
       },

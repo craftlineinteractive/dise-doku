@@ -9,7 +9,8 @@ import '../../core/time/clock_provider.dart';
 import '../../features/hearts/application/hearts_controller.dart';
 import '../../features/hearts/domain/heart_rules.dart';
 import '../../features/profile/application/economy_service.dart';
-import '../../core/ads/rewarded_ad_seam.dart';
+import '../../core/ads/ads_providers.dart';
+import '../../core/ads/rewarded_ad_service.dart';
 import '../../l10n/locale_override.dart';
 import '../buttons/game_button.dart';
 import '../feedback/game_toast.dart';
@@ -143,15 +144,18 @@ class _LiveNoHeartsDialogState extends ConsumerState<_LiveNoHeartsDialog> {
     if (_busy) return;
     _busy = true;
     final ok = await ref
-        .read(rewardedAdProvider)
-        .show(placement: 'heartRefill');
+        .read(rewardedAdServiceProvider)
+        .showRewarded(RewardPlacement.heartRefill);
     if (!mounted) return;
     _busy = false;
     if (!ok) {
-      showGameToast(context, context.l10n.commonAdPlaying);
+      showGameToast(context, context.l10n.toastAdNotAvailable);
       return;
     }
-    ref.read(heartsProvider.notifier).addHeart();
+    final millis = ref.read(clockProvider).now().toUtc().millisecondsSinceEpoch;
+    ref
+        .read(heartsProvider.notifier)
+        .addHeart(grantId: 'ad-heart-$millis');
   }
 
   void _refill() {

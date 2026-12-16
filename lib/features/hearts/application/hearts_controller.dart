@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/config/game_economy_config.dart';
 import '../../../core/feedback/app_game_events.dart';
 import '../../../core/time/clock_provider.dart';
 import '../../profile/application/profile_controller.dart';
@@ -51,11 +52,25 @@ class HeartsController extends Notifier<HeartState> {
   }
 
   /// Adds hearts (rewarded ad: 1 heart). Returns true when a heart was added.
-  bool addHeart({int amount = 1}) {
+  /// With [grantId], the same grant pays only once.
+  bool addHeart({int amount = 1, String? grantId}) {
+    final profile = ref.read(profileProvider);
+    if (grantId != null && profile.hasGrant(grantId)) return false;
     final synced = HeartRules.sync(state, _nowUtc);
     final next = HeartRules.addHeart(synced, _nowUtc, amount: amount);
     if (next == synced) return false;
-    _commit(next);
+    if (grantId == null) {
+      _commit(next);
+      return true;
+    }
+    final grants = [...profile.recentGrants, grantId];
+    if (grants.length > GameEconomyConfig.recentGrantsLimit) {
+      grants.removeRange(0, grants.length - GameEconomyConfig.recentGrantsLimit);
+    }
+    ref
+        .read(profileProvider.notifier)
+        .commit(profile.copyWith(hearts: next, recentGrants: grants));
+    ref.read(profileProvider.notifier).flush();
     return true;
   }
 

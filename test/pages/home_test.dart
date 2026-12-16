@@ -1,4 +1,5 @@
-import 'package:disedoku/core/ads/rewarded_ad_seam.dart';
+import 'package:disedoku/core/ads/ads_providers.dart';
+import 'package:disedoku/core/ads/rewarded_ad_service.dart';
 import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/core/time/clock_provider.dart';
 import 'package:disedoku/features/game/presentation/widgets/game_hud.dart';
@@ -9,16 +10,28 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'pages_test_helpers.dart';
 
-class _FakeAd implements RewardedAdSeam {
+class _FakeAd implements RewardedAdService {
   _FakeAd(this.result);
   final bool result;
-  final List<String> placements = [];
+  final List<RewardPlacement> placements = [];
 
   @override
-  Future<bool> show({required String placement}) async {
+  Future<bool> showRewarded(RewardPlacement placement) async {
     placements.add(placement);
     return result;
   }
+
+  @override
+  DateTime? get lastEndedUtc => null;
+
+  @override
+  Future<void> preload() async {}
+
+  @override
+  void handleLifecycle(bool foreground) {}
+
+  @override
+  void dispose() {}
 }
 
 void main() {
@@ -136,7 +149,7 @@ void main() {
       AppRoutes.homePath,
       overrides: [
         clockProvider.overrideWithValue(TestClockSource(t0).clock),
-        rewardedAdProvider.overrideWithValue(ad),
+        rewardedAdServiceProvider.overrideWithValue(ad),
         initialProfileProvider.overrideWithValue(
           testProfile(
             currentLevel: 11,
@@ -153,7 +166,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(ad.placements, ['heartRefill']);
+    expect(ad.placements, [RewardPlacement.heartRefill]);
     expect(find.text('A heart is back'), findsOneWidget);
     expect(find.text('PLAY'), findsWidgets);
 

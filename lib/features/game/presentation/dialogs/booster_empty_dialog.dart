@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/ads/rewarded_ad_seam.dart';
+import '../../../../core/ads/ads_providers.dart';
+import '../../../../core/ads/rewarded_ad_service.dart';
 import '../../../../core/config/game_economy_config.dart';
+import '../../../../core/time/clock_provider.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../l10n/locale_override.dart';
@@ -64,15 +66,22 @@ class _BoosterEmptyBodyState extends ConsumerState<_BoosterEmptyBody> {
     if (_busy) return;
     _busy = true;
     final ok = await ref
-        .read(rewardedAdProvider)
-        .show(placement: 'boosterRefill');
+        .read(rewardedAdServiceProvider)
+        .showRewarded(RewardPlacement.boosterRefill);
     if (!mounted) return;
     if (!ok) {
       _busy = false;
-      showGameToast(context, context.l10n.commonAdPlaying);
+      showGameToast(context, context.l10n.toastAdNotAvailable);
       return;
     }
-    ref.read(economyServiceProvider).addBooster(widget.kind, 1);
+    final millis = ref.read(clockProvider).now().toUtc().millisecondsSinceEpoch;
+    ref
+        .read(economyServiceProvider)
+        .addBooster(
+          widget.kind,
+          1,
+          grantId: 'ad-boost-${widget.kind.name}-$millis',
+        );
     Navigator.of(context).pop();
     widget.onAcquired?.call();
   }

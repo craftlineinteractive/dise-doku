@@ -1,8 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/ads/ads_providers.dart';
+import '../../../../core/ads/rewarded_ad_service.dart';
 import '../../../../core/config/game_economy_config.dart';
 import '../../../../core/feedback/app_game_events.dart';
 import '../../../../core/routing/app_navigation.dart';
@@ -367,11 +368,13 @@ class _GamePageState extends ConsumerState<GamePage>
       }
       showHintAdDialog(
         context,
-        onWatchAd: () {
-          // Debug builds fake the ad and hand over the hint. Release builds
-          // have no ad layer yet, so they say that the ad is not available.
-          if (kReleaseMode) {
-            showGameToast(context, context.l10n.commonAdPlaying);
+        onWatchAd: () async {
+          final ok = await ref
+              .read(rewardedAdServiceProvider)
+              .showRewarded(RewardPlacement.hint);
+          if (!mounted) return;
+          if (!ok) {
+            showGameToast(context, context.l10n.toastAdNotAvailable);
             return;
           }
           if (_controller.useHintAfterReward()) _hintPlaced();

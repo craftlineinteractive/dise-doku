@@ -1,4 +1,5 @@
-import 'package:disedoku/core/ads/rewarded_ad_seam.dart';
+import 'package:disedoku/core/ads/ads_providers.dart';
+import 'package:disedoku/core/ads/rewarded_ad_service.dart';
 import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/features/game/application/game_controller.dart';
 import 'package:disedoku/features/game/domain/domain.dart';
@@ -12,16 +13,28 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'pages_test_helpers.dart';
 
-class _FakeAd implements RewardedAdSeam {
+class _FakeAd implements RewardedAdService {
   _FakeAd(this.result);
   final bool result;
-  final List<String> placements = [];
+  final List<RewardPlacement> placements = [];
 
   @override
-  Future<bool> show({required String placement}) async {
+  Future<bool> showRewarded(RewardPlacement placement) async {
     placements.add(placement);
     return result;
   }
+
+  @override
+  DateTime? get lastEndedUtc => null;
+
+  @override
+  Future<void> preload() async {}
+
+  @override
+  void handleLifecycle(bool foreground) {}
+
+  @override
+  void dispose() {}
 }
 
 /// Builds a profile with the given booster counts and coins.
@@ -123,7 +136,7 @@ void main() {
       tester,
       AppRoutes.gameFor(7),
       overrides: [
-        rewardedAdProvider.overrideWithValue(ad),
+        rewardedAdServiceProvider.overrideWithValue(ad),
         initialProfileProvider.overrideWithValue(_profile(undo: 0)),
       ],
     );
@@ -142,7 +155,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
 
-    expect(ad.placements, ['boosterRefill']);
+    expect(ad.placements, [RewardPlacement.boosterRefill]);
     // One ad gave one undo and it was used right away.
     expect(container.read(profileProvider).boosterCount(BoosterKind.undo), 0);
     await flushToasts(tester);
@@ -154,7 +167,7 @@ void main() {
       tester,
       AppRoutes.gameFor(7),
       overrides: [
-        rewardedAdProvider.overrideWithValue(ad),
+        rewardedAdServiceProvider.overrideWithValue(ad),
         initialProfileProvider.overrideWithValue(_profile(undo: 0)),
       ],
     );
@@ -165,9 +178,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('Not enough coins'), findsNothing);
-    expect(find.text('Ad is not connected in this build'), findsOneWidget);
+    expect(find.text('Ad not available, try again later'), findsOneWidget);
     final container = ProviderScope.containerOf(
-      tester.element(find.text('Ad is not connected in this build')),
+      tester.element(find.text('Ad not available, try again later')),
     );
     expect(container.read(profileProvider).boosterCount(BoosterKind.undo), 0);
     await flushToasts(tester);

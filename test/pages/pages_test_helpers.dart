@@ -1,4 +1,6 @@
 import 'package:clock/clock.dart';
+import 'package:disedoku/core/ads/ads_mode.dart';
+import 'package:disedoku/core/ads/ads_providers.dart';
 import 'package:disedoku/core/routing/app_router.dart';
 import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/core/theme/app_text_styles.dart';
@@ -25,7 +27,11 @@ Widget routerApp({
   List<dynamic> overrides = const [],
 }) {
   return ProviderScope(
-    overrides: overrides.cast(),
+    // Widget tests never touch the ad SDK unless a test asks for a mode.
+    overrides: [
+      adsModeProvider.overrideWithValue(AdsMode.fake),
+      ...overrides.cast(),
+    ],
     child: _TestApp(initialLocation: initialLocation, textScale: textScale),
   );
 }
