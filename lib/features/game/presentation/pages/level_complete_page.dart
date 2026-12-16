@@ -18,6 +18,7 @@ import '../../../../shared_widgets/dialogs/reward_dialog.dart';
 import '../../../../shared_widgets/feedback/confetti_layer.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/lottie/game_lottie.dart';
+import '../../../../shared_widgets/lottie/lottie_cache.dart';
 import '../../../../shared_widgets/lottie/lottie_role.dart';
 import '../../../../shared_widgets/panels/game_panel.dart';
 import '../../../../core/time/clock_provider.dart';
@@ -66,6 +67,9 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
   );
 
   bool _opening = false;
+
+  /// True while the Lottie chest plays its one-shot open animation.
+  bool _playChest = false;
 
   @override
   void initState() {
@@ -136,11 +140,29 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
 
     _chestBob.stop();
     setState(() => _opening = true);
+    final composition = ref.read(forceLottieFallbackProvider)
+        ? null
+        : await ref.read(lottieCacheProvider).composition(LottieRole.chestOpen);
+    if (!mounted) return;
+    if (composition != null) {
+      // The one-shot Lottie plays; the reward opens from onCompleted.
+      setState(() => _playChest = true);
+      return;
+    }
+    // Fallback: the existing code-drawn open animation, same timing as before.
     if (!ref.read(settingsProvider).reduceMotion) {
       await _open.forward(from: 0);
     }
     if (!mounted) return;
+    await _finishChestOpen();
+  }
 
+  void _onChestLottieCompleted() {
+    if (!mounted || !_opening || !_playChest) return;
+    _finishChestOpen();
+  }
+
+  Future<void> _finishChestOpen() async {
     // One atomic transaction: consumes one pending chest, credits the reward
     // and increments chestsOpened.
     final result = ref.read(economyServiceProvider).openChest(widget.level);
@@ -160,7 +182,10 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
       claimLabel: context.l10n.commonGotIt,
     );
     if (!mounted) return;
-    setState(() => _opening = false);
+    setState(() {
+      _opening = false;
+      _playChest = false;
+    });
     // The next bar starts right away.
     _startChestBob();
   }
@@ -211,6 +236,8 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
                     ready: chestReady,
                     bob: _chestBob,
                     openProgress: _open,
+                    playLottie: _playChest,
+                    onLottieCompleted: _onChestLottieCompleted,
                     onTap: chestReady ? _openChest : null,
                   ),
                   const SizedBox(height: AppSpacing.md),
@@ -384,6 +411,8 @@ class _ChestCard extends StatelessWidget {
     required this.ready,
     required this.bob,
     required this.openProgress,
+    required this.playLottie,
+    required this.onLottieCompleted,
     required this.onTap,
   });
 
@@ -392,6 +421,8 @@ class _ChestCard extends StatelessWidget {
   final bool ready;
   final Animation<double> bob;
   final Animation<double> openProgress;
+  final bool playLottie;
+  final VoidCallback onLottieCompleted;
   final VoidCallback? onTap;
 
   @override
@@ -413,7 +444,17 @@ class _ChestCard extends StatelessWidget {
       status = l10n.chestLevelsToChest(remaining);
     }
 
-    Widget chest = ChestArt(size: 54);
+    // First frame is the idle chest; one shot plays on "Tap to open".
+    // The code-drawn ChestArt and the _open scale are the fallback.
+    Widget chest = GameLottie(
+      key: const ValueKey('chest-open-lottie'),
+      role: LottieRole.chestOpen,
+      play: playLottie,
+      width: 54,
+      height: 54,
+      onCompleted: onLottieCompleted,
+      fallbackBuilder: (_) => const ChestArt(size: 54),
+    );
     if (ready) {
       chest = AnimatedBuilder(
         animation: Listenable.merge([bob, openProgress]),
