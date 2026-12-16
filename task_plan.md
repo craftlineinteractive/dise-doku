@@ -222,3 +222,5 @@ debug-only `/dev/ui-gallery` is the only screen.
 117. **GameLottie widget and cache (done)** — `LottieCache`, `LottiePolicy`, `GameLottie` and their unit/widget tests.
 118. **Integration points (done)** — confetti/sparkles, chest, reward coins, heart break/refill, tutorial hand; each keeps its code-drawn fallback.
 119. **Lottie lab (done)** — `/dev/lottie-lab` with status, metadata, preview, play/loop/scrub, force fallback, reduce motion, background, live counter.
+120. **Tests (done)** — role table test, lab split below 300 lines, full `flutter test` (one golden regenerated and viewed), emulator integration with and without `FORCE_LOTTIE_FALLBACK`.
+121. **Performance check (pending)** — profile-mode 64-frame windows for the five scenes; `docs/lottie_performance.md`.

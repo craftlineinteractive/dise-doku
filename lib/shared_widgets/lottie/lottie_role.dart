@@ -46,7 +46,6 @@ enum LottieRole {
     required this.label,
     required this.mode,
     this.maxDurationMs,
-    this.isOptional = true,
   });
 
   /// File base name without the `.json` extension.
@@ -57,7 +56,7 @@ enum LottieRole {
   final int? maxDurationMs;
 
   /// All roles are optional and fall back when missing.
-  final bool isOptional;
+  bool get isOptional => true;
 
   /// Asset path from [AppAssets.lottie].
   String get assetPath => switch (this) {
