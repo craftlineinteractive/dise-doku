@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/purchases/product_catalog.dart';
+import '../../../../core/purchases/purchase_models.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -7,77 +9,113 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/panels/game_panel.dart';
-import '../../data/mock/shop_catalog_mock.dart';
 import '../shop_copy.dart';
 import 'product_art.dart';
 
-/// One product row: art, title, subtitle, optional flat corner badge and the
-/// price button. Reused by every shop tab.
-class ShopItemCard extends StatelessWidget {
-  const ShopItemCard({super.key, required this.item, required this.onBuy});
+enum ProductCardState { ready, buying, pending, owned, unavailable }
 
-  final ShopItemVisual item;
+/// One product row: art, title, subtitle, reward summary, optional corner
+/// badge and the store price button. The price always comes from the store.
+class ShopItemCard extends StatelessWidget {
+  const ShopItemCard({
+    super.key,
+    required this.spec,
+    required this.product,
+    required this.cardState,
+    required this.onBuy,
+  });
+
+  final ProductSpec spec;
+  final StoreProduct? product;
+  final ProductCardState cardState;
   final VoidCallback onBuy;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final title = shopCopyTitle(l10n, item.copy);
-    final subtitle = shopCopySubtitle(l10n, item.copy);
-    final badge = item.badge ? shopCopyBadge(l10n, item.copy) : null;
-    final price = item.priceLabel ?? l10n.shopPriceCoins(item.coinPrice ?? 0);
+    final title = shopSpecTitle(l10n, spec);
+    final subtitle = shopSpecSubtitle(l10n, spec);
+    final badge = shopSpecBadge(l10n, spec);
+    final reward = shopSpecReward(l10n, spec);
+    final price = product?.priceLabel ?? '';
+    final dimmed =
+        cardState == ProductCardState.unavailable ||
+        cardState == ProductCardState.owned;
 
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        GamePanel(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Row(
-            children: [
-              ProductArt(item: item),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.sectionTitle.copyWith(
-                        fontSize: 17,
-                        color: AppColors.navy,
+    final (label, enabled, loading) = switch (cardState) {
+      ProductCardState.ready => (price, true, false),
+      ProductCardState.buying => (price, false, true),
+      ProductCardState.pending => (l10n.shopWaitingForPayment, false, false),
+      ProductCardState.owned => (l10n.shopOwned, false, false),
+      ProductCardState.unavailable => (l10n.shopNotAvailable, false, false),
+    };
+
+    return Opacity(
+      opacity: dimmed ? 0.55 : 1,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          GamePanel(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Row(
+              children: [
+                ProductArt(spec: spec),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.sectionTitle.copyWith(
+                          fontSize: 17,
+                          color: AppColors.navy,
+                        ),
                       ),
-                    ),
-                    Text(
-                      subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.caption.copyWith(
-                        color: AppColors.navy.withValues(alpha: 0.65),
+                      Text(
+                        subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.caption.copyWith(
+                          color: AppColors.navy.withValues(alpha: 0.65),
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    GameButton(
-                      label: price,
-                      size: GameButtonSize.small,
-                      variant: item.kind == ShopItemKind.coinPack
-                          ? GameButtonVariant.secondary
-                          : GameButtonVariant.primary,
-                      expand: true,
-                      semanticLabel: '$title, $price',
-                      onPressed: onBuy,
-                    ),
-                  ],
+                      const SizedBox(height: 2),
+                      Text(
+                        reward,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.caption.copyWith(
+                          color: AppColors.green,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      GameButton(
+                        label: label,
+                        size: GameButtonSize.small,
+                        variant: spec.shopTab == ShopTab.coins
+                            ? GameButtonVariant.secondary
+                            : GameButtonVariant.primary,
+                        expand: true,
+                        isLoading: loading,
+                        isDisabled: !enabled,
+                        semanticLabel: enabled ? '$title, $label' : label,
+                        onPressed: enabled ? onBuy : null,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        if (badge != null)
-          Positioned(top: -8, right: 12, child: _Badge(text: badge)),
-      ],
+          if (badge != null)
+            Positioned(top: -8, right: 12, child: _Badge(text: badge)),
+        ],
+      ),
     );
   }
 }

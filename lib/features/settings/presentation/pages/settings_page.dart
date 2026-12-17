@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/purchases/purchase_providers.dart';
 import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -13,10 +14,12 @@ import '../../../../shared_widgets/dialogs/confirm_dialog.dart';
 import '../../../../shared_widgets/dialogs/info_dialog.dart';
 import '../../../../shared_widgets/feedback/game_toast.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
+import '../../../../shared_widgets/indicators/game_loader.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/layout/page_header.dart';
 import '../../../../shared_widgets/motion/staggered_entrance.dart';
 import '../../../../shared_widgets/panels/game_panel.dart';
+import '../../../../shared_widgets/purchases/restore_feedback.dart';
 import '../../../profile/application/profile_controller.dart';
 import '../../application/settings_controller.dart';
 import '../widgets/language_sheet.dart';
@@ -24,11 +27,32 @@ import '../widgets/privacy_options_row.dart';
 import '../widgets/settings_row.dart';
 
 /// Settings: audio toggles, legal links, credits and reset.
-class SettingsPage extends ConsumerWidget {
+class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends ConsumerState<SettingsPage> {
+  bool _restoring = false;
+
+  Future<void> _restore() async {
+    if (_restoring) return;
+    setState(() => _restoring = true);
+    final service = ref.read(purchaseServiceProvider);
+    final result = await service.restore();
+    if (!mounted) return;
+    setState(() => _restoring = false);
+    await showRestoreResultToast(
+      context,
+      result,
+      count: service.lastRestoreCount,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
     final controller = ref.read(settingsProvider.notifier);
     final animate = !settings.reduceMotion;
@@ -115,10 +139,9 @@ class SettingsPage extends ConsumerWidget {
                   SettingsRow(
                     icon: AppIconType.shop,
                     label: l10n.settingsRestore,
-                    onTap: () => showGameToast(
-                      context,
-                      l10n.toastStoreNotConnected,
-                    ),
+                    subtitle: _restoring ? l10n.shopRestoring : null,
+                    trailing: _restoring ? const GameLoader(size: 20) : null,
+                    onTap: _restoring ? null : _restore,
                   ),
                   const PrivacyOptionsRow(),
                   SettingsRow(

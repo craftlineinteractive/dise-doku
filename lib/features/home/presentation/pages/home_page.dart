@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/game_economy_config.dart';
+import '../../../../core/purchases/purchase_providers.dart';
 import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -103,6 +104,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   Widget build(BuildContext context) {
     final profile = ref.watch(profileProvider);
+    final ownsNoAds = ref.watch(ownedEntitlementsProvider).contains('remove_ads');
     final hearts = ref.watch(heartsProvider);
     // One tick per second while home is on screen and in the foreground.
     ref.watch(heartTickerProvider);
@@ -201,11 +203,15 @@ class _HomePageState extends ConsumerState<HomePage> {
                     label: context.l10n.homeShop,
                     onPressed: () => context.goShop(),
                   ),
-                  HomeRoundAction(
-                    icon: AppIconType.noAds,
-                    label: context.l10n.homeNoAds,
-                    onPressed: () => context.goShop(),
-                  ),
+                  if (!ownsNoAds)
+                    HomeRoundAction(
+                      icon: AppIconType.noAds,
+                      label: context.l10n.homeNoAds,
+                      onPressed: () => context.goShop(
+                        tab: 'special',
+                        product: 'remove_ads',
+                      ),
+                    ),
                 ],
               ),
             ),

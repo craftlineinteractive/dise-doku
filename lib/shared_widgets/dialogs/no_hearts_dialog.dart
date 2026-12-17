@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/config/game_economy_config.dart';
+import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -33,6 +35,7 @@ class NoHeartsDialog extends StatelessWidget {
     this.onWatchAd,
     this.onRefill,
     this.onClose,
+    this.onUnlimitedHearts,
     this.refillCost = GameEconomyConfig.heartRefillPrice,
   });
 
@@ -43,6 +46,7 @@ class NoHeartsDialog extends StatelessWidget {
   final VoidCallback? onWatchAd;
   final VoidCallback? onRefill;
   final VoidCallback? onClose;
+  final VoidCallback? onUnlimitedHearts;
   final int refillCost;
 
   @override
@@ -72,6 +76,16 @@ class NoHeartsDialog extends StatelessWidget {
           expand: true,
           onPressed: onRefill,
         ),
+        if (onUnlimitedHearts != null) ...[
+          const SizedBox(height: AppSpacing.md),
+          GameButton(
+            label: context.l10n.shopHeartsTitle,
+            variant: GameButtonVariant.secondary,
+            size: GameButtonSize.small,
+            expand: true,
+            onPressed: onUnlimitedHearts,
+          ),
+        ],
         const SizedBox(height: AppSpacing.md),
         GameButton(
           label: context.l10n.commonNotNow,
@@ -170,6 +184,14 @@ class _LiveNoHeartsDialogState extends ConsumerState<_LiveNoHeartsDialog> {
     widget.onStart?.call();
   }
 
+  void _openUnlimitedHearts() {
+    final router = GoRouter.of(context);
+    Navigator.of(context).pop();
+    router.go(
+      AppRoutes.shopFor(tab: 'special', product: 'unlimited_hearts_24h'),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -238,6 +260,14 @@ class _LiveNoHeartsDialogState extends ConsumerState<_LiveNoHeartsDialog> {
             variant: GameButtonVariant.primary,
             expand: true,
             onPressed: _refill,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          GameButton(
+            label: l10n.shopHeartsTitle,
+            variant: GameButtonVariant.secondary,
+            size: GameButtonSize.small,
+            expand: true,
+            onPressed: _openUnlimitedHearts,
           ),
         ],
         const SizedBox(height: AppSpacing.md),

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show GlobalKey, NavigatorObserver, NavigatorState;
 import 'package:go_router/go_router.dart';
 
+import '../purchases/product_catalog.dart' show ShopTab;
 import '../../features/dev_gallery/dev_gallery_screen.dart';
 import '../../features/dev_gallery/level_lab_page.dart';
 import '../../features/dev_gallery/lottie_lab_page.dart';
@@ -77,7 +78,19 @@ GoRouter buildAppRouter({
       gameRoute(
         path: AppRoutes.shopPath,
         name: AppRoutes.shop,
-        builder: (context) => const ShopPage(),
+        stateBuilder: (context, state) {
+          final tabRaw = state.uri.queryParameters['tab'];
+          final tab = switch (tabRaw) {
+            'boosters' => ShopTab.boosters,
+            'special' => ShopTab.special,
+            'coins' => ShopTab.coins,
+            _ => null,
+          };
+          return ShopPage(
+            initialTab: tab,
+            focusProductId: state.uri.queryParameters['product'],
+          );
+        },
       ),
       gameRoute(
         path: AppRoutes.creditsPath,

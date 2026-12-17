@@ -47,7 +47,9 @@ class PurchaseService {
   final Set<String> pendingProductIds = {};
   bool _restoring = false;
   int _restoreRestored = 0;
+  int _lastRestoreCount = 0;
 
+  int get lastRestoreCount => _lastRestoreCount;
   Stream<PurchaseOutcome> get outcomes => _outcomes.stream;
 
   void _warn(String message) => (onWarning ?? debugPrint)(message);
@@ -250,6 +252,7 @@ class PurchaseService {
     _restoreRestored = 0;
     try {
       if (!await gateway.isAvailable()) {
+        _lastRestoreCount = 0;
         _emit(const PurchaseRestoreCompleted(0, unavailable: true));
         return RestoreResult.unavailable;
       }
@@ -259,11 +262,13 @@ class PurchaseService {
       await Future<void>.delayed(restoreSettle);
       await waitIdle();
       final count = _restoreRestored;
+      _lastRestoreCount = count;
       final result = count > 0 ? RestoreResult.restored : RestoreResult.nothing;
       _emit(PurchaseRestoreCompleted(count));
       return result;
     } catch (error) {
       _warn('Purchases: restore failed: $error');
+      _lastRestoreCount = 0;
       return RestoreResult.failed;
     } finally {
       _restoring = false;

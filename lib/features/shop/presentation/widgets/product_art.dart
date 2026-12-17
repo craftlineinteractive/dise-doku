@@ -1,19 +1,34 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/purchases/product_catalog.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
 import '../../../../shared_widgets/icons/coin_shape.dart';
 import '../../../../shared_widgets/icons/heart_shape.dart';
-import '../../data/mock/shop_catalog_mock.dart';
 
-/// Flat product illustration: coin stack, booster icon, crossed-out ad icon or
-/// a heart with an infinity mark. One solid fill per kind, no border.
+enum _ArtKind { coinPack, boosterBundle, removeAds, unlimitedHearts }
+
+/// Flat product illustration reused by every card: coin stack, booster icon,
+/// crossed-out ad icon or a heart with an infinity mark.
 class ProductArt extends StatelessWidget {
-  const ProductArt({super.key, required this.item, this.size = 76});
+  const ProductArt({super.key, required this.spec, this.size = 76});
 
-  final ShopItemVisual item;
+  final ProductSpec spec;
   final double size;
+
+  _ArtKind get _kind => switch (spec.rewardSpec) {
+    CoinsReward() => _ArtKind.coinPack,
+    BoosterBundleReward() => _ArtKind.boosterBundle,
+    RemoveAdsReward() => _ArtKind.removeAds,
+    UnlimitedHeartsReward() => _ArtKind.unlimitedHearts,
+  };
+
+  AppIconType get _icon => switch (_kind) {
+    _ArtKind.boosterBundle => AppIconType.undo,
+    _ArtKind.removeAds => AppIconType.noAds,
+    _ => AppIconType.coinOrStar,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -28,16 +43,16 @@ class ProductArt extends StatelessWidget {
     );
   }
 
-  Color get _fill => switch (item.kind) {
-        ShopItemKind.coinPack => AppColors.gold,
-        ShopItemKind.boosterBundle => AppColors.blue,
-        ShopItemKind.removeAds => AppColors.green,
-        ShopItemKind.unlimitedHearts => AppColors.red,
-      };
+  Color get _fill => switch (_kind) {
+    _ArtKind.coinPack => AppColors.gold,
+    _ArtKind.boosterBundle => AppColors.blue,
+    _ArtKind.removeAds => AppColors.green,
+    _ArtKind.unlimitedHearts => AppColors.red,
+  };
 
   Widget _child(double size) {
-    switch (item.kind) {
-      case ShopItemKind.coinPack:
+    switch (_kind) {
+      case _ArtKind.coinPack:
         return SizedBox(
           width: size * 0.62,
           height: size * 0.52,
@@ -61,13 +76,13 @@ class ProductArt extends StatelessWidget {
             ],
           ),
         );
-      case ShopItemKind.boosterBundle:
-        return AppIcon(item.icon, size: size * 0.44, color: AppColors.white);
-      case ShopItemKind.removeAds:
+      case _ArtKind.boosterBundle:
+        return AppIcon(_icon, size: size * 0.44, color: AppColors.white);
+      case _ArtKind.removeAds:
         return Stack(
           alignment: Alignment.center,
           children: [
-            AppIcon(item.icon, size: size * 0.44, color: AppColors.white),
+            AppIcon(_icon, size: size * 0.44, color: AppColors.white),
             Transform.rotate(
               angle: -0.7,
               child: Container(
@@ -81,7 +96,7 @@ class ProductArt extends StatelessWidget {
             ),
           ],
         );
-      case ShopItemKind.unlimitedHearts:
+      case _ArtKind.unlimitedHearts:
         return Stack(
           clipBehavior: Clip.none,
           alignment: Alignment.center,

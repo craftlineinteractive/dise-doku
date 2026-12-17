@@ -31,6 +31,16 @@ abstract final class AppRoutes {
   /// `/game/7` for level 7.
   static String gameFor(int level) => '/game/$level';
 
+  /// `/shop` with an optional tab and focused product.
+  static String shopFor({String? tab, String? product}) {
+    final query = <String, String>{};
+    if (tab != null) query['tab'] = tab;
+    if (product != null) query['product'] = product;
+    return query.isEmpty
+        ? shopPath
+        : Uri(path: shopPath, queryParameters: query).toString();
+  }
+
   /// `/level-complete/7` for the screen after level 7.
   static String levelCompleteFor(int level) => '/level-complete/$level';
 }
