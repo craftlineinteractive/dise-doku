@@ -107,3 +107,13 @@ Rules:
 - No cloud save: a reinstall clears all progress.
 - Time zone changes can move the local date; claiming uses the local calendar
   date and never pays twice for the same date string.
+
+## Extra moves heart refund
+
+When `+3 moves (ad)` succeeds after a loss on level 11 or higher, the heart
+that this loss deducted is refunded once with the grant id
+`extra-moves-<level>-<attemptId>`. The refund works even when hearts changed
+or refilled in the meantime and never exceeds the maximum (a full heart bar
+stays full; the grant is still recorded). If the ad fails, nothing changes:
+the heart stays lost and the dialog stays open. The Lose dialog hides the
+option once it was used in that level attempt.

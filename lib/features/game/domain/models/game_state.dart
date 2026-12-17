@@ -76,6 +76,7 @@ class GameState extends Equatable {
     required Map<Position, PlacedDie> dice,
     required List<TrayStack> tray,
     this.movesUsed = 0,
+    this.bonusMoves = 0,
     Set<String> revealedClueIds = const {},
     List<GameSnapshot> history = const [],
     this.status = GameStatus.playing,
@@ -88,6 +89,10 @@ class GameState extends Equatable {
   final Map<Position, PlacedDie> dice;
   final List<TrayStack> tray;
   final int movesUsed;
+
+  /// Extra moves granted by a rewarded ad after a loss. Kept in the save so
+  /// a restored game keeps its remaining moves.
+  final int bonusMoves;
   final Set<String> revealedClueIds;
   final List<GameSnapshot> history;
   final GameStatus status;
@@ -95,7 +100,7 @@ class GameState extends Equatable {
   /// Moves left, or null when the level has no move limit.
   int? get movesLeft {
     final limit = level.moveLimit;
-    return limit == null ? null : limit - movesUsed;
+    return limit == null ? null : limit - movesUsed + bonusMoves;
   }
 
   /// True when the level has no move limit, so the player can never lose on
@@ -140,6 +145,7 @@ class GameState extends Equatable {
     Map<Position, PlacedDie>? dice,
     List<TrayStack>? tray,
     int? movesUsed,
+    int? bonusMoves,
     Set<String>? revealedClueIds,
     List<GameSnapshot>? history,
     GameStatus? status,
@@ -148,6 +154,7 @@ class GameState extends Equatable {
     dice: dice ?? this.dice,
     tray: tray ?? this.tray,
     movesUsed: movesUsed ?? this.movesUsed,
+    bonusMoves: bonusMoves ?? this.bonusMoves,
     revealedClueIds: revealedClueIds ?? this.revealedClueIds,
     history: history ?? this.history,
     status: status ?? this.status,
@@ -159,6 +166,7 @@ class GameState extends Equatable {
     'dice': [for (final entry in dice.entries) GameSnapshot._dieJson(entry.key, entry.value)],
     'tray': [for (final stack in tray) stack.toJson()],
     'movesUsed': movesUsed,
+    'bonusMoves': bonusMoves,
     'revealedClueIds': revealedClueIds.toList(),
     'history': [for (final snapshot in history) snapshot.toJson()],
     'status': status.name,
@@ -193,6 +201,7 @@ class GameState extends Equatable {
           TrayStack.fromJson(entry as Map<String, Object?>),
       ],
       movesUsed: json['movesUsed']! as int,
+      bonusMoves: json['bonusMoves'] as int? ?? 0,
       revealedClueIds: {
         for (final id in (json['revealedClueIds'] as List? ?? const []))
           id as String,
@@ -211,6 +220,7 @@ class GameState extends Equatable {
     dice,
     tray,
     movesUsed,
+    bonusMoves,
     revealedClueIds,
     history,
     status,

@@ -28,5 +28,6 @@ String? rejectionText(AppLocalizations l10n, RejectReason? reason) =>
       RejectReason.sameCell ||
       RejectReason.gameOver ||
       RejectReason.unknownClue ||
+      RejectReason.cannotAddMoves ||
       null => null,
     };

@@ -85,6 +85,9 @@ class _GamePageState extends ConsumerState<GamePage>
   /// Set when the loss was handled, so one loss deducts one heart.
   bool _loseHandled = false;
 
+  /// True when this loss took a heart and extra moves can refund it.
+  bool _lostHeart = false;
+
   GameController get _controller => ref.read(gameControllerProvider.notifier);
 
   @override
@@ -482,6 +485,8 @@ class _GamePageState extends ConsumerState<GamePage>
     // disk BEFORE the dialog is drawn, so killing the app on the lose screen
     // cannot undo the loss.
     final heartLost = ref.read(heartsProvider.notifier).loseHeart();
+    _lostHeart =
+        heartLost && widget.level >= GameEconomyConfig.firstHeartLevel;
     await _controller.clearSaved();
     await ref.read(profileProvider.notifier).flush();
     if (!mounted) return;
@@ -494,15 +499,47 @@ class _GamePageState extends ConsumerState<GamePage>
           ? GameEconomyConfig.maxHearts
           : hearts.count,
       maxHearts: GameEconomyConfig.maxHearts,
-      heartLost:
-          heartLost && widget.level >= GameEconomyConfig.firstHeartLevel,
+      heartLost: _lostHeart,
+      showExtraMoves:
+          widget.level >= GameEconomyConfig.firstHeartLevel &&
+          !session.extraMovesUsed,
       onRetry: () {
         _retry();
       },
-      onWatchAd: () =>
-          showGameToast(context, context.l10n.toastAdNotConnected),
+      onWatchAd: _watchExtraMoves,
       onHome: () => context.go(AppRoutes.homePath),
     );
+  }
+
+  /// Rewarded ad for "+3 moves": restore the lost board, refund the heart
+  /// once (grant id per level attempt), save, and close the dialog.
+  Future<bool> _watchExtraMoves() async {
+    final session = ref.read(gameControllerProvider);
+    if (widget.level < GameEconomyConfig.firstHeartLevel ||
+        session.extraMovesUsed) {
+      return false;
+    }
+    final ok = await ref
+        .read(rewardedAdServiceProvider)
+        .showRewarded(RewardPlacement.extraMoves);
+    if (!mounted) return false;
+    if (!ok) {
+      showGameToast(context, context.l10n.toastAdNotAvailable);
+      return false;
+    }
+    if (!_controller.useExtraMoves()) return false;
+    if (_lostHeart) {
+      ref
+          .read(heartsProvider.notifier)
+          .refundHeart(
+            grantId: 'extra-moves-${widget.level}-${session.attemptId}',
+          );
+    }
+    _lostHeart = false;
+    _loseHandled = false;
+    await ref.read(profileProvider.notifier).flush();
+    if (!mounted) return false;
+    return true;
   }
 
   static (int, int)? _cell(Position? position) =>

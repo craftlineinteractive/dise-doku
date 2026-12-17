@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 
+import '../audio/audio_config.dart';
 import '../audio/audio_service.dart';
 import 'ad_retry.dart';
 import 'ad_sdk.dart';
@@ -136,7 +137,15 @@ class AdmobRewardedAdService implements RewardedAdService {
 
   @override
   Future<bool> showRewarded(RewardPlacement placement) async {
-    if (mode == AdsMode.fake) return true;
+    if (mode == AdsMode.fake) {
+      audio.suspend();
+      try {
+        await _delay(AudioConfig.debugAdDuration);
+        return true;
+      } finally {
+        audio.resume();
+      }
+    }
     if (_busy || _disposed) return false;
     if (!canShow()) return false;
     if (ids.rewarded == null) return false;

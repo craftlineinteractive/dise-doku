@@ -16,6 +16,8 @@ class InProgressGame {
     this.clearUsedFree = false,
     this.level1TutorialActive = false,
     this.clearDecoysTutorialActive = false,
+    this.attemptId = '',
+    this.extraMovesUsed = false,
   });
 
   static const int schemaVersion = 1;
@@ -26,6 +28,12 @@ class InProgressGame {
   final bool clearUsedFree;
   final bool level1TutorialActive;
   final bool clearDecoysTutorialActive;
+
+  /// Stable id of this level attempt, for the extra-moves refund grant.
+  final String attemptId;
+
+  /// True once the one extra-moves offer of this attempt was used.
+  final bool extraMovesUsed;
 
   /// The restored game never carries undo history: Undo starts empty.
   GameState get gameWithoutHistory => game.copyWith(history: const []);
@@ -42,6 +50,8 @@ class InProgressGame {
       'clearUsedFree': clearUsedFree,
       'level1TutorialActive': level1TutorialActive,
       'clearDecoysTutorialActive': clearDecoysTutorialActive,
+      'attemptId': attemptId,
+      'extraMovesUsed': extraMovesUsed,
     };
   }
 
@@ -61,6 +71,8 @@ class InProgressGame {
       level1TutorialActive: json['level1TutorialActive'] as bool? ?? false,
       clearDecoysTutorialActive:
           json['clearDecoysTutorialActive'] as bool? ?? false,
+      attemptId: json['attemptId'] as String? ?? '',
+      extraMovesUsed: json['extraMovesUsed'] as bool? ?? false,
     );
   }
 }

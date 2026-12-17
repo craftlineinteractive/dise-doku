@@ -287,11 +287,27 @@ class GameEngine {
         dice: snapshot.dice,
         tray: snapshot.tray,
         movesUsed: movesUsed,
+        bonusMoves: state.bonusMoves,
         revealedClueIds: state.revealedClueIds,
         history: history,
       ),
     );
     return (next, Undone(movesRestored: state.movesUsed - movesUsed));
+  }
+
+  /// Grants [n] extra moves to a lost level: movesLeft becomes [n], status
+  /// returns to playing, and the undo history is cleared as a barrier.
+  (GameState, ActionResult) addMoves(GameState state, int n) {
+    if (n <= 0 || state.level.moveLimit == null || !state.isLost) {
+      return _reject(state, RejectReason.cannotAddMoves);
+    }
+    final next = _withStatus(
+      state.copyWith(
+        bonusMoves: state.bonusMoves + n,
+        history: const [],
+      ),
+    );
+    return (next, MovesAdded(n));
   }
 
   /// Suggests one value of the stored solution that is not on the board yet.
@@ -493,6 +509,7 @@ class GameEngine {
         dice: dice,
         tray: tray,
         movesUsed: state.movesUsed + cost,
+        bonusMoves: state.bonusMoves,
         revealedClueIds: revealedClueIds ?? state.revealedClueIds,
         history: trimmed,
       ),

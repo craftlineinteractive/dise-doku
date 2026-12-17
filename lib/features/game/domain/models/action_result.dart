@@ -52,6 +52,9 @@ enum RejectReason {
 
   /// No cell can be helped right now.
   noHintAvailable,
+
+  /// Extra moves only apply to a lost level with a move limit.
+  cannotAddMoves,
 }
 
 extension RejectReasonText on RejectReason {
@@ -73,6 +76,7 @@ extension RejectReasonText on RejectReason {
     RejectReason.nothingHidden => 'All clues are visible',
     RejectReason.unknownClue => null,
     RejectReason.noHintAvailable => 'No hint is possible right now',
+    RejectReason.cannotAddMoves => null,
   };
 }
 
@@ -174,6 +178,16 @@ final class Revealed extends ActionResult {
 
   @override
   List<Object?> get props => [clueIds];
+}
+
+/// Extra moves granted after a loss. The status is back to playing.
+final class MovesAdded extends ActionResult {
+  const MovesAdded(this.count);
+
+  final int count;
+
+  @override
+  List<Object?> get props => [count];
 }
 
 final class DecoysCleared extends ActionResult {

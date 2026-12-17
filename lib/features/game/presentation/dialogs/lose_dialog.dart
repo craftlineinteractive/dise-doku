@@ -20,6 +20,7 @@ class LoseDialog extends StatefulWidget {
     required this.hearts,
     required this.maxHearts,
     this.heartLost = false,
+    this.showExtraMoves = true,
     this.onRetry,
     this.onWatchAd,
     this.onHome,
@@ -30,8 +31,14 @@ class LoseDialog extends StatefulWidget {
 
   /// True only when this loss consumed a heart (levels 11 and up).
   final bool heartLost;
+
+  /// Hidden on levels 1-10 and once the offer was used in this attempt.
+  final bool showExtraMoves;
   final VoidCallback? onRetry;
-  final VoidCallback? onWatchAd;
+
+  /// Shows the rewarded ad and applies the extra moves. True closes the
+  /// dialog; false keeps it open so nothing changed.
+  final Future<bool> Function()? onWatchAd;
   final VoidCallback? onHome;
 
   static Future<void> show(
@@ -39,8 +46,9 @@ class LoseDialog extends StatefulWidget {
     required int hearts,
     required int maxHearts,
     bool heartLost = false,
+    bool showExtraMoves = true,
     VoidCallback? onRetry,
-    VoidCallback? onWatchAd,
+    Future<bool> Function()? onWatchAd,
     VoidCallback? onHome,
   }) {
     return showGameDialog<void>(
@@ -59,8 +67,9 @@ class LoseDialog extends StatefulWidget {
             hearts: hearts,
             maxHearts: maxHearts,
             heartLost: heartLost,
+            showExtraMoves: showExtraMoves,
             onRetry: () => close(onRetry),
-            onWatchAd: () => close(onWatchAd),
+            onWatchAd: onWatchAd,
             onHome: () => close(onHome),
           );
         },
@@ -74,6 +83,7 @@ class LoseDialog extends StatefulWidget {
 
 class _LoseDialogState extends State<LoseDialog> {
   final HeartIndicatorController _hearts = HeartIndicatorController();
+  bool _adBusy = false;
 
   @override
   void initState() {
@@ -87,6 +97,18 @@ class _LoseDialogState extends State<LoseDialog> {
   void dispose() {
     _hearts.dispose();
     super.dispose();
+  }
+
+  Future<void> _watchExtraMoves() async {
+    if (_adBusy) return;
+    setState(() => _adBusy = true);
+    final unlocked = await widget.onWatchAd!();
+    if (!mounted) return;
+    if (unlocked) {
+      Navigator.of(context).pop();
+      return;
+    }
+    setState(() => _adBusy = false);
   }
 
   @override
@@ -138,15 +160,17 @@ class _LoseDialogState extends State<LoseDialog> {
           expand: true,
           onPressed: widget.onRetry,
         ),
-        const SizedBox(height: AppSpacing.sm),
-        GameButton(
-          label: context.l10n.loseExtraMoves,
-          icon: AppIconType.play,
-          variant: GameButtonVariant.gold,
-          expand: true,
-          semanticLabel: context.l10n.loseExtraMovesSemantics,
-          onPressed: widget.onWatchAd,
-        ),
+        if (widget.showExtraMoves) ...[
+          const SizedBox(height: AppSpacing.sm),
+          GameButton(
+            label: context.l10n.loseExtraMoves,
+            icon: AppIconType.play,
+            variant: GameButtonVariant.gold,
+            expand: true,
+            semanticLabel: context.l10n.loseExtraMovesSemantics,
+            onPressed: widget.onWatchAd == null ? null : _watchExtraMoves,
+          ),
+        ],
         const SizedBox(height: AppSpacing.sm),
         IconGameButton(
           icon: AppIconType.home,

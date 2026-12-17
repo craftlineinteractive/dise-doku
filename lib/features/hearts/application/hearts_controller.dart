@@ -74,6 +74,24 @@ class HeartsController extends Notifier<HeartState> {
     return true;
   }
 
+  /// Refunds one heart with a one-time grant id. Never exceeds the maximum;
+  /// the grant is recorded even when the heart count is already full.
+  bool refundHeart({required String grantId}) {
+    final profile = ref.read(profileProvider);
+    if (profile.hasGrant(grantId)) return false;
+    final synced = HeartRules.sync(state, _nowUtc);
+    final next = HeartRules.addHeart(synced, _nowUtc);
+    final grants = [...profile.recentGrants, grantId];
+    if (grants.length > GameEconomyConfig.recentGrantsLimit) {
+      grants.removeRange(0, grants.length - GameEconomyConfig.recentGrantsLimit);
+    }
+    ref
+        .read(profileProvider.notifier)
+        .commit(profile.copyWith(hearts: next, recentGrants: grants));
+    ref.read(profileProvider.notifier).flush();
+    return true;
+  }
+
   /// Refills to the maximum.
   void refillAll() {
     final next = HeartRules.refillAll(state, _nowUtc);

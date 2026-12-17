@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/feedback/app_game_events.dart';
 import '../../../core/feedback/game_events.dart';
 import '../../../core/theme/app_durations.dart';
+import '../../../core/time/clock_provider.dart';
 import '../../levels/data/asset_level_repository.dart';
 import '../../levels/data/generated_level_repository.dart';
 import '../../levels/data/level_prewarmer.dart';
@@ -35,6 +36,8 @@ class GameSessionState extends Equatable {
     this.clearUsedFree = false,
     this.level1TutorialActive = false,
     this.clearDecoysTutorialActive = false,
+    this.attemptId = '',
+    this.extraMovesUsed = false,
     this.landTrigger = 0,
     this.shakeTrigger = 0,
     this.revealTrigger = 0,
@@ -75,6 +78,11 @@ class GameSessionState extends Equatable {
   final bool level1TutorialActive;
   final bool clearDecoysTutorialActive;
 
+  /// Stable id of this level attempt and whether its one extra-moves offer
+  /// was used. Both persist with the saved game.
+  final String attemptId;
+  final bool extraMovesUsed;
+
   bool get canUseFreeHint => hintsUsed == 0;
 
   final int landTrigger;
@@ -108,6 +116,8 @@ class GameSessionState extends Equatable {
     bool? clearUsedFree,
     bool? level1TutorialActive,
     bool? clearDecoysTutorialActive,
+    String? attemptId,
+    bool? extraMovesUsed,
     int? landTrigger,
     int? shakeTrigger,
     int? revealTrigger,
@@ -134,6 +144,8 @@ class GameSessionState extends Equatable {
         level1TutorialActive ?? this.level1TutorialActive,
     clearDecoysTutorialActive:
         clearDecoysTutorialActive ?? this.clearDecoysTutorialActive,
+    attemptId: attemptId ?? this.attemptId,
+    extraMovesUsed: extraMovesUsed ?? this.extraMovesUsed,
     landTrigger: landTrigger ?? this.landTrigger,
     shakeTrigger: shakeTrigger ?? this.shakeTrigger,
     revealTrigger: revealTrigger ?? this.revealTrigger,
@@ -158,6 +170,8 @@ class GameSessionState extends Equatable {
     clearUsedFree,
     level1TutorialActive,
     clearDecoysTutorialActive,
+    attemptId,
+    extraMovesUsed,
     landTrigger,
     shakeTrigger,
     revealTrigger,
@@ -179,6 +193,12 @@ class GameController extends Notifier<GameSessionState> {
 
   /// True while a restart is loading a fresh board, so start does not resume.
   bool _skipResume = false;
+  static int _attemptSequence = 0;
+
+  String _newAttemptId() {
+    final millis = ref.read(clockProvider).now().toUtc().millisecondsSinceEpoch;
+    return '$millis-${_attemptSequence++}';
+  }
 
   @override
   GameSessionState build() => const GameSessionState();
@@ -229,13 +249,22 @@ class GameController extends Notifier<GameSessionState> {
         clearUsedFree: saved.clearUsedFree,
         level1TutorialActive: saved.level1TutorialActive,
         clearDecoysTutorialActive: saved.clearDecoysTutorialActive,
+        attemptId: saved.attemptId.isEmpty
+            ? _newAttemptId()
+            : saved.attemptId,
+        extraMovesUsed: saved.extraMovesUsed,
       );
       _prewarm(repository, levelNumber);
       return saved;
     }
 
     final game = engine.newGame(level);
-    state = state.copyWith(game: game, clues: engine.evaluate(game));
+    state = state.copyWith(
+      game: game,
+      clues: engine.evaluate(game),
+      attemptId: _newAttemptId(),
+      extraMovesUsed: false,
+    );
     _prewarm(repository, levelNumber);
     return null;
   }
@@ -269,6 +298,8 @@ class GameController extends Notifier<GameSessionState> {
         clearUsedFree: state.clearUsedFree,
         level1TutorialActive: state.level1TutorialActive,
         clearDecoysTutorialActive: state.clearDecoysTutorialActive,
+        attemptId: state.attemptId,
+        extraMovesUsed: state.extraMovesUsed,
       ),
     );
   }
@@ -516,6 +547,27 @@ class GameController extends Notifier<GameSessionState> {
     return false;
   }
 
+  /// The rewarded ad finished: restore the lost board with 3 extra moves.
+  /// Allowed only once per level attempt. Saves the revived game at once.
+  bool useExtraMoves() {
+    final game = state.game;
+    if (game == null || !game.isLost || state.extraMovesUsed) return false;
+    final (next, result) = engine.addMoves(game, 3);
+    if (result is! MovesAdded) return false;
+    state = state.copyWith(
+      game: next,
+      clues: engine.evaluate(next),
+      extraMovesUsed: true,
+      clearSelection: true,
+      clearHeld: true,
+      clearHint: true,
+      clearPlaced: true,
+      clearInvalid: true,
+    );
+    _persist();
+    return true;
+  }
+
   // ---- Debug (debug builds only) -----------------------------------------
 
   /// Plays the stored solution. Debug builds only.
@@ -549,10 +601,12 @@ class GameController extends Notifier<GameSessionState> {
   void debugExpendMoves() {
     final start = state.game;
     if (start == null) return;
+    if (start.level.moveLimit == null) return;
 
     Position? first;
     Position? second;
     for (final position in start.level.emptyPositions) {
+      if (start.dieAt(position) != null) continue;
       if (first == null) {
         first = position;
         continue;

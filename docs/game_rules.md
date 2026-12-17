@@ -119,3 +119,13 @@ each one is a single flag or a single line in the engine.
 5. A hint never moves a wrong die; it only suggests empty cells.
 6. Stars compare moves used with par, where par is the number of dice the
    solution places.
+
+## Extra moves after a loss
+
+On a lost level with a move limit (levels 11 and up), the Lose dialog offers
+`+3 moves (ad)` once per level attempt. A completed rewarded ad applies one
+pure engine action `addMoves(state, 3)`: the board and tray stay as they were,
+`movesLeft` becomes 3 (`bonusMoves` +3), the status returns to playing, and
+the undo history is cleared so undo cannot walk back across the grant. A
+restart or a new attempt offers it again. Levels 1 to 10 never show the
+option because they cannot be lost.
