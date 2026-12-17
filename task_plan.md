@@ -244,5 +244,5 @@ debug-only `/dev/ui-gallery` is the only screen.
 133. **Profile schema v3 (done)** — purchase history, entitlements, purchase count, v2 -> v3 migration.
 134. **Purchase service and grants (done)** — startup listener, verification, atomic grants, flush before complete/consume, pending, restore, unlimited hearts, ads removed.
 135. **Shop and entry points (done)** — real store prices, states, restore in Shop and Settings, Home remove-ads deep link, NoHearts unlimited button.
-136. **Purchase lab** — debug `/dev/purchase-lab` (next).
+136. **Purchase lab (done)** — debug `/dev/purchase-lab`.
 137. **Tests and device check** — unit, widget, integration and release checks (next).

@@ -119,6 +119,13 @@ class _DevGalleryScreenState extends State<DevGalleryScreen> {
                     variant: GameButtonVariant.secondary,
                     onPressed: () => context.push(AppRoutes.lottieLabPath),
                   ),
+                  GameButton(
+                    label: 'Purchase lab',
+                    size: GameButtonSize.small,
+                    expand: true,
+                    variant: GameButtonVariant.secondary,
+                    onPressed: () => context.push(AppRoutes.purchaseLabPath),
+                  ),
                 ],
               ),
             ],

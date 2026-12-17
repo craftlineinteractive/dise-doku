@@ -7,6 +7,7 @@ import '../../features/dev_gallery/dev_gallery_screen.dart';
 import '../../features/dev_gallery/level_lab_page.dart';
 import '../../features/dev_gallery/lottie_lab_page.dart';
 import '../../features/dev_gallery/preview/game_preview_screen.dart';
+import '../../features/dev_gallery/purchase_lab_page.dart';
 import '../../features/dev_gallery/save_lab_page.dart';
 import '../../features/dev_gallery/sound_lab_page.dart';
 import '../../features/game/presentation/pages/game_page.dart';
@@ -127,6 +128,11 @@ GoRouter buildAppRouter({
           path: AppRoutes.lottieLabPath,
           name: AppRoutes.lottieLab,
           builder: (context) => const LottieLabPage(),
+        ),
+        gameRoute(
+          path: AppRoutes.purchaseLabPath,
+          name: AppRoutes.purchaseLab,
+          builder: (context) => const PurchaseLabPage(),
         ),
       ],
     ],
