@@ -158,6 +158,8 @@ class FakeAdSdk implements AdSdk {
   int interstitialLoadCalls = 0;
   bool rewardLoadReturnsNull = false;
   bool interstitialLoadReturnsNull = false;
+  Completer<RewardedAdHandle?>? rewardedLoadGate;
+  Completer<InterstitialAdHandle?>? interstitialLoadGate;
   final List<String> bannerIds = [];
   final List<String> rewardedIds = [];
   final List<String> interstitialIds = [];
@@ -198,6 +200,7 @@ class FakeAdSdk implements AdSdk {
   Future<RewardedAdHandle?> loadRewarded(String adUnitId) async {
     rewardedLoadCalls++;
     rewardedIds.add(adUnitId);
+    if (rewardedLoadGate != null) return rewardedLoadGate!.future;
     if (rewardLoadReturnsNull) return null;
     final handle = FakeRewardedAdHandle(
       autoEarn: autoEarnRewarded,
@@ -211,6 +214,7 @@ class FakeAdSdk implements AdSdk {
   Future<InterstitialAdHandle?> loadInterstitial(String adUnitId) async {
     interstitialLoadCalls++;
     interstitialIds.add(adUnitId);
+    if (interstitialLoadGate != null) return interstitialLoadGate!.future;
     if (interstitialLoadReturnsNull) return null;
     final handle = FakeInterstitialAdHandle(
       autoDismiss: autoDismissInterstitial,

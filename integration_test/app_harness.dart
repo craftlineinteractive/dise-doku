@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:clock/clock.dart';
 import 'package:disedoku/app/bootstrap.dart';
+import 'package:disedoku/core/ads/ads_mode.dart';
+import 'package:disedoku/core/ads/ads_providers.dart';
 import 'package:disedoku/core/time/clock_provider.dart';
 import 'package:disedoku/features/game/application/game_controller.dart';
 import 'package:disedoku/features/levels/data/asset_level_repository.dart';
@@ -27,11 +29,15 @@ Future<ProviderContainer> pumpApp(
   final levels = AssetLevelRepository();
   await levels.preload(1);
   final boot = await bootstrap(directory: directory);
+  final hasAdsMode = overrides.any((o) => o.origin == adsModeProvider);
   await tester.pumpWidget(
     ProviderScope(
       key: key,
       overrides: [
         ...boot.overrides(),
+        // Existing flows stay deterministic: fake ads unless a test asks
+        // for a real SDK mode.
+        if (!hasAdsMode) adsModeProvider.overrideWithValue(AdsMode.fake),
         ...overrides,
         levelRepositoryProvider.overrideWithValue(levels),
         if (clock != null) clockProvider.overrideWithValue(clock),

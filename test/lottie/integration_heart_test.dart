@@ -140,6 +140,7 @@ void main() {
     expect(find.byKey(const ValueKey('no-hearts-refill-1')), findsNothing);
     await tester.tap(find.text('Watch ad').last);
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byKey(const ValueKey('no-hearts-refill-1')), findsOneWidget);
@@ -184,6 +185,8 @@ void main() {
   ) async {
     await openNoHearts(tester, withFile: false);
     await tester.tap(find.text('Watch ad').last);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byKey(const ValueKey('no-hearts-refill-1')), findsOneWidget);

@@ -91,7 +91,7 @@ class AdmobRewardedAdService implements RewardedAdService {
     }
     _loadingAd = false;
     _loadFuture = null;
-    if (_disposed) {
+    if (_disposed || !_foreground) {
       await loaded?.dispose();
       if (!done.isCompleted) done.complete();
       return;

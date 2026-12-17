@@ -6,6 +6,7 @@ import 'package:disedoku/core/ads/ads_mode.dart';
 import 'package:disedoku/core/ads/ads_providers.dart';
 import 'package:disedoku/core/ads/consent_service.dart';
 import 'package:disedoku/core/routing/app_routes.dart';
+import 'package:disedoku/features/profile/application/profile_controller.dart';
 import 'package:disedoku/features/home/presentation/pages/home_page.dart';
 import 'package:disedoku/shared_widgets/ads/banner_host.dart';
 import 'package:disedoku/shared_widgets/ads/banner_slot.dart';
@@ -84,6 +85,73 @@ void main() {
     expect(rect.bottom, lessThanOrEqualTo(640));
     expect(rect.left, 0);
     expect(rect.right, 360);
+  });
+
+  testWidgets('real banner collapses when the profile has adsRemoved', (
+    tester,
+  ) async {
+    final sdk = FakeAdSdk();
+    await pumpRoute(
+      tester,
+      AppRoutes.homePath,
+      size: const Size(360, 640),
+      overrides: [
+        adsModeProvider.overrideWithValue(AdsMode.test),
+        adSdkProvider.overrideWithValue(sdk),
+        initialProfileProvider.overrideWithValue(testProfile(adsRemoved: true)),
+      ],
+    );
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(HomePage)),
+    );
+    container.read(adsRuntimeProvider.notifier)
+      ..setConsent(const ConsentState.granted())
+      ..setSdkInitialized(true)
+      ..setBannerSize(const AdSizeInfo(width: 360, height: 58));
+    await tester.pump();
+    expect(tester.getSize(find.byType(BannerHost)).height, 0);
+    expect(sdk.banners, isEmpty);
+  });
+
+  testWidgets('a failed banner load keeps the reserved white box', (
+    tester,
+  ) async {
+    final sdk = FakeAdSdk(bannerFails: true);
+    await pumpRoute(
+      tester,
+      AppRoutes.homePath,
+      size: const Size(360, 640),
+      overrides: [
+        adsModeProvider.overrideWithValue(AdsMode.test),
+        adSdkProvider.overrideWithValue(sdk),
+      ],
+    );
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(HomePage)),
+    );
+    container.read(adsRuntimeProvider.notifier)
+      ..setConsent(const ConsentState.granted())
+      ..setSdkInitialized(true)
+      ..setBannerSize(const AdSizeInfo(width: 360, height: 58));
+    await tester.pump();
+    await tester.pump();
+    expect(tester.getSize(find.byType(BannerHost)).height, 58);
+    expect(find.byKey(const ValueKey('fake-banner-ca-app-pub-3940256099942544/9214589741')), findsNothing);
+    expect(sdk.banners, hasLength(1));
+    // White reserved box is still in place while waiting for the retry.
+    expect(
+      find.descendant(
+        of: find.byType(BannerHost),
+        matching: find.byType(ColoredBox),
+      ),
+      findsWidgets,
+    );
+    // Let the 2 s retry run and succeed, so no timer is left pending.
+    sdk.bannerFails = false;
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump();
+    expect(sdk.banners, hasLength(2));
+    expect(tester.getSize(find.byType(BannerHost)).height, 58);
   });
 
   testWidgets('real banner is created once across home, game and complete', (
