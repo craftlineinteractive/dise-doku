@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -6,7 +8,7 @@ plugins {
 
 // Real AdMob App ID: put `admobAppId=...` in the git-ignored local.properties.
 // The committed default is Google's sample App ID so debug builds need no setup.
-val admobLocalProperties = java.util.Properties()
+val admobLocalProperties = Properties()
 val admobLocalFile = rootProject.file("local.properties")
 if (admobLocalFile.exists()) {
     admobLocalFile.inputStream().use { admobLocalProperties.load(it) }
