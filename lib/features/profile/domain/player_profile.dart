@@ -31,6 +31,10 @@ class PlayerProfile extends Equatable {
     this.levelsCompleted = 0,
     this.totalPlayedSeconds = 0,
     this.firstLaunchUtcMillis = 0,
+    this.lastInterstitialUtcMillis,
+    this.completedSinceInterstitial = 0,
+    this.interstitialsToday = 0,
+    this.interstitialsDate,
     this.recentGrants = const [],
     this.extras = const {},
   });
@@ -71,6 +75,13 @@ class PlayerProfile extends Equatable {
   final int totalPlayedSeconds;
   final int firstLaunchUtcMillis;
 
+  /// Interstitial spacing counters. Persist in the profile so they survive
+  /// restarts.
+  final int? lastInterstitialUtcMillis;
+  final int completedSinceInterstitial;
+  final int interstitialsToday;
+  final String? interstitialsDate;
+
   /// Recent grant ids, newest last, at most
   /// [GameEconomyConfig.recentGrantsLimit].
   final List<String> recentGrants;
@@ -91,6 +102,10 @@ class PlayerProfile extends Equatable {
     'dailyReward',
     'stats',
     'firstLaunchUtc',
+    'lastInterstitialUtc',
+    'completedSinceInterstitial',
+    'interstitialsToday',
+    'interstitialsDate',
     'recentGrants',
   ];
 
@@ -123,6 +138,10 @@ class PlayerProfile extends Equatable {
     int? levelsCompleted,
     int? totalPlayedSeconds,
     int? firstLaunchUtcMillis,
+    Object? lastInterstitialUtcMillis = _unset,
+    int? completedSinceInterstitial,
+    int? interstitialsToday,
+    Object? interstitialsDate = _unset,
     List<String>? recentGrants,
     Map<String, Object?>? extras,
   }) => PlayerProfile(
@@ -149,6 +168,15 @@ class PlayerProfile extends Equatable {
     levelsCompleted: levelsCompleted ?? this.levelsCompleted,
     totalPlayedSeconds: totalPlayedSeconds ?? this.totalPlayedSeconds,
     firstLaunchUtcMillis: firstLaunchUtcMillis ?? this.firstLaunchUtcMillis,
+    lastInterstitialUtcMillis: lastInterstitialUtcMillis == _unset
+        ? this.lastInterstitialUtcMillis
+        : lastInterstitialUtcMillis as int?,
+    completedSinceInterstitial:
+        completedSinceInterstitial ?? this.completedSinceInterstitial,
+    interstitialsToday: interstitialsToday ?? this.interstitialsToday,
+    interstitialsDate: interstitialsDate == _unset
+        ? this.interstitialsDate
+        : interstitialsDate as String?,
     recentGrants: recentGrants ?? this.recentGrants,
     extras: extras ?? this.extras,
   );
@@ -185,6 +213,10 @@ class PlayerProfile extends Equatable {
       'totalPlayedSeconds': totalPlayedSeconds,
     },
     'firstLaunchUtc': firstLaunchUtcMillis,
+    'lastInterstitialUtc': lastInterstitialUtcMillis,
+    'completedSinceInterstitial': completedSinceInterstitial,
+    'interstitialsToday': interstitialsToday,
+    'interstitialsDate': interstitialsDate,
     'recentGrants': recentGrants,
   };
 
@@ -273,6 +305,15 @@ class PlayerProfile extends Equatable {
       levelsCompleted: _nonNegative(stats['levelsCompleted'], 0),
       totalPlayedSeconds: _nonNegative(stats['totalPlayedSeconds'], 0),
       firstLaunchUtcMillis: _int(json['firstLaunchUtc'], 0),
+      lastInterstitialUtcMillis: _nullableInt(json['lastInterstitialUtc']),
+      completedSinceInterstitial: _nonNegative(
+        json['completedSinceInterstitial'],
+        0,
+      ),
+      interstitialsToday: _nonNegative(json['interstitialsToday'], 0),
+      interstitialsDate: json['interstitialsDate'] is String
+          ? json['interstitialsDate']! as String
+          : null,
       recentGrants: grants.length > GameEconomyConfig.recentGrantsLimit
           ? grants.sublist(grants.length - GameEconomyConfig.recentGrantsLimit)
           : grants,
@@ -305,6 +346,10 @@ class PlayerProfile extends Equatable {
     levelsCompleted,
     totalPlayedSeconds,
     firstLaunchUtcMillis,
+    lastInterstitialUtcMillis,
+    completedSinceInterstitial,
+    interstitialsToday,
+    interstitialsDate,
     recentGrants,
     extras,
   ];

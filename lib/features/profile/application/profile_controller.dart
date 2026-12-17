@@ -1,6 +1,7 @@
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/ads/interstitial_policy.dart';
 import '../../../core/storage/json_store.dart';
 import '../../../core/storage/memory_json_store.dart';
 import '../../../core/storage/write_queue.dart';
@@ -69,6 +70,23 @@ class ProfileController extends Notifier<PlayerProfile> {
 
   /// Saves now, for a win, loss, purchase or spend.
   Future<void> flush() => ref.read(writeQueueProvider).flushNow();
+
+  /// Records one shown interstitial: resets the completed counter and bumps
+  /// the per-day count for the local date of [nowUtc].
+  Future<void> recordInterstitial(DateTime nowUtc) async {
+    final date = localDateKey(nowUtc.toUtc());
+    final p = state;
+    final today = p.interstitialsDate == date ? p.interstitialsToday + 1 : 1;
+    commit(
+      p.copyWith(
+        lastInterstitialUtcMillis: nowUtc.toUtc().millisecondsSinceEpoch,
+        completedSinceInterstitial: 0,
+        interstitialsToday: today,
+        interstitialsDate: date,
+      ),
+    );
+    await flush();
+  }
 
   /// Reset progress: fresh profile defaults (hearts full), game in progress
   /// deleted. Settings and language stay in `settings.json`.

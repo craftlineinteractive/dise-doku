@@ -150,6 +150,12 @@ PlayerProfile testProfile({
   bool clearDecoysFreeUsed = false,
   Map<BoosterKind, int>? boosters,
   HeartState? heartState,
+  int firstLaunchUtcMillis = 1,
+  int? lastInterstitialUtcMillis,
+  int completedSinceInterstitial = 0,
+  int interstitialsToday = 0,
+  String? interstitialsDate,
+  bool adsRemoved = false,
 }) {
   return PlayerProfile(
     coins: coins,
@@ -170,7 +176,11 @@ PlayerProfile testProfile({
           BoosterKind.reveal: 1,
         },
     hearts: heartState ?? HeartState(count: hearts),
-    firstLaunchUtcMillis: 1,
+    firstLaunchUtcMillis: firstLaunchUtcMillis,
+    lastInterstitialUtcMillis: lastInterstitialUtcMillis,
+    completedSinceInterstitial: completedSinceInterstitial,
+    interstitialsToday: interstitialsToday,
+    interstitialsDate: interstitialsDate,
   );
 }
 

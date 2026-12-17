@@ -1,9 +1,12 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/ads/ads_providers.dart';
+import '../../../../core/ads/interstitial_policy.dart';
 import '../../../../core/feedback/app_game_events.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -67,6 +70,7 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
   );
 
   bool _opening = false;
+  bool _leaving = false;
 
   /// True while the Lottie chest plays its one-shot open animation.
   bool _playChest = false;
@@ -113,7 +117,7 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
     return values;
   }
 
-  void _home() => context.go(AppRoutes.homePath);
+  Future<void> _home() => _leave(toHome: true);
 
   Future<void> _continue() async {
     final next = widget.level + 1;
@@ -128,9 +132,49 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
           if (mounted) context.pushReplacement(AppRoutes.gameFor(next));
         },
       );
+      if (mounted) _leaving = false;
       return;
     }
-    context.pushReplacement(AppRoutes.gameFor(next));
+    await _leave(toHome: false, next: next);
+  }
+
+  /// Leaving the completed screen is the only interstitial moment.
+  ///
+  /// One navigation exactly once, even if a callback fires twice. No ads when
+  /// the next-level heart check opens NoHeartsDialog.
+  Future<void> _leave({required bool toHome, int? next}) async {
+    if (_leaving) return;
+    _leaving = true;
+    final service = ref.read(interstitialServiceProvider);
+    final now = ref.read(clockProvider).now().toUtc();
+    final profile = ref.read(profileProvider);
+    final show = shouldShowInterstitial(
+      adsAllowed: ref.read(adsGateProvider).adsAllowed,
+      level: widget.level,
+      completedSinceLast: profile.completedSinceInterstitial,
+      nowUtc: now,
+      lastInterstitialUtc: utcFromMillis(profile.lastInterstitialUtcMillis),
+      lastRewardedEndedUtc: ref.read(rewardedAdServiceProvider).lastEndedUtc,
+      firstLaunchUtc: utcFromMillis(profile.firstLaunchUtcMillis),
+      interstitialsToday: profile.interstitialsToday,
+      interstitialsDate: profile.interstitialsDate,
+      adReady: service.isReady,
+    );
+    if (show) {
+      try {
+        await service.show();
+      } catch (_) {}
+      if (!mounted) return;
+      await ref.read(profileProvider.notifier).recordInterstitial(now);
+      if (!mounted) return;
+    } else if (ref.read(adsGateProvider).adsAllowed && !service.isReady) {
+      unawaited(service.preload());
+    }
+    if (toHome) {
+      context.go(AppRoutes.homePath);
+    } else {
+      context.pushReplacement(AppRoutes.gameFor(next ?? widget.level + 1));
+    }
   }
 
   Future<void> _openChest() async {

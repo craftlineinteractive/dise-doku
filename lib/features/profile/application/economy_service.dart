@@ -214,7 +214,12 @@ class EconomyService {
         : p.currentLevel;
 
     if (isReplay) {
-      return _commit(p.copyWith(bestStars: bestStars));
+      return _commit(
+        p.copyWith(
+          bestStars: bestStars,
+          completedSinceInterstitial: p.completedSinceInterstitial + 1,
+        ),
+      );
     }
 
     final coins = LevelScore.coins(stars: clampedStars);
@@ -229,6 +234,7 @@ class EconomyService {
         coins: p.coins + coins,
         pendingChests: p.pendingChests + chest,
         levelsCompleted: p.levelsCompleted + 1,
+        completedSinceInterstitial: p.completedSinceInterstitial + 1,
         recentGrants: _withGrant(p.recentGrants, grantId),
       ),
     );
