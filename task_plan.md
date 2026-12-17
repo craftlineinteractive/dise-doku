@@ -236,3 +236,13 @@ debug-only `/dev/ui-gallery` is the only screen.
 128. **Profile schema v2 (done)** — schema 2, `adsRemoved` flag, interstitial counters persisted, v1 -> v2 migration with fixture `test/fixtures/profile_v1.json`, unknown newer-version passthrough test now uses v3, `adsRemovedProvider` reads the profile so AdsGate and banner collapse react to it, save schema docs updated.
 129. **Ads tests and integration (done)** — 150+ new unit/widget tests (`test/ads/`: modes and IDs, AdsGate truth table, consent states, startup order and timeouts, retry backoff, rewarded behavior, interstitial service, policy boundaries; widget tests for privacy row, banner collapse/retry and route identity, extra moves flow, interstitial navigation). Integration `integration_test/ads_flow_test.dart`: fake-mode +3 moves with kill/restore, and one real-SDK test-mode smoke test (init, sample rewarded + interstitial loaded, one banner view across routes). Test harness defaults to fake ads.
 130. **Device check and release (done)** — Emulator integration fake flow and real-SDK smoke passed; test-mode screenshots captured; live release without IDs starts cleanly and logs missing IDs; test-mode release built for phone testing. Fixed R8 keep rule for WorkManager Room database after the first release build crashed at startup.
+
+## Phase 16 — real in-app purchases
+
+131. **Plan and docs (done)** — `docs/purchases_plan.md`, `docs/purchases_setup_for_owner.md`; added `in_app_purchase` 3.3.2 (android 0.5.5, storekit 0.4.17+1); read package docs and source.
+132. **Gateway, catalog, fake store (done)** — purchase modes, six-product catalog, models, real and fake gateways, providers.
+133. **Profile schema v3 (done)** — purchase history, entitlements, purchase count, v2 -> v3 migration.
+134. **Purchase service and grants (done)** — startup listener, verification, atomic grants, flush before complete/consume, pending, restore, unlimited hearts, ads removed.
+135. **Shop and entry points (done)** — real store prices, states, restore in Shop and Settings, Home remove-ads deep link, NoHearts unlimited button.
+136. **Purchase lab (done)** — debug `/dev/purchase-lab`.
+137. **Tests and device check (done)** — unit, widget, integration and release checks.

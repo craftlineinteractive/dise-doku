@@ -550,3 +550,16 @@ Verification:
 - **Step 6 (done)** — profile schema bumped to 2. `PlayerProfile.adsRemoved` (bool, default false, JSON `adsRemoved`); interstitial counters already stored in Step 4 (`lastInterstitialUtc`, `completedSinceInterstitial`, `interstitialsToday`, `interstitialsDate`). `ProfileMigrations` adds `_v1ToV2` with defaults and keeps unknown keys; `test/fixtures/profile_v1.json` tests v1 -> v2 (plus unknown keys and v0 -> v2); newer-version tests use schema 3. `adsRemovedProvider` now reads the profile, so AdsGate and banner collapse follow the flag. `docs/save_schema.md` updated. Verified: analyze clean; profile and save-lab tests pass.
 - **Step 7 (done)** — New tests: `test/ads/ads_mode_test.dart` (20), `ads_gate_test.dart` (26), `ad_retry_test.dart` (7), `startup_test.dart` (17), `rewarded_service_test.dart` (20), `interstitial_service_test.dart` (16), plus earlier policy (19), extra moves engine (7) and widget flows (10), privacy row (4), banner (2) and profile (3). Full `flutter test` reached 1062 tests; the only two failures were Lottie heart-refill timing after the restored 200 ms fake ad and were fixed (pump timing); focused re-run passes. `integration_test/ads_flow_test.dart`: fake-mode emulator flow passed (`+1`), extra moves restored 3 moves, refunded the heart once, survived kill/restore; real-SDK smoke test on emulator-5554 passed: `initialized=true adsAllowed=true interstitial=loaded rewarded=loaded` and one adaptive banner view across home and game (cold init needed the documented one resume retry). Fixed rewarded load discarding a late ad when the app went to background (found by tests). `flutter analyze` clean.
 - **Step 8 (done)** — Emulator fake flow (`+1`) and real-SDK smoke (`+1`, `initialized=true adsAllowed=true`, sample interstitial/rewarded loaded, one banner across routes) passed. Test-mode screenshots: `docs/reference/ads_{home,game,lose,interstitial,rewarded,release_test,live_no_ids}.png`. Release live without IDs: 68,274,413 bytes (65.1 MiB) vs pre-ads 61,076,573 bytes (+6.9 MiB); starts, no crash, logs missing banner/interstitial/rewarded IDs, no ad shown. Fixed startup crash in release from R8 removing `WorkDatabase_Impl` constructor (`android/app/proguard-rules.pro`). Test-mode release APK at `build/app/outputs/flutter-apk/disedoku-test-ads-release.apk` shows the sample banner. `android/gradle.properties` restored. Details in `docs/ads_device_check.md`.
+
+## Phase 16 — real in-app purchases (done)
+
+- Added `in_app_purchase 3.3.2` (Android Billing 9.1.0, StoreKit 2 default).
+- Six products in one catalog with store prices from the store only.
+- Fake store for debug/tests; release always uses the real store.
+- Profile schema v3 with processed purchase IDs, entitlements and purchase count.
+- PurchaseService grants once, flushes before complete/consume, handles
+  pending, cancel, error, restore and redelivery.
+- Remove ads updates AdsGate live; unlimited hearts freezes the refill timer.
+- Shop, Settings, Home and NoHeartsDialog wired; debug purchase lab added.
+- Tests, integration flow, release APK check and screenshots recorded in
+  `docs/purchases_device_check.md`.
