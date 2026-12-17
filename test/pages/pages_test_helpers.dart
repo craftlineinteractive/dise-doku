@@ -181,6 +181,7 @@ PlayerProfile testProfile({
     completedSinceInterstitial: completedSinceInterstitial,
     interstitialsToday: interstitialsToday,
     interstitialsDate: interstitialsDate,
+    adsRemoved: adsRemoved,
   );
 }
 

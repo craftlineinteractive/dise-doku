@@ -19,6 +19,7 @@ abstract final class ProfileMigrations {
     while (v < currentVersion) {
       data = switch (v) {
         0 => _v0ToV1(data),
+        1 => _v1ToV2(data),
         _ => data,
       };
       v++;
@@ -49,6 +50,18 @@ abstract final class ProfileMigrations {
     }
     next.remove('starsByLevel');
     next['schemaVersion'] = 1;
+    return next;
+  }
+
+  /// v1 -> v2: ads flag and interstitial counters. Unknown keys are kept.
+  static Map<String, dynamic> _v1ToV2(Map<String, dynamic> json) {
+    final next = Map<String, dynamic>.of(json);
+    next.putIfAbsent('adsRemoved', () => false);
+    next.putIfAbsent('lastInterstitialUtc', () => null);
+    next.putIfAbsent('completedSinceInterstitial', () => 0);
+    next.putIfAbsent('interstitialsToday', () => 0);
+    next.putIfAbsent('interstitialsDate', () => null);
+    next['schemaVersion'] = 2;
     return next;
   }
 }

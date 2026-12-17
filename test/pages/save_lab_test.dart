@@ -96,6 +96,6 @@ void main() {
     await tester.ensureVisible(find.text('profile.json'));
     await tester.pump();
     expect(find.textContaining('"coins": 100'), findsOneWidget);
-    expect(find.textContaining('"schemaVersion": 1'), findsOneWidget);
+    expect(find.textContaining('"schemaVersion": 2'), findsOneWidget);
   });
 }

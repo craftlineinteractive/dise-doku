@@ -35,6 +35,7 @@ class PlayerProfile extends Equatable {
     this.completedSinceInterstitial = 0,
     this.interstitialsToday = 0,
     this.interstitialsDate,
+    this.adsRemoved = false,
     this.recentGrants = const [],
     this.extras = const {},
   });
@@ -82,6 +83,10 @@ class PlayerProfile extends Equatable {
   final int interstitialsToday;
   final String? interstitialsDate;
 
+  /// True after a purchase removes banner and interstitial ads. Rewarded ads
+  /// stay available because the player chooses to watch them.
+  final bool adsRemoved;
+
   /// Recent grant ids, newest last, at most
   /// [GameEconomyConfig.recentGrantsLimit].
   final List<String> recentGrants;
@@ -106,6 +111,7 @@ class PlayerProfile extends Equatable {
     'completedSinceInterstitial',
     'interstitialsToday',
     'interstitialsDate',
+    'adsRemoved',
     'recentGrants',
   ];
 
@@ -142,6 +148,7 @@ class PlayerProfile extends Equatable {
     int? completedSinceInterstitial,
     int? interstitialsToday,
     Object? interstitialsDate = _unset,
+    bool? adsRemoved,
     List<String>? recentGrants,
     Map<String, Object?>? extras,
   }) => PlayerProfile(
@@ -177,6 +184,7 @@ class PlayerProfile extends Equatable {
     interstitialsDate: interstitialsDate == _unset
         ? this.interstitialsDate
         : interstitialsDate as String?,
+    adsRemoved: adsRemoved ?? this.adsRemoved,
     recentGrants: recentGrants ?? this.recentGrants,
     extras: extras ?? this.extras,
   );
@@ -217,6 +225,7 @@ class PlayerProfile extends Equatable {
     'completedSinceInterstitial': completedSinceInterstitial,
     'interstitialsToday': interstitialsToday,
     'interstitialsDate': interstitialsDate,
+    'adsRemoved': adsRemoved,
     'recentGrants': recentGrants,
   };
 
@@ -314,6 +323,7 @@ class PlayerProfile extends Equatable {
       interstitialsDate: json['interstitialsDate'] is String
           ? json['interstitialsDate']! as String
           : null,
+      adsRemoved: _bool(json['adsRemoved'], false),
       recentGrants: grants.length > GameEconomyConfig.recentGrantsLimit
           ? grants.sublist(grants.length - GameEconomyConfig.recentGrantsLimit)
           : grants,
@@ -350,6 +360,7 @@ class PlayerProfile extends Equatable {
     completedSinceInterstitial,
     interstitialsToday,
     interstitialsDate,
+    adsRemoved,
     recentGrants,
     extras,
   ];

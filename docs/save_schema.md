@@ -1,15 +1,15 @@
 # Save schema
 
-Folder: `<app documents>/dicedoku/`. Schema version `1` for `profile.json` and
-`game_in_progress.json`; `settings.json` is unversioned and tolerant.
+Folder: `<app documents>/dicedoku/`. Schema version `2` for `profile.json` and
+`1` for `game_in_progress.json`; `settings.json` is unversioned and tolerant.
 
 ## profile.json
 
-Top-level key `schemaVersion` (int, default `1`).
+Top-level key `schemaVersion` (int, default `2`).
 
 | Key | Type | Default | Owner |
 |-----|------|---------|-------|
-| `schemaVersion` | int | `1` | profile |
+| `schemaVersion` | int | `2` | profile |
 | `currentLevel` | int 1..10001 (next level to play, 10001 = all done) | `1` | profile / progress |
 | `highestCompleted` | int 0..10000 | `0` | profile / progress |
 | `bestStars` | base64 string, one byte per level (0..3), 10000 bytes | `""` | profile / progress |
@@ -32,6 +32,11 @@ Top-level key `schemaVersion` (int, default `1`).
 | `stats.levelsCompleted` | int >= 0 | `0` | stats |
 | `stats.totalPlayedSeconds` | int >= 0 | `0` | stats |
 | `firstLaunchUtc` | int millis | now (UTC) on first install | profile |
+| `lastInterstitialUtc` | int millis or null | `null` | ads / interstitial |
+| `completedSinceInterstitial` | int >= 0 | `0` | ads / interstitial |
+| `interstitialsToday` | int >= 0 | `0` | ads / interstitial |
+| `interstitialsDate` | string `yyyy-MM-dd` or null | `null` | ads / interstitial |
+| `adsRemoved` | bool | `false` | ads (purchases later) |
 | `recentGrants` | list of up to 20 grant id strings | `[]` | economy |
 
 Unknown top-level keys are kept in `extras` and written back unchanged.
@@ -52,11 +57,13 @@ Unknown top-level keys are kept in `extras` and written back unchanged.
 |-----|------|---------|-------|
 | `schemaVersion` | int | `1` | game in progress |
 | `level` | int | — | game in progress |
-| `game` | GameState JSON (`GameState.toJson`, `schemaVersion 3`) | — | game in progress |
+| `game` | GameState JSON (`GameState.toJson`, `schemaVersion 3`; includes `bonusMoves`, default `0`) | — | game in progress |
 | `freeHintUsed` | bool | `false` | game in progress |
 | `clearUsedFree` | bool | `false` | game in progress |
 | `level1TutorialActive` | bool | `false` | game in progress |
 | `clearDecoysTutorialActive` | bool | `false` | game in progress |
+| `attemptId` | string | new id when missing | extra moves / ads |
+| `extraMovesUsed` | bool | `false` | extra moves |
 
 Undo history is stripped before saving: after a resume, Undo starts empty.
 
@@ -64,9 +71,12 @@ Undo history is stripped before saving: after a resume, Undo starts empty.
 
 - `ProfileMigrations.migrate(Map json)` runs a chain of step functions
   `v0 -> v1`, `v1 -> v2`, ... one version at a time until the current version.
-- Version 1 is the first shipped version. A v0 fixture (legacy flat map with
-  `coins`, `hearts` as an int, `level`, `boosters`) is the unit test for the
-  chain.
+- Version 1 was the first shipped version. v0 (legacy flat map with `coins`,
+  `hearts` as an int, `level`, `boosters`) migrates to v1, then v1 to v2.
+- v1 -> v2 adds `adsRemoved` (`false`), `lastInterstitialUtc` (`null`),
+  `completedSinceInterstitial` (`0`), `interstitialsToday` (`0`) and
+  `interstitialsDate` (`null`), keeping unknown keys. The v1 fixture lives at
+  `test/fixtures/profile_v1.json`.
 - A file with a newer `schemaVersion` is loaded read-only-safe: known fields
   are read, unknown keys are kept, and the version number is written back
   unchanged.

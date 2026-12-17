@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:disedoku/core/config/game_economy_config.dart';
 import 'package:disedoku/core/storage/memory_json_store.dart';
 import 'package:disedoku/core/storage/write_queue.dart';
@@ -15,7 +18,8 @@ void main() {
   group('PlayerProfile', () {
     test('fresh defaults match the config', () {
       final p = PlayerProfile.fresh(now);
-      expect(p.schemaVersion, 1);
+      expect(p.schemaVersion, 2);
+      expect(p.adsRemoved, isFalse);
       expect(p.currentLevel, 1);
       expect(p.highestCompleted, 0);
       expect(p.coins, GameEconomyConfig.starterCoins);
@@ -58,6 +62,11 @@ void main() {
         streakDay: 4,
         levelsCompleted: 41,
         totalPlayedSeconds: 3600,
+        lastInterstitialUtcMillis: 456,
+        completedSinceInterstitial: 2,
+        interstitialsToday: 1,
+        interstitialsDate: '2026-12-15',
+        adsRemoved: true,
         recentGrants: const ['win-41', 'daily-2026-12-15'],
       );
       final back = PlayerProfile.fromJson(p.toJson());
@@ -148,12 +157,46 @@ void main() {
   });
 
   group('ProfileMigrations', () {
-    test('v1 passes through unchanged', () {
-      final v1 = PlayerProfile.fresh(now).toJson();
-      expect(ProfileMigrations.migrate(v1), v1);
+    test('v2 passes through unchanged', () {
+      final v2 = PlayerProfile.fresh(now).toJson();
+      expect(ProfileMigrations.migrate(v2), v2);
     });
 
-    test('v0 legacy fixture migrates to v1', () {
+    test('v1 fixture migrates to v2 with ads defaults', () {
+      final v1 = Map<String, dynamic>.from(
+        jsonDecode(File('test/fixtures/profile_v1.json').readAsStringSync())
+            as Map,
+      );
+      final migrated = ProfileMigrations.migrate(v1);
+      expect(migrated['schemaVersion'], 2);
+      expect(migrated['adsRemoved'], isFalse);
+      expect(migrated['completedSinceInterstitial'], 0);
+      expect(migrated['interstitialsToday'], 0);
+      expect(migrated['lastInterstitialUtc'], isNull);
+      expect(migrated['interstitialsDate'], isNull);
+      final profile = PlayerProfile.fromJson(migrated);
+      expect(profile.schemaVersion, 2);
+      expect(profile.currentLevel, 12);
+      expect(profile.adsRemoved, isFalse);
+      expect(profile.coins, 240);
+      expect(profile.hearts.count, 3);
+      expect(profile.recentGrants, ['win-11']);
+    });
+
+    test('v1 fixture keeps unknown future keys through migration', () {
+      final v1 = <String, dynamic>{
+        'schemaVersion': 1,
+        'coins': 10,
+        'unknownThing': {'a': 1},
+      };
+      final migrated = ProfileMigrations.migrate(v1);
+      expect(migrated['schemaVersion'], 2);
+      expect(migrated['unknownThing'], {'a': 1});
+      final profile = PlayerProfile.fromJson(migrated);
+      expect(profile.extras['unknownThing'], {'a': 1});
+    });
+
+    test('v0 legacy fixture migrates to v2', () {
       final v0 = <String, dynamic>{
         'coins': 240,
         'hearts': 3,
@@ -161,7 +204,8 @@ void main() {
         'boosters': {'undo': 2, 'clearDecoys': 1, 'reveal': 1},
       };
       final migrated = ProfileMigrations.migrate(v0);
-      expect(migrated['schemaVersion'], 1);
+      expect(migrated['schemaVersion'], 2);
+      expect(migrated['adsRemoved'], isFalse);
       expect(migrated['currentLevel'], 7);
       expect(migrated['hearts'], {'count': 3});
       expect(migrated.containsKey('level'), isFalse);
@@ -174,7 +218,7 @@ void main() {
 
     test('a newer version keeps unknown keys and its version number', () {
       final newer = <String, dynamic>{
-        'schemaVersion': 2,
+        'schemaVersion': 3,
         'coins': 55,
         'futureField': {'a': 1},
         'futureList': ['x'],
@@ -182,10 +226,10 @@ void main() {
       final migrated = ProfileMigrations.migrate(newer);
       expect(migrated['futureField'], {'a': 1});
       final profile = PlayerProfile.fromJson(migrated);
-      expect(profile.schemaVersion, 2);
+      expect(profile.schemaVersion, 3);
       expect(profile.coins, 55);
       final written = profile.toJson();
-      expect(written['schemaVersion'], 2);
+      expect(written['schemaVersion'], 3);
       expect(written['futureField'], {'a': 1});
       expect(written['futureList'], ['x']);
     });
@@ -193,7 +237,7 @@ void main() {
     test('a newer version keeps unknown keys in the repository load', () async {
       final store = MemoryJsonStore({
         'profile': {
-          'schemaVersion': 2,
+          'schemaVersion': 3,
           'coins': 9,
           'unknownThing': true,
         },

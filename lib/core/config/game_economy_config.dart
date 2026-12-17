@@ -1,7 +1,7 @@
 /// One place for every economy, hearts and progression number.
 abstract final class GameEconomyConfig {
   // Profile
-  static const int schemaVersion = 1;
+  static const int schemaVersion = 2;
   static const int starterCoins = 100;
   static const int starterUndo = 3;
   static const int starterClearDecoys = 1;

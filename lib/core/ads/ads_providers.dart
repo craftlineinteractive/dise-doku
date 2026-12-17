@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/profile/application/profile_controller.dart';
 import '../audio/audio_providers.dart';
 import '../time/clock_provider.dart';
 import 'ad_sdk.dart';
@@ -99,8 +100,11 @@ final Provider<AdSdk> adSdkProvider = Provider<AdSdk>((ref) {
   return GoogleAdSdk();
 });
 
-/// Step 6 replaces this with the saved profile flag. Rewarded ignores it.
-final Provider<bool> adsRemovedProvider = Provider<bool>((ref) => false);
+/// Saved profile flag. Rewarded ads ignore it; banner and interstitial read it
+/// through [AdsGate].
+final Provider<bool> adsRemovedProvider = Provider<bool>(
+  (ref) => ref.watch(profileProvider.select((profile) => profile.adsRemoved)),
+);
 
 final Provider<AdsGate> adsGateProvider = Provider<AdsGate>((ref) {
   final runtime = ref.watch(adsRuntimeProvider);
