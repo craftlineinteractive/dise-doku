@@ -26,10 +26,11 @@ Widget routerApp({
   double textScale = 1.0,
   List<dynamic> overrides = const [],
 }) {
+  final hasAdsMode = overrides.any((o) => o.origin == adsModeProvider);
   return ProviderScope(
     // Widget tests never touch the ad SDK unless a test asks for a mode.
     overrides: [
-      adsModeProvider.overrideWithValue(AdsMode.fake),
+      if (!hasAdsMode) adsModeProvider.overrideWithValue(AdsMode.fake),
       ...overrides.cast(),
     ],
     child: _TestApp(initialLocation: initialLocation, textScale: textScale),

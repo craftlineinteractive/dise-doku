@@ -1,11 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-// MOCK - replace in the ads phase. The real ad layer will own these values:
-// the banner height comes from the loaded AdMob banner, and "Remove ads"
-// flips `bannerAdsEnabledProvider` to false.
+import '../../core/ads/ads_gate.dart';
+import '../../core/ads/ads_mode.dart';
+import '../../core/ads/ads_providers.dart';
 
-/// Reserved height of the banner area, in logical pixels.
-final Provider<double> bannerSlotHeightProvider = Provider<double>((ref) => 60);
+/// True while the banner host shows something: the fake-mode placeholder, or
+/// a real banner when [AdsGate.adsAllowed] is true. Overridable in tests.
+final Provider<bool> bannerAdsEnabledProvider = Provider<bool>((ref) {
+  final mode = ref.watch(adsModeProvider);
+  if (mode == AdsMode.fake) return true;
+  return ref.watch(adsGateProvider).adsAllowed;
+});
 
-/// True while banner ads are allowed. False after "Remove ads" is bought.
-final Provider<bool> bannerAdsEnabledProvider = Provider<bool>((ref) => true);
+/// Reserved height of the banner area, in logical pixels, computed once at
+/// startup from the adaptive AdSize. Zero when the banner is not allowed.
+final Provider<double> bannerSlotHeightProvider = Provider<double>((ref) {
+  if (!ref.watch(bannerAdsEnabledProvider)) return 0;
+  final mode = ref.watch(adsModeProvider);
+  if (mode == AdsMode.fake) return 60;
+  final size = ref.watch(adsRuntimeProvider.select((state) => state.bannerSize));
+  // 60 px is the old reserved height until the one startup calculation ends.
+  return (size?.height ?? 60).toDouble();
+});

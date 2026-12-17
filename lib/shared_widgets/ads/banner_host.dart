@@ -1,11 +1,13 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/ads/ads_mode.dart';
+import '../../core/ads/ads_providers.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
+import 'adaptive_banner_view.dart';
 import 'banner_slot.dart';
 
 /// The one banner area of the app.
@@ -40,8 +42,9 @@ class BannerHost extends ConsumerWidget {
   }) {
     final enabled = ref.watch(bannerAdsEnabledProvider);
     final height = ref.watch(bannerSlotHeightProvider);
+    final mode = ref.watch(adsModeProvider);
 
-    if (!enabled || hidden) {
+    if (!enabled || hidden || height <= 0) {
       return const SizedBox(width: double.infinity, height: 0);
     }
 
@@ -54,12 +57,11 @@ class BannerHost extends ConsumerWidget {
         height: height,
         child: ColoredBox(
           color: AppColors.white,
-          child: kDebugMode
+          // Fake mode keeps the old debug placeholder. Test and live modes
+          // create the one real banner here, inside this persistent host.
+          child: mode == AdsMode.fake
               ? const _BannerPlaceholder()
-              // Release: reserved empty space until the AdMob banner ships.
-              // AD HOOK: the real banner view is created here, once, inside
-              // this host. Do not add a banner anywhere else.
-              : const SizedBox.expand(),
+              : const AdaptiveBannerView(),
         ),
       ),
     );
