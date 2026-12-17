@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../../core/config/game_economy_config.dart';
+import '../../../core/purchases/purchase_models.dart';
 import '../../hearts/domain/heart_state.dart';
 import 'booster_kind.dart';
 import 'level_stars_codec.dart';
@@ -36,6 +37,9 @@ class PlayerProfile extends Equatable {
     this.interstitialsToday = 0,
     this.interstitialsDate,
     this.adsRemoved = false,
+    this.processedPurchaseIds = const [],
+    this.entitlementsOwned = const {},
+    this.purchaseCount = 0,
     this.recentGrants = const [],
     this.extras = const {},
   });
@@ -87,6 +91,16 @@ class PlayerProfile extends Equatable {
   /// stay available because the player chooses to watch them.
   final bool adsRemoved;
 
+  /// The last [GameEconomyConfig.processedPurchasesLimit] purchase ids with
+  /// their product id and UTC time, so a re-delivered purchase grants once.
+  final List<ProcessedPurchase> processedPurchaseIds;
+
+  /// Owned non-consumable product ids. `remove_ads` mirrors [adsRemoved].
+  final Set<String> entitlementsOwned;
+
+  /// Number of granted purchases over the lifetime of this profile.
+  final int purchaseCount;
+
   /// Recent grant ids, newest last, at most
   /// [GameEconomyConfig.recentGrantsLimit].
   final List<String> recentGrants;
@@ -112,6 +126,8 @@ class PlayerProfile extends Equatable {
     'interstitialsToday',
     'interstitialsDate',
     'adsRemoved',
+    'processedPurchaseIds',
+    'entitlements',
     'recentGrants',
   ];
 
@@ -149,6 +165,9 @@ class PlayerProfile extends Equatable {
     int? interstitialsToday,
     Object? interstitialsDate = _unset,
     bool? adsRemoved,
+    List<ProcessedPurchase>? processedPurchaseIds,
+    Set<String>? entitlementsOwned,
+    int? purchaseCount,
     List<String>? recentGrants,
     Map<String, Object?>? extras,
   }) => PlayerProfile(
@@ -185,6 +204,10 @@ class PlayerProfile extends Equatable {
         ? this.interstitialsDate
         : interstitialsDate as String?,
     adsRemoved: adsRemoved ?? this.adsRemoved,
+    processedPurchaseIds:
+        processedPurchaseIds ?? this.processedPurchaseIds,
+    entitlementsOwned: entitlementsOwned ?? this.entitlementsOwned,
+    purchaseCount: purchaseCount ?? this.purchaseCount,
     recentGrants: recentGrants ?? this.recentGrants,
     extras: extras ?? this.extras,
   );
@@ -219,6 +242,7 @@ class PlayerProfile extends Equatable {
     'stats': {
       'levelsCompleted': levelsCompleted,
       'totalPlayedSeconds': totalPlayedSeconds,
+      'purchaseCount': purchaseCount,
     },
     'firstLaunchUtc': firstLaunchUtcMillis,
     'lastInterstitialUtc': lastInterstitialUtcMillis,
@@ -226,6 +250,13 @@ class PlayerProfile extends Equatable {
     'interstitialsToday': interstitialsToday,
     'interstitialsDate': interstitialsDate,
     'adsRemoved': adsRemoved,
+    'processedPurchaseIds': [
+      for (final purchase in processedPurchaseIds) purchase.toJson(),
+    ],
+    'entitlements': {
+      'removeAds': adsRemoved,
+      'owned': entitlementsOwned.toList()..sort(),
+    },
     'recentGrants': recentGrants,
   };
 
@@ -259,6 +290,7 @@ class PlayerProfile extends Equatable {
     final daily = _map(json['dailyReward']);
     final stats = _map(json['stats']);
     final heartsJson = _map(json['hearts']);
+    final entitlements = _map(json['entitlements']);
 
     final currentLevel = _int(json['currentLevel'], 1).clamp(
       1,
@@ -270,6 +302,28 @@ class PlayerProfile extends Equatable {
         for (final item in grantsRaw)
           if (item is String) item,
     ];
+    final processedRaw = json['processedPurchaseIds'];
+    final processed = <ProcessedPurchase>[
+      if (processedRaw is List)
+        for (final item in processedRaw) ?ProcessedPurchase.fromJson(item),
+    ];
+    if (processed.length > GameEconomyConfig.processedPurchasesLimit) {
+      processed.removeRange(
+        0,
+        processed.length - GameEconomyConfig.processedPurchasesLimit,
+      );
+    }
+    final adsRemoved = _bool(
+      json['adsRemoved'],
+      _bool(entitlements['removeAds'], false),
+    );
+    final ownedRaw = entitlements['owned'];
+    final owned = <String>{
+      if (ownedRaw is List)
+        for (final item in ownedRaw)
+          if (item is String) item,
+      if (adsRemoved) 'remove_ads',
+    };
 
     return PlayerProfile(
       schemaVersion: version < GameEconomyConfig.schemaVersion
@@ -323,7 +377,10 @@ class PlayerProfile extends Equatable {
       interstitialsDate: json['interstitialsDate'] is String
           ? json['interstitialsDate']! as String
           : null,
-      adsRemoved: _bool(json['adsRemoved'], false),
+      adsRemoved: adsRemoved,
+      processedPurchaseIds: processed,
+      entitlementsOwned: owned,
+      purchaseCount: _nonNegative(stats['purchaseCount'], 0),
       recentGrants: grants.length > GameEconomyConfig.recentGrantsLimit
           ? grants.sublist(grants.length - GameEconomyConfig.recentGrantsLimit)
           : grants,
@@ -361,6 +418,9 @@ class PlayerProfile extends Equatable {
     interstitialsToday,
     interstitialsDate,
     adsRemoved,
+    processedPurchaseIds,
+    entitlementsOwned,
+    purchaseCount,
     recentGrants,
     extras,
   ];

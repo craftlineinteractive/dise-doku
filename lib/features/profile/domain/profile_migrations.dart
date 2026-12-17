@@ -20,6 +20,7 @@ abstract final class ProfileMigrations {
       data = switch (v) {
         0 => _v0ToV1(data),
         1 => _v1ToV2(data),
+        2 => _v2ToV3(data),
         _ => data,
       };
       v++;
@@ -62,6 +63,29 @@ abstract final class ProfileMigrations {
     next.putIfAbsent('interstitialsToday', () => 0);
     next.putIfAbsent('interstitialsDate', () => null);
     next['schemaVersion'] = 2;
+    return next;
+  }
+
+  /// v2 -> v3: purchase history, entitlements and lifetime purchase count.
+  static Map<String, dynamic> _v2ToV3(Map<String, dynamic> json) {
+    final next = Map<String, dynamic>.of(json);
+    next.putIfAbsent('processedPurchaseIds', () => <Object?>[]);
+    final adsRemoved = next['adsRemoved'] == true;
+    final existing = next['entitlements'];
+    final entitlements = existing is Map
+        ? Map<String, dynamic>.from(existing)
+        : <String, dynamic>{};
+    entitlements.putIfAbsent('removeAds', () => adsRemoved);
+    if (entitlements['owned'] is! List) {
+      entitlements['owned'] = adsRemoved ? ['remove_ads'] : <String>[];
+    }
+    next['entitlements'] = entitlements;
+    final stats = next['stats'] is Map
+        ? Map<String, dynamic>.from(next['stats'] as Map)
+        : <String, dynamic>{};
+    stats.putIfAbsent('purchaseCount', () => 0);
+    next['stats'] = stats;
+    next['schemaVersion'] = 3;
     return next;
   }
 }

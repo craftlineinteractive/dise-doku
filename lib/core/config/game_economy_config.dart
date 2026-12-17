@@ -1,7 +1,7 @@
 /// One place for every economy, hearts and progression number.
 abstract final class GameEconomyConfig {
   // Profile
-  static const int schemaVersion = 2;
+  static const int schemaVersion = 3;
   static const int starterCoins = 100;
   static const int starterUndo = 3;
   static const int starterClearDecoys = 1;
@@ -29,5 +29,6 @@ abstract final class GameEconomyConfig {
   // Storage
   static const Duration writeDebounce = Duration(milliseconds: 400);
   static const int recentGrantsLimit = 20;
+  static const int processedPurchasesLimit = 200;
   static const int maxCorruptFilesKept = 3;
 }

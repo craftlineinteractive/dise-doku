@@ -1,15 +1,15 @@
 # Save schema
 
-Folder: `<app documents>/dicedoku/`. Schema version `2` for `profile.json` and
+Folder: `<app documents>/dicedoku/`. Schema version `3` for `profile.json` and
 `1` for `game_in_progress.json`; `settings.json` is unversioned and tolerant.
 
 ## profile.json
 
-Top-level key `schemaVersion` (int, default `2`).
+Top-level key `schemaVersion` (int, default `3`).
 
 | Key | Type | Default | Owner |
 |-----|------|---------|-------|
-| `schemaVersion` | int | `2` | profile |
+| `schemaVersion` | int | `3` | profile |
 | `currentLevel` | int 1..10001 (next level to play, 10001 = all done) | `1` | profile / progress |
 | `highestCompleted` | int 0..10000 | `0` | profile / progress |
 | `bestStars` | base64 string, one byte per level (0..3), 10000 bytes | `""` | profile / progress |
@@ -20,7 +20,7 @@ Top-level key `schemaVersion` (int, default `2`).
 | `hearts.count` | int 0..5 | `5` | hearts |
 | `hearts.nextRefillAtUtc` | int millis or null | `null` | hearts |
 | `hearts.lastSeenUtc` | int millis or null | `null` | hearts |
-| `hearts.unlimitedUntilUtc` | int millis or null | `null` | hearts (unused UI) |
+| `hearts.unlimitedUntilUtc` | int millis or null | `null` | hearts / purchases |
 | `chest.pendingChests` | int >= 0 | `0` | rewards / chest |
 | `chest.chestsOpened` | int >= 0 | `0` | rewards / chest |
 | `flags.level1TutorialSeen` | bool | `false` | tutorials |
@@ -31,12 +31,16 @@ Top-level key `schemaVersion` (int, default `2`).
 | `dailyReward.streakDay` | int 0..7 (0 = never claimed) | `0` | daily reward |
 | `stats.levelsCompleted` | int >= 0 | `0` | stats |
 | `stats.totalPlayedSeconds` | int >= 0 | `0` | stats |
+| `stats.purchaseCount` | int >= 0 | `0` | purchases |
 | `firstLaunchUtc` | int millis | now (UTC) on first install | profile |
 | `lastInterstitialUtc` | int millis or null | `null` | ads / interstitial |
 | `completedSinceInterstitial` | int >= 0 | `0` | ads / interstitial |
 | `interstitialsToday` | int >= 0 | `0` | ads / interstitial |
 | `interstitialsDate` | string `yyyy-MM-dd` or null | `null` | ads / interstitial |
-| `adsRemoved` | bool | `false` | ads (purchases later) |
+| `adsRemoved` | bool | `false` | ads / purchases (single flag AdsGate reads) |
+| `processedPurchaseIds` | list of up to 200 `{id, productId, utcMillis}` | `[]` | purchases |
+| `entitlements.removeAds` | bool, mirrored from `adsRemoved` | `false` | purchases |
+| `entitlements.owned` | list of owned non-consumable product ids | `[]` | purchases |
 | `recentGrants` | list of up to 20 grant id strings | `[]` | economy |
 
 Unknown top-level keys are kept in `extras` and written back unchanged.
@@ -77,6 +81,11 @@ Undo history is stripped before saving: after a resume, Undo starts empty.
   `completedSinceInterstitial` (`0`), `interstitialsToday` (`0`) and
   `interstitialsDate` (`null`), keeping unknown keys. The v1 fixture lives at
   `test/fixtures/profile_v1.json`.
+- v2 -> v3 adds `processedPurchaseIds` (`[]`), `entitlements`
+  (`{removeAds, owned}`; `remove_ads` is added to `owned` when `adsRemoved`
+  is true), and `stats.purchaseCount` (`0`), keeping unknown keys. The v2
+  fixture lives at `test/fixtures/profile_v2.json`. `hearts.unlimitedUntilUtc`
+  already existed and stays in the hearts object.
 - A file with a newer `schemaVersion` is loaded read-only-safe: known fields
   are read, unknown keys are kept, and the version number is written back
   unchanged.
