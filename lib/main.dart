@@ -25,6 +25,7 @@ import 'l10n/locale_resolution.dart';
 import 'shared_widgets/ads/banner_host.dart';
 import 'shared_widgets/buttons/game_button.dart';
 import 'shared_widgets/panels/game_panel.dart';
+import 'shared_widgets/purchases/purchase_feedback_host.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -78,6 +79,7 @@ class _DiceDokuAppState extends ConsumerState<DiceDokuApp>
     with WidgetsBindingObserver {
   /// One router for the whole app, so the banner host keeps its state when
   /// routes change.
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   late final GoRouter _router;
 
   @override
@@ -85,6 +87,7 @@ class _DiceDokuAppState extends ConsumerState<DiceDokuApp>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _router = buildAppRouter(
+      navigatorKey: _navigatorKey,
       observers: [
         MusicNavigatorObserver(audio: ref.read(audioServiceProvider)),
       ],
@@ -144,6 +147,7 @@ class _DiceDokuAppState extends ConsumerState<DiceDokuApp>
                 ],
               ),
               const _AdLoadingOverlay(),
+              PurchaseFeedbackHost(navigatorKey: _navigatorKey),
             ],
           ),
         );

@@ -149,6 +149,84 @@ void main() {
       expect(unlimited.isUnlimitedAt(later), isFalse);
     });
 
+    test('unlimited hearts freeze the refill timer and resume at expiry', () {
+      final lost = HeartRules.loseHeart(const HeartState.full(), t0);
+      // 4 hearts, timer at t0+30. Buy unlimited at t0+10 for one hour.
+      final boughtAt = at(10);
+      final until = at(70); // t0+10 + 60 min
+      var state = lost.copyWith(
+        unlimitedUntilUtc: until.millisecondsSinceEpoch,
+      );
+      state = HeartRules.sync(state, boughtAt);
+      final frozenNext = state.nextRefillAtUtc!;
+      // 20 minutes remain. A tick at t0+40 must not refill or advance count.
+      state = HeartRules.sync(state, at(40));
+      expect(state.count, 4);
+      expect(state.nextRefillAtUtc, frozenNext);
+      // Still unlimited at t0+69.
+      state = HeartRules.sync(state, at(69));
+      expect(state.count, 4);
+      expect(HeartRules.timeToNext(state, at(69)), isNull);
+      // Expiry at t0+70, timer still has 20 minutes left (t0+90).
+      state = HeartRules.sync(state, until);
+      expect(state.isUnlimitedAt(until), isFalse);
+      expect(state.unlimitedUntilUtc, isNull);
+      expect(state.count, 4);
+      expect(state.nextRefillAtUtc, at(90).millisecondsSinceEpoch);
+      // One heart arrives at t0+90.
+      final refilled = HeartRules.sync(state, at(90));
+      expect(refilled.count, 5);
+    });
+
+    test('unlimited hearts expiring while the app is closed resume frozen', () {
+      final lost = HeartRules.loseHeart(const HeartState.full(), t0);
+      // Timer at t0+30. Unlimited from t0+10 to t0+70.
+      var state = lost.copyWith(
+        unlimitedUntilUtc: at(70).millisecondsSinceEpoch,
+      );
+      state = HeartRules.sync(state, at(10));
+      // Closed after t0+20 (10 min left on timer). Reopen t0+75.
+      state = HeartRules.sync(state, at(20));
+      final reopened = HeartRules.sync(state, at(75));
+      // Timer was frozen with 20 min left at expiry t0+70 -> t0+90.
+      expect(reopened.count, 4);
+      expect(reopened.unlimitedUntilUtc, isNull);
+      expect(reopened.nextRefillAtUtc, at(90).millisecondsSinceEpoch);
+      // Reopen much later: only time after t0+90 counts (t0+120 = +1 heart).
+      final later = HeartRules.sync(reopened, at(115));
+      expect(later.count, 5);
+      expect(later.nextRefillAtUtc, isNull);
+    });
+
+    test('clock rollback does not extend unlimited or grant hearts', () {
+      var state = HeartState(
+        count: 3,
+        nextRefillAtUtc: at(30).millisecondsSinceEpoch,
+        lastSeenUtc: at(20).millisecondsSinceEpoch,
+        unlimitedUntilUtc: at(70).millisecondsSinceEpoch,
+      );
+      final back = HeartRules.sync(state, at(5));
+      expect(back, state, reason: 'rollback is a no-op');
+      // Moving forward to expiry still uses the original window.
+      state = HeartRules.sync(state, at(70));
+      expect(state.unlimitedUntilUtc, isNull);
+      expect(state.nextRefillAtUtc, at(80).millisecondsSinceEpoch);
+    });
+
+    test('stacking unlimited extends from the current end', () {
+      final base = HeartState(
+        count: 0,
+        lastSeenUtc: t0.millisecondsSinceEpoch,
+        unlimitedUntilUtc: at(60).millisecondsSinceEpoch,
+      );
+      final nowMs = at(10).millisecondsSinceEpoch;
+      final current = base.unlimitedUntilUtc!;
+      final extended = (current > nowMs ? current : nowMs) + 60 * 60 * 1000;
+      final stacked = base.copyWith(unlimitedUntilUtc: extended);
+      expect(stacked.isUnlimitedAt(at(119)), isTrue);
+      expect(HeartRules.loseHeart(stacked, at(30)), stacked);
+    });
+
     test('JSON round trip', () {
       final state = HeartState(
         count: 3,

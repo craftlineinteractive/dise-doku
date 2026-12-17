@@ -11,10 +11,45 @@ abstract final class HeartRules {
     final now = nowUtc.millisecondsSinceEpoch;
     final last = state.lastSeenUtc;
     // Clock moved back: grant nothing, keep the timer and the old lastSeen.
+    // It also never extends an unlimited-hearts window.
     if (last != null && now < last) return state;
+
+    final unlimitedUntil = state.unlimitedUntilUtc;
+    final wasUnlimited = state.isUnlimitedAt(nowUtc);
+
+    if (wasUnlimited) {
+      // The refill timer is frozen. Store its target as deadline = end of the
+      // unlimited window + the time that was left when unlimited began. A
+      // target above the window end is already normalized and stays still.
+      int? next = state.nextRefillAtUtc;
+      final until = unlimitedUntil!;
+      final count = state.count.clamp(0, GameEconomyConfig.maxHearts);
+      if (next == null && count < GameEconomyConfig.maxHearts) {
+        next = until + _intervalMs;
+      } else if (next != null && next <= until) {
+        final remaining = next > now ? next - now : 0;
+        next = until + remaining;
+      }
+      return state.copyWith(
+        count: count,
+        nextRefillAtUtc: next,
+        lastSeenUtc: now,
+      );
+    }
 
     var count = state.count.clamp(0, GameEconomyConfig.maxHearts);
     int? next = state.nextRefillAtUtc;
+    var expired = false;
+
+    // Unlimited ended (possibly while the app was closed). Normalize a legacy
+    // unnormalized timer from the last seen moment, then clear the window.
+    if (unlimitedUntil != null && now >= unlimitedUntil) {
+      if (next != null && next <= unlimitedUntil) {
+        final remaining = last != null && next > last ? next - last : 0;
+        next = unlimitedUntil + remaining;
+      }
+      expired = true;
+    }
 
     if (count >= GameEconomyConfig.maxHearts) {
       count = GameEconomyConfig.maxHearts;
@@ -34,11 +69,12 @@ abstract final class HeartRules {
       }
     }
 
-    return state.copyWith(
+    final synced = state.copyWith(
       count: count,
       nextRefillAtUtc: next,
       lastSeenUtc: now,
     );
+    return expired ? synced.copyWith(unlimitedUntilUtc: null) : synced;
   }
 
   /// Loses one heart. Sets the refill timer when it was not running.

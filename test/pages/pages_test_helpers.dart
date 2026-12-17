@@ -14,6 +14,7 @@ import 'package:disedoku/l10n/locale_resolution.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:disedoku/shared_widgets/ads/banner_host.dart';
+import 'package:disedoku/shared_widgets/purchases/purchase_feedback_host.dart';
 import 'package:disedoku/shared_widgets/buttons/icon_game_button.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,7 +51,9 @@ class _TestApp extends ConsumerStatefulWidget {
 }
 
 class _TestAppState extends ConsumerState<_TestApp> {
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   late final GoRouter _router = buildAppRouter(
+    navigatorKey: _navigatorKey,
     initialLocation: widget.initialLocation,
   );
 
@@ -70,10 +73,15 @@ class _TestAppState extends ConsumerState<_TestApp> {
         ),
         child: DefaultTextStyle(
           style: AppTextStyles.body,
-          child: Column(
+          child: Stack(
             children: [
-              Expanded(child: child ?? const SizedBox.shrink()),
-              BannerHost(router: _router),
+              Column(
+                children: [
+                  Expanded(child: child ?? const SizedBox.shrink()),
+                  BannerHost(router: _router),
+                ],
+              ),
+              PurchaseFeedbackHost(navigatorKey: _navigatorKey),
             ],
           ),
         ),

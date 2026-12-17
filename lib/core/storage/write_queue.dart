@@ -17,6 +17,11 @@ class WriteQueue {
   final Map<String, Map<String, dynamic>?> _pending = {};
   Timer? _timer;
   Future<void> _tail = Future<void>.value();
+  int _writeErrors = 0;
+
+  /// Number of failed writes so far. [flushChecked] uses it to report a
+  /// failure to callers that must not finish a purchase on a lost save.
+  int get writeErrors => _writeErrors;
 
   bool get hasPending => _pending.isNotEmpty;
 
@@ -65,6 +70,7 @@ class WriteQueue {
           }
         } catch (_) {
           // A failed write is retried by the next save of the same data.
+          _writeErrors++;
         }
       });
     }
@@ -74,6 +80,15 @@ class WriteQueue {
   Future<void> flushNow() {
     _startPending();
     return _tail;
+  }
+
+  /// Like [flushNow], but throws when a write fails during this flush.
+  Future<void> flushChecked() async {
+    final before = _writeErrors;
+    await flushNow();
+    if (_writeErrors != before) {
+      throw StateError('Save failed');
+    }
   }
 
   /// Cancels timers and flushes what is pending.

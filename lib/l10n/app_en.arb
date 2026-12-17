@@ -467,5 +467,77 @@
   "toastNotEnoughCoins": "Not enough coins",
   "@toastNotEnoughCoins": {"description":"Toast when the player cannot pay in coins."},
   "noHeartsReady": "A heart is back",
-  "@noHeartsReady": {"description":"Shown in the no-hearts dialog when a heart is available."}
+  "@noHeartsReady": {"description":"Shown in the no-hearts dialog when a heart is available."},
+
+  "shopCoins1500PackSub": "A big pouch",
+  "@shopCoins1500PackSub": {"description":"Subtitle of the 1,500 coin pack."},
+  "shopCoins4000PackSub": "A huge pouch",
+  "@shopCoins4000PackSub": {"description":"Subtitle of the 4,000 coin pack."},
+  "shopBoosterBundleTitle": "Booster bundle",
+  "@shopBoosterBundleTitle": {"description":"Title of the booster bundle product."},
+  "shopBoosterBundleSub": "Undo, Clear Decoys and Reveal",
+  "@shopBoosterBundleSub": {"description":"Subtitle of the booster bundle product."},
+  "shopHearts24hSub": "24 hours of retries",
+  "@shopHearts24hSub": {"description":"Subtitle of the 24 hour unlimited hearts product."},
+  "shopRewardCoins": "+{amount} coins",
+  "@shopRewardCoins": {
+    "description": "Reward summary for a coin pack.",
+    "placeholders": {"amount": {"type": "String"}}
+  },
+  "shopRewardBoosters": "+{undo} Undo, +{clear} Clear Decoys, +{reveal} Reveal",
+  "@shopRewardBoosters": {
+    "description": "Reward summary for the booster bundle.",
+    "placeholders": {"undo": {"type": "String"}, "clear": {"type": "String"}, "reveal": {"type": "String"}}
+  },
+  "shopRewardNoAds": "No banner or full-screen ads",
+  "@shopRewardNoAds": {"description":"Reward summary for remove ads."},
+  "shopRewardHearts": "{hours} hours of unlimited hearts",
+  "@shopRewardHearts": {
+    "description": "Reward summary for unlimited hearts.",
+    "placeholders": {"hours": {"type": "String"}}
+  },
+  "shopRewardTitle": "Purchase complete",
+  "@shopRewardTitle": {"description":"Title of the reward dialog after a purchase."},
+  "shopRewardClaim": "Claim",
+  "@shopRewardClaim": {"description":"Claim button of the purchase reward dialog."},
+  "shopBoosterRewardAmount": "+{undo} / +{clear} / +{reveal}",
+  "@shopBoosterRewardAmount": {
+    "description": "Compact reward amount in the booster bundle dialog.",
+    "placeholders": {"undo": {"type": "String"}, "clear": {"type": "String"}, "reveal": {"type": "String"}}
+  },
+  "shopNoAdsActive": "Ads removed",
+  "@shopNoAdsActive": {"description":"Toast after remove ads is granted."},
+  "shopUnlimitedHeartsActive": "Unlimited hearts for 24 hours",
+  "@shopUnlimitedHeartsActive": {"description":"Toast after unlimited hearts are granted."},
+  "shopPurchaseFailed": "Purchase failed. Try again.",
+  "@shopPurchaseFailed": {"description":"Toast when a purchase fails."},
+  "shopPurchaseSaveFailed": "Could not save the purchase. Try again.",
+  "@shopPurchaseSaveFailed": {"description":"Toast when the purchase grant could not be saved."},
+  "shopPurchaseVerifyFailed": "Could not verify the purchase.",
+  "@shopPurchaseVerifyFailed": {"description":"Toast when receipt verification fails."},
+  "shopStoreUnavailable": "Store not available",
+  "@shopStoreUnavailable": {"description":"Flat panel title when the store cannot be reached."},
+  "shopStoreUnavailableBody": "Check your connection and try again.",
+  "@shopStoreUnavailableBody": {"description":"Flat panel body when the store cannot be reached."},
+  "shopLoading": "Loading products...",
+  "@shopLoading": {"description":"Loading message while store products load."},
+  "shopWaitingForPayment": "Waiting for payment",
+  "@shopWaitingForPayment": {"description":"Product state while a purchase is pending."},
+  "shopOwned": "Owned",
+  "@shopOwned": {"description":"Label on an owned product."},
+  "shopNotAvailable": "Not available",
+  "@shopNotAvailable": {"description":"Label on a product missing from the store."},
+  "shopRestoring": "Restoring...",
+  "@shopRestoring": {"description":"Restore button label while restoring."},
+  "shopRestoreDone": "Restored {count} items",
+  "@shopRestoreDone": {
+    "description": "Toast after a restore found items.",
+    "placeholders": {"count": {"type": "String"}}
+  },
+  "shopRestoreNothing": "Nothing to restore",
+  "@shopRestoreNothing": {"description":"Toast when restore finds nothing."},
+  "shopRestoreFailed": "Could not restore purchases",
+  "@shopRestoreFailed": {"description":"Toast when restore fails."},
+  "shopBuying": "Buying...",
+  "@shopBuying": {"description":"Button label while a purchase is starting."}
 }

@@ -662,4 +662,99 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get noHeartsReady => 'A heart is back';
+
+  @override
+  String get shopCoins1500PackSub => 'A big pouch';
+
+  @override
+  String get shopCoins4000PackSub => 'A huge pouch';
+
+  @override
+  String get shopBoosterBundleTitle => 'Booster bundle';
+
+  @override
+  String get shopBoosterBundleSub => 'Undo, Clear Decoys and Reveal';
+
+  @override
+  String get shopHearts24hSub => '24 hours of retries';
+
+  @override
+  String shopRewardCoins(String amount) {
+    return '+$amount coins';
+  }
+
+  @override
+  String shopRewardBoosters(String undo, String clear, String reveal) {
+    return '+$undo Undo, +$clear Clear Decoys, +$reveal Reveal';
+  }
+
+  @override
+  String get shopRewardNoAds => 'No banner or full-screen ads';
+
+  @override
+  String shopRewardHearts(String hours) {
+    return '$hours hours of unlimited hearts';
+  }
+
+  @override
+  String get shopRewardTitle => 'Purchase complete';
+
+  @override
+  String get shopRewardClaim => 'Claim';
+
+  @override
+  String shopBoosterRewardAmount(String undo, String clear, String reveal) {
+    return '+$undo / +$clear / +$reveal';
+  }
+
+  @override
+  String get shopNoAdsActive => 'Ads removed';
+
+  @override
+  String get shopUnlimitedHeartsActive => 'Unlimited hearts for 24 hours';
+
+  @override
+  String get shopPurchaseFailed => 'Purchase failed. Try again.';
+
+  @override
+  String get shopPurchaseSaveFailed =>
+      'Could not save the purchase. Try again.';
+
+  @override
+  String get shopPurchaseVerifyFailed => 'Could not verify the purchase.';
+
+  @override
+  String get shopStoreUnavailable => 'Store not available';
+
+  @override
+  String get shopStoreUnavailableBody => 'Check your connection and try again.';
+
+  @override
+  String get shopLoading => 'Loading products...';
+
+  @override
+  String get shopWaitingForPayment => 'Waiting for payment';
+
+  @override
+  String get shopOwned => 'Owned';
+
+  @override
+  String get shopNotAvailable => 'Not available';
+
+  @override
+  String get shopRestoring => 'Restoring...';
+
+  @override
+  String shopRestoreDone(String count) {
+    return 'Restored $count items';
+  }
+
+  @override
+  String get shopRestoreNothing => 'Nothing to restore';
+
+  @override
+  String get shopRestoreFailed => 'Could not restore purchases';
+
+  @override
+  String get shopBuying => 'Buying...';
 }

@@ -1249,6 +1249,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A heart is back'**
   String get noHeartsReady;
+
+  /// Subtitle of the 1,500 coin pack.
+  ///
+  /// In en, this message translates to:
+  /// **'A big pouch'**
+  String get shopCoins1500PackSub;
+
+  /// Subtitle of the 4,000 coin pack.
+  ///
+  /// In en, this message translates to:
+  /// **'A huge pouch'**
+  String get shopCoins4000PackSub;
+
+  /// Title of the booster bundle product.
+  ///
+  /// In en, this message translates to:
+  /// **'Booster bundle'**
+  String get shopBoosterBundleTitle;
+
+  /// Subtitle of the booster bundle product.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo, Clear Decoys and Reveal'**
+  String get shopBoosterBundleSub;
+
+  /// Subtitle of the 24 hour unlimited hearts product.
+  ///
+  /// In en, this message translates to:
+  /// **'24 hours of retries'**
+  String get shopHearts24hSub;
+
+  /// Reward summary for a coin pack.
+  ///
+  /// In en, this message translates to:
+  /// **'+{amount} coins'**
+  String shopRewardCoins(String amount);
+
+  /// Reward summary for the booster bundle.
+  ///
+  /// In en, this message translates to:
+  /// **'+{undo} Undo, +{clear} Clear Decoys, +{reveal} Reveal'**
+  String shopRewardBoosters(String undo, String clear, String reveal);
+
+  /// Reward summary for remove ads.
+  ///
+  /// In en, this message translates to:
+  /// **'No banner or full-screen ads'**
+  String get shopRewardNoAds;
+
+  /// Reward summary for unlimited hearts.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hours of unlimited hearts'**
+  String shopRewardHearts(String hours);
+
+  /// Title of the reward dialog after a purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase complete'**
+  String get shopRewardTitle;
+
+  /// Claim button of the purchase reward dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim'**
+  String get shopRewardClaim;
+
+  /// Compact reward amount in the booster bundle dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'+{undo} / +{clear} / +{reveal}'**
+  String shopBoosterRewardAmount(String undo, String clear, String reveal);
+
+  /// Toast after remove ads is granted.
+  ///
+  /// In en, this message translates to:
+  /// **'Ads removed'**
+  String get shopNoAdsActive;
+
+  /// Toast after unlimited hearts are granted.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited hearts for 24 hours'**
+  String get shopUnlimitedHeartsActive;
+
+  /// Toast when a purchase fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase failed. Try again.'**
+  String get shopPurchaseFailed;
+
+  /// Toast when the purchase grant could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the purchase. Try again.'**
+  String get shopPurchaseSaveFailed;
+
+  /// Toast when receipt verification fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify the purchase.'**
+  String get shopPurchaseVerifyFailed;
+
+  /// Flat panel title when the store cannot be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Store not available'**
+  String get shopStoreUnavailable;
+
+  /// Flat panel body when the store cannot be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get shopStoreUnavailableBody;
+
+  /// Loading message while store products load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading products...'**
+  String get shopLoading;
+
+  /// Product state while a purchase is pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for payment'**
+  String get shopWaitingForPayment;
+
+  /// Label on an owned product.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get shopOwned;
+
+  /// Label on a product missing from the store.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get shopNotAvailable;
+
+  /// Restore button label while restoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring...'**
+  String get shopRestoring;
+
+  /// Toast after a restore found items.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored {count} items'**
+  String shopRestoreDone(String count);
+
+  /// Toast when restore finds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to restore'**
+  String get shopRestoreNothing;
+
+  /// Toast when restore fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore purchases'**
+  String get shopRestoreFailed;
+
+  /// Button label while a purchase is starting.
+  ///
+  /// In en, this message translates to:
+  /// **'Buying...'**
+  String get shopBuying;
 }
 
 class _AppLocalizationsDelegate

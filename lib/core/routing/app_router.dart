@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart' show NavigatorObserver;
+import 'package:flutter/widgets.dart' show GlobalKey, NavigatorObserver, NavigatorState;
 import 'package:go_router/go_router.dart';
 
 import '../../features/dev_gallery/dev_gallery_screen.dart';
@@ -27,10 +27,12 @@ const String _initialRouteOverride = String.fromEnvironment('INITIAL_ROUTE');
 GoRouter buildAppRouter({
   String? initialLocation,
   List<NavigatorObserver>? observers,
+  GlobalKey<NavigatorState>? navigatorKey,
 }) {
   final start = initialLocation ??
       (_initialRouteOverride.isEmpty ? AppRoutes.splashPath : _initialRouteOverride);
   return GoRouter(
+    navigatorKey: navigatorKey,
     initialLocation: start,
     observers: observers ?? const [],
     errorBuilder: (context, state) =>
