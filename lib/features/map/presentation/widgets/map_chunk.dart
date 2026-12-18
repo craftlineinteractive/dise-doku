@@ -22,8 +22,10 @@ class MapChunk extends StatelessWidget {
     required this.pulse,
     required this.onNodeTap,
     this.gateOpen = 0,
+    this.unlockSection,
     this.leavingLevel,
     this.popTrigger = 0,
+    this.currentPopTrigger = 0,
     this.shakeTrigger = 0,
     this.extra = const [],
   });
@@ -39,8 +41,12 @@ class MapChunk extends StatelessWidget {
 
   /// Gate opening progress for the unlock moment.
   final double gateOpen;
+
+  /// Section whose gate is opening, or null.
+  final int? unlockSection;
   final int? leavingLevel;
   final int popTrigger;
+  final int currentPopTrigger;
   final int shakeTrigger;
 
   /// Extra overlays positioned in chunk coordinates (lucky spots).
@@ -70,7 +76,7 @@ class MapChunk extends StatelessWidget {
             key: ValueKey<String>('map-gate-$nextSection'),
             section: nextSection,
             theme: theme,
-            openProgress: gateOpen,
+            openProgress: unlockSection == nextSection ? gateOpen : 0,
           ),
         ),
       );
@@ -91,7 +97,7 @@ class MapChunk extends StatelessWidget {
             key: ValueKey<String>('map-gate-start-$section'),
             section: section,
             theme: theme,
-            openProgress: gateOpen,
+            openProgress: unlockSection == section ? gateOpen : 0,
           ),
         ),
       );
@@ -114,7 +120,9 @@ class MapChunk extends StatelessWidget {
             theme: theme,
             onTap: () => onNodeTap(level, state),
             isLeaving: leavingLevel == level,
-            popTrigger: leavingLevel == level ? popTrigger : 0,
+            popTrigger: leavingLevel == level
+                ? popTrigger
+                : (state.isCurrent ? currentPopTrigger : 0),
             shakeTrigger: shakeTrigger,
             pulse: pulse,
           ),

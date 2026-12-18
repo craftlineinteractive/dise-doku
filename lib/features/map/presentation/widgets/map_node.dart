@@ -55,12 +55,14 @@ class _MapNodeState extends State<MapNode>
   @override
   void didUpdateWidget(MapNode oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.shakeTrigger != oldWidget.shakeTrigger) {
-      _shake.forward(from: 0);
-    }
     if (widget.popTrigger != oldWidget.popTrigger && !widget.state.isLocked) {
       _pop.forward(from: 0);
     }
+  }
+
+  void _handleTap() {
+    if (widget.state.isLocked) _shake.forward(from: 0);
+    widget.onTap();
   }
 
   @override
@@ -103,7 +105,7 @@ class _MapNodeState extends State<MapNode>
         child: GestureDetector(
           key: ValueKey<String>('map-node-${s.level}'),
           behavior: HitTestBehavior.opaque,
-          onTap: widget.onTap,
+          onTap: _handleTap,
           child: AnimatedBuilder(
             animation: Listenable.merge([_shake, _pop]),
             builder: (context, child) {
@@ -130,6 +132,7 @@ class _MapNodeState extends State<MapNode>
                       size: visual,
                       color: theme.nodeCurrent,
                       pulse: widget.pulse,
+                      arrival: _pop.isAnimating ? _pop.value : 0,
                     ),
                   Container(
                     width: visual,
@@ -197,21 +200,29 @@ class _CurrentRing extends StatelessWidget {
     required this.size,
     required this.color,
     required this.pulse,
+    this.arrival = 0,
   });
 
   final double size;
   final Color color;
   final double pulse;
 
+  /// One-time soft ring pulse after the avatar arrives (0..1).
+  final double arrival;
+
   @override
   Widget build(BuildContext context) {
-    final grow = MapConfig.pulseRingGrowth * pulse;
+    final grow = MapConfig.pulseRingGrowth * pulse +
+        (arrival > 0 ? 20 * arrival : 0);
+    final alpha = arrival > 0
+        ? (0.5 * (1 - arrival)).clamp(0.0, 1.0)
+        : 0.34 - 0.18 * pulse;
     return Container(
       width: size + MapConfig.nodeRingWidth * 2 + grow,
       height: size + MapConfig.nodeRingWidth * 2 + grow,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: color.withValues(alpha: 0.34 - 0.18 * pulse),
+        color: color.withValues(alpha: alpha),
       ),
     );
   }

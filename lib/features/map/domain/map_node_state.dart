@@ -33,25 +33,21 @@ MapNodeState nodeStateFor(int level, PlayerProfile profile) {
       ? GameEconomyConfig.totalLevels
       : profile.currentLevel;
   final current = playableUpTo.clamp(1, GameEconomyConfig.totalLevels);
-  final MapNodeStatus status;
-  if (l < current) {
-    status = MapNodeStatus.completed;
-  } else if (l == current) {
-    status = MapNodeStatus.current;
-  } else {
-    status = MapNodeStatus.locked;
-  }
-  // A level that was completed is always shown as completed, even if a save
-  // somehow has currentLevel below highestCompleted.
+  final allDone = profile.currentLevel > GameEconomyConfig.totalLevels;
   final completed = profile.highestCompleted;
-  final effective = l <= completed && status == MapNodeStatus.locked
-      ? MapNodeStatus.completed
-      : status;
-  final isCurrent = l == current && effective == MapNodeStatus.current;
+  final MapNodeStatus effective;
+  if (allDone || l < current || l <= completed) {
+    effective = MapNodeStatus.completed;
+  } else if (l == current) {
+    effective = MapNodeStatus.current;
+  } else {
+    effective = MapNodeStatus.locked;
+  }
+  final isCurrent = !allDone && l == current && effective == MapNodeStatus.current;
   return MapNodeState(
     level: l,
     status: effective,
-    stars: l <= completed || effective == MapNodeStatus.completed
+    stars: effective == MapNodeStatus.completed
         ? profile.starsFor(l).clamp(0, GameEconomyConfig.maxStarsPerLevel)
         : 0,
     hasChest: ChestRewards.isChestLevel(l),

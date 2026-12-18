@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -175,7 +177,7 @@ abstract final class WalkTimeline {
     final arc = MapConfig.hopHeight * (t >= 1 ? 0.0 : _sinPi(t));
     // Landing squash in the last fifth of the hop.
     final landing = t < 0.8 ? 0.0 : (t - 0.8) / 0.2;
-    final squash = landing <= 0 ? 0.0 : _sinPi(landing);
+    final squash = landing <= 0 ? 0.0 : math.sin(landing * math.pi);
     return WalkSample(
       fromLevel: fromLevel,
       toLevel: toLevel,
@@ -187,13 +189,7 @@ abstract final class WalkTimeline {
     );
   }
 
-  static double _sinPi(double t) {
-    // Short, dependency-free sine for the arc and squash.
-    final x = (t - 0.5) * 3.141592653589793;
-    final c = x * x;
-    final sinHalf = 1 - c / 2 + c * c / 24;
-    return sinHalf;
-  }
+  static double _sinPi(double t) => math.sin(t * math.pi);
 }
 
 /// Map controller: scroll target, selected node, the walk request, unlock
@@ -281,6 +277,7 @@ class MapController extends Notifier<MapState> {
   /// Called on page dispose: an interrupted walk still stores the target so
   /// the walk never replays on the next visit.
   void saveSeenOnDispose() {
+    if (!ref.mounted) return;
     if (!state.walking) return;
     final arrived = state.walkTo;
     state = state.copyWith(walking: false);
@@ -324,8 +321,8 @@ class MapController extends Notifier<MapState> {
 
   /// Section unlock jingle and success haptic.
   void unlockCelebration() {
-    final events = ref.read(gameEventsProvider);
-    events.rewardClaimed(includesCoins: false);
+    ref.read(gameEventsProvider).rewardClaimed(includesCoins: false);
+    ref.read(uiFeedbackProvider).success();
   }
 
   /// Debug helper: forget mapSeenLevel so the next open walks.
