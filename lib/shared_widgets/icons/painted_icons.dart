@@ -14,6 +14,7 @@ enum PaintedIconType {
   gift,
   noAds,
   globe,
+  mapFlag,
   fallback,
 }
 
@@ -65,6 +66,8 @@ class _PaintedIconPainter extends CustomPainter {
         _noAds(canvas, s, paint, stroke);
       case PaintedIconType.globe:
         _globe(canvas, s, paint, stroke);
+      case PaintedIconType.mapFlag:
+        _mapFlag(canvas, s, paint);
       case PaintedIconType.fallback:
         _fallback(canvas, s, paint, stroke);
     }
@@ -224,6 +227,32 @@ class _PaintedIconPainter extends CustomPainter {
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(canvas, Offset((s - tp.width) / 2, (s - tp.height) / 2));
+  }
+
+  /// Flat flag on a pole: the map entry on Home.
+  void _mapFlag(Canvas canvas, double s, Paint paint) {
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(s * 0.28, s * 0.14, s * 0.11, s * 0.74),
+        Radius.circular(s * 0.055),
+      ),
+      paint,
+    );
+    final flag = Path()
+      ..moveTo(s * 0.39, s * 0.17)
+      ..lineTo(s * 0.86, s * 0.27)
+      ..lineTo(s * 0.69, s * 0.43)
+      ..lineTo(s * 0.86, s * 0.59)
+      ..lineTo(s * 0.39, s * 0.50)
+      ..close();
+    canvas.drawPath(flag, paint);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(s * 0.18, s * 0.80, s * 0.34, s * 0.10),
+        Radius.circular(s * 0.05),
+      ),
+      paint,
+    );
   }
 
   void _fallback(Canvas canvas, double s, Paint paint, double stroke) {

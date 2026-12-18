@@ -44,7 +44,8 @@ void main() {
   testWidgets('home secondary actions reach every page', (tester) async {
     await pumpRoute(tester, AppRoutes.homePath);
 
-    expect(homeAction('Levels'), findsNothing, reason: 'linear progression');
+    expect(homeAction('Map'), findsOneWidget);
+    expect(homeAction('Levels'), findsNothing);
 
     await tester.tap(homeAction('Shop'));
     await tester.pump();
@@ -57,10 +58,21 @@ void main() {
     expect(find.text('PLAY'), findsWidgets, reason: 'back to home');
   });
 
-  testWidgets('there is no level map route', (tester) async {
+  testWidgets('the Map home action opens the level map', (tester) async {
+    await pumpRoute(tester, AppRoutes.homePath);
+    await tester.tap(homeAction('Map'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('Section 1'), findsWidgets);
+    expect(find.text('404'), findsNothing);
+    await tester.pump(const Duration(milliseconds: 400));
+  });
+
+  testWidgets('the level map route opens without a 404', (tester) async {
     await pumpRoute(tester, '/levels');
 
-    expect(find.text('404'), findsWidgets);
+    expect(find.text('404'), findsNothing);
+    expect(find.text('Section 1'), findsWidgets);
   });
 
   testWidgets('unknown route shows the game-style 404 page', (tester) async {

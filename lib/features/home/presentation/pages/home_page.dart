@@ -173,6 +173,11 @@ class _HomePageState extends ConsumerState<HomePage> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   HomeRoundAction(
+                    icon: AppIconType.map,
+                    label: context.l10n.homeMap,
+                    onPressed: () => context.goLevels(),
+                  ),
+                  HomeRoundAction(
                     icon: AppIconType.gift,
                     label: context.l10n.homeReward,
                     showDot: ref.watch(

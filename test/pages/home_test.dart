@@ -49,11 +49,12 @@ void main() {
     expect(find.text('30:00'), findsNothing);
   });
 
-  testWidgets('home has no Levels button and no version text', (tester) async {
+  testWidgets('home has a Map button and no version text', (tester) async {
     await pumpRoute(tester, AppRoutes.homePath);
 
     expect(find.text('Levels'), findsNothing);
     expect(find.textContaining('v1.0.0'), findsNothing);
+    expect(find.text('Map'), findsOne);
     expect(find.text('Reward'), findsOne);
     expect(find.text('Shop'), findsOne);
     expect(find.text('No ads'), findsOne);

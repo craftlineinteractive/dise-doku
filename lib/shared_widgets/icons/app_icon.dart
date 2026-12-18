@@ -36,6 +36,7 @@ enum AppIconType {
   play,
   gift,
   noAds,
+  map,
 }
 
 /// Asset-backed icon: SVG where available, white PNG otherwise.
@@ -90,6 +91,7 @@ class AppIcon extends StatelessWidget {
     AppIconType.play: PaintedIconType.play,
     AppIconType.gift: PaintedIconType.gift,
     AppIconType.noAds: PaintedIconType.noAds,
+    AppIconType.map: PaintedIconType.mapFlag,
   };
 
   @override

@@ -20,6 +20,8 @@ void main() {
         '/shop',
         '/settings',
         '/credits',
+        '/levels',
+        'levels',
         '/level-complete',
         '/level-complete/7',
         'levelComplete',
