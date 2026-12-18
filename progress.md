@@ -561,3 +561,4 @@ Verification:
 
 - 138. **Plan and docs (done)** — `docs/level_map_plan.md` and `docs/map_themes.md` define the geometry, 100 themes, lazy chunk list, tests and performance rules.
 - 139. **Geometry and chunks (done)** — pure geometry with tests, `/levels` reverse lazy chunk list, `MapChunk` background/path/nodes, header section title and progress pill, go-to-current button, music route `/levels`.
+- 140. **100 section themes (done)** — 10 base themes, 36-degree hue variants, flat decor with road clearance, section gate, LRU picture cache; palette and contrast tests; 13 theme goldens viewed.

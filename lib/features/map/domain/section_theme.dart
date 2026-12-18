@@ -366,12 +366,14 @@ double contrastRatio(Color a, Color b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/// Picks a readable text colour for [fill].
+/// Picks pure white or pure black for [fill], whichever has more contrast.
+/// One of the two is always at least 4.58:1.
 Color readableOn(Color fill) {
-  final onCream = contrastRatio(fill, kMapCream);
-  final onInk = contrastRatio(fill, kMapInk);
-  if (onCream >= onInk) return kMapCream;
-  return kMapInk;
+  final onWhite = contrastRatio(fill, const Color(0xFFFFFFFF));
+  final onBlack = contrastRatio(fill, const Color(0xFF000000));
+  return onWhite >= onBlack
+      ? const Color(0xFFFFFFFF)
+      : const Color(0xFF000000);
 }
 
 /// Weighted RGB distance used by the distinctness test.
@@ -482,9 +484,7 @@ SectionTheme themeFor(int section) {
   final nodeCurrent = safeFill(current, base.nodeCurrent);
   final nodeLocked = safeFill(locked, base.nodeLocked);
 
-  final titleOnBackground = contrastRatio(kMapInk, bgTop) >= 4.5
-      ? kMapInk
-      : kMapCream;
+  final titleOnBackground = readableOn(bgTop);
 
   return SectionTheme(
     section: s,

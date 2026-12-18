@@ -151,11 +151,11 @@ class _GatePainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: '$section',
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: 'LilitaOne',
           fontSize: 15,
           height: 1.0,
-          color: kMapCream,
+          color: readableOn(theme.gateColor),
         ),
       ),
       textDirection: TextDirection.ltr,

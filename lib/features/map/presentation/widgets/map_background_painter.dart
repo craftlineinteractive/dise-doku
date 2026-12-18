@@ -114,18 +114,22 @@ class MapBackgroundPainter extends CustomPainter {
     ));
     final kinds = theme.decorKinds;
     final centerX = width * 0.5;
-    for (var i = 0; i < theme.decorCount; i++) {
+    var placed = 0;
+    for (var attempt = 0;
+        attempt < theme.decorCount * 8 && placed < theme.decorCount;
+        attempt++) {
       final kind = kinds[rng.nextBelow(kinds.length)];
-      final side = i.isEven ? -1.0 : 1.0;
-      final lane = width * (0.16 + 0.14 * rng.nextDouble());
+      final side = attempt.isEven ? -1.0 : 1.0;
+      final lane = width * (0.16 + 0.26 * rng.nextDouble());
       var x = side < 0 ? centerX - lane : centerX + lane;
       x = x.clamp(18.0, width - 18.0);
       final y = 28 + (size.height - 56) * rng.nextDouble();
-      final scale = 0.72 + rng.nextDouble() * 0.5;
+      final scale = 0.72 + rng.nextDouble() * 0.44;
       // Keep clear of the road and nodes.
       if (!_clearOfRoad(x, y, chunkIndex, theme, width, size, 34 * scale)) {
         continue;
       }
+      placed++;
       _drawDecor(
         canvas,
         kind: kind,
