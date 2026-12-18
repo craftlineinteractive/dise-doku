@@ -15,14 +15,13 @@ import '../../../../core/time/clock_provider.dart';
 import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/buttons/game_button.dart';
 import '../../../../shared_widgets/buttons/icon_game_button.dart';
-import '../../../../shared_widgets/dialogs/no_hearts_dialog.dart';
 import '../../../../shared_widgets/feedback/game_toast.dart';
 import '../../../../shared_widgets/icons/app_icon.dart';
 import '../../../../shared_widgets/indicators/coin_indicator.dart';
 import '../../../../shared_widgets/indicators/heart_indicator.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/motion/staggered_entrance.dart';
-import '../../../game/data/in_progress_store.dart';
+import '../../../game/application/level_start_gate.dart';
 import '../../../game/presentation/widgets/dice_widget.dart';
 import '../../../hearts/application/hearts_controller.dart';
 import '../../../hearts/domain/heart_rules.dart';
@@ -77,29 +76,11 @@ class _HomePageState extends ConsumerState<HomePage> {
     showGameToast(context, context.l10n.homeExitHint);
   }
 
-  Future<void> _play(int level) async {
-    final hearts = ref.read(heartsProvider.notifier);
-    final now = ref.read(clockProvider).now().toUtc();
-    final synced = hearts.sync();
-    var allowed = HeartRules.canStartLevel(synced, level, now);
-    // A saved game in progress resumes without a heart.
-    if (!allowed) {
-      final saved = await ref.read(inProgressStoreProvider).load();
-      if (!mounted) return;
-      allowed = saved != null && saved.level == level && !saved.game.isOver;
-    }
-    if (allowed) {
-      if (mounted) context.openLevel(level);
-      return;
-    }
-    await showNoHeartsDialog(
-      context,
-      level: level,
-      onStart: () {
-        if (mounted) context.openLevel(level);
-      },
-    );
-  }
+  Future<void> _play(int level) => startLevelWithHeartGate(
+    context: context,
+    ref: ref,
+    level: level,
+  );
 
   @override
   Widget build(BuildContext context) {

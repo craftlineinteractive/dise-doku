@@ -11,12 +11,16 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/time/clock_provider.dart';
 import '../../../../l10n/locale_override.dart';
 import '../../../../shared_widgets/backgrounds/flat_background.dart';
+import '../../../../shared_widgets/dialogs/confirm_dialog.dart';
 import '../../../../shared_widgets/feedback/confetti_layer.dart';
 import '../../../../shared_widgets/feedback/game_toast.dart';
 import '../../../../shared_widgets/indicators/coin_indicator.dart';
 import '../../../../shared_widgets/indicators/heart_indicator.dart';
 import '../../../../shared_widgets/layout/game_scaffold.dart';
 import '../../../../shared_widgets/layout/page_header.dart';
+import '../../../../shared_widgets/panels/game_bottom_sheet.dart';
+import '../../../game/application/level_start_gate.dart';
+import '../../../game/data/in_progress_store.dart';
 import '../../../hearts/application/hearts_controller.dart';
 import '../../../profile/application/profile_controller.dart';
 import '../../../settings/application/settings_controller.dart';
@@ -27,6 +31,7 @@ import '../../domain/map_node_state.dart';
 import '../../domain/path_geometry.dart';
 import '../../domain/section_theme.dart';
 import '../widgets/go_to_current_button.dart';
+import '../widgets/level_start_sheet.dart';
 import '../widgets/map_avatar.dart';
 import '../widgets/map_chunk.dart';
 import '../widgets/section_banner.dart';
@@ -334,13 +339,49 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
     });
   }
 
-  void _openNode(int level, MapNodeState state) {
+  Future<void> _openNode(int level, MapNodeState state) async {
     if (state.isLocked) {
       final n = _currentLevel.clamp(1, MapConfig.totalLevels);
       showGameToast(context, context.l10n.mapCompleteFirst(n));
       return;
     }
-    // The start sheet is wired in step 4.
+    final profile = ref.read(profileProvider);
+    await showGameBottomSheet<void>(
+      context,
+      child: Builder(
+        builder: (sheetContext) => LevelStartSheet(
+          level: level,
+          stars: profile.starsFor(level),
+          isChestLevel: state.hasChest,
+          onPlay: () {
+            Navigator.of(sheetContext).pop();
+            _startFromMap(level);
+          },
+        ),
+      ),
+    );
+  }
+
+  /// Shows the leave-progress confirm only when a saved game belongs to a
+  /// different level, then uses the same heart gate as Home PLAY.
+  Future<void> _startFromMap(int level) async {
+    if (!mounted) return;
+    final saved = await ref.read(inProgressStoreProvider).load();
+    if (!mounted) return;
+    if (saved != null && saved.level != level && !saved.game.isOver) {
+      var proceed = false;
+      await ConfirmDialog.show(
+        context,
+        title: context.l10n.mapLeaveProgressTitle,
+        message: context.l10n.mapLeaveProgressBody(saved.level),
+        onConfirm: () {
+          proceed = true;
+        },
+      );
+      if (!mounted || !proceed) return;
+    }
+    if (!mounted) return;
+    await startLevelWithHeartGate(context: context, ref: ref, level: level);
   }
 
   @override
