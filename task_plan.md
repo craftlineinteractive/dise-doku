@@ -246,3 +246,16 @@ debug-only `/dev/ui-gallery` is the only screen.
 135. **Shop and entry points (done)** — real store prices, states, restore in Shop and Settings, Home remove-ads deep link, NoHearts unlimited button.
 136. **Purchase lab (done)** — debug `/dev/purchase-lab`.
 137. **Tests and device check (done)** — 126 new tests (107 in `test/purchases`, 12 in profile/hearts/shop tests, 7 integration); full `flutter test` 1176 pass, `flutter analyze` clean; 6 fake emulator flows pass and one store-mode smoke records the honest unavailable result; release store-mode APK 69,161,432 bytes (+887,019 bytes over the ads baseline), BILLING permission checked, 9 screenshots in `docs/reference/`, details in `docs/purchases_device_check.md`.
+
+## Phase 17 — level map
+
+138. **Plan and docs** — `docs/level_map_plan.md`, `docs/map_themes.md`.
+139. **Geometry and chunks** — pure geometry, reverse lazy chunk list, route `/levels`, header and go-to-current button.
+140. **100 section themes** — 10 base themes, hue variants, flat decor, gate and picture cache.
+141. **Nodes and avatar** — node states, chest badges, semantics, walk animation and section unlock.
+142. **Start sheet and play flow** — level start sheet, shared heart start gate, leave-progress confirm.
+143. **Lucky spots and profile v4** — 3 deterministic spots per section, idempotent coin grants, schema v4 migration.
+144. **Entry points** — Home Map button, router and `goLevels()`.
+145. **Map lab** — debug `/dev/map-lab`.
+146. **Tests** — unit, widget, goldens and integration flows.
+147. **Performance and device check** — profile measurements, screenshots, final report.
