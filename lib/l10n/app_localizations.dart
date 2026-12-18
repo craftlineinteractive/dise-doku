@@ -1417,6 +1417,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Buying...'**
   String get shopBuying;
+
+  /// Home button that opens the level map.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get homeMap;
+
+  /// Title in the map header. {n} is the section number from 1 to 100.
+  ///
+  /// In en, this message translates to:
+  /// **'Section {n}'**
+  String mapSectionTitle(int n);
+
+  /// How many levels of the visible section are completed.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/100'**
+  String mapProgress(int done);
+
+  /// How many lucky spots of the visible section are found.
+  ///
+  /// In en, this message translates to:
+  /// **'{found}/3'**
+  String mapLuckyProgress(int found);
+
+  /// Spoken label of a lucky spot on the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Lucky spot'**
+  String get mapLuckySpot;
+
+  /// Toast after the last lucky spot of a section is found.
+  ///
+  /// In en, this message translates to:
+  /// **'All lucky spots found!'**
+  String get mapLuckyAllFound;
+
+  /// Toast after tapping a locked map node. {n} is the current level.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete level {n} first'**
+  String mapCompleteFirst(int n);
+
+  /// Button in the level start sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get mapPlay;
+
+  /// Title of the dialog before starting another level from the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave your current level progress?'**
+  String get mapLeaveProgressTitle;
+
+  /// Body of the dialog before starting another level from the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved progress on level {level} will be lost.'**
+  String mapLeaveProgressBody(int level);
+
+  /// Tooltip of the floating button that scrolls to the current level.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to current level'**
+  String get mapGoToCurrent;
+
+  /// Spoken level number on the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String mapNodeLevel(int level);
+
+  /// Spoken locked map node.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}, locked'**
+  String mapNodeLocked(int level);
+
+  /// Spoken current map node.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}, current level'**
+  String mapNodeCurrent(int level);
+
+  /// Spoken completed map node.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}, {stars} stars'**
+  String mapNodeCompleted(int level, int stars);
+
+  /// Name of map theme 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunny Meadow'**
+  String get mapThemeSunnyMeadow;
+
+  /// Name of map theme 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandy Shore'**
+  String get mapThemeSandyShore;
+
+  /// Name of map theme 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Pine Forest'**
+  String get mapThemePineForest;
+
+  /// Name of map theme 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowy Peaks'**
+  String get mapThemeSnowyPeaks;
+
+  /// Name of map theme 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Desert Dunes'**
+  String get mapThemeDesertDunes;
+
+  /// Name of map theme 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Cherry Garden'**
+  String get mapThemeCherryGarden;
+
+  /// Name of map theme 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Kingdom'**
+  String get mapThemeCloudKingdom;
+
+  /// Name of map theme 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Crystal Caves'**
+  String get mapThemeCrystalCaves;
+
+  /// Name of map theme 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Autumn Hills'**
+  String get mapThemeAutumnHills;
+
+  /// Name of map theme 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Night Sky'**
+  String get mapThemeNightSky;
 }
 
 class _AppLocalizationsDelegate

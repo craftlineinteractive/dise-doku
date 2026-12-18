@@ -41,6 +41,8 @@ class PlayerProfile extends Equatable {
     this.entitlementsOwned = const {},
     this.purchaseCount = 0,
     this.recentGrants = const [],
+    this.luckySpotsFound = const {},
+    this.mapSeenLevel = 1,
     this.extras = const {},
   });
 
@@ -105,6 +107,12 @@ class PlayerProfile extends Equatable {
   /// [GameEconomyConfig.recentGrantsLimit].
   final List<String> recentGrants;
 
+  /// Lucky spots already collected, stored as compact ids `s<section>-<n>`.
+  final Set<String> luckySpotsFound;
+
+  /// Level the map avatar was last shown standing on.
+  final int mapSeenLevel;
+
   /// Unknown top-level keys from a newer schema version, kept on save.
   final Map<String, Object?> extras;
 
@@ -129,6 +137,8 @@ class PlayerProfile extends Equatable {
     'processedPurchaseIds',
     'entitlements',
     'recentGrants',
+    'luckySpots',
+    'mapSeenLevel',
   ];
 
   int boosterCount(BoosterKind kind) => boosters[kind] ?? 0;
@@ -169,6 +179,8 @@ class PlayerProfile extends Equatable {
     Set<String>? entitlementsOwned,
     int? purchaseCount,
     List<String>? recentGrants,
+    Set<String>? luckySpotsFound,
+    int? mapSeenLevel,
     Map<String, Object?>? extras,
   }) => PlayerProfile(
     schemaVersion: schemaVersion ?? this.schemaVersion,
@@ -209,6 +221,8 @@ class PlayerProfile extends Equatable {
     entitlementsOwned: entitlementsOwned ?? this.entitlementsOwned,
     purchaseCount: purchaseCount ?? this.purchaseCount,
     recentGrants: recentGrants ?? this.recentGrants,
+    luckySpotsFound: luckySpotsFound ?? this.luckySpotsFound,
+    mapSeenLevel: mapSeenLevel ?? this.mapSeenLevel,
     extras: extras ?? this.extras,
   );
 
@@ -258,6 +272,8 @@ class PlayerProfile extends Equatable {
       'owned': entitlementsOwned.toList()..sort(),
     },
     'recentGrants': recentGrants,
+    'luckySpots': (luckySpotsFound.toList()..sort()).join(','),
+    'mapSeenLevel': mapSeenLevel,
   };
 
   static Map<String, Object?> _map(Object? value) {
@@ -324,16 +340,29 @@ class PlayerProfile extends Equatable {
           if (item is String) item,
       if (adsRemoved) 'remove_ads',
     };
+    final spotsRaw = json['luckySpots'];
+    final spots = <String>{
+      if (spotsRaw is String)
+        for (final id in spotsRaw.split(','))
+          if (id.isNotEmpty) id,
+      if (spotsRaw is List)
+        for (final item in spotsRaw)
+          if (item is String && item.isNotEmpty) item,
+    };
+    final currentClamped = currentLevel;
+    final highestClamped = _int(json['highestCompleted'], 0).clamp(
+      0,
+      GameEconomyConfig.totalLevels,
+    );
+    final seenRaw = _int(json['mapSeenLevel'], 1);
+    final seenClamped = seenRaw.clamp(1, GameEconomyConfig.totalLevels);
 
     return PlayerProfile(
       schemaVersion: version < GameEconomyConfig.schemaVersion
           ? GameEconomyConfig.schemaVersion
           : version,
       currentLevel: currentLevel,
-      highestCompleted: _int(json['highestCompleted'], 0).clamp(
-        0,
-        GameEconomyConfig.totalLevels,
-      ),
+      highestCompleted: highestClamped,
       bestStars: json['bestStars'] is String ? json['bestStars']! as String : '',
       coins: _int(json['coins'], GameEconomyConfig.starterCoins) < 0
           ? 0
@@ -384,6 +413,10 @@ class PlayerProfile extends Equatable {
       recentGrants: grants.length > GameEconomyConfig.recentGrantsLimit
           ? grants.sublist(grants.length - GameEconomyConfig.recentGrantsLimit)
           : grants,
+      luckySpotsFound: spots,
+      mapSeenLevel: seenRaw < 1
+          ? currentClamped.clamp(1, GameEconomyConfig.totalLevels)
+          : seenClamped,
       extras: extras,
     );
   }
@@ -422,6 +455,8 @@ class PlayerProfile extends Equatable {
     entitlementsOwned,
     purchaseCount,
     recentGrants,
+    luckySpotsFound,
+    mapSeenLevel,
     extras,
   ];
 }

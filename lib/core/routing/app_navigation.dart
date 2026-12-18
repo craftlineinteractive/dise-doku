@@ -7,6 +7,8 @@ import 'app_routes.dart';
 extension AppNavigation on BuildContext {
   void goHome() => go(AppRoutes.homePath);
 
+  void goLevels() => go(AppRoutes.levelsPath);
+
   void goShop({String? tab, String? product}) =>
       go(AppRoutes.shopFor(tab: tab, product: product));
 

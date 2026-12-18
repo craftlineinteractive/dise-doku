@@ -26,12 +26,14 @@ MusicTrack? trackForLocation(String location, int level) {
 
   if (path == '/splash' ||
       path == '/home' ||
+      path == '/levels' ||
       path == '/shop' ||
       path == '/settings' ||
       path == '/credits' ||
       path.startsWith('/level-complete') ||
       path == 'splash' ||
       path == 'home' ||
+      path == 'levels' ||
       path == 'shop' ||
       path == 'settings' ||
       path == 'credits' ||
@@ -46,6 +48,7 @@ abstract final class AppRoutes {
   static const String devGalleryPath = '/dev/ui-gallery';
   static const String splashPath = '/splash';
   static const String homePath = '/home';
+  static const String levelsPath = '/levels';
   static const String gamePath = '/game/:level';
   static const String levelCompletePath = '/level-complete/:level';
   static const String settingsPath = '/settings';
@@ -63,6 +66,7 @@ class MusicNavigatorObserver extends NavigatorObserver {
   static const Map<String, String> _nameToPath = {
     'splash': '/splash',
     'home': '/home',
+    'levels': '/levels',
     'settings': '/settings',
     'shop': '/shop',
     'credits': '/credits',

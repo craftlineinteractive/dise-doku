@@ -759,4 +759,97 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get shopBuying => 'Buying...';
+
+  @override
+  String get homeMap => 'Map';
+
+  @override
+  String mapSectionTitle(int n) {
+    return 'Section $n';
+  }
+
+  @override
+  String mapProgress(int done) {
+    return '$done/100';
+  }
+
+  @override
+  String mapLuckyProgress(int found) {
+    return '$found/3';
+  }
+
+  @override
+  String get mapLuckySpot => 'Lucky spot';
+
+  @override
+  String get mapLuckyAllFound => 'All lucky spots found!';
+
+  @override
+  String mapCompleteFirst(int n) {
+    return 'Complete level $n first';
+  }
+
+  @override
+  String get mapPlay => 'Play';
+
+  @override
+  String get mapLeaveProgressTitle => 'Leave your current level progress?';
+
+  @override
+  String mapLeaveProgressBody(int level) {
+    return 'Your saved progress on level $level will be lost.';
+  }
+
+  @override
+  String get mapGoToCurrent => 'Go to current level';
+
+  @override
+  String mapNodeLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String mapNodeLocked(int level) {
+    return 'Level $level, locked';
+  }
+
+  @override
+  String mapNodeCurrent(int level) {
+    return 'Level $level, current level';
+  }
+
+  @override
+  String mapNodeCompleted(int level, int stars) {
+    return 'Level $level, $stars stars';
+  }
+
+  @override
+  String get mapThemeSunnyMeadow => 'Sunny Meadow';
+
+  @override
+  String get mapThemeSandyShore => 'Sandy Shore';
+
+  @override
+  String get mapThemePineForest => 'Pine Forest';
+
+  @override
+  String get mapThemeSnowyPeaks => 'Snowy Peaks';
+
+  @override
+  String get mapThemeDesertDunes => 'Desert Dunes';
+
+  @override
+  String get mapThemeCherryGarden => 'Cherry Garden';
+
+  @override
+  String get mapThemeCloudKingdom => 'Cloud Kingdom';
+
+  @override
+  String get mapThemeCrystalCaves => 'Crystal Caves';
+
+  @override
+  String get mapThemeAutumnHills => 'Autumn Hills';
+
+  @override
+  String get mapThemeNightSky => 'Night Sky';
 }

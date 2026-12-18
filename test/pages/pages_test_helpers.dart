@@ -164,6 +164,8 @@ PlayerProfile testProfile({
   int interstitialsToday = 0,
   String? interstitialsDate,
   bool adsRemoved = false,
+  Set<String> luckySpotsFound = const {},
+  int mapSeenLevel = 1,
 }) {
   return PlayerProfile(
     coins: coins,
@@ -190,6 +192,8 @@ PlayerProfile testProfile({
     interstitialsToday: interstitialsToday,
     interstitialsDate: interstitialsDate,
     adsRemoved: adsRemoved,
+    luckySpotsFound: luckySpotsFound,
+    mapSeenLevel: mapSeenLevel,
   );
 }
 

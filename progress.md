@@ -560,3 +560,4 @@ Verification:
 ## Phase 17 — level map
 
 - 138. **Plan and docs (done)** — `docs/level_map_plan.md` and `docs/map_themes.md` define the geometry, 100 themes, lazy chunk list, tests and performance rules.
+- 139. **Geometry and chunks (done)** — pure geometry with tests, `/levels` reverse lazy chunk list, `MapChunk` background/path/nodes, header section title and progress pill, go-to-current button, music route `/levels`.

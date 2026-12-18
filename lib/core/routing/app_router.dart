@@ -13,6 +13,7 @@ import '../../features/dev_gallery/sound_lab_page.dart';
 import '../../features/game/presentation/pages/game_page.dart';
 import '../../features/game/presentation/pages/level_complete_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/map/presentation/pages/level_map_page.dart';
 import '../../features/settings/presentation/pages/credits_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 import '../../features/shop/presentation/pages/shop_page.dart';
@@ -49,6 +50,11 @@ GoRouter buildAppRouter({
         path: AppRoutes.homePath,
         name: AppRoutes.home,
         builder: (context) => const HomePage(),
+      ),
+      gameRoute(
+        path: AppRoutes.levelsPath,
+        name: AppRoutes.levels,
+        builder: (context) => const LevelMapPage(),
       ),
       gameRoute(
         path: AppRoutes.gamePath,

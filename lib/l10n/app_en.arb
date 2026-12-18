@@ -1,543 +1,1326 @@
 {
   "@@locale": "en",
   "appTitle": "DiceDoku",
-  "@appTitle": {"description": "The app name. It is the same in every language."},
-
+  "@appTitle": {
+    "description": "The app name. It is the same in every language."
+  },
   "commonCancel": "Cancel",
-  "@commonCancel": {"description": "The no button of a confirm dialog."},
+  "@commonCancel": {
+    "description": "The no button of a confirm dialog."
+  },
   "commonClose": "Close",
-  "@commonClose": {"description": "Closes a dialog."},
+  "@commonClose": {
+    "description": "Closes a dialog."
+  },
   "commonYes": "Yes",
-  "@commonYes": {"description": "The yes button of a confirm dialog."},
+  "@commonYes": {
+    "description": "The yes button of a confirm dialog."
+  },
   "commonReset": "Reset",
-  "@commonReset": {"description": "Confirms a reset."},
+  "@commonReset": {
+    "description": "Confirms a reset."
+  },
   "commonRetry": "Retry",
-  "@commonRetry": {"description": "Tries to load a page again."},
+  "@commonRetry": {
+    "description": "Tries to load a page again."
+  },
   "commonBack": "Back",
-  "@commonBack": {"description": "Back arrow tooltip."},
+  "@commonBack": {
+    "description": "Back arrow tooltip."
+  },
   "commonHome": "Home",
-  "@commonHome": {"description": "Home button tooltip."},
+  "@commonHome": {
+    "description": "Home button tooltip."
+  },
   "commonNext": "Next",
-  "@commonNext": {"description": "Moves to the next tutorial step."},
+  "@commonNext": {
+    "description": "Moves to the next tutorial step."
+  },
   "commonGotIt": "Got it",
-  "@commonGotIt": {"description": "Closes the last tutorial step."},
+  "@commonGotIt": {
+    "description": "Closes the last tutorial step."
+  },
   "commonLoading": "Loading",
-  "@commonLoading": {"description": "Spoken while a screen loads."},
+  "@commonLoading": {
+    "description": "Spoken while a screen loads."
+  },
   "commonWatchAd": "Watch ad",
-  "@commonWatchAd": {"description": "Button that plays a rewarded ad."},
+  "@commonWatchAd": {
+    "description": "Button that plays a rewarded ad."
+  },
   "commonAdPlaying": "Ad is not connected in this build",
-  "@commonAdPlaying": {"description": "Toast when the ad layer is still a mock."},
+  "@commonAdPlaying": {
+    "description": "Toast when the ad layer is still a mock."
+  },
   "commonNotNow": "Not now",
-  "@commonNotNow": {"description": "Dismisses an offer."},
+  "@commonNotNow": {
+    "description": "Dismisses an offer."
+  },
   "commonLevelTitle": "Level {level}",
   "@commonLevelTitle": {
     "description": "The level title in the game HUD.",
-    "placeholders": {"level": {"type": "int"}}
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
   },
-
   "homePlay": "PLAY",
-  "@homePlay": {"description": "The big play button on the home screen."},
+  "@homePlay": {
+    "description": "The big play button on the home screen."
+  },
   "homeReward": "Reward",
-  "@homeReward": {"description": "Home button that opens the daily reward."},
+  "@homeReward": {
+    "description": "Home button that opens the daily reward."
+  },
   "homeShop": "Shop",
-  "@homeShop": {"description": "Home button that opens the shop."},
+  "@homeShop": {
+    "description": "Home button that opens the shop."
+  },
   "homeNoAds": "No ads",
-  "@homeNoAds": {"description": "Home button that opens the shop's remove ads item."},
+  "@homeNoAds": {
+    "description": "Home button that opens the shop's remove ads item."
+  },
   "homeSettings": "Settings",
-  "@homeSettings": {"description": "Settings button tooltip on the home screen."},
+  "@homeSettings": {
+    "description": "Settings button tooltip on the home screen."
+  },
   "homeNextHeartIn": "Next heart in {time}",
   "@homeNextHeartIn": {
     "description": "Countdown until the next heart comes back.",
-    "placeholders": {"time": {"type": "String"}}
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "homeExitHint": "Press back again to exit",
-  "@homeExitHint": {"description": "Toast shown on the first back press on home."},
-
+  "@homeExitHint": {
+    "description": "Toast shown on the first back press on home."
+  },
   "settingsTitle": "Settings",
-  "@settingsTitle": {"description": "Settings page title."},
+  "@settingsTitle": {
+    "description": "Settings page title."
+  },
   "settingsMusic": "Music",
-  "@settingsMusic": {"description": "Music switch label."},
+  "@settingsMusic": {
+    "description": "Music switch label."
+  },
   "settingsSfx": "Sound effects",
-  "@settingsSfx": {"description": "Sound effects switch label."},
+  "@settingsSfx": {
+    "description": "Sound effects switch label."
+  },
   "settingsHaptics": "Haptics",
-  "@settingsHaptics": {"description": "Vibration switch label."},
+  "@settingsHaptics": {
+    "description": "Vibration switch label."
+  },
   "settingsHapticsSub": "Vibrate on taps and matches",
-  "@settingsHapticsSub": {"description": "Vibration switch subtitle."},
+  "@settingsHapticsSub": {
+    "description": "Vibration switch subtitle."
+  },
   "settingsReduceMotion": "Reduce motion",
-  "@settingsReduceMotion": {"description": "Reduce motion switch label."},
+  "@settingsReduceMotion": {
+    "description": "Reduce motion switch label."
+  },
   "settingsReduceMotionSub": "Skip page entrance animations",
-  "@settingsReduceMotionSub": {"description": "Reduce motion switch subtitle."},
+  "@settingsReduceMotionSub": {
+    "description": "Reduce motion switch subtitle."
+  },
   "settingsRestore": "Restore purchases",
-  "@settingsRestore": {"description": "Restores store purchases."},
+  "@settingsRestore": {
+    "description": "Restores store purchases."
+  },
   "settingsPrivacy": "Privacy policy",
-  "@settingsPrivacy": {"description": "Privacy policy row."},
+  "@settingsPrivacy": {
+    "description": "Privacy policy row."
+  },
   "settingsPrivacyOptions": "Privacy settings",
-  "@settingsPrivacyOptions": {"description": "Row that opens the AdMob privacy options form."},
+  "@settingsPrivacyOptions": {
+    "description": "Row that opens the AdMob privacy options form."
+  },
   "adLoading": "Loading ad...",
-  "@adLoading": {"description": "Non-dismissable message while a rewarded ad loads."},
+  "@adLoading": {
+    "description": "Non-dismissable message while a rewarded ad loads."
+  },
   "toastAdNotAvailable": "Ad not available, try again later",
-  "@toastAdNotAvailable": {"description": "Toast when a rewarded ad did not return a reward."},
+  "@toastAdNotAvailable": {
+    "description": "Toast when a rewarded ad did not return a reward."
+  },
   "settingsPrivacyTitle": "Privacy",
-  "@settingsPrivacyTitle": {"description": "Privacy policy dialog title."},
+  "@settingsPrivacyTitle": {
+    "description": "Privacy policy dialog title."
+  },
   "settingsPrivacyBody": "Mock policy text. The real policy page is added in a later step.",
-  "@settingsPrivacyBody": {"description": "Placeholder privacy text."},
+  "@settingsPrivacyBody": {
+    "description": "Placeholder privacy text."
+  },
   "settingsTerms": "Terms of service",
-  "@settingsTerms": {"description": "Terms of service row."},
+  "@settingsTerms": {
+    "description": "Terms of service row."
+  },
   "settingsTermsTitle": "Terms",
-  "@settingsTermsTitle": {"description": "Terms dialog title."},
+  "@settingsTermsTitle": {
+    "description": "Terms dialog title."
+  },
   "settingsTermsBody": "Mock terms text. The real terms page is added in a later step.",
-  "@settingsTermsBody": {"description": "Placeholder terms text."},
+  "@settingsTermsBody": {
+    "description": "Placeholder terms text."
+  },
   "settingsRate": "Rate the game",
-  "@settingsRate": {"description": "Opens the store rating."},
+  "@settingsRate": {
+    "description": "Opens the store rating."
+  },
   "settingsResetProgress": "Reset progress",
-  "@settingsResetProgress": {"description": "Reset progress button."},
+  "@settingsResetProgress": {
+    "description": "Reset progress button."
+  },
   "settingsResetTitle": "Reset progress?",
-  "@settingsResetTitle": {"description": "Reset confirmation title."},
+  "@settingsResetTitle": {
+    "description": "Reset confirmation title."
+  },
   "settingsResetBody": "Mock reset. All mock coins, hearts and stars return to the starting values.",
-  "@settingsResetBody": {"description": "Reset confirmation body."},
+  "@settingsResetBody": {
+    "description": "Reset confirmation body."
+  },
   "settingsLanguage": "Language",
-  "@settingsLanguage": {"description": "Opens the language picker."},
+  "@settingsLanguage": {
+    "description": "Opens the language picker."
+  },
   "settingsLanguageTitle": "Choose your language",
-  "@settingsLanguageTitle": {"description": "Title of the language picker sheet."},
+  "@settingsLanguageTitle": {
+    "description": "Title of the language picker sheet."
+  },
   "settingsLanguageSystem": "Device language",
-  "@settingsLanguageSystem": {"description": "The picker option that follows the phone language."},
+  "@settingsLanguageSystem": {
+    "description": "The picker option that follows the phone language."
+  },
   "settingsLanguageChanged": "Language changed",
-  "@settingsLanguageChanged": {"description": "Toast after a language is picked."},
-
+  "@settingsLanguageChanged": {
+    "description": "Toast after a language is picked."
+  },
   "hintFreeUsedTitle": "Free hint used",
-  "@hintFreeUsedTitle": {"description": "Title of the dialog that offers a hint for an ad."},
+  "@hintFreeUsedTitle": {
+    "description": "Title of the dialog that offers a hint for an ad."
+  },
   "hintFreeUsedBody": "Watch a short ad to get one more hint on this level.",
-  "@hintFreeUsedBody": {"description": "Body of the dialog that offers a hint for an ad."},
+  "@hintFreeUsedBody": {
+    "description": "Body of the dialog that offers a hint for an ad."
+  },
   "hintUnlocked": "Hint placed",
-  "@hintUnlocked": {"description": "Toast after a hint die lands on the board."},
-
+  "@hintUnlocked": {
+    "description": "Toast after a hint die lands on the board."
+  },
   "boosterFreeUse": "Free use",
-  "@boosterFreeUse": {"description": "Spoken label on a booster that costs nothing this time."},
+  "@boosterFreeUse": {
+    "description": "Spoken label on a booster that costs nothing this time."
+  },
   "settingsVersion": "DiceDoku v1.0.0 (mock)",
-  "@settingsVersion": {"description": "Version label at the bottom of settings."},
-
+  "@settingsVersion": {
+    "description": "Version label at the bottom of settings."
+  },
   "creditsTitle": "Credits",
-  "@creditsTitle": {"description": "Credits page title."},
+  "@creditsTitle": {
+    "description": "Credits page title."
+  },
   "creditsErrorTitle": "Could not load credits",
-  "@creditsErrorTitle": {"description": "Shown when the credits file fails to load."},
+  "@creditsErrorTitle": {
+    "description": "Shown when the credits file fails to load."
+  },
   "creditsErrorBody": "The credits file is missing or unreadable.",
-  "@creditsErrorBody": {"description": "Explains the credits load failure."},
-
+  "@creditsErrorBody": {
+    "description": "Explains the credits load failure."
+  },
   "shopTitle": "Shop",
-  "@shopTitle": {"description": "Shop page title."},
+  "@shopTitle": {
+    "description": "Shop page title."
+  },
   "shopTabCoins": "Coins",
-  "@shopTabCoins": {"description": "Shop tab with coin packs."},
+  "@shopTabCoins": {
+    "description": "Shop tab with coin packs."
+  },
   "shopTabBoosters": "Boosters",
-  "@shopTabBoosters": {"description": "Shop tab with booster bundles."},
+  "@shopTabBoosters": {
+    "description": "Shop tab with booster bundles."
+  },
   "shopTabSpecial": "Special",
-  "@shopTabSpecial": {"description": "Shop tab with remove ads and hearts."},
+  "@shopTabSpecial": {
+    "description": "Shop tab with remove ads and hearts."
+  },
   "shopRestore": "Restore purchases",
-  "@shopRestore": {"description": "Restore purchases button in the shop."},
+  "@shopRestore": {
+    "description": "Restore purchases button in the shop."
+  },
   "shopBadgeBest": "BEST VALUE",
-  "@shopBadgeBest": {"description": "Corner badge on the best shop offer."},
+  "@shopBadgeBest": {
+    "description": "Corner badge on the best shop offer."
+  },
   "shopBadgeDiscount": "-30%",
-  "@shopBadgeDiscount": {"description": "Corner badge with a discount."},
+  "@shopBadgeDiscount": {
+    "description": "Corner badge with a discount."
+  },
   "shopCoins500Title": "500 coins",
-  "@shopCoins500Title": {"description": "Coin pack title."},
+  "@shopCoins500Title": {
+    "description": "Coin pack title."
+  },
   "shopCoins500Sub": "A small pouch",
-  "@shopCoins500Sub": {"description": "Coin pack subtitle."},
+  "@shopCoins500Sub": {
+    "description": "Coin pack subtitle."
+  },
   "shopCoins1500Title": "1,500 coins",
-  "@shopCoins1500Title": {"description": "Coin pack title."},
+  "@shopCoins1500Title": {
+    "description": "Coin pack title."
+  },
   "shopCoins1500Sub": "Plus 200 bonus",
-  "@shopCoins1500Sub": {"description": "Coin pack subtitle."},
+  "@shopCoins1500Sub": {
+    "description": "Coin pack subtitle."
+  },
   "shopCoins4000Title": "4,000 coins",
-  "@shopCoins4000Title": {"description": "Coin pack title."},
+  "@shopCoins4000Title": {
+    "description": "Coin pack title."
+  },
   "shopCoins4000Sub": "Plus 800 bonus",
-  "@shopCoins4000Sub": {"description": "Coin pack subtitle."},
+  "@shopCoins4000Sub": {
+    "description": "Coin pack subtitle."
+  },
   "shopHintsTitle": "5 hints",
-  "@shopHintsTitle": {"description": "Booster bundle title."},
+  "@shopHintsTitle": {
+    "description": "Booster bundle title."
+  },
   "shopHintsSub": "Reveal a die",
-  "@shopHintsSub": {"description": "Booster bundle subtitle."},
+  "@shopHintsSub": {
+    "description": "Booster bundle subtitle."
+  },
   "shopClearTitle": "3 clear decoys",
-  "@shopClearTitle": {"description": "Booster bundle title."},
+  "@shopClearTitle": {
+    "description": "Booster bundle title."
+  },
   "shopClearSub": "Remove wrong dice",
-  "@shopClearSub": {"description": "Booster bundle subtitle."},
+  "@shopClearSub": {
+    "description": "Booster bundle subtitle."
+  },
   "shopNoAdsTitle": "Remove ads",
-  "@shopNoAdsTitle": {"description": "Remove ads product title."},
+  "@shopNoAdsTitle": {
+    "description": "Remove ads product title."
+  },
   "shopNoAdsSub": "Play without breaks",
-  "@shopNoAdsSub": {"description": "Remove ads product subtitle."},
+  "@shopNoAdsSub": {
+    "description": "Remove ads product subtitle."
+  },
   "shopHeartsTitle": "Unlimited hearts",
-  "@shopHeartsTitle": {"description": "Hearts product title."},
+  "@shopHeartsTitle": {
+    "description": "Hearts product title."
+  },
   "shopHeartsSub": "7 days of retries",
-  "@shopHeartsSub": {"description": "Hearts product subtitle."},
+  "@shopHeartsSub": {
+    "description": "Hearts product subtitle."
+  },
   "shopPriceCoins": "{coins} coins",
   "@shopPriceCoins": {
     "description": "A price paid in coins.",
-    "placeholders": {"coins": {"type": "int"}}
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
   },
-
   "rewardDailyTitle": "Daily reward",
-  "@rewardDailyTitle": {"description": "Daily reward dialog title."},
+  "@rewardDailyTitle": {
+    "description": "Daily reward dialog title."
+  },
   "rewardDailyIntro": "Come back every day for a bigger reward.",
-  "@rewardDailyIntro": {"description": "Explains the daily reward."},
+  "@rewardDailyIntro": {
+    "description": "Explains the daily reward."
+  },
   "rewardDayTitle": "Day {day} reward",
   "@rewardDayTitle": {
     "description": "Title of the reward dialog after a claim.",
-    "placeholders": {"day": {"type": "int"}}
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
   },
   "rewardClaimReward": "Claim reward",
-  "@rewardClaimReward": {"description": "Claims a daily reward that is not coins."},
+  "@rewardClaimReward": {
+    "description": "Claims a daily reward that is not coins."
+  },
   "rewardClaim": "Claim {amount}",
   "@rewardClaim": {
     "description": "Claims today's reward.",
-    "placeholders": {"amount": {"type": "int"}}
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
   },
   "rewardComeBack": "Come back tomorrow",
-  "@rewardComeBack": {"description": "Shown when today's reward is already claimed."},
+  "@rewardComeBack": {
+    "description": "Shown when today's reward is already claimed."
+  },
   "rewardDay": "Day {day}",
-  "@rewardDay": {"description": "A day cell in the reward calendar.",
-    "placeholders": {"day": {"type": "int"}}},
+  "@rewardDay": {
+    "description": "A day cell in the reward calendar.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "rewardDayClaimed": "Day {day}, claimed",
   "@rewardDayClaimed": {
     "description": "Spoken claimed day cell.",
-    "placeholders": {"day": {"type": "int"}}
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
   },
   "rewardDayToday": "Day {day}, today, {amount} coins",
   "@rewardDayToday": {
     "description": "Spoken day cell for today.",
-    "placeholders": {"day": {"type": "int"}, "amount": {"type": "int"}}
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "int"
+      }
+    }
   },
   "rewardDayLocked": "Day {day}, locked",
   "@rewardDayLocked": {
     "description": "Spoken locked day cell.",
-    "placeholders": {"day": {"type": "int"}}
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
   },
-
   "gameLeaveTitle": "Leave level?",
-  "@gameLeaveTitle": {"description": "Leaving the level confirmation title."},
+  "@gameLeaveTitle": {
+    "description": "Leaving the level confirmation title."
+  },
   "gameLeaveBody": "Your progress in this level will be lost.",
-  "@gameLeaveBody": {"description": "Leaving the level confirmation body."},
+  "@gameLeaveBody": {
+    "description": "Leaving the level confirmation body."
+  },
   "gameLeaveConfirm": "Leave",
-  "@gameLeaveConfirm": {"description": "Confirms leaving the level."},
+  "@gameLeaveConfirm": {
+    "description": "Confirms leaving the level."
+  },
   "gameRestartTitle": "Restart level?",
-  "@gameRestartTitle": {"description": "Restart confirmation title."},
+  "@gameRestartTitle": {
+    "description": "Restart confirmation title."
+  },
   "gameRestartBody": "You will lose a heart. (Mock: no heart is spent.)",
-  "@gameRestartBody": {"description": "Restart confirmation body."},
+  "@gameRestartBody": {
+    "description": "Restart confirmation body."
+  },
   "gameRestartConfirm": "Restart",
-  "@gameRestartConfirm": {"description": "Confirms a restart."},
+  "@gameRestartConfirm": {
+    "description": "Confirms a restart."
+  },
   "gameRestartTooltip": "Restart level",
-  "@gameRestartTooltip": {"description": "Restart button tooltip in the HUD."},
+  "@gameRestartTooltip": {
+    "description": "Restart button tooltip in the HUD."
+  },
   "gameMovesCaption": "MOVES",
-  "@gameMovesCaption": {"description": "Small caption under the moves number."},
+  "@gameMovesCaption": {
+    "description": "Small caption under the moves number."
+  },
   "gameMovesLeft": "{count} moves left",
   "@gameMovesLeft": {
     "description": "Spoken moves count.",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "gameUnlimitedMoves": "Unlimited moves",
-  "@gameUnlimitedMoves": {"description": "Spoken state of an unlimited level."},
+  "@gameUnlimitedMoves": {
+    "description": "Spoken state of an unlimited level."
+  },
   "gameHeartsLeft": "{count} of {max} hearts left",
   "@gameHeartsLeft": {
     "description": "Spoken hearts count.",
-    "placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
   },
   "gameUnlimitedHearts": "Unlimited hearts",
-  "@gameUnlimitedHearts": {"description": "Spoken state when hearts are unlimited."},
+  "@gameUnlimitedHearts": {
+    "description": "Spoken state when hearts are unlimited."
+  },
   "gameUnlocksAtLevel": "Unlocks at level {level}",
   "@gameUnlocksAtLevel": {
     "description": "Toast after tapping a locked booster.",
-    "placeholders": {"level": {"type": "int"}}
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
   },
   "gameBoosterUsed": "{booster} used",
   "@gameBoosterUsed": {
     "description": "Toast after a booster worked.",
-    "placeholders": {"booster": {"type": "String"}}
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
   },
   "gameHintTakeBack": "Take this die back",
-  "@gameHintTakeBack": {"description": "Hint that asks for a die back."},
+  "@gameHintTakeBack": {
+    "description": "Hint that asks for a die back."
+  },
   "gameTutorialPlace": "Tap a die, then an empty cell to place it.",
-  "@gameTutorialPlace": {"description": "First tutorial step."},
+  "@gameTutorialPlace": {
+    "description": "First tutorial step."
+  },
   "gameTutorialBoosters": "Stuck? Boosters help you out of a corner.",
-  "@gameTutorialBoosters": {"description": "Second tutorial step."},
+  "@gameTutorialBoosters": {
+    "description": "Second tutorial step."
+  },
   "boosterHint": "Hint",
-  "@boosterHint": {"description": "Hint booster label."},
+  "@boosterHint": {
+    "description": "Hint booster label."
+  },
   "boosterUndo": "Undo",
-  "@boosterUndo": {"description": "Undo booster label."},
+  "@boosterUndo": {
+    "description": "Undo booster label."
+  },
   "boosterClearDecoys": "Clear Decoys",
-  "@boosterClearDecoys": {"description": "Clear decoys booster label."},
+  "@boosterClearDecoys": {
+    "description": "Clear decoys booster label."
+  },
   "boosterReveal": "Reveal",
-  "@boosterReveal": {"description": "Reveal booster label."},
+  "@boosterReveal": {
+    "description": "Reveal booster label."
+  },
   "boosterLockBadge": "Lv{level}",
   "@boosterLockBadge": {
     "description": "Badge on a locked booster, for example Lv12.",
-    "placeholders": {"level": {"type": "int"}}
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
   },
-
   "dialogWinTitle": "Level complete!",
-  "@dialogWinTitle": {"description": "Win dialog title."},
+  "@dialogWinTitle": {
+    "description": "Win dialog title."
+  },
   "dialogLoseTitle": "Out of moves",
-  "@dialogLoseTitle": {"description": "Lose dialog title."},
+  "@dialogLoseTitle": {
+    "description": "Lose dialog title."
+  },
   "dialogNoHeartsTitle": "Out of hearts",
-  "@dialogNoHeartsTitle": {"description": "No hearts dialog title."},
+  "@dialogNoHeartsTitle": {
+    "description": "No hearts dialog title."
+  },
   "dialogBoosterEmptyTitle": "No {booster} left",
   "@dialogBoosterEmptyTitle": {
     "description": "Title when a booster has no uses left.",
-    "placeholders": {"booster": {"type": "String"}}
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
   },
   "dialogBoosterEmptyBody": "You have no {booster} left.",
   "@dialogBoosterEmptyBody": {
     "description": "Body when a booster has no uses left.",
-    "placeholders": {"booster": {"type": "String"}}
+    "placeholders": {
+      "booster": {
+        "type": "String"
+      }
+    }
   },
   "winMoves": "MOVES",
-  "@winMoves": {"description": "Stat label in the win dialog."},
+  "@winMoves": {
+    "description": "Stat label in the win dialog."
+  },
   "winPar": "PAR",
-  "@winPar": {"description": "Stat label for the par moves."},
+  "@winPar": {
+    "description": "Stat label for the par moves."
+  },
   "winNextLevel": "Next level",
-  "@winNextLevel": {"description": "Goes to the next level."},
+  "@winNextLevel": {
+    "description": "Goes to the next level."
+  },
   "winNextLevelSemantics": "Next level, level {level}",
   "@winNextLevelSemantics": {
     "description": "Spoken label of the next level button.",
-    "placeholders": {"level": {"type": "int"}}
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
   },
   "winDoubleCoins": "x2 coins · Ad",
-  "@winDoubleCoins": {"description": "Rewarded ad for double coins."},
+  "@winDoubleCoins": {
+    "description": "Rewarded ad for double coins."
+  },
   "winDoubleCoinsSemantics": "Double coins with a rewarded ad",
-  "@winDoubleCoinsSemantics": {"description": "Spoken label of the double coins button."},
+  "@winDoubleCoinsSemantics": {
+    "description": "Spoken label of the double coins button."
+  },
   "winReplay": "Replay",
-  "@winReplay": {"description": "Replay button tooltip in the win dialog."},
+  "@winReplay": {
+    "description": "Replay button tooltip in the win dialog."
+  },
   "loseRetry": "Retry · 1 heart",
-  "@loseRetry": {"description": "Retry button in the lose dialog."},
+  "@loseRetry": {
+    "description": "Retry button in the lose dialog."
+  },
   "loseExtraMoves": "+3 moves · Watch ad",
-  "@loseExtraMoves": {"description": "Extra moves button in the lose dialog."},
+  "@loseExtraMoves": {
+    "description": "Extra moves button in the lose dialog."
+  },
   "loseExtraMovesSemantics": "Get three extra moves with a rewarded ad",
-  "@loseExtraMovesSemantics": {"description": "Spoken label of the extra moves button."},
+  "@loseExtraMovesSemantics": {
+    "description": "Spoken label of the extra moves button."
+  },
   "buttonWatchAdPlusOne": "Watch ad · +1",
-  "@buttonWatchAdPlusOne": {"description": "Watch an ad for one more booster."},
+  "@buttonWatchAdPlusOne": {
+    "description": "Watch an ad for one more booster."
+  },
   "buttonBuyCoins": "Buy · {coins} coins",
   "@buttonBuyCoins": {
     "description": "Buy a booster with coins.",
-    "placeholders": {"coins": {"type": "int"}}
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
   },
   "noHeartsNextIn": "Next heart in {time}",
   "@noHeartsNextIn": {
     "description": "Countdown in the no hearts dialog.",
-    "placeholders": {"time": {"type": "String"}}
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "noHeartsRefill": "Refill · {cost}",
   "@noHeartsRefill": {
     "description": "Refill hearts with coins.",
-    "placeholders": {"cost": {"type": "int"}}
+    "placeholders": {
+      "cost": {
+        "type": "int"
+      }
+    }
   },
   "noHeartsDefaultTimer": "Next heart in 12:00",
-  "@noHeartsDefaultTimer": {"description": "Fallback countdown text."},
-
+  "@noHeartsDefaultTimer": {
+    "description": "Fallback countdown text."
+  },
   "rejectLocked": "That die is locked",
-  "@rejectLocked": {"description": "Refused action: locked die."},
+  "@rejectLocked": {
+    "description": "Refused action: locked die."
+  },
   "rejectNoDice": "No dice of that value left",
-  "@rejectNoDice": {"description": "Refused action: no die of that value."},
+  "@rejectNoDice": {
+    "description": "Refused action: no die of that value."
+  },
   "rejectNoMoves": "No moves left",
-  "@rejectNoMoves": {"description": "Refused action: out of moves."},
+  "@rejectNoMoves": {
+    "description": "Refused action: out of moves."
+  },
   "rejectNothingToUndo": "Nothing to undo",
-  "@rejectNothingToUndo": {"description": "Refused action: nothing to undo."},
+  "@rejectNothingToUndo": {
+    "description": "Refused action: nothing to undo."
+  },
   "rejectNoDecoys": "No decoys to clear",
-  "@rejectNoDecoys": {"description": "Refused action: no decoys."},
+  "@rejectNoDecoys": {
+    "description": "Refused action: no decoys."
+  },
   "rejectAllCluesVisible": "All clues are visible",
-  "@rejectAllCluesVisible": {"description": "Refused action: reveal with no hidden clue."},
+  "@rejectAllCluesVisible": {
+    "description": "Refused action: reveal with no hidden clue."
+  },
   "rejectNoHint": "No hint available",
-  "@rejectNoHint": {"description": "Refused action: no hint found."},
+  "@rejectNoHint": {
+    "description": "Refused action: no hint found."
+  },
   "rejectHintDie": "A hint die stays where it is",
-  "@rejectHintDie": {"description": "Refused action: the player tried to move or replace a hint die."},
-
+  "@rejectHintDie": {
+    "description": "Refused action: the player tried to move or replace a hint die."
+  },
   "toastAdNotConnected": "Ad flow not connected yet",
-  "@toastAdNotConnected": {"description": "Placeholder toast for ad buttons."},
+  "@toastAdNotConnected": {
+    "description": "Placeholder toast for ad buttons."
+  },
   "toastShopNotConnected": "Shop not connected yet",
-  "@toastShopNotConnected": {"description": "Placeholder toast for shop buttons."},
+  "@toastShopNotConnected": {
+    "description": "Placeholder toast for shop buttons."
+  },
   "toastStoreNotConnected": "Store not connected yet",
-  "@toastStoreNotConnected": {"description": "Placeholder toast for store calls."},
+  "@toastStoreNotConnected": {
+    "description": "Placeholder toast for store calls."
+  },
   "toastPurchaseNotConnected": "Purchase flow not connected yet",
-  "@toastPurchaseNotConnected": {"description": "Placeholder toast for a purchase."},
+  "@toastPurchaseNotConnected": {
+    "description": "Placeholder toast for a purchase."
+  },
   "toastRatingNotConnected": "Store rating is not connected yet",
-  "@toastRatingNotConnected": {"description": "Placeholder toast for the rating row."},
+  "@toastRatingNotConnected": {
+    "description": "Placeholder toast for the rating row."
+  },
   "toastMockReset": "Mock progress reset",
-  "@toastMockReset": {"description": "Toast after the mock reset."},
-
+  "@toastMockReset": {
+    "description": "Toast after the mock reset."
+  },
   "dieNormal": "Die {value}",
-  "@dieNormal": {"description": "Spoken die.",
-    "placeholders": {"value": {"type": "int"}}},
+  "@dieNormal": {
+    "description": "Spoken die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "dieLocked": "Die {value}, locked",
-  "@dieLocked": {"description": "Spoken locked die.",
-    "placeholders": {"value": {"type": "int"}}},
+  "@dieLocked": {
+    "description": "Spoken locked die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "dieDecoy": "Decoy die {value}",
-  "@dieDecoy": {"description": "Spoken decoy die.",
-    "placeholders": {"value": {"type": "int"}}},
+  "@dieDecoy": {
+    "description": "Spoken decoy die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "dieUsedUp": "Die {value}, used up",
-  "@dieUsedUp": {"description": "Spoken used-up tray die.",
-    "placeholders": {"value": {"type": "int"}}},
+  "@dieUsedUp": {
+    "description": "Spoken used-up tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "trayDieLeft": "Die {value}, {count} left",
-  "@trayDieLeft": {"description": "Spoken tray die with its count.",
-    "placeholders": {"value": {"type": "int"}, "count": {"type": "int"}}},
+  "@trayDieLeft": {
+    "description": "Spoken tray die with its count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "trayDieReusable": "Die {value}, reusable",
-  "@trayDieReusable": {"description": "Spoken reusable tray die.",
-    "placeholders": {"value": {"type": "int"}}},
+  "@trayDieReusable": {
+    "description": "Spoken reusable tray die.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "boardCellEmpty": "Row {row}, column {column}, empty",
-  "@boardCellEmpty": {"description": "Spoken empty board cell.",
-    "placeholders": {"row": {"type": "int"}, "column": {"type": "int"}}},
+  "@boardCellEmpty": {
+    "description": "Spoken empty board cell.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
   "boardCellDie": "Row {row}, column {column}, die {value}",
-  "@boardCellDie": {"description": "Spoken board cell with a die.",
-    "placeholders": {"row": {"type": "int"}, "column": {"type": "int"}, "value": {"type": "int"}}},
+  "@boardCellDie": {
+    "description": "Spoken board cell with a die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "boardCellDieLocked": "Row {row}, column {column}, die {value}, locked",
-  "@boardCellDieLocked": {"description": "Spoken board cell with a locked die.",
-    "placeholders": {"row": {"type": "int"}, "column": {"type": "int"}, "value": {"type": "int"}}},
+  "@boardCellDieLocked": {
+    "description": "Spoken board cell with a locked die.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowNotMatched": "Row {row}, target {target}, current {current}, not matched",
-  "@clueRowNotMatched": {"description": "Spoken row clue that is not matched.",
-    "placeholders": {"row": {"type": "int"}, "target": {"type": "int"}, "current": {"type": "int"}}},
+  "@clueRowNotMatched": {
+    "description": "Spoken row clue that is not matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowMatched": "Row {row}, target {target}, current {current}, matched",
-  "@clueRowMatched": {"description": "Spoken row clue that is matched.",
-    "placeholders": {"row": {"type": "int"}, "target": {"type": "int"}, "current": {"type": "int"}}},
+  "@clueRowMatched": {
+    "description": "Spoken row clue that is matched.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowOver": "Row {row}, target {target}, current {current}, over target",
-  "@clueRowOver": {"description": "Spoken row clue past its target.",
-    "placeholders": {"row": {"type": "int"}, "target": {"type": "int"}, "current": {"type": "int"}}},
+  "@clueRowOver": {
+    "description": "Spoken row clue past its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowUnder": "Row {row}, target {target}, current {current}, under target",
-  "@clueRowUnder": {"description": "Spoken row clue under its target.",
-    "placeholders": {"row": {"type": "int"}, "target": {"type": "int"}, "current": {"type": "int"}}},
+  "@clueRowUnder": {
+    "description": "Spoken row clue under its target.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueRowHidden": "Row {row}, hidden clue",
-  "@clueRowHidden": {"description": "Spoken hidden row clue.",
-    "placeholders": {"row": {"type": "int"}}},
+  "@clueRowHidden": {
+    "description": "Spoken hidden row clue.",
+    "placeholders": {
+      "row": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnNotMatched": "Column {column}, target {target}, current {current}, not matched",
-  "@clueColumnNotMatched": {"description": "Spoken column clue that is not matched.",
-    "placeholders": {"column": {"type": "int"}, "target": {"type": "int"}, "current": {"type": "int"}}},
+  "@clueColumnNotMatched": {
+    "description": "Spoken column clue that is not matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnMatched": "Column {column}, target {target}, current {current}, matched",
-  "@clueColumnMatched": {"description": "Spoken column clue that is matched.",
-    "placeholders": {"column": {"type": "int"}, "target": {"type": "int"}, "current": {"type": "int"}}},
+  "@clueColumnMatched": {
+    "description": "Spoken column clue that is matched.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnOver": "Column {column}, target {target}, current {current}, over target",
-  "@clueColumnOver": {"description": "Spoken column clue past its target.",
-    "placeholders": {"column": {"type": "int"}, "target": {"type": "int"}, "current": {"type": "int"}}},
+  "@clueColumnOver": {
+    "description": "Spoken column clue past its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnUnder": "Column {column}, target {target}, current {current}, under target",
-  "@clueColumnUnder": {"description": "Spoken column clue under its target.",
-    "placeholders": {"column": {"type": "int"}, "target": {"type": "int"}, "current": {"type": "int"}}},
+  "@clueColumnUnder": {
+    "description": "Spoken column clue under its target.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "current": {
+        "type": "int"
+      }
+    }
+  },
   "clueColumnHidden": "Column {column}, hidden clue",
-  "@clueColumnHidden": {"description": "Spoken hidden column clue.",
-    "placeholders": {"column": {"type": "int"}}},
+  "@clueColumnHidden": {
+    "description": "Spoken hidden column clue.",
+    "placeholders": {
+      "column": {
+        "type": "int"
+      }
+    }
+  },
   "starsSemantics": "{value} of {max} stars",
-  "@starsSemantics": {"description": "Spoken star rating.",
-    "placeholders": {"value": {"type": "int"}, "max": {"type": "int"}}},
+  "@starsSemantics": {
+    "description": "Spoken star rating.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "coinsSemantics": "{value} coins",
-  "@coinsSemantics": {"description": "Spoken coin count.",
-    "placeholders": {"value": {"type": "int"}}},
+  "@coinsSemantics": {
+    "description": "Spoken coin count.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "addCoins": "Add coins",
-  "@addCoins": {"description": "Button that opens the shop to buy coins."},
+  "@addCoins": {
+    "description": "Button that opens the shop to buy coins."
+  },
   "closeDialog": "Close dialog",
-  "@closeDialog": {"description": "Close button tooltip on dialogs."},
-
+  "@closeDialog": {
+    "description": "Close button tooltip on dialogs."
+  },
   "featureNew": "NEW",
-  "@featureNew": {"description": "Small capsule on a new feature chip."},
+  "@featureNew": {
+    "description": "Small capsule on a new feature chip."
+  },
   "featureLimitedMoves": "Limited moves",
-  "@featureLimitedMoves": {"description": "Name of the limited moves feature."},
+  "@featureLimitedMoves": {
+    "description": "Name of the limited moves feature."
+  },
   "featureDecoys": "Decoys",
-  "@featureDecoys": {"description": "Name of the decoy dice feature."},
+  "@featureDecoys": {
+    "description": "Name of the decoy dice feature."
+  },
   "featureChest": "Chest",
-  "@featureChest": {"description": "Name of the chest feature."},
+  "@featureChest": {
+    "description": "Name of the chest feature."
+  },
   "featureClearDecoys": "Clear Decoys",
-  "@featureClearDecoys": {"description": "Name of the clear decoys feature."},
+  "@featureClearDecoys": {
+    "description": "Name of the clear decoys feature."
+  },
   "featureReveal": "Reveal",
-  "@featureReveal": {"description": "Name of the reveal feature."},
+  "@featureReveal": {
+    "description": "Name of the reveal feature."
+  },
   "gameClearDecoysTutorial": "Clear Decoys removes the wrong dice. Try it now, it is free.",
-  "@gameClearDecoysTutorial": {"description": "Speech bubble of the forced level 12 tutorial."},
-
+  "@gameClearDecoysTutorial": {
+    "description": "Speech bubble of the forced level 12 tutorial."
+  },
   "levelCompleteWord": "Completed",
-  "@levelCompleteWord": {"description": "Word under the huge level number on the completed screen."},
+  "@levelCompleteWord": {
+    "description": "Word under the huge level number on the completed screen."
+  },
   "levelContinue": "Continue",
-  "@levelContinue": {"description": "Starts the next level from the completed screen."},
+  "@levelContinue": {
+    "description": "Starts the next level from the completed screen."
+  },
   "allLevelsCompleted": "All levels completed",
-  "@allLevelsCompleted": {"description": "End of the game after the last level."},
+  "@allLevelsCompleted": {
+    "description": "End of the game after the last level."
+  },
   "chestEveryTen": "A chest every 10 levels",
-  "@chestEveryTen": {"description": "Title of the chest card."},
+  "@chestEveryTen": {
+    "description": "Title of the chest card."
+  },
   "chestLocked": "Chest unlocks at level {level}",
   "@chestLocked": {
     "description": "Chest card before the feature starts.",
-    "placeholders": {"level": {"type": "int"}}
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
   },
   "chestLevelsToChest": "{count, plural, =1{1 level to the chest} other{{count} levels to the chest}}",
   "@chestLevelsToChest": {
     "description": "Progress text of the chest bar.",
-    "placeholders": {"count": {"type": "int"}}
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "chestTapToOpen": "Tap to open",
-  "@chestTapToOpen": {"description": "The chest is ready."},
+  "@chestTapToOpen": {
+    "description": "The chest is ready."
+  },
   "chestTitle": "Chest reward",
-  "@chestTitle": {"description": "Title of the reward dialog after a chest opens."},
+  "@chestTitle": {
+    "description": "Title of the reward dialog after a chest opens."
+  },
   "toastProgressReset": "Progress reset",
-  "@toastProgressReset": {"description":"Toast after the player resets progress."},
+  "@toastProgressReset": {
+    "description": "Toast after the player resets progress."
+  },
   "toastNotEnoughCoins": "Not enough coins",
-  "@toastNotEnoughCoins": {"description":"Toast when the player cannot pay in coins."},
+  "@toastNotEnoughCoins": {
+    "description": "Toast when the player cannot pay in coins."
+  },
   "noHeartsReady": "A heart is back",
-  "@noHeartsReady": {"description":"Shown in the no-hearts dialog when a heart is available."},
-
+  "@noHeartsReady": {
+    "description": "Shown in the no-hearts dialog when a heart is available."
+  },
   "shopCoins1500PackSub": "A big pouch",
-  "@shopCoins1500PackSub": {"description":"Subtitle of the 1,500 coin pack."},
+  "@shopCoins1500PackSub": {
+    "description": "Subtitle of the 1,500 coin pack."
+  },
   "shopCoins4000PackSub": "A huge pouch",
-  "@shopCoins4000PackSub": {"description":"Subtitle of the 4,000 coin pack."},
+  "@shopCoins4000PackSub": {
+    "description": "Subtitle of the 4,000 coin pack."
+  },
   "shopBoosterBundleTitle": "Booster bundle",
-  "@shopBoosterBundleTitle": {"description":"Title of the booster bundle product."},
+  "@shopBoosterBundleTitle": {
+    "description": "Title of the booster bundle product."
+  },
   "shopBoosterBundleSub": "Undo, Clear Decoys and Reveal",
-  "@shopBoosterBundleSub": {"description":"Subtitle of the booster bundle product."},
+  "@shopBoosterBundleSub": {
+    "description": "Subtitle of the booster bundle product."
+  },
   "shopHearts24hSub": "24 hours of retries",
-  "@shopHearts24hSub": {"description":"Subtitle of the 24 hour unlimited hearts product."},
+  "@shopHearts24hSub": {
+    "description": "Subtitle of the 24 hour unlimited hearts product."
+  },
   "shopRewardCoins": "+{amount} coins",
   "@shopRewardCoins": {
     "description": "Reward summary for a coin pack.",
-    "placeholders": {"amount": {"type": "String"}}
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   },
   "shopRewardBoosters": "+{undo} Undo, +{clear} Clear Decoys, +{reveal} Reveal",
   "@shopRewardBoosters": {
     "description": "Reward summary for the booster bundle.",
-    "placeholders": {"undo": {"type": "String"}, "clear": {"type": "String"}, "reveal": {"type": "String"}}
+    "placeholders": {
+      "undo": {
+        "type": "String"
+      },
+      "clear": {
+        "type": "String"
+      },
+      "reveal": {
+        "type": "String"
+      }
+    }
   },
   "shopRewardNoAds": "No banner or full-screen ads",
-  "@shopRewardNoAds": {"description":"Reward summary for remove ads."},
+  "@shopRewardNoAds": {
+    "description": "Reward summary for remove ads."
+  },
   "shopRewardHearts": "{hours} hours of unlimited hearts",
   "@shopRewardHearts": {
     "description": "Reward summary for unlimited hearts.",
-    "placeholders": {"hours": {"type": "String"}}
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
   },
   "shopRewardTitle": "Purchase complete",
-  "@shopRewardTitle": {"description":"Title of the reward dialog after a purchase."},
+  "@shopRewardTitle": {
+    "description": "Title of the reward dialog after a purchase."
+  },
   "shopRewardClaim": "Claim",
-  "@shopRewardClaim": {"description":"Claim button of the purchase reward dialog."},
+  "@shopRewardClaim": {
+    "description": "Claim button of the purchase reward dialog."
+  },
   "shopBoosterRewardAmount": "+{undo} / +{clear} / +{reveal}",
   "@shopBoosterRewardAmount": {
     "description": "Compact reward amount in the booster bundle dialog.",
-    "placeholders": {"undo": {"type": "String"}, "clear": {"type": "String"}, "reveal": {"type": "String"}}
+    "placeholders": {
+      "undo": {
+        "type": "String"
+      },
+      "clear": {
+        "type": "String"
+      },
+      "reveal": {
+        "type": "String"
+      }
+    }
   },
   "shopNoAdsActive": "Ads removed",
-  "@shopNoAdsActive": {"description":"Toast after remove ads is granted."},
+  "@shopNoAdsActive": {
+    "description": "Toast after remove ads is granted."
+  },
   "shopUnlimitedHeartsActive": "Unlimited hearts for 24 hours",
-  "@shopUnlimitedHeartsActive": {"description":"Toast after unlimited hearts are granted."},
+  "@shopUnlimitedHeartsActive": {
+    "description": "Toast after unlimited hearts are granted."
+  },
   "shopPurchaseFailed": "Purchase failed. Try again.",
-  "@shopPurchaseFailed": {"description":"Toast when a purchase fails."},
+  "@shopPurchaseFailed": {
+    "description": "Toast when a purchase fails."
+  },
   "shopPurchaseSaveFailed": "Could not save the purchase. Try again.",
-  "@shopPurchaseSaveFailed": {"description":"Toast when the purchase grant could not be saved."},
+  "@shopPurchaseSaveFailed": {
+    "description": "Toast when the purchase grant could not be saved."
+  },
   "shopPurchaseVerifyFailed": "Could not verify the purchase.",
-  "@shopPurchaseVerifyFailed": {"description":"Toast when receipt verification fails."},
+  "@shopPurchaseVerifyFailed": {
+    "description": "Toast when receipt verification fails."
+  },
   "shopStoreUnavailable": "Store not available",
-  "@shopStoreUnavailable": {"description":"Flat panel title when the store cannot be reached."},
+  "@shopStoreUnavailable": {
+    "description": "Flat panel title when the store cannot be reached."
+  },
   "shopStoreUnavailableBody": "Check your connection and try again.",
-  "@shopStoreUnavailableBody": {"description":"Flat panel body when the store cannot be reached."},
+  "@shopStoreUnavailableBody": {
+    "description": "Flat panel body when the store cannot be reached."
+  },
   "shopLoading": "Loading products...",
-  "@shopLoading": {"description":"Loading message while store products load."},
+  "@shopLoading": {
+    "description": "Loading message while store products load."
+  },
   "shopWaitingForPayment": "Waiting for payment",
-  "@shopWaitingForPayment": {"description":"Product state while a purchase is pending."},
+  "@shopWaitingForPayment": {
+    "description": "Product state while a purchase is pending."
+  },
   "shopOwned": "Owned",
-  "@shopOwned": {"description":"Label on an owned product."},
+  "@shopOwned": {
+    "description": "Label on an owned product."
+  },
   "shopNotAvailable": "Not available",
-  "@shopNotAvailable": {"description":"Label on a product missing from the store."},
+  "@shopNotAvailable": {
+    "description": "Label on a product missing from the store."
+  },
   "shopRestoring": "Restoring...",
-  "@shopRestoring": {"description":"Restore button label while restoring."},
+  "@shopRestoring": {
+    "description": "Restore button label while restoring."
+  },
   "shopRestoreDone": "Restored {count} items",
   "@shopRestoreDone": {
     "description": "Toast after a restore found items.",
-    "placeholders": {"count": {"type": "String"}}
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
   },
   "shopRestoreNothing": "Nothing to restore",
-  "@shopRestoreNothing": {"description":"Toast when restore finds nothing."},
+  "@shopRestoreNothing": {
+    "description": "Toast when restore finds nothing."
+  },
   "shopRestoreFailed": "Could not restore purchases",
-  "@shopRestoreFailed": {"description":"Toast when restore fails."},
+  "@shopRestoreFailed": {
+    "description": "Toast when restore fails."
+  },
   "shopBuying": "Buying...",
-  "@shopBuying": {"description":"Button label while a purchase is starting."}
+  "@shopBuying": {
+    "description": "Button label while a purchase is starting."
+  },
+  "homeMap": "Map",
+  "@homeMap": {
+    "description": "Home button that opens the level map."
+  },
+  "mapSectionTitle": "Section {n}",
+  "@mapSectionTitle": {
+    "description": "Title in the map header. {n} is the section number from 1 to 100.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mapProgress": "{done}/100",
+  "@mapProgress": {
+    "description": "How many levels of the visible section are completed.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      }
+    }
+  },
+  "mapLuckyProgress": "{found}/3",
+  "@mapLuckyProgress": {
+    "description": "How many lucky spots of the visible section are found.",
+    "placeholders": {
+      "found": {
+        "type": "int"
+      }
+    }
+  },
+  "mapLuckySpot": "Lucky spot",
+  "@mapLuckySpot": {
+    "description": "Spoken label of a lucky spot on the map."
+  },
+  "mapLuckyAllFound": "All lucky spots found!",
+  "@mapLuckyAllFound": {
+    "description": "Toast after the last lucky spot of a section is found."
+  },
+  "mapCompleteFirst": "Complete level {n} first",
+  "@mapCompleteFirst": {
+    "description": "Toast after tapping a locked map node. {n} is the current level.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mapPlay": "Play",
+  "@mapPlay": {
+    "description": "Button in the level start sheet."
+  },
+  "mapLeaveProgressTitle": "Leave your current level progress?",
+  "@mapLeaveProgressTitle": {
+    "description": "Title of the dialog before starting another level from the map."
+  },
+  "mapLeaveProgressBody": "Your saved progress on level {level} will be lost.",
+  "@mapLeaveProgressBody": {
+    "description": "Body of the dialog before starting another level from the map.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "mapGoToCurrent": "Go to current level",
+  "@mapGoToCurrent": {
+    "description": "Tooltip of the floating button that scrolls to the current level."
+  },
+  "mapNodeLevel": "Level {level}",
+  "@mapNodeLevel": {
+    "description": "Spoken level number on the map.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "mapNodeLocked": "Level {level}, locked",
+  "@mapNodeLocked": {
+    "description": "Spoken locked map node.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "mapNodeCurrent": "Level {level}, current level",
+  "@mapNodeCurrent": {
+    "description": "Spoken current map node.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "mapNodeCompleted": "Level {level}, {stars} stars",
+  "@mapNodeCompleted": {
+    "description": "Spoken completed map node.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "mapThemeSunnyMeadow": "Sunny Meadow",
+  "@mapThemeSunnyMeadow": {
+    "description": "Name of map theme 1."
+  },
+  "mapThemeSandyShore": "Sandy Shore",
+  "@mapThemeSandyShore": {
+    "description": "Name of map theme 2."
+  },
+  "mapThemePineForest": "Pine Forest",
+  "@mapThemePineForest": {
+    "description": "Name of map theme 3."
+  },
+  "mapThemeSnowyPeaks": "Snowy Peaks",
+  "@mapThemeSnowyPeaks": {
+    "description": "Name of map theme 4."
+  },
+  "mapThemeDesertDunes": "Desert Dunes",
+  "@mapThemeDesertDunes": {
+    "description": "Name of map theme 5."
+  },
+  "mapThemeCherryGarden": "Cherry Garden",
+  "@mapThemeCherryGarden": {
+    "description": "Name of map theme 6."
+  },
+  "mapThemeCloudKingdom": "Cloud Kingdom",
+  "@mapThemeCloudKingdom": {
+    "description": "Name of map theme 7."
+  },
+  "mapThemeCrystalCaves": "Crystal Caves",
+  "@mapThemeCrystalCaves": {
+    "description": "Name of map theme 8."
+  },
+  "mapThemeAutumnHills": "Autumn Hills",
+  "@mapThemeAutumnHills": {
+    "description": "Name of map theme 9."
+  },
+  "mapThemeNightSky": "Night Sky",
+  "@mapThemeNightSky": {
+    "description": "Name of map theme 10."
+  }
 }

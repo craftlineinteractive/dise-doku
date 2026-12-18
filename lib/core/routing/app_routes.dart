@@ -2,6 +2,7 @@
 abstract final class AppRoutes {
   static const String splashPath = '/splash';
   static const String homePath = '/home';
+  static const String levelsPath = '/levels';
   static const String gamePath = '/game/:level';
   static const String levelCompletePath = '/level-complete/:level';
   static const String settingsPath = '/settings';
@@ -17,6 +18,7 @@ abstract final class AppRoutes {
 
   static const String splash = 'splash';
   static const String home = 'home';
+  static const String levels = 'levels';
   static const String game = 'game';
   static const String levelComplete = 'levelComplete';
   static const String settings = 'settings';
