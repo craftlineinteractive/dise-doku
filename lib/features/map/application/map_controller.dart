@@ -305,6 +305,7 @@ class MapController extends Notifier<MapState> {
       ),
     );
     if (result is! Success) return false;
+    ref.read(profileProvider.notifier).flush();
     state = state.copyWith(
       lastCollectedSpotId: spot.id,
       luckySeq: state.luckySeq + 1,

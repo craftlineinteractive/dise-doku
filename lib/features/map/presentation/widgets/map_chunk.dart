@@ -1,10 +1,12 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../profile/domain/player_profile.dart';
+import '../../domain/lucky_spots.dart';
 import '../../domain/map_config.dart';
 import '../../domain/map_node_state.dart';
 import '../../domain/path_geometry.dart';
 import '../../domain/section_theme.dart';
+import 'lucky_spot_widget.dart';
 import 'map_background_painter.dart';
 import 'map_node.dart';
 import 'map_path_painter.dart';
@@ -27,6 +29,9 @@ class MapChunk extends StatelessWidget {
     this.popTrigger = 0,
     this.currentPopTrigger = 0,
     this.shakeTrigger = 0,
+    this.onLuckyTap,
+    this.collectedSpotId,
+    this.luckySeq = 0,
     this.extra = const [],
   });
 
@@ -48,8 +53,11 @@ class MapChunk extends StatelessWidget {
   final int popTrigger;
   final int currentPopTrigger;
   final int shakeTrigger;
+  final void Function(LuckySpot spot)? onLuckyTap;
+  final String? collectedSpotId;
+  final int luckySeq;
 
-  /// Extra overlays positioned in chunk coordinates (lucky spots).
+  /// Extra overlays positioned in chunk coordinates.
   final List<Widget> extra;
 
   @override
@@ -130,6 +138,38 @@ class MapChunk extends StatelessWidget {
       );
     }
 
+    final luckyWidgets = <Widget>[];
+    if (onLuckyTap != null) {
+      final section = chunkIndex ~/ MapConfig.chunksPerSection + 1;
+      for (final spot in LuckySpots.spotsForSection(section)) {
+        if (spot.levelBefore < bounds.firstLevel ||
+            spot.levelBefore > bounds.lastLevel) {
+          continue;
+        }
+        if (!spot.isUnlockedAt(profile.currentLevel)) continue;
+        final point = PathGeometry.segmentPoint(
+          spot.levelBefore,
+          0.5,
+          width,
+        );
+        final found = profile.luckySpotsFound.contains(spot.id);
+        final localY = bounds.yTop - point.dy;
+        luckyWidgets.add(
+          Positioned(
+            left: point.dx - LuckySpotWidget.tapSize / 2,
+            top: localY - LuckySpotWidget.tapSize / 2,
+            child: LuckySpotWidget(
+              key: ValueKey<String>('map-lucky-${spot.id}'),
+              found: found,
+              collectTrigger:
+                  collectedSpotId == spot.id ? luckySeq : 0,
+              onTap: () => onLuckyTap!(spot),
+            ),
+          ),
+        );
+      }
+    }
+
     return RepaintBoundary(
       child: SizedBox(
         height: MapConfig.chunkHeight,
@@ -162,6 +202,7 @@ class MapChunk extends StatelessWidget {
             ),
             ...gates,
             ...nodes,
+            ...luckyWidgets,
             ...extra,
           ],
         ),

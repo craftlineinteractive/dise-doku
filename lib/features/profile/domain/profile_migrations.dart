@@ -21,6 +21,7 @@ abstract final class ProfileMigrations {
         0 => _v0ToV1(data),
         1 => _v1ToV2(data),
         2 => _v2ToV3(data),
+        3 => _v3ToV4(data),
         _ => data,
       };
       v++;
@@ -86,6 +87,26 @@ abstract final class ProfileMigrations {
     stats.putIfAbsent('purchaseCount', () => 0);
     next['stats'] = stats;
     next['schemaVersion'] = 3;
+    return next;
+  }
+
+  /// v3 -> v4: lucky spot ids and the level the map avatar was last seen on.
+  /// Existing players skip the walk: mapSeenLevel starts at highestCompleted+1
+  /// clamped to currentLevel so a migrated profile does not walk a long way.
+  static Map<String, dynamic> _v3ToV4(Map<String, dynamic> json) {
+    final next = Map<String, dynamic>.of(json);
+    next.putIfAbsent('luckySpots', () => '');
+    if (next['mapSeenLevel'] == null) {
+      final highest = next['highestCompleted'] is int
+          ? next['highestCompleted'] as int
+          : 0;
+      final current = next['currentLevel'] is int
+          ? next['currentLevel'] as int
+          : 1;
+      final upper = current.clamp(1, GameEconomyConfig.totalLevels);
+      next['mapSeenLevel'] = (highest + 1).clamp(1, upper);
+    }
+    next['schemaVersion'] = 4;
     return next;
   }
 }

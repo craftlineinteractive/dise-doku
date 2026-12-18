@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 3,
+  "currentLevel": 12,
+  "highestCompleted": 11,
+  "bestStars": "",
+  "coins": 240,
+  "boosters": {"undo": 2, "clearDecoys": 1, "reveal": 1},
+  "hearts": {"count": 3, "nextRefillAtUtc": 1000, "lastSeenUtc": 500, "unlimitedUntilUtc": null},
+  "chest": {"pendingChests": 1, "chestsOpened": 0},
+  "flags": {
+    "level1TutorialSeen": true,
+    "clearDecoysTutorialSeen": false,
+    "clearDecoysFreeUsed": true
+  },
+  "dailyReward": {
+    "lastClaimLocalDate": "2026-12-15",
+    "lastClaimUtcMillis": 123,
+    "streakDay": 2
+  },
+  "stats": {"levelsCompleted": 11, "totalPlayedSeconds": 900, "purchaseCount": 0},
+  "firstLaunchUtc": 1000,
+  "lastInterstitialUtc": null,
+  "completedSinceInterstitial": 2,
+  "interstitialsToday": 0,
+  "interstitialsDate": null,
+  "adsRemoved": false,
+  "processedPurchaseIds": [],
+  "entitlements": {"removeAds": false, "owned": []},
+  "recentGrants": ["win-11"]
+}

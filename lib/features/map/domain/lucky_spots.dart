@@ -53,6 +53,9 @@ abstract final class LuckySpots {
           MapConfig.luckySpotFirstSegment +
           1;
       final seg = MapConfig.luckySpotFirstSegment + rng.nextBelow(range);
+      // A spot never straddles a chunk edge: the last local segment of a
+      // chunk starts at segment 9, 19, ... (local levelBefore % 10 == 0).
+      if ((seg + 1) % MapConfig.levelsPerChunk == 0) continue;
       if (!tested.add(seg)) continue;
       final ok = candidates.every(
         (other) => (other - seg).abs() >= MapConfig.luckySpotMinGap,

@@ -19,7 +19,7 @@ void main() {
   group('PlayerProfile', () {
     test('fresh defaults match the config', () {
       final p = PlayerProfile.fresh(now);
-      expect(p.schemaVersion, 3);
+      expect(p.schemaVersion, 4);
       expect(p.adsRemoved, isFalse);
       expect(p.processedPurchaseIds, isEmpty);
       expect(p.entitlementsOwned, isEmpty);
@@ -81,6 +81,8 @@ void main() {
         entitlementsOwned: const {'remove_ads'},
         purchaseCount: 2,
         recentGrants: const ['win-41', 'daily-2026-12-15'],
+        luckySpotsFound: const {'s1-0', 's2-1'},
+        mapSeenLevel: 42,
       );
       final back = PlayerProfile.fromJson(p.toJson());
       expect(back, p);
@@ -170,9 +172,27 @@ void main() {
   });
 
   group('ProfileMigrations', () {
-    test('v3 passes through unchanged', () {
-      final v3 = PlayerProfile.fresh(now).toJson();
-      expect(ProfileMigrations.migrate(v3), v3);
+    test('v4 passes through unchanged', () {
+      final v4 = PlayerProfile.fresh(now).toJson();
+      expect(ProfileMigrations.migrate(v4), v4);
+    });
+
+    test('v3 fixture migrates to v4 with map defaults', () {
+      final v3 = Map<String, dynamic>.from(
+        jsonDecode(File('test/fixtures/profile_v3.json').readAsStringSync())
+            as Map,
+      );
+      final migrated = ProfileMigrations.migrate(v3);
+      expect(migrated['schemaVersion'], 4);
+      expect(migrated['luckySpots'], '');
+      expect(migrated['mapSeenLevel'], 12);
+      final profile = PlayerProfile.fromJson(migrated);
+      expect(profile.schemaVersion, 4);
+      expect(profile.currentLevel, 12);
+      expect(profile.luckySpotsFound, isEmpty);
+      expect(profile.mapSeenLevel, 12);
+      expect(profile.coins, 240);
+      expect(profile.recentGrants, ['win-11']);
     });
 
     test('v2 fixture migrates to v3 with purchase defaults', () {
@@ -181,7 +201,7 @@ void main() {
             as Map,
       );
       final migrated = ProfileMigrations.migrate(v2);
-      expect(migrated['schemaVersion'], 3);
+      expect(migrated['schemaVersion'], 4);
       expect(migrated['processedPurchaseIds'], isEmpty);
       expect(migrated['entitlements'], {
         'removeAds': false,
@@ -190,7 +210,7 @@ void main() {
       expect((migrated['stats'] as Map)['purchaseCount'], 0);
       expect((migrated['stats'] as Map)['levelsCompleted'], 11);
       final profile = PlayerProfile.fromJson(migrated);
-      expect(profile.schemaVersion, 3);
+      expect(profile.schemaVersion, 4);
       expect(profile.currentLevel, 12);
       expect(profile.adsRemoved, isFalse);
       expect(profile.processedPurchaseIds, isEmpty);
@@ -203,7 +223,7 @@ void main() {
         'schemaVersion': 2,
         'adsRemoved': true,
       });
-      expect(migrated['schemaVersion'], 3);
+      expect(migrated['schemaVersion'], 4);
       expect((migrated['entitlements'] as Map)['removeAds'], isTrue);
       expect((migrated['entitlements'] as Map)['owned'], ['remove_ads']);
     });
@@ -226,14 +246,14 @@ void main() {
             as Map,
       );
       final migrated = ProfileMigrations.migrate(v1);
-      expect(migrated['schemaVersion'], 3);
+      expect(migrated['schemaVersion'], 4);
       expect(migrated['adsRemoved'], isFalse);
       expect(migrated['completedSinceInterstitial'], 0);
       expect(migrated['interstitialsToday'], 0);
       expect(migrated['lastInterstitialUtc'], isNull);
       expect(migrated['interstitialsDate'], isNull);
       final profile = PlayerProfile.fromJson(migrated);
-      expect(profile.schemaVersion, 3);
+      expect(profile.schemaVersion, 4);
       expect(profile.processedPurchaseIds, isEmpty);
       expect(profile.entitlementsOwned, isEmpty);
       expect(profile.purchaseCount, 0);
@@ -251,7 +271,7 @@ void main() {
         'unknownThing': {'a': 1},
       };
       final migrated = ProfileMigrations.migrate(v1);
-      expect(migrated['schemaVersion'], 3);
+      expect(migrated['schemaVersion'], 4);
       expect(migrated['unknownThing'], {'a': 1});
       final profile = PlayerProfile.fromJson(migrated);
       expect(profile.extras['unknownThing'], {'a': 1});
@@ -265,7 +285,7 @@ void main() {
         'boosters': {'undo': 2, 'clearDecoys': 1, 'reveal': 1},
       };
       final migrated = ProfileMigrations.migrate(v0);
-      expect(migrated['schemaVersion'], 3);
+      expect(migrated['schemaVersion'], 4);
       expect(migrated['adsRemoved'], isFalse);
       expect(migrated['currentLevel'], 7);
       expect(migrated['hearts'], {'count': 3});
@@ -279,7 +299,7 @@ void main() {
 
     test('a newer version keeps unknown keys and its version number', () {
       final newer = <String, dynamic>{
-        'schemaVersion': 4,
+        'schemaVersion': 5,
         'coins': 55,
         'futureField': {'a': 1},
         'futureList': ['x'],
@@ -287,10 +307,10 @@ void main() {
       final migrated = ProfileMigrations.migrate(newer);
       expect(migrated['futureField'], {'a': 1});
       final profile = PlayerProfile.fromJson(migrated);
-      expect(profile.schemaVersion, 4);
+      expect(profile.schemaVersion, 5);
       expect(profile.coins, 55);
       final written = profile.toJson();
-      expect(written['schemaVersion'], 4);
+      expect(written['schemaVersion'], 5);
       expect(written['futureField'], {'a': 1});
       expect(written['futureList'], ['x']);
     });
@@ -298,7 +318,7 @@ void main() {
     test('a newer version keeps unknown keys in the repository load', () async {
       final store = MemoryJsonStore({
         'profile': {
-          'schemaVersion': 4,
+          'schemaVersion': 5,
           'coins': 9,
           'unknownThing': true,
         },

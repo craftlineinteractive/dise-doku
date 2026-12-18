@@ -26,12 +26,14 @@ import '../../../profile/application/profile_controller.dart';
 import '../../../settings/application/settings_controller.dart';
 import '../../application/map_controller.dart';
 import '../../application/map_providers.dart';
+import '../../domain/lucky_spots.dart';
 import '../../domain/map_config.dart';
 import '../../domain/map_node_state.dart';
 import '../../domain/path_geometry.dart';
 import '../../domain/section_theme.dart';
 import '../widgets/go_to_current_button.dart';
 import '../widgets/level_start_sheet.dart';
+import '../widgets/lucky_spot_widget.dart';
 import '../widgets/map_avatar.dart';
 import '../widgets/map_chunk.dart';
 import '../widgets/section_banner.dart';
@@ -329,6 +331,18 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
     });
   }
 
+  void _collectLucky(LuckySpot spot) {
+    final before = ref.read(profileProvider).luckySpotsFound;
+    final spots = LuckySpots.spotsForSection(spot.section);
+    final hadAll = spots.every((s) => before.contains(s.id));
+    final ok = _mapController.collectLuckySpot(spot);
+    if (!ok) return;
+    final after = ref.read(profileProvider).luckySpotsFound;
+    if (!hadAll && spots.every((s) => after.contains(s.id))) {
+      showGameToast(context, context.l10n.mapLuckyAllFound);
+    }
+  }
+
   void _onUnlockStatus(AnimationStatus status) {
     if (status != AnimationStatus.completed) return;
     ref.read(mapControllerProvider.notifier).finishUnlock();
@@ -397,7 +411,8 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
     _currentLevel = widget.initialLevel ??
         profile.currentLevel.clamp(1, MapConfig.totalLevels);
     final currentTheme = themeFor(PathGeometry.sectionOf(_currentLevel));
-    final unlockSection = ref.read(mapControllerProvider).unlockSection;
+    final mapRead = ref.read(mapControllerProvider);
+    final unlockSection = mapRead.unlockSection;
     final l10n = context.l10n;
 
     ref.listen<MapState>(mapControllerProvider, (previous, next) {
@@ -455,12 +470,38 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
                           : AppColors.navy.withValues(alpha: 0.10),
                       borderRadius: AppRadii.pillAll,
                     ),
-                    child: Text(
-                      l10n.mapProgress(done),
-                      style: AppTextStyles.caption.copyWith(
-                        color: currentTheme.titleOnBackground,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          l10n.mapProgress(done),
+                          key: const ValueKey<String>('map-progress-text'),
+                          style: AppTextStyles.caption.copyWith(
+                            color: currentTheme.titleOnBackground,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        MapSparkleGlyph(
+                          size: 12,
+                          color: AppColors.gold,
+                        ),
+                        const SizedBox(width: 3),
+                        Text(
+                          l10n.mapLuckyProgress(
+                            LuckySpots.spotsForSection(section)
+                                .where(
+                                  (s) => profile.luckySpotsFound.contains(s.id),
+                                )
+                                .length,
+                          ),
+                          key: const ValueKey<String>('map-lucky-text'),
+                          style: AppTextStyles.caption.copyWith(
+                            color: currentTheme.titleOnBackground,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -524,6 +565,9 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
                       popTrigger: _popTrigger,
                       currentPopTrigger: _currentPopTrigger,
                       onNodeTap: _openNode,
+                      onLuckyTap: _collectLucky,
+                      collectedSpotId: mapRead.lastCollectedSpotId,
+                      luckySeq: mapRead.luckySeq,
                     ),
                   );
                 },
