@@ -54,3 +54,40 @@ fallback in every shipped ARB (not retried against the throttled endpoint):
 
 Run `C:/flutter/bin/dart run tool/translate_l10n.dart` when the endpoint works,
 then `C:/flutter/bin/flutter gen-l10n` and `flutter test`.
+
+## In-app purchases additions
+
+The purchase task added 28 keys to the English template and gave every shipped
+ARB the English value as fallback. The translate endpoint was not retried:
+
+- `shopCoins1500PackSub`
+- `shopCoins4000PackSub`
+- `shopBoosterBundleTitle`
+- `shopBoosterBundleSub`
+- `shopHearts24hSub`
+- `shopRewardCoins`
+- `shopRewardBoosters`
+- `shopRewardNoAds`
+- `shopRewardHearts`
+- `shopRewardTitle`
+- `shopRewardClaim`
+- `shopBoosterRewardAmount`
+- `shopNoAdsActive`
+- `shopUnlimitedHeartsActive`
+- `shopPurchaseFailed`
+- `shopPurchaseSaveFailed`
+- `shopPurchaseVerifyFailed`
+- `shopStoreUnavailable`
+- `shopStoreUnavailableBody`
+- `shopLoading`
+- `shopWaitingForPayment`
+- `shopOwned`
+- `shopNotAvailable`
+- `shopRestoring`
+- `shopRestoreDone`
+- `shopRestoreNothing`
+- `shopRestoreFailed`
+- `shopBuying`
+
+Run `C:/flutter/bin/dart run tool/translate_l10n.dart` when the endpoint works,
+then `C:/flutter/bin/flutter gen-l10n` and `flutter test`.

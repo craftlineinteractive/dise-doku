@@ -47,5 +47,6 @@ void main() {
       find.textContaining('Triggered success for remove_ads'),
       findsOneWidget,
     );
+    await flushToasts(tester);
   });
 }

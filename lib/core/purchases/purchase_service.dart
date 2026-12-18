@@ -101,10 +101,6 @@ class PurchaseService {
   Future<bool> buy(ProductSpec spec) async {
     if (_disposed) return false;
     if (_buying) return false;
-    if (!await gateway.isAvailable()) {
-      _emit(const PurchaseFailedOutcome('Store not available'));
-      return false;
-    }
     _buying = true;
     _buyingProductId = spec.id;
     _lockTimer?.cancel();
@@ -114,6 +110,11 @@ class PurchaseService {
       _emit(const PurchaseFailedOutcome('Purchase timed out'));
     });
     try {
+      if (!await gateway.isAvailable()) {
+        _unlockBuy();
+        _emit(const PurchaseFailedOutcome('Store not available'));
+        return false;
+      }
       final started = await gateway.buy(spec);
       if (!started) {
         _unlockBuy();

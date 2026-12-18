@@ -8,7 +8,9 @@ import '../../core/ads/ads_providers.dart';
 /// a real banner when [AdsGate.adsAllowed] is true. Overridable in tests.
 final Provider<bool> bannerAdsEnabledProvider = Provider<bool>((ref) {
   final mode = ref.watch(adsModeProvider);
-  if (mode == AdsMode.fake) return true;
+  if (mode == AdsMode.fake) {
+    return !ref.watch(adsRemovedProvider);
+  }
   return ref.watch(adsGateProvider).adsAllowed;
 });
 

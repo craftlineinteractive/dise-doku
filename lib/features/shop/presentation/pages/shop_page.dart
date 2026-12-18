@@ -53,6 +53,17 @@ class _ShopPageState extends ConsumerState<ShopPage> {
   }
 
   @override
+  void didUpdateWidget(covariant ShopPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialTab != oldWidget.initialTab) {
+      _tab = widget.initialTab ?? ShopTab.coins;
+    }
+    if (widget.focusProductId != oldWidget.focusProductId) {
+      _focusHandled = false;
+    }
+  }
+
+  @override
   void dispose() {
     _scroll.dispose();
     super.dispose();

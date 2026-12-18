@@ -31,6 +31,7 @@ class HeartIndicator extends StatefulWidget {
     super.key,
     required this.count,
     this.max = 5,
+    this.unlimited = false,
     this.timerText,
     this.controller,
     this.size = 26,
@@ -38,6 +39,7 @@ class HeartIndicator extends StatefulWidget {
 
   final int count;
   final int max;
+  final bool unlimited;
   final String? timerText;
   final HeartIndicatorController? controller;
   final double size;
@@ -90,7 +92,9 @@ class _HeartIndicatorState extends State<HeartIndicator>
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: context.l10n.gameHeartsLeft(widget.count, widget.max),
+      label: widget.unlimited
+          ? context.l10n.gameUnlimitedHearts
+          : context.l10n.gameHeartsLeft(widget.count, widget.max),
       child: ExcludeSemantics(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -106,8 +110,10 @@ class _HeartIndicatorState extends State<HeartIndicator>
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 _CountPill(
-                  text: '${widget.count}/${widget.max}',
-                  filled: widget.count > 0,
+                  text: widget.unlimited
+                      ? '∞'
+                      : '${widget.count}/${widget.max}',
+                  filled: widget.unlimited || widget.count > 0,
                 ),
               ],
             ),

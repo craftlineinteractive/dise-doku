@@ -147,7 +147,7 @@ class ShopController extends Notifier<ShopState> {
         if (id != null) pending.remove(id);
         state = state.copyWith(
           pendingProductIds: pending,
-          buyingProductId: state.buyingProductId == null || id == null
+          buyingProductId: id == null || state.buyingProductId == id
               ? null
               : state.buyingProductId,
         );

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/feedback/ui_feedback_provider.dart';
+import '../../features/settings/application/settings_controller.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_curves.dart';
 import '../../core/theme/app_durations.dart';
@@ -104,8 +105,9 @@ Future<T?> showGameDialog<T>(
   double maxWidth = 420,
   bool showCloseButton = true,
 }) async {
-  final feedback =
-      ProviderScope.containerOf(context, listen: false).read(uiFeedbackProvider);
+  final container = ProviderScope.containerOf(context, listen: false);
+  final feedback = container.read(uiFeedbackProvider);
+  final reduceMotion = container.read(settingsProvider).reduceMotion;
   feedback.dialogOpen();
 
   final result = await showGeneralDialog<T>(
@@ -113,7 +115,7 @@ Future<T?> showGameDialog<T>(
     barrierDismissible: false,
     barrierLabel: title,
     barrierColor: AppColors.transparent,
-    transitionDuration: AppDurations.dialog,
+    transitionDuration: reduceMotion ? Duration.zero : AppDurations.dialog,
     pageBuilder: (dialogContext, animation, secondaryAnimation) {
       return _DialogSurface(
         dismissible: dismissible,
@@ -129,6 +131,7 @@ Future<T?> showGameDialog<T>(
       );
     },
     transitionBuilder: (context, animation, secondaryAnimation, child) {
+      if (reduceMotion) return child;
       final curved = CurvedAnimation(parent: animation, curve: AppCurves.pop);
       return FadeTransition(
         opacity: animation,

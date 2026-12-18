@@ -51,6 +51,23 @@ class _PurchaseFeedbackHostState extends ConsumerState<PurchaseFeedbackHost> {
     _presenting = false;
   }
 
+  /// The navigator context sits above its overlay, so the toast queue gets
+  /// the overlay state directly instead of looking it up from that context.
+  Future<void> _showToast(
+    String message, {
+    required GameToastTone tone,
+    AppIconType? icon,
+  }) {
+    final overlay = widget.navigatorKey.currentState?.overlay;
+    if (overlay == null) return Future<void>.value();
+    return GameToastQueue.instance.enqueue(
+      overlay,
+      message: message,
+      tone: tone,
+      icon: icon,
+    );
+  }
+
   Future<void> _present(PurchaseOutcome outcome) async {
     if (!mounted) return;
     final context = widget.navigatorKey.currentContext;
@@ -61,20 +78,17 @@ class _PurchaseFeedbackHostState extends ConsumerState<PurchaseFeedbackHost> {
         await _presentGrant(context, spec);
       case PurchaseFailedOutcome(:final reason):
         debugPrint('Purchases: failed: $reason');
-        await showGameToast(
-          context,
+        await _showToast(
           l10n.shopPurchaseFailed,
           tone: GameToastTone.error,
         );
       case PurchaseSaveFailedOutcome():
-        await showGameToast(
-          context,
+        await _showToast(
           l10n.shopPurchaseSaveFailed,
           tone: GameToastTone.error,
         );
       case PurchaseVerifyFailedOutcome():
-        await showGameToast(
-          context,
+        await _showToast(
           l10n.shopPurchaseVerifyFailed,
           tone: GameToastTone.error,
         );
@@ -114,15 +128,13 @@ class _PurchaseFeedbackHostState extends ConsumerState<PurchaseFeedbackHost> {
           claimLabel: l10n.shopRewardClaim,
         );
       case RemoveAdsReward():
-        await showGameToast(
-          context,
+        await _showToast(
           l10n.shopNoAdsActive,
           tone: GameToastTone.success,
           icon: AppIconType.check,
         );
       case UnlimitedHeartsReward():
-        await showGameToast(
-          context,
+        await _showToast(
           l10n.shopUnlimitedHeartsActive,
           tone: GameToastTone.success,
           icon: AppIconType.heart,

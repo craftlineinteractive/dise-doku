@@ -139,6 +139,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             HeartIndicator(
               count: unlimited ? GameEconomyConfig.maxHearts : hearts.count,
               max: GameEconomyConfig.maxHearts,
+              unlimited: unlimited,
               timerText: timerText,
               size: 18,
             ),

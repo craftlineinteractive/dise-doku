@@ -337,6 +337,12 @@ class FakePurchaseGateway implements PurchaseGateway {
   /// Test/debug helper: forget fake store ownership (not the profile).
   void clearFakeOwnership() => _owned.clear();
 
+  /// Test/debug helper: emit raw records exactly as the store would.
+  void emitRecords(List<PurchaseRecord> records) {
+    if (disposed) return;
+    _updates.add(records);
+  }
+
   @override
   void dispose() {
     for (final timer in _timers) {
