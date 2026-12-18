@@ -1,6 +1,7 @@
 import 'package:disedoku/core/routing/app_routes.dart';
 import 'package:disedoku/features/map/domain/map_config.dart';
 import 'package:disedoku/features/map/domain/path_geometry.dart';
+import 'package:disedoku/features/map/domain/section_theme.dart';
 import 'package:disedoku/features/profile/application/profile_controller.dart';
 import 'package:disedoku/features/profile/domain/player_profile.dart';
 import 'package:flutter/widgets.dart';
@@ -227,6 +228,18 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
       expect(_aliveChunks(), inInclusiveRange(1, 8), reason: 'at $level');
     }
+  });
+
+  testWidgets('dark section header title uses the readable theme colour', (
+    tester,
+  ) async {
+    await _pumpMap(tester, level: 5000);
+    // The header sits on the background of the current level's section.
+    final theme = themeFor(PathGeometry.sectionOf(5000));
+    final title = tester.widget<Text>(find.text('Section 51'));
+    final color = title.style?.color;
+    expect(color, theme.titleOnBackground);
+    expect(contrastRatio(color!, theme.bgTop), greaterThanOrEqualTo(4.5));
   });
 
   testWidgets('all levels completed profile shows completed node 10000', (

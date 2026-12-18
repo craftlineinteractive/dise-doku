@@ -90,9 +90,11 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _mapController = ref.read(mapControllerProvider.notifier);
-    final current = (widget.initialLevel ??
-            ref.read(profileProvider).currentLevel)
-        .clamp(1, MapConfig.totalLevels);
+    final current =
+        (widget.initialLevel ?? ref.read(profileProvider).currentLevel).clamp(
+          1,
+          MapConfig.totalLevels,
+        );
     _lastSection = PathGeometry.sectionOf(current);
     _section = ValueNotifier<int>(_lastSection);
     _walk.addListener(_onWalkTick);
@@ -158,7 +160,8 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
       _section.value = section;
     }
     final y = PathGeometry.screenY(_currentLevel, _height, offset);
-    final show = y < MapConfig.goToCurrentEdgeTop ||
+    final show =
+        y < MapConfig.goToCurrentEdgeTop ||
         y > _height - MapConfig.goToCurrentEdgeBottom;
     if (show != _showGoCurrent.value) _showGoCurrent.value = show;
   }
@@ -167,7 +170,8 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
     _width = width;
     _height = height;
     if (_scroll != null) return;
-    final total = MapConfig.startCapHeight +
+    final total =
+        MapConfig.startCapHeight +
         MapConfig.totalHeight +
         MapConfig.topCapHeight;
     final maxScroll = (total - height).clamp(0.0, double.infinity);
@@ -181,7 +185,8 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
     final section = PathGeometry.sectionAtViewportCenter(offset, height);
     _lastSection = section;
     final y = PathGeometry.screenY(_currentLevel, height, offset);
-    final show = y < MapConfig.goToCurrentEdgeTop ||
+    final show =
+        y < MapConfig.goToCurrentEdgeTop ||
         y > height - MapConfig.goToCurrentEdgeBottom;
     // This runs inside the first layout build: notify after the frame.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -192,7 +197,8 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
   }
 
   double get _maxScroll {
-    final total = MapConfig.startCapHeight +
+    final total =
+        MapConfig.startCapHeight +
         MapConfig.totalHeight +
         MapConfig.topCapHeight;
     return (total - _height).clamp(0.0, double.infinity);
@@ -237,7 +243,9 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
       }
       return;
     }
-    final started = ref.read(mapControllerProvider.notifier).requestWalkForProfile();
+    final started = ref
+        .read(mapControllerProvider.notifier)
+        .requestWalkForProfile();
     if (!started) return;
     final state = ref.read(mapControllerProvider);
     _walking = true;
@@ -279,8 +287,7 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
         width: _width,
       );
       final distance = MapConfig.startCapHeight + cam.yUp;
-      final target = (distance -
-              _height * (1 - MapConfig.viewportTargetRatio))
+      final target = (distance - _height * (1 - MapConfig.viewportTargetRatio))
           .clamp(0.0, _maxScroll);
       scroll.jumpTo(target);
     }
@@ -289,8 +296,7 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
   void _onWalkStatus(AnimationStatus status) {
     if (status != AnimationStatus.completed || !_walking) return;
     _walking = false;
-    final unlock =
-        ref.read(mapControllerProvider.notifier).finishWalk();
+    final unlock = ref.read(mapControllerProvider.notifier).finishWalk();
     ref.read(mapControllerProvider.notifier).arrivalTick();
     setState(() {
       _leavingLevel = null;
@@ -300,10 +306,7 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
       ref.read(mapControllerProvider.notifier).unlockCelebration();
       _showConfetti = true;
       _unlock.forward(from: 0);
-      _scrollTo(
-        _currentLevel,
-        durationMs: MapConfig.sectionScrollMs,
-      );
+      _scrollTo(_currentLevel, durationMs: MapConfig.sectionScrollMs);
     }
   }
 
@@ -314,15 +317,13 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
     if (elapsed < _unlockBannerStartMs) {
       banner = 0;
     } else if (elapsed < _unlockBannerStartMs + MapConfig.bannerInMs) {
-      final t =
-          (elapsed - _unlockBannerStartMs) / MapConfig.bannerInMs;
+      final t = (elapsed - _unlockBannerStartMs) / MapConfig.bannerInMs;
       banner = Curves.easeOut.transform(t.clamp(0.0, 1.0));
     } else if (elapsed < _unlockBannerHoldEndMs) {
       banner = 1;
     } else {
-      final t =
-          ((elapsed - _unlockBannerHoldEndMs) / MapConfig.bannerOutMs)
-              .clamp(0.0, 1.0);
+      final t = ((elapsed - _unlockBannerHoldEndMs) / MapConfig.bannerOutMs)
+          .clamp(0.0, 1.0);
       banner = 1 - Curves.easeIn.transform(t);
     }
     setState(() {
@@ -408,7 +409,8 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
     final reduceMotion = ref.watch(
       settingsProvider.select((s) => s.reduceMotion),
     );
-    _currentLevel = widget.initialLevel ??
+    _currentLevel =
+        widget.initialLevel ??
         profile.currentLevel.clamp(1, MapConfig.totalLevels);
     final currentTheme = themeFor(PathGeometry.sectionOf(_currentLevel));
     final mapRead = ref.read(mapControllerProvider);
@@ -419,8 +421,7 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
     final l10n = context.l10n;
 
     ref.listen<MapState>(mapControllerProvider, (previous, next) {
-      if (previous?.scrollSeq != next.scrollSeq &&
-          next.scrollTarget != null) {
+      if (previous?.scrollSeq != next.scrollSeq && next.scrollTarget != null) {
         _scrollTo(next.scrollTarget!);
       }
     });
@@ -431,9 +432,10 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
       topBar: ValueListenableBuilder<int>(
         valueListenable: _section,
         builder: (context, section, _) {
-          final done = (profile.highestCompleted -
-                  (section - 1) * MapConfig.levelsPerSection)
-              .clamp(0, MapConfig.levelsPerSection);
+          final done =
+              (profile.highestCompleted -
+                      (section - 1) * MapConfig.levelsPerSection)
+                  .clamp(0, MapConfig.levelsPerSection);
           return Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.lg,
@@ -446,6 +448,7 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
               children: [
                 PageHeader(
                   title: l10n.mapSectionTitle(section),
+                  titleColor: currentTheme.titleOnBackground,
                   onBack: () => context.backOrHome(),
                   trailing: [
                     CoinIndicator(value: profile.coins, iconSize: 15),
@@ -468,8 +471,10 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: currentTheme.titleOnBackground == kMapCream
-                          ? kMapCream.withValues(alpha: 0.20)
+                      color:
+                          currentTheme.titleOnBackground ==
+                              const Color(0xFFFFFFFF)
+                          ? kMapCream.withValues(alpha: 0.18)
                           : AppColors.navy.withValues(alpha: 0.10),
                       borderRadius: AppRadii.pillAll,
                     ),
@@ -485,10 +490,7 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
                           ),
                         ),
                         const SizedBox(width: AppSpacing.sm),
-                        MapSparkleGlyph(
-                          size: 12,
-                          color: AppColors.gold,
-                        ),
+                        MapSparkleGlyph(size: 12, color: AppColors.gold),
                         const SizedBox(width: 3),
                         Text(
                           l10n.mapLuckyProgress(
@@ -526,8 +528,9 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
                 key: const ValueKey<String>('map-list'),
                 controller: scroll,
                 reverse: true,
-                scrollCacheExtent:
-                    const ScrollCacheExtent.pixels(MapConfig.cacheExtent),
+                scrollCacheExtent: const ScrollCacheExtent.pixels(
+                  MapConfig.cacheExtent,
+                ),
                 itemCount: MapConfig.chunkCount + 2,
                 itemExtentBuilder: (index, _) {
                   if (index == 0) return MapConfig.startCapHeight;
@@ -651,8 +654,7 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
           x = center.dx;
           yUp = center.dy;
         }
-        final screenY =
-            height + offset - (MapConfig.startCapHeight + yUp);
+        final screenY = height + offset - (MapConfig.startCapHeight + yUp);
         return Positioned(
           left: x - MapAvatar.boxSize / 2,
           top: screenY - MapAvatar.boxSize / 2,
@@ -695,9 +697,7 @@ class _TopCap extends StatelessWidget {
                 ),
                 child: Text(
                   context.l10n.allLevelsCompleted,
-                  style: AppTextStyles.caption.copyWith(
-                    color: AppColors.cream,
-                  ),
+                  style: AppTextStyles.caption.copyWith(color: AppColors.cream),
                 ),
               ),
             )

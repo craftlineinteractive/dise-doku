@@ -258,4 +258,4 @@ debug-only `/dev/ui-gallery` is the only screen.
 144. **Entry points** — Home Map button, router and `goLevels()`.
 145. **Map lab (done)** — debug `/dev/map-lab` with level jump, section step, complete level, walk simulation, section unlock moment, reset lucky spots, reduce motion and geometry toggles, live frame timings and 100 theme thumbnails; `test/map/map_lab_test.dart` pass.
 146. **Tests (done)** — 129 new tests (118 map unit/widget/golden, 2 profile, 3 Home/navigation, 1 music, 5 emulator integration flows); analyze clean; goldens viewed.
-147. **Performance and device check** — profile measurements, screenshots, final report.
+147. **Performance and device check (done)** — profile frame windows on emulator-5554, 10 screenshots in `docs/reference/map_*.png` (all viewed), header contrast fix, release APK +622,592 bytes, details in `docs/map_performance.md`; analyze clean, full `flutter test` 1297 pass.

@@ -15,11 +15,16 @@ class PageHeader extends StatelessWidget {
     required this.title,
     this.onBack,
     this.trailing = const [],
+    this.titleColor,
   });
 
   final String title;
   final VoidCallback? onBack;
   final List<Widget> trailing;
+
+  /// Optional title colour for pages on a dark background, such as map
+  /// sections with a night palette. Defaults to navy.
+  final Color? titleColor;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +46,9 @@ class PageHeader extends StatelessWidget {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.title.copyWith(color: AppColors.navy),
+                style: AppTextStyles.title.copyWith(
+                  color: titleColor ?? AppColors.navy,
+                ),
               ),
             ),
           ),
