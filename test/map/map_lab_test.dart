@@ -15,18 +15,27 @@ void main() {
     expect(find.byType(MapLabPage), findsOneWidget);
     expect(find.text('Map lab'), findsOneWidget);
     expect(find.byKey(const ValueKey<String>('map-lab-level')), findsOneWidget);
-    expect(find.byKey(const ValueKey<String>('map-lab-frames')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('map-lab-frames')),
+      findsOneWidget,
+    );
     expect(
       find.byKey(const ValueKey<String>('map-lab-reduce-motion')),
       findsOneWidget,
     );
-    expect(find.byKey(const ValueKey<String>('map-lab-geometry')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('map-lab-geometry')),
+      findsOneWidget,
+    );
     expect(find.text('Prev section'), findsOneWidget);
     expect(find.text('Next section'), findsOneWidget);
     expect(find.text('Complete level n'), findsOneWidget);
     expect(find.text('Section unlock moment'), findsOneWidget);
     expect(find.text('Reset lucky spots'), findsOneWidget);
-    expect(find.byKey(const ValueKey<String>('map-lab-theme-1')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('map-lab-theme-1')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('complete level and reset lucky spots change the profile', (
@@ -53,7 +62,9 @@ void main() {
     );
     await tester.tap(find.text('Complete level n'));
     await tester.pump(const Duration(milliseconds: 200));
-    final c = ProviderScope.containerOf(tester.element(find.byType(MapLabPage)));
+    final c = ProviderScope.containerOf(
+      tester.element(find.byType(MapLabPage)),
+    );
     expect(c.read(profileProvider).highestCompleted, 20);
     expect(c.read(profileProvider).currentLevel, 21);
     expect(c.read(profileProvider).starsFor(20), 3);

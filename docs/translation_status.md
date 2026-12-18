@@ -91,3 +91,37 @@ ARB the English value as fallback. The translate endpoint was not retried:
 
 Run `C:/flutter/bin/dart run tool/translate_l10n.dart` when the endpoint works,
 then `C:/flutter/bin/flutter gen-l10n` and `flutter test`.
+
+## Level map additions
+
+The level map added 24 keys to the English template with `@description`, and
+gave every shipped ARB the English value as a fallback. The translate endpoint
+was not retried:
+
+- `mapSectionTitle`
+- `mapProgress`
+- `mapLuckyProgress`
+- `mapLuckySpot`
+- `mapLuckyAllFound`
+- `mapCompleteFirst`
+- `mapPlay`
+- `mapLeaveProgressTitle`
+- `mapLeaveProgressBody`
+- `mapGoToCurrent`
+- `mapNodeLevel`
+- `mapNodeLocked`
+- `mapNodeCurrent`
+- `mapNodeCompleted`
+- `mapThemeSunnyMeadow`
+- `mapThemeSandyShore`
+- `mapThemePineForest`
+- `mapThemeSnowyPeaks`
+- `mapThemeDesertDunes`
+- `mapThemeCherryGarden`
+- `mapThemeCloudKingdom`
+- `mapThemeCrystalCaves`
+- `mapThemeAutumnHills`
+- `mapThemeNightSky`
+
+Run `C:/flutter/bin/dart run tool/translate_l10n.dart` when the endpoint works,
+then `C:/flutter/bin/flutter gen-l10n` and `flutter test`.

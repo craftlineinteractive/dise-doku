@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui';
 
 import 'package:disedoku/features/map/domain/map_config.dart';
 import 'package:disedoku/features/map/domain/path_geometry.dart';
@@ -139,7 +138,8 @@ void main() {
         final localY = PathGeometry.chunkLocalY(level);
         expect(localY, greaterThanOrEqualTo(0));
         expect(localY, lessThanOrEqualTo(MapConfig.chunkHeight));
-        final expected = PathGeometry.chunkBounds(chunk).yTop -
+        final expected =
+            PathGeometry.chunkBounds(chunk).yTop -
             PathGeometry.nodeCenter(level, 420).dy;
         expect(localY, closeTo(expected, 1e-6));
       }
@@ -149,7 +149,8 @@ void main() {
 
     test('initial offset puts the current level at 62 percent', () {
       const height = 700.0;
-      final total = MapConfig.startCapHeight +
+      final total =
+          MapConfig.startCapHeight +
           MapConfig.totalHeight +
           MapConfig.topCapHeight;
       final maxScroll = total - height;

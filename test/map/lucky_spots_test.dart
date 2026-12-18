@@ -17,7 +17,10 @@ void main() {
         final b = LuckySpots.spotsForSection(section);
         expect(a.length, 3, reason: 'section $section');
         expect(a.map((s) => s.id).toList(), b.map((s) => s.id).toList());
-        expect(a.map((s) => s.segment).toList(), b.map((s) => s.segment).toList());
+        expect(
+          a.map((s) => s.segment).toList(),
+          b.map((s) => s.segment).toList(),
+        );
         for (var i = 0; i < 3; i++) {
           final spot = a[i];
           expect(spot.section, section);
@@ -36,7 +39,10 @@ void main() {
         }
         // Not adjacent.
         for (var i = 1; i < a.length; i++) {
-          expect((a[i].segment - a[i - 1].segment).abs(), greaterThanOrEqualTo(2));
+          expect(
+            (a[i].segment - a[i - 1].segment).abs(),
+            greaterThanOrEqualTo(2),
+          );
         }
       }
     });
@@ -45,10 +51,7 @@ void main() {
       for (var section = 1; section <= 100; section++) {
         final expected = section % 10 == 0 ? 60 : 30;
         expect(LuckySpots.spotsForSection(section).first.reward, expected);
-        expect(
-          MapConfig.luckySpotReward(section),
-          expected,
-        );
+        expect(MapConfig.luckySpotReward(section), expected);
       }
     });
 
@@ -117,10 +120,9 @@ void main() {
     });
 
     test('lucky spots round trip compactly and tolerate bad data', () {
-      final p = PlayerProfile.fresh(DateTime.utc(2026)).copyWith(
-        luckySpotsFound: {'s2-1', 's1-0', 's100-2'},
-        mapSeenLevel: 42,
-      );
+      final p = PlayerProfile.fresh(
+        DateTime.utc(2026),
+      ).copyWith(luckySpotsFound: {'s2-1', 's1-0', 's100-2'}, mapSeenLevel: 42);
       final json = p.toJson();
       expect(json['luckySpots'], 's1-0,s100-2,s2-1');
       final back = PlayerProfile.fromJson(json);

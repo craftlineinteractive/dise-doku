@@ -12,7 +12,7 @@ bool _rewardDot(WidgetTester tester) {
   final actions = tester.widgetList<HomeRoundAction>(
     find.byType(HomeRoundAction),
   );
-  return actions.first.showDot;
+  return actions.firstWhere((a) => a.label == 'Reward').showDot;
 }
 
 void main() {

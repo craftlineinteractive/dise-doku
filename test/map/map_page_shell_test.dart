@@ -8,7 +8,9 @@ import 'package:flutter_test/flutter_test.dart';
 import '../pages/pages_test_helpers.dart';
 
 void main() {
-  testWidgets('map opens with the current node near 62 percent', (tester) async {
+  testWidgets('map opens with the current node near 62 percent', (
+    tester,
+  ) async {
     await pumpRoute(
       tester,
       AppRoutes.levelsPath,
@@ -29,7 +31,9 @@ void main() {
       tester,
       AppRoutes.levelsPath,
       overrides: [
-        initialProfileProvider.overrideWithValue(testProfile(currentLevel: 5000)),
+        initialProfileProvider.overrideWithValue(
+          testProfile(currentLevel: 5000),
+        ),
       ],
     );
     final chunks = find.byKey(const ValueKey<String>('map-list'));

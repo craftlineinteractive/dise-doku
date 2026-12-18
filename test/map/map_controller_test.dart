@@ -1,5 +1,3 @@
-import 'dart:ui' show Offset;
-
 import 'package:disedoku/features/map/application/map_controller.dart';
 import 'package:disedoku/features/map/application/map_providers.dart';
 import 'package:disedoku/features/map/domain/lucky_spots.dart';
@@ -41,12 +39,7 @@ void main() {
     final p2 = PathGeometry.nodeCenter(2, width);
 
     test('hop positions at t = 0, 0.5 and 1 follow the road', () {
-      final a = WalkTimeline.sample(
-        from: 1,
-        to: 2,
-        elapsedMs: 0,
-        width: width,
-      );
+      final a = WalkTimeline.sample(from: 1, to: 2, elapsedMs: 0, width: width);
       expect(a.x, closeTo(p1.dx, 1e-6));
       expect(a.yUp, closeTo(p1.dy, 1e-6));
       expect(a.t, 0);
@@ -222,4 +215,3 @@ void main() {
     });
   });
 }
-

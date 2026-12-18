@@ -39,12 +39,11 @@ void main() {
     await tester.tap(find.byKey(key));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
-    final container = ProviderScope.containerOf(tester.element(find.byKey(key)));
-    expect(container.read(profileProvider).coins, 100 + spot.reward);
-    expect(
-      container.read(profileProvider).luckySpotsFound,
-      contains(spot.id),
+    final container = ProviderScope.containerOf(
+      tester.element(find.byKey(key)),
     );
+    expect(container.read(profileProvider).coins, 100 + spot.reward);
+    expect(container.read(profileProvider).luckySpotsFound, contains(spot.id));
     expect(find.text('1/3'), findsOneWidget);
     // The spot is now the dim marker and a second tap changes nothing.
     await tester.tap(find.byKey(key));

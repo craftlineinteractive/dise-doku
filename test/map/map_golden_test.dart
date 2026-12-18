@@ -55,11 +55,11 @@ Widget _scene(int section) {
 }
 
 Widget _app(Widget child) => testApp(
-      DefaultTextStyle(
-        style: const TextStyle(fontFamily: 'Fredoka'),
-        child: child,
-      ),
-    );
+  DefaultTextStyle(
+    style: const TextStyle(fontFamily: 'Fredoka'),
+    child: child,
+  ),
+);
 
 void main() {
   setUpAll(loadAppFonts);
@@ -74,7 +74,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       await expectLater(
         find.byKey(const ValueKey<String>('map-theme-golden')),
-        matchesGoldenFile('goldens/theme_${section.toString().padLeft(3, '0')}.png'),
+        matchesGoldenFile(
+          'goldens/theme_${section.toString().padLeft(3, '0')}.png',
+        ),
       );
     });
   }

@@ -1,4 +1,3 @@
-import 'package:disedoku/features/map/application/map_controller.dart';
 import 'package:disedoku/features/map/application/map_providers.dart';
 import 'package:disedoku/features/map/domain/map_config.dart';
 import 'package:disedoku/features/map/domain/section_theme.dart';
@@ -24,9 +23,11 @@ PlayerProfile _walkProfile({
 }) {
   final done = highest ?? (current - 1).clamp(0, MapConfig.totalLevels);
   var stars = '';
-  for (var l = (current - 3).clamp(1, MapConfig.totalLevels);
-      l <= done && l <= current;
-      l++) {
+  for (
+    var l = (current - 3).clamp(1, MapConfig.totalLevels);
+    l <= done && l <= current;
+    l++
+  ) {
     stars = LevelStarsCodec.withBest(stars, l, 2);
   }
   return testProfile(
@@ -37,9 +38,7 @@ PlayerProfile _walkProfile({
 }
 
 ProviderContainer _container(WidgetTester tester) =>
-    ProviderScope.containerOf(
-      tester.element(find.byType(MapAvatar).first),
-    );
+    ProviderScope.containerOf(tester.element(find.byType(MapAvatar).first));
 
 Future<void> _pump(
   WidgetTester tester, {
@@ -86,7 +85,9 @@ void main() {
     final avatar = tester.getCenter(
       find.byKey(const ValueKey<String>('map-avatar')),
     );
-    final node = tester.getCenter(find.byKey(const ValueKey<String>('map-node-4')));
+    final node = tester.getCenter(
+      find.byKey(const ValueKey<String>('map-node-4')),
+    );
     expect((avatar - node).distance, lessThan(12));
     await tester.pump(const Duration(milliseconds: 300));
   });
@@ -123,7 +124,10 @@ void main() {
     expect(find.byKey(const ValueKey<String>('map-section-banner')), findsOne);
     await tester.pump(const Duration(milliseconds: 1200));
     expect(c.read(mapControllerProvider).unlockSection, isNull);
-    expect(find.byKey(const ValueKey<String>('map-section-banner')), findsNothing);
+    expect(
+      find.byKey(const ValueKey<String>('map-section-banner')),
+      findsNothing,
+    );
     await tester.pump(const Duration(milliseconds: 300));
   });
 
@@ -165,11 +169,7 @@ void main() {
         DefaultTextStyle(
           style: const TextStyle(fontFamily: 'Fredoka'),
           child: Center(
-            child: SectionBanner(
-              section: 2,
-              theme: themeFor(2),
-              slide: 1,
-            ),
+            child: SectionBanner(section: 2, theme: themeFor(2), slide: 1),
           ),
         ),
       ),

@@ -46,9 +46,15 @@ void main() {
     await tester.tap(find.byKey(const ValueKey<String>('map-node-1')));
     await pumpDialog(tester);
     expect(find.byType(GameBottomSheet), findsOneWidget);
-    expect(find.byKey(const ValueKey<String>('map-sheet-level')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('map-sheet-level')),
+      findsOneWidget,
+    );
     expect(find.text('Level 1'), findsWidgets);
-    expect(find.byKey(const ValueKey<String>('map-sheet-play')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('map-sheet-play')),
+      findsOneWidget,
+    );
     // No chest note on a non-chest level.
     expect(find.byKey(const ValueKey<String>('map-sheet-chest')), findsNothing);
 
@@ -72,16 +78,25 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(node);
     await pumpDialog(tester);
-    expect(find.byKey(const ValueKey<String>('map-sheet-chest')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('map-sheet-chest')),
+      findsOneWidget,
+    );
     expect(find.text('Chest reward'), findsOneWidget);
-    expect(find.byKey(const ValueKey<String>('map-sheet-play')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('map-sheet-play')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a completed node can be replayed', (tester) async {
     await _openMap(tester, currentLevel: 3, highestCompleted: 2);
     await tester.tap(find.byKey(const ValueKey<String>('map-node-1')));
     await pumpDialog(tester);
-    expect(find.byKey(const ValueKey<String>('map-sheet-play')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('map-sheet-play')),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey<String>('map-sheet-play')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
@@ -135,10 +150,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
     await pumpDialog(tester);
-    expect(
-      find.text('Leave your current level progress?'),
-      findsOneWidget,
-    );
+    expect(find.text('Leave your current level progress?'), findsOneWidget);
     expect(
       find.text('Your saved progress on level 5 will be lost.'),
       findsOneWidget,
