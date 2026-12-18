@@ -245,4 +245,4 @@ debug-only `/dev/ui-gallery` is the only screen.
 134. **Purchase service and grants (done)** — startup listener, verification, atomic grants, flush before complete/consume, pending, restore, unlimited hearts, ads removed.
 135. **Shop and entry points (done)** — real store prices, states, restore in Shop and Settings, Home remove-ads deep link, NoHearts unlimited button.
 136. **Purchase lab (done)** — debug `/dev/purchase-lab`.
-137. **Tests and device check** — unit, widget, integration and release checks (next).
+137. **Tests and device check (done)** — 126 new tests (107 in `test/purchases`, 12 in profile/hearts/shop tests, 7 integration); full `flutter test` 1176 pass, `flutter analyze` clean; 6 fake emulator flows pass and one store-mode smoke records the honest unavailable result; release store-mode APK 69,161,432 bytes (+887,019 bytes over the ads baseline), BILLING permission checked, 9 screenshots in `docs/reference/`, details in `docs/purchases_device_check.md`.
