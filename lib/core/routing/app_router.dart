@@ -6,6 +6,7 @@ import '../purchases/product_catalog.dart' show ShopTab;
 import '../../features/dev_gallery/dev_gallery_screen.dart';
 import '../../features/dev_gallery/level_lab_page.dart';
 import '../../features/dev_gallery/lottie_lab_page.dart';
+import '../../features/dev_gallery/map_lab_page.dart';
 import '../../features/dev_gallery/preview/game_preview_screen.dart';
 import '../../features/dev_gallery/purchase_lab_page.dart';
 import '../../features/dev_gallery/save_lab_page.dart';
@@ -54,7 +55,10 @@ GoRouter buildAppRouter({
       gameRoute(
         path: AppRoutes.levelsPath,
         name: AppRoutes.levels,
-        builder: (context) => const LevelMapPage(),
+        stateBuilder: (context, state) {
+          final level = int.tryParse(state.uri.queryParameters['level'] ?? '');
+          return LevelMapPage(initialLevel: level);
+        },
       ),
       gameRoute(
         path: AppRoutes.gamePath,
@@ -139,6 +143,11 @@ GoRouter buildAppRouter({
           path: AppRoutes.purchaseLabPath,
           name: AppRoutes.purchaseLab,
           builder: (context) => const PurchaseLabPage(),
+        ),
+        gameRoute(
+          path: AppRoutes.mapLabPath,
+          name: AppRoutes.mapLab,
+          builder: (context) => const MapLabPage(),
         ),
       ],
     ],

@@ -32,6 +32,7 @@ class MapChunk extends StatelessWidget {
     this.onLuckyTap,
     this.collectedSpotId,
     this.luckySeq = 0,
+    this.showGeometry = false,
     this.extra = const [],
   });
 
@@ -56,6 +57,7 @@ class MapChunk extends StatelessWidget {
   final void Function(LuckySpot spot)? onLuckyTap;
   final String? collectedSpotId;
   final int luckySeq;
+  final bool showGeometry;
 
   /// Extra overlays positioned in chunk coordinates.
   final List<Widget> extra;
@@ -203,6 +205,14 @@ class MapChunk extends StatelessWidget {
             ...gates,
             ...nodes,
             ...luckyWidgets,
+            if (showGeometry)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(
+                    painter: _MapGeometryPainter(chunkIndex, width),
+                  ),
+                ),
+              ),
             ...extra,
           ],
         ),
@@ -210,3 +220,50 @@ class MapChunk extends StatelessWidget {
     );
   }
 }
+
+/// Debug-only overlay: node tap circles, path sample points and the side
+/// decoration lanes.
+class _MapGeometryPainter extends CustomPainter {
+  const _MapGeometryPainter(this.chunkIndex, this.width);
+  final int chunkIndex;
+  final double width;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final bounds = PathGeometry.chunkBounds(chunkIndex);
+    final lanePaint = Paint()..color = const Color(0x1AFF8800);
+    for (final left in [width * 0.16, width * 0.58]) {
+      canvas.drawRect(
+        Rect.fromLTWH(left, 0, width * 0.26, size.height),
+        lanePaint,
+      );
+    }
+    final circle = Paint()
+      ..color = const Color(0xCCFFFFFF)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    final dot = Paint()..color = const Color(0xCC00AAFF);
+    for (var k = 0; k < MapConfig.levelsPerChunk; k++) {
+      final level = bounds.firstLevel + k;
+      if (level > MapConfig.totalLevels) break;
+      final cx = PathGeometry.nodeX(level, width);
+      final cy = PathGeometry.chunkLocalY(level);
+      canvas.drawCircle(
+        Offset(cx, cy),
+        MapConfig.nodeTapSize / 2,
+        circle,
+      );
+      if (level < bounds.lastLevel) {
+        for (final t in const [0.25, 0.5, 0.75]) {
+          final p = PathGeometry.segmentPoint(level, t, width);
+          canvas.drawCircle(Offset(p.dx, bounds.yTop - p.dy), 3, dot);
+        }
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_MapGeometryPainter old) =>
+      old.chunkIndex != chunkIndex || old.width != width;
+}
+

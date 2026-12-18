@@ -59,6 +59,7 @@ void main() {
         '/dev/level-lab',
         '/dev/save-lab',
         '/dev/sound-lab',
+        '/dev/map-lab',
         '/nope',
         '',
       ]) {

@@ -413,6 +413,9 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
     final currentTheme = themeFor(PathGeometry.sectionOf(_currentLevel));
     final mapRead = ref.read(mapControllerProvider);
     final unlockSection = mapRead.unlockSection;
+    final showGeometry = ref.watch(
+      mapLabProvider.select((s) => s.showGeometry),
+    );
     final l10n = context.l10n;
 
     ref.listen<MapState>(mapControllerProvider, (previous, next) {
@@ -568,6 +571,7 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
                       onLuckyTap: _collectLucky,
                       collectedSpotId: mapRead.lastCollectedSpotId,
                       luckySeq: mapRead.luckySeq,
+                      showGeometry: showGeometry,
                     ),
                   );
                 },

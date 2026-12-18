@@ -15,6 +15,7 @@ abstract final class AppRoutes {
   static const String soundLabPath = '/dev/sound-lab';
   static const String lottieLabPath = '/dev/lottie-lab';
   static const String purchaseLabPath = '/dev/purchase-lab';
+  static const String mapLabPath = '/dev/map-lab';
 
   static const String splash = 'splash';
   static const String home = 'home';
@@ -31,6 +32,7 @@ abstract final class AppRoutes {
   static const String soundLab = 'soundLab';
   static const String lottieLab = 'lottieLab';
   static const String purchaseLab = 'purchaseLab';
+  static const String mapLab = 'mapLab';
 
   /// `/game/7` for level 7.
   static String gameFor(int level) => '/game/$level';

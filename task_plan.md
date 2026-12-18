@@ -256,6 +256,6 @@ debug-only `/dev/ui-gallery` is the only screen.
 142. **Start sheet and play flow** — level start sheet, shared heart start gate, leave-progress confirm.
 143. **Lucky spots and profile v4** — 3 deterministic spots per section, idempotent coin grants, schema v4 migration.
 144. **Entry points** — Home Map button, router and `goLevels()`.
-145. **Map lab** — debug `/dev/map-lab`.
+145. **Map lab (done)** — debug `/dev/map-lab` with level jump, section step, complete level, walk simulation, section unlock moment, reset lucky spots, reduce motion and geometry toggles, live frame timings and 100 theme thumbnails; `test/map/map_lab_test.dart` pass.
 146. **Tests** — unit, widget, goldens and integration flows.
 147. **Performance and device check** — profile measurements, screenshots, final report.
