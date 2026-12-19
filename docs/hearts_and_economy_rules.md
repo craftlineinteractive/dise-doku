@@ -9,12 +9,19 @@ All numbers live in `lib/core/config/game_economy_config.dart`.
 | Max hearts | 5 |
 | Refill interval | 30 minutes for 1 heart (also while the app is closed) |
 | First heart timer | set to `now + 30 min` when the first heart is lost |
-| Hearts lost | 1 on a LOST level (moves run out), deducted before the lose dialog |
-| Free actions | restart, leaving a level, undo, quitting the app cost nothing |
-| Levels 1 to 10 | unlimited moves, never cost a heart |
-| Level 11 and up | need at least 1 heart (or a saved game in progress) to start |
-| Refill with coins | 90 coins for a full refill (max hearts) |
-| Refill with ad | +1 heart, rewarded ad placement `heartRefill`, credit only on true |
+| Hearts lost on loss | 1 on a LOST level (moves run out), deducted before the lose dialog |
+| Hearts lost on leave | 1 on level 11+ when leaving a STARTED attempt (Home button, system back, restart). One attempt charges at most once. |
+| Free leave | opening a level and going back without an accepted action; levels 1 to 10; unlimited hearts; app kill / process death (the saved game resumes and keeps its counters). Resuming never charges. |
+| Attempt started | first engine-accepted player action (place, move, replace, remove, undo, hint, clear decoys, reveal). Stored in `game_in_progress.json` as `actionsAccepted`. |
+| Charged leave | profile heart deduction and grant id `leave-<level>-<attemptId>` are flushed before the saved game is deleted. A failed profile save keeps the saved game. |
+| Levels 1 to 10 | unlimited moves, never cost a heart (start, leave or loss) |
+| Level 11 and up | need at least 1 heart (or a saved game for that level) to start; unlimited hearts always start |
+| Direct route | every entry to `/game/:level` goes through the one start gate; a locked level or a level with 0 hearts cannot start |
+| Heart chip | tapping the chip on Home, the game HUD or the map header opens the hearts sheet |
+| Refill with coins | 90 coins for a full refill (existing economy code kept; the hearts sheet shows no coin option) |
+| Refill with ad | +1 heart, rewarded ad placement `heartRefill`, one ad = one heart, credit only on true, grant id `ad-heart-<timestampMillis>`. An ad heart does not move or reset the refill timer; at 5 hearts the timer is cleared. |
+| Hearts sheet | reasons: `chip` (title "Hearts"), `noHearts` / `lost` (title "No hearts left"). Shows 5 heart icons, live "Next heart in mm:ss", "Watch ad +1 heart" (primary, green ad icon), small "Unlimited hearts" (opens the Shop Special tab). Full hearts: "Hearts are full", no ad button. Unlimited: infinity and end time, no ad button. Ad unavailable: existing toast. No coin option. |
+| Lose dialog | shows the live countdown (not a fixed time). Retry needs a heart on level 11+; at 0 hearts Retry becomes "Watch ad for a heart" (green ad icon); after the ad gives the heart, Retry runs at once through the start gate. |
 | Unlimited hearts | `unlimitedUntilUtc` in the future: no heart is lost, infinity shown; no UI or purchase yet |
 
 `HeartRules.sync(state, nowUtc)` is the single place for refill logic. It runs
@@ -117,3 +124,28 @@ or refilled in the meantime and never exceeds the maximum (a full heart bar
 stays full; the grant is still recorded). If the ad fails, nothing changes:
 the heart stays lost and the dialog stays open. The Lose dialog hides the
 option once it was used in that level attempt.
+
+The refund also sets the attempt's `heartCharged` flag back to `false`, so a
+leave after the refund opens the attempt as chargeable again and a later leave
+on level 11+ charges 1 heart. The leave charge uses the grant id
+`leave-<level>-<attemptId>`, so one attempt never charges twice unless the
+refund re-opened it.
+
+## Leaving and restarting a started attempt
+
+- Not started (no accepted action): no dialog, leave immediately, delete an
+  empty saved game if any, no heart.
+- Started, free (levels 1 to 10 or unlimited hearts): confirm dialog "progress
+  will be lost" (leave) or "progress will be lost" (restart), no heart.
+- Started, charged (level 11+, not unlimited, not already charged): confirm
+  dialog "You will lose 1 heart." Confirm charges once (if hearts are already
+  0 nothing is deducted but the attempt is marked charged), deletes the saved
+game, then navigates or restarts. Cancel does nothing.
+- Restart after confirm: charge if the rule applies, reset the attempt with a
+  new `attemptId`, then run the start gate. If the gate returns `NeedsHeart`,
+  go Home and open the hearts sheet (reason `noHearts`).
+- Double taps and rapid back presses: the leave flow runs once (single
+  flight). Back during the finish animation or while an ad is shown does
+  nothing.
+- Winning (Level Completed Home/Continue) and the lose dialog Home never
+  charge a second time.

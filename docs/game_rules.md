@@ -128,4 +128,27 @@ pure engine action `addMoves(state, 3)`: the board and tray stay as they were,
 `movesLeft` becomes 3 (`bonusMoves` +3), the status returns to playing, and
 the undo history is cleared so undo cannot walk back across the grant. A
 restart or a new attempt offers it again. Levels 1 to 10 never show the
-option because they cannot be lost.
+option because they cannot be lost. The refund also re-opens the attempt as
+chargeable for a later leave (see `docs/hearts_and_economy_rules.md`).
+
+## Attempts, leaving and restarting
+
+- A level attempt **starts** when the engine accepts the first player action
+  (place, move, replace, remove, undo, hint, clear decoys, reveal). A rejected
+  action does not start it. Opening a level and going back is free.
+- The attempt counters (`attemptId`, `actionsAccepted`, `heartCharged`) are
+  stored in `game_in_progress.json`. An old save without them loads as
+  started when it has a placed die, `movesUsed > 0` or old history, else not
+  started; `heartCharged` defaults to false.
+- Leaving a started attempt on level 11+ costs exactly 1 heart (Home button,
+  system back, restart); levels 1 to 10 and unlimited hearts cost nothing.
+  A charged leave deletes the saved game; the profile save is flushed first.
+- A loss deducts 1 heart and marks the attempt charged in the same save; the
+  saved game is deleted.
+- App kill or process death is free: the saved game resumes with its counters
+  and resuming never charges.
+- One start gate (`StartDecision`: Allowed, NeedsHeart, NotUnlocked,
+  AllLevelsDone) is the only way to enter `/game/:level`. A locked level or a
+  level with 0 hearts and no saved game cannot start, including direct routes.
+- At 0 hearts the lose dialog Retry becomes "Watch ad for a heart"; after the
+  ad gives one heart, Retry starts the level at once through the start gate.
