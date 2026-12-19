@@ -65,7 +65,10 @@ class HeartsController extends Notifier<HeartState> {
     }
     final grants = [...profile.recentGrants, grantId];
     if (grants.length > GameEconomyConfig.recentGrantsLimit) {
-      grants.removeRange(0, grants.length - GameEconomyConfig.recentGrantsLimit);
+      grants.removeRange(
+        0,
+        grants.length - GameEconomyConfig.recentGrantsLimit,
+      );
     }
     ref
         .read(profileProvider.notifier)
@@ -83,13 +86,89 @@ class HeartsController extends Notifier<HeartState> {
     final next = HeartRules.addHeart(synced, _nowUtc);
     final grants = [...profile.recentGrants, grantId];
     if (grants.length > GameEconomyConfig.recentGrantsLimit) {
-      grants.removeRange(0, grants.length - GameEconomyConfig.recentGrantsLimit);
+      grants.removeRange(
+        0,
+        grants.length - GameEconomyConfig.recentGrantsLimit,
+      );
     }
     ref
         .read(profileProvider.notifier)
         .commit(profile.copyWith(hearts: next, recentGrants: grants));
     ref.read(profileProvider.notifier).flush();
     return true;
+  }
+
+  /// Deducts one heart for leaving a started attempt. Idempotent through the
+  /// grant id `leave-<level>-<attemptId>`; also records the grant when hearts
+  /// are already 0 (no negative hearts). The profile is flushed before the
+  /// caller deletes the saved game. Returns true when the charge is persisted
+  /// (or was already recorded), false when the profile save failed.
+  Future<bool> chargeForLeave(int level, String attemptId) async {
+    final grantId = 'leave-$level-$attemptId';
+    final profile = ref.read(profileProvider);
+    if (profile.hasGrant(grantId)) return true;
+    final now = _nowUtc;
+    final synced = HeartRules.sync(state, now);
+    final next = HeartRules.loseHeart(synced, now);
+    final grants = [...profile.recentGrants, grantId];
+    if (grants.length > GameEconomyConfig.recentGrantsLimit) {
+      grants.removeRange(
+        0,
+        grants.length - GameEconomyConfig.recentGrantsLimit,
+      );
+    }
+    ref
+        .read(profileProvider.notifier)
+        .commit(profile.copyWith(hearts: next, recentGrants: grants));
+    final queue = ref.read(writeQueueProvider);
+    final errorsBefore = queue.writeErrors;
+    await queue.flushNow();
+    if (queue.writeErrors != errorsBefore) {
+      // The save failed: roll the in-memory profile back and keep the saved
+      // game, so the attempt is not lost silently and is not charged twice.
+      ref.read(profileProvider.notifier).commit(profile);
+      return false;
+    }
+    return true;
+  }
+
+  /// The lose path: deducts 1 heart and records this attempt as charged
+  /// (`leave-<level>-<attemptId>`) in one profile commit and flush. Unchanged
+  /// hearts (unlimited or 0) still record the grant, so a later leave of the
+  /// same attempt never deducts again.
+  bool loseHeartForAttempt(int level, String attemptId) {
+    final grantId = 'leave-$level-$attemptId';
+    final profile = ref.read(profileProvider);
+    final now = _nowUtc;
+    final synced = HeartRules.sync(state, now);
+    final next = HeartRules.loseHeart(synced, now);
+    final lost = next.count < synced.count;
+    var grants = profile.recentGrants;
+    if (!profile.hasGrant(grantId)) {
+      grants = [...grants, grantId];
+      if (grants.length > GameEconomyConfig.recentGrantsLimit) {
+        grants = grants.sublist(
+          grants.length - GameEconomyConfig.recentGrantsLimit,
+        );
+      }
+    }
+    ref
+        .read(profileProvider.notifier)
+        .commit(profile.copyWith(hearts: next, recentGrants: grants));
+    ref.read(profileProvider.notifier).flush();
+    return lost;
+  }
+
+  /// The "+3 moves" refund re-opens the attempt: drop its charged marker so a
+  /// later leave can charge again. The refund's own grant is untouched.
+  void reopenAttempt(int level, String attemptId) {
+    final grantId = 'leave-$level-$attemptId';
+    final profile = ref.read(profileProvider);
+    if (!profile.hasGrant(grantId)) return;
+    final grants = [...profile.recentGrants]..remove(grantId);
+    ref
+        .read(profileProvider.notifier)
+        .commit(profile.copyWith(recentGrants: grants));
   }
 
   /// Refills to the maximum.

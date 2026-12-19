@@ -18,6 +18,8 @@ class InProgressGame {
     this.clearDecoysTutorialActive = false,
     this.attemptId = '',
     this.extraMovesUsed = false,
+    this.actionsAccepted = 0,
+    this.heartCharged = false,
   });
 
   static const int schemaVersion = 1;
@@ -34,6 +36,12 @@ class InProgressGame {
 
   /// True once the one extra-moves offer of this attempt was used.
   final bool extraMovesUsed;
+
+  /// Accepted player actions in this attempt. 0 means not started.
+  final int actionsAccepted;
+
+  /// True once this attempt cost a heart (loss or charged leave).
+  final bool heartCharged;
 
   /// The restored game never carries undo history: Undo starts empty.
   GameState get gameWithoutHistory => game.copyWith(history: const []);
@@ -52,6 +60,8 @@ class InProgressGame {
       'clearDecoysTutorialActive': clearDecoysTutorialActive,
       'attemptId': attemptId,
       'extraMovesUsed': extraMovesUsed,
+      'actionsAccepted': actionsAccepted,
+      'heartCharged': heartCharged,
     };
   }
 
@@ -61,11 +71,26 @@ class InProgressGame {
     if (version != schemaVersion) {
       throw FormatException('In-progress schema $version is not supported');
     }
+    final rawGame = Map<String, Object?>.from(json['game']! as Map);
+    final game = GameState.fromJson(rawGame);
+    final rawActions = json['actionsAccepted'];
+    final int actionsAccepted;
+    if (rawActions is int) {
+      actionsAccepted = rawActions < 0 ? 0 : rawActions;
+    } else {
+      // Old save without the field: started when a player die is on the
+      // board, moves were used, or old undo history exists. Locked dice are
+      // part of the level, not a player action.
+      final rawHistory = rawGame['history'];
+      final hasHistory = rawHistory is List && rawHistory.isNotEmpty;
+      final hasPlayerDie = game.dice.values.any((die) => !die.isLocked);
+      actionsAccepted = (hasPlayerDie || game.movesUsed > 0 || hasHistory)
+          ? 1
+          : 0;
+    }
     return InProgressGame(
       level: json['level']! as int,
-      game: GameState.fromJson(
-        Map<String, Object?>.from(json['game']! as Map),
-      ),
+      game: game,
       freeHintUsed: json['freeHintUsed'] as bool? ?? false,
       clearUsedFree: json['clearUsedFree'] as bool? ?? false,
       level1TutorialActive: json['level1TutorialActive'] as bool? ?? false,
@@ -73,6 +98,8 @@ class InProgressGame {
           json['clearDecoysTutorialActive'] as bool? ?? false,
       attemptId: json['attemptId'] as String? ?? '',
       extraMovesUsed: json['extraMovesUsed'] as bool? ?? false,
+      actionsAccepted: actionsAccepted,
+      heartCharged: json['heartCharged'] as bool? ?? false,
     );
   }
 }

@@ -38,6 +38,8 @@ class GameSessionState extends Equatable {
     this.clearDecoysTutorialActive = false,
     this.attemptId = '',
     this.extraMovesUsed = false,
+    this.actionsAccepted = 0,
+    this.heartCharged = false,
     this.landTrigger = 0,
     this.shakeTrigger = 0,
     this.revealTrigger = 0,
@@ -83,6 +85,11 @@ class GameSessionState extends Equatable {
   final String attemptId;
   final bool extraMovesUsed;
 
+  /// Accepted player actions in this attempt (0 = not started) and whether
+  /// this attempt already cost a heart. Both persist with the saved game.
+  final int actionsAccepted;
+  final bool heartCharged;
+
   bool get canUseFreeHint => hintsUsed == 0;
 
   final int landTrigger;
@@ -118,6 +125,8 @@ class GameSessionState extends Equatable {
     bool? clearDecoysTutorialActive,
     String? attemptId,
     bool? extraMovesUsed,
+    int? actionsAccepted,
+    bool? heartCharged,
     int? landTrigger,
     int? shakeTrigger,
     int? revealTrigger,
@@ -128,7 +137,9 @@ class GameSessionState extends Equatable {
     levelNumber: levelNumber ?? this.levelNumber,
     game: game ?? this.game,
     clues: clues ?? this.clues,
-    selectedValue: clearSelection ? null : (selectedValue ?? this.selectedValue),
+    selectedValue: clearSelection
+        ? null
+        : (selectedValue ?? this.selectedValue),
     selectedIsDecoy: clearSelection
         ? false
         : (selectedIsDecoy ?? this.selectedIsDecoy),
@@ -140,12 +151,13 @@ class GameSessionState extends Equatable {
     placedCell: clearPlaced ? null : (placedCell ?? this.placedCell),
     hintsUsed: hintsUsed ?? this.hintsUsed,
     clearUsedFree: clearUsedFree ?? this.clearUsedFree,
-    level1TutorialActive:
-        level1TutorialActive ?? this.level1TutorialActive,
+    level1TutorialActive: level1TutorialActive ?? this.level1TutorialActive,
     clearDecoysTutorialActive:
         clearDecoysTutorialActive ?? this.clearDecoysTutorialActive,
     attemptId: attemptId ?? this.attemptId,
     extraMovesUsed: extraMovesUsed ?? this.extraMovesUsed,
+    actionsAccepted: actionsAccepted ?? this.actionsAccepted,
+    heartCharged: heartCharged ?? this.heartCharged,
     landTrigger: landTrigger ?? this.landTrigger,
     shakeTrigger: shakeTrigger ?? this.shakeTrigger,
     revealTrigger: revealTrigger ?? this.revealTrigger,
@@ -172,6 +184,8 @@ class GameSessionState extends Equatable {
     clearDecoysTutorialActive,
     attemptId,
     extraMovesUsed,
+    actionsAccepted,
+    heartCharged,
     landTrigger,
     shakeTrigger,
     revealTrigger,
@@ -249,10 +263,10 @@ class GameController extends Notifier<GameSessionState> {
         clearUsedFree: saved.clearUsedFree,
         level1TutorialActive: saved.level1TutorialActive,
         clearDecoysTutorialActive: saved.clearDecoysTutorialActive,
-        attemptId: saved.attemptId.isEmpty
-            ? _newAttemptId()
-            : saved.attemptId,
+        attemptId: saved.attemptId.isEmpty ? _newAttemptId() : saved.attemptId,
         extraMovesUsed: saved.extraMovesUsed,
+        actionsAccepted: saved.actionsAccepted,
+        heartCharged: saved.heartCharged,
       );
       _prewarm(repository, levelNumber);
       return saved;
@@ -264,6 +278,8 @@ class GameController extends Notifier<GameSessionState> {
       clues: engine.evaluate(game),
       attemptId: _newAttemptId(),
       extraMovesUsed: false,
+      actionsAccepted: 0,
+      heartCharged: false,
     );
     _prewarm(repository, levelNumber);
     return null;
@@ -300,8 +316,17 @@ class GameController extends Notifier<GameSessionState> {
         clearDecoysTutorialActive: state.clearDecoysTutorialActive,
         attemptId: state.attemptId,
         extraMovesUsed: state.extraMovesUsed,
+        actionsAccepted: state.actionsAccepted,
+        heartCharged: state.heartCharged,
       ),
     );
+  }
+
+  /// Marks the attempt as already charged (the lose path). Kept with the
+  /// session; the saved game is deleted right after a loss.
+  void markHeartCharged() {
+    if (state.heartCharged) return;
+    state = state.copyWith(heartCharged: true);
   }
 
   /// Remember whether a tutorial is on screen, for resume.
@@ -501,6 +526,7 @@ class GameController extends Notifier<GameSessionState> {
       state = state.copyWith(
         game: next,
         clues: engine.evaluate(next),
+        actionsAccepted: state.actionsAccepted + 1,
         landTrigger: state.landTrigger + 1,
         clearHint: true,
         clearPlaced: true,
@@ -524,9 +550,7 @@ class GameController extends Notifier<GameSessionState> {
     final (next, result) = engine.clearDecoys(game, useFreeAllowance: useFree);
     if (result is DecoysCleared) {
       final usedFree = result.usedFreeAllowance;
-      state = state.copyWith(
-        clearUsedFree: state.clearUsedFree || usedFree,
-      );
+      state = state.copyWith(clearUsedFree: state.clearUsedFree || usedFree);
       _apply(next, result);
       _events.clearDecoysUsed();
       return true;
@@ -558,6 +582,8 @@ class GameController extends Notifier<GameSessionState> {
       game: next,
       clues: engine.evaluate(next),
       extraMovesUsed: true,
+      actionsAccepted: state.actionsAccepted + 1,
+      heartCharged: false,
       clearSelection: true,
       clearHeld: true,
       clearHint: true,
@@ -683,6 +709,7 @@ class GameController extends Notifier<GameSessionState> {
     state = state.copyWith(
       game: next,
       clues: nextClues,
+      actionsAccepted: state.actionsAccepted + 1,
       placedCell: placed,
       clearPlaced: placed == null,
       landTrigger: placed != null ? state.landTrigger + 1 : state.landTrigger,
@@ -734,5 +761,6 @@ class GameController extends Notifier<GameSessionState> {
 }
 
 final NotifierProvider<GameController, GameSessionState>
-    gameControllerProvider =
-    NotifierProvider<GameController, GameSessionState>(GameController.new);
+gameControllerProvider = NotifierProvider<GameController, GameSessionState>(
+  GameController.new,
+);
