@@ -1,0 +1,90 @@
+ICON 1024x1024 format=Format32bppArgb
+BG 2,3,146,A255
+COLOR q=64,0,192 n=3173
+COLOR q=96,0,224 n=2312
+COLOR q=32,0,192 n=1754
+COLOR q=256,224,0 n=1091
+COLOR q=32,0,160 n=988
+COLOR q=256,192,0 n=909
+COLOR q=96,0,192 n=727
+COLOR q=256,224,192 n=588
+COLOR q=256,256,224 n=571
+COLOR q=128,0,224 n=488
+COLOR q=0,0,160 n=452
+COLOR q=128,32,0 n=424
+CONTENT_BBOX x=0..1020 y=0..1020
+BAND y=0..end
+ASCII_BEGIN
+......bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb......
+......bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb......
+......bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb......
+......bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.....
+.....bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb....
+....bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb...
+...bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb....
+...bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb+bbbbbbbbbbbbbbbbbbbbbbbbbbbb..
+..bbbbbbbbbbbbbbbbbbbbbb+bbbbb++YY+bbb+YYYYY+b+++++bbbbbbbbbbbbbbbbbbb..
+..bbbbbbbbbbbbbbbbb++YYYYYY+bb+YYY+bbYYYYYYYY++YYYYY+Y+bbbbbbbbbbbbbbbb.
+..bbbbbbbbbbbbbbbb+YYYYYYYYY+b+YYY+b+YYYYYYYY+YYYYYYYYYbbbbbbbbbbbbbbbb.
+bbbbbbbbbbbbbbbbbbYYYYYYYYYYY++YYY++YYYYYYYY++YYYYYYYYYbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbb+YYYY++YYYYY+YYYR+YYYY++++++YYYY+++++bbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbb+YYYY+++YYYY+YYYYYYYYY+bb+b+YYYYYY+++bbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbb+YYYY+b+YYYY+YYYYYYYY+bbbbb+YYYYYYY+bbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbYYYY+b+YYYY+YYYY+YYYY+bb+b+YYYYYYY+bbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbb+YYY++YYYYY+YYYY+YYYYYYYY++YYY+++++bbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbb+YYYYYYYYY++YYYY+RYYYYYYYY+YYYYYY++bbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbWbbbbb+YYYYYYYYY+bYYYYb+YYYYYYYY+YYYYYYYYbbbbb+bbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbYYYYYYY++bbYRY+bb++YYYY++YYYYYYYY+bbbb+++bbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbYYRY++++bbb++++bbb++++++b+++++YYY+bbbb+++bbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbb++++++bbbb+YYYY++bbb++++bb++++++++bbbbbWbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbb++++++bbbbb+YYYYYYY+b+YYYY++YY++#+++bbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbb+YYYYYYYYY+bb+YYYYYYYYY++YYYY+YYYY+YYYY+b+++bbbbbbbbbbbbb
+bbbbbbbbbbbbbb+YYYYYYYYYYY++YYYYYYYYYYY+YYYYYYYYY+YYYY++YYYYbbbbbbbbbbbb
+bbbbbbbbbbbbbb+YYYYYYYYYYY++YYYY+++YYYY+YYYYYYYY++YYYYb+YYYYbbbbbbbbbbbb
+bbbbbbbbbbbbbb+YYYY+++YYYYY+YYYY+b+YYYY+YYYYYYY+b+YYYYb+YYYYbbbbbbbbbbbb
+bbbbbbbbbbbbbbbYYYYY+++YYYY+YYYY+b+YYYY+YYYYYYYbb+YYY+b+YYY+bbbbbbbbbbbb
+bbbbbbbbbbbbbbb+YYYYbb+YYYY+YYYY+++YYYY+YYYYYYY+bYYYY+bYYYY+bbbbbbbbbbbb
+bbbbbbbbbbbbbbb+YYYY+b+YYYY+YYYYYYYYYYY+YYY+YYYYbYYYY++YYYY+bbbbbbbbbbbb
+bbbbbbbbbbbbbbb+YYYY++YYYYY++YYYYYYYYY++YYY+YYYY+YYYYYYYYYYbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbYYYYYYYYYY+++YYYYYYYY+++YYY++YYYYRYYYYYYYY+bbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb+YYYYYYYYY+bb++YYYYY++b+YYY++YYYY+YYYYYYYY+bbbbbbbbbbbbb
+bbbbbbbbbbbbWbbb+YYYYYYYR++bbb+++++++bb+++++b++++++YYYYYY+bbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb+YYYR++++bbbbbbbbbbb+++bbbbbb+bbbb++++++++bbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbb++++++bbbbbbb+++++bWWW++bbbbbbbbbbb++++bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbb++bbbbbbbbbbbb++WWWWWWWWWbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbWWWWW####WWWWWbbbbbbbbbbbbbbWbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbWWWWWW+#####WWWWWWbbbbbbbbbYbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbWWWWWWWWWW##WWWWWWWWWWbbbbbb+Y+bbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbYYYYbbbbbb+WWW#####WWWWWWWWWW###WWWWbbbb+Y+bbbbbbbbbbbbbbb
+bbbbbbbbbbbbbYYYYYYbbbbwWWWW#####WWWWWWWWW#####WWWWbbbbYbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbYRYYYYY+bbbWWWWWW#+#WWWWWWWWWW#####WWWWWbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbYYYYYYYbbbWWWWWWWWWWWWWW##WWWWWWWWWWWWWWbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbYRYYYYYYbbbWWWWWWWWWWWWW#####WWWWWWWWWwwwbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbYYYYYYYRbbbWWWWWWWWWWWWW#####WWWWWWWwwwwwWbbbbb+bbbbbbbbbbbbb
+bbbbbbbbbbbYYYYRRYbbbbWWWWWWWWWWWWWW+##WWWWWWwww++wwWbbbb++bbbbbbbbbbbbb
+bbbbbbbbbbbbRRRRYbbbbbWWWWWWWWWWWWWWWWWWWWWwwwww##+wWbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbWWWWWWWWWWWWWWWWWWWWwwwww###ww+bbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbWWWWWWWWWWWWWWWWWWwwwwwww###wwbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbWWWWW+++WWWWWWWWWwww+wwww##Wwwbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbWWWW++RR+WWWWWWWwwW##wwww#Wwwwbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbWbbbbWWWW++RRRWWWWWWWww###wwwwwwwwwbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbWWWWW+RRRWWWWWWWw+###ww#+ww+wwbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbWWWWW+RRR+WWWWWww##+W+##++++wwbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbWWWWWWRRR+WWWWWwww#Ww###W+#+wwbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbWWWWWWRRWWWWWWwwwwww###+###+wbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbWWWWWWWWWWWWWWwwwww+##++##Wwbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbWWWWWWWWWWWWWWww++w++++##+++bbbbbYYYYbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbWWWWWWWWWWWWW++++#+++++#W+WbbbbYRYYYYbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbWWWWWWWWWWWW+++###+++++++bbbbYRYYYYY+bbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbWWWWWWWWWWW++####++++++bbbbYYYYYYYRRbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbWWWWWWWWW++##++++++bbbbbbYYYYYYYRbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbWWWWWWWW++#+W++++bbbbbbbYYYYYYYYbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbWWWWWW+++++++bbbbbbbbbYYYYYYYbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb+WWWW+++++bbbbbbbbbbbYYYRRYbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbwwww++#bbbbbbbbbbbbbbRRYbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+..bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.
+...bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb..
+....bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb....
+ASCII_END

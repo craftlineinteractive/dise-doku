@@ -1,0 +1,44 @@
+00:00 +0: loading E:/Craftline Interactive/dise-doku/test/audit_chest_probe_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: audit chest level 5
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] sparkles: using fallback (Unable to load asset: "assets/lottie/sparkles.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+AUDIT_CHEST level=5 texts=[A chest every 10 levels, Chest unlocks at level 11] tapTarget=false
+00:00 +1: audit chest level 12
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] sparkles: using fallback (Unable to load asset: "assets/lottie/sparkles.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+AUDIT_CHEST level=12 texts=[A chest every 10 levels, 8 levels to the chest] tapTarget=false
+00:01 +2: audit chest level 19
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] sparkles: using fallback (Unable to load asset: "assets/lottie/sparkles.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+AUDIT_CHEST level=19 texts=[A chest every 10 levels, 1 level to the chest] tapTarget=false
+00:01 +3: audit chest level 20
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] sparkles: using fallback (Unable to load asset: "assets/lottie/sparkles.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+AUDIT_CHEST level=20 texts=[A chest every 10 levels, Tap to open] tapTarget=true
+00:01 +4: audit chest level 21
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] sparkles: using fallback (Unable to load asset: "assets/lottie/sparkles.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+AUDIT_CHEST level=21 texts=[A chest every 10 levels, 9 levels to the chest] tapTarget=false
+00:01 +5: (tearDownAll)
+00:01 +5: All tests passed!

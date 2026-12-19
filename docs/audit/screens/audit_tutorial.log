@@ -1,0 +1,68 @@
+00:00 +0: loading E:/Craftline Interactive/dise-doku/test/audit_tutorial_probe_test.dart
+00:00 +0: audit level 12 tutorial rects at 360.0x640.0
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+[lottie] coins_burst: using fallback (Unable to load asset: "assets/lottie/coins_burst.json".
+The asset does not exist or has empty data.)
+[lottie] heart_break: using fallback (Unable to load asset: "assets/lottie/heart_break.json".
+The asset does not exist or has empty data.)
+[lottie] tutorial_hand: using fallback (Unable to load asset: "assets/lottie/tutorial_hand.json".
+The asset does not exist or has empty data.)
+AUDIT_TUTORIAL level=12 size=360x640 mediaQuery=360x640 overlay=[0.0,0.0 360.0x580.0 r=360.0 b=580.0] banner=[0.0,580.0 360.0x60.0 r=360.0 b=640.0] spotlight=[181.2,476.0 78.0x94.0 r=259.2 b=570.0] bubble=[24.0,360.0 312.0x112.0 r=336.0 b=472.0] hand=[198.2,564.0 44.0x44.0 r=242.2 b=608.0] bubbleOverflowBottom=-108.0 bubbleOverflowTop=-360.0
+00:00 +1: audit level 12 tutorial rects at 390.0x844.0
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+[lottie] coins_burst: using fallback (Unable to load asset: "assets/lottie/coins_burst.json".
+The asset does not exist or has empty data.)
+[lottie] heart_break: using fallback (Unable to load asset: "assets/lottie/heart_break.json".
+The asset does not exist or has empty data.)
+[lottie] tutorial_hand: using fallback (Unable to load asset: "assets/lottie/tutorial_hand.json".
+The asset does not exist or has empty data.)
+AUDIT_TUTORIAL level=12 size=390x844 mediaQuery=390x844 overlay=[0.0,0.0 390.0x784.0 r=390.0 b=784.0] banner=[0.0,784.0 390.0x60.0 r=390.0 b=844.0] spotlight=[199.2,680.0 78.0x94.0 r=277.2 b=774.0] bubble=[24.0,564.0 342.0x112.0 r=366.0 b=676.0] hand=[216.2,768.0 44.0x44.0 r=260.2 b=812.0] bubbleOverflowBottom=-108.0 bubbleOverflowTop=-564.0
+00:00 +2: audit level 12 tutorial rects at 430.0x932.0
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+[lottie] coins_burst: using fallback (Unable to load asset: "assets/lottie/coins_burst.json".
+The asset does not exist or has empty data.)
+[lottie] heart_break: using fallback (Unable to load asset: "assets/lottie/heart_break.json".
+The asset does not exist or has empty data.)
+[lottie] tutorial_hand: using fallback (Unable to load asset: "assets/lottie/tutorial_hand.json".
+The asset does not exist or has empty data.)
+AUDIT_TUTORIAL level=12 size=430x932 mediaQuery=430x932 overlay=[0.0,0.0 430.0x872.0 r=430.0 b=872.0] banner=[0.0,872.0 430.0x60.0 r=430.0 b=932.0] spotlight=[223.2,768.0 78.0x94.0 r=301.2 b=862.0] bubble=[24.0,652.0 382.0x90.0 r=406.0 b=742.0] hand=[240.2,856.0 44.0x44.0 r=284.2 b=900.0] bubbleOverflowBottom=-130.0 bubbleOverflowTop=-652.0
+00:01 +3: audit level 12 tutorial rects at 420.0x900.0
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+[lottie] coins_burst: using fallback (Unable to load asset: "assets/lottie/coins_burst.json".
+The asset does not exist or has empty data.)
+[lottie] heart_break: using fallback (Unable to load asset: "assets/lottie/heart_break.json".
+The asset does not exist or has empty data.)
+[lottie] tutorial_hand: using fallback (Unable to load asset: "assets/lottie/tutorial_hand.json".
+The asset does not exist or has empty data.)
+AUDIT_TUTORIAL level=12 size=420x900 mediaQuery=420x900 overlay=[0.0,0.0 420.0x840.0 r=420.0 b=840.0] banner=[0.0,840.0 420.0x60.0 r=420.0 b=900.0] spotlight=[217.2,736.0 78.0x94.0 r=295.2 b=830.0] bubble=[24.0,620.0 372.0x90.0 r=396.0 b=710.0] hand=[234.2,824.0 44.0x44.0 r=278.2 b=868.0] bubbleOverflowBottom=-130.0 bubbleOverflowTop=-620.0
+00:01 +4: audit level 1 tutorial rects at 360.0x640.0
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+[lottie] tutorial_hand: using fallback (Unable to load asset: "assets/lottie/tutorial_hand.json".
+The asset does not exist or has empty data.)
+AUDIT_TUTORIAL level=1 size=360x640 step=1 overlay=[0.0,0.0 360.0x580.0 r=360.0 b=580.0] bubble=[24.0,440.0 312.0x166.0 r=336.0 b=606.0] hand=[158.0,468.0 44.0x44.0 r=202.0 b=512.0] bubbleOverflowBottom=26.0
+AUDIT_TUTORIAL level=1 size=360x640 step=2 overlay=[0.0,0.0 360.0x580.0 r=360.0 b=580.0] bubble=[24.0,440.0 312.0x166.0 r=336.0 b=606.0] hand=[158.0,566.0 44.0x44.0 r=202.0 b=610.0] bubbleOverflowBottom=26.0
+00:01 +5: audit level 1 tutorial rects at 430.0x932.0
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+[lottie] tutorial_hand: using fallback (Unable to load asset: "assets/lottie/tutorial_hand.json".
+The asset does not exist or has empty data.)
+AUDIT_TUTORIAL level=1 size=430x932 step=1 overlay=[0.0,0.0 430.0x872.0 r=430.0 b=872.0] bubble=[24.0,732.0 382.0x166.0 r=406.0 b=898.0] hand=[193.0,760.0 44.0x44.0 r=237.0 b=804.0] bubbleOverflowBottom=26.0
+AUDIT_TUTORIAL level=1 size=430x932 step=2 overlay=[0.0,0.0 430.0x872.0 r=430.0 b=872.0] bubble=[24.0,732.0 382.0x144.0 r=406.0 b=876.0] hand=[193.0,858.0 44.0x44.0 r=237.0 b=902.0] bubbleOverflowBottom=4.0
+00:01 +6: All tests passed!

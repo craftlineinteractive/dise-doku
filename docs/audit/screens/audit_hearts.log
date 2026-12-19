@@ -1,0 +1,37 @@
+00:00 +0: loading E:/Craftline Interactive/dise-doku/test/audit_hearts_probe_test.dart
+00:00 +0: audit: level 11 leave without a move, and after one move
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+[lottie] coins_burst: using fallback (Unable to load asset: "assets/lottie/coins_burst.json".
+The asset does not exist or has empty data.)
+[lottie] heart_break: using fallback (Unable to load asset: "assets/lottie/heart_break.json".
+The asset does not exist or has empty data.)
+AUDIT_HEARTS openNoMove afterLeave hearts=1 saved=false heartsProvider=1
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+[lottie] coins_burst: using fallback (Unable to load asset: "assets/lottie/coins_burst.json".
+The asset does not exist or has empty data.)
+[lottie] heart_break: using fallback (Unable to load asset: "assets/lottie/heart_break.json".
+The asset does not exist or has empty data.)
+AUDIT_HEARTS oneMoveThenLeave hearts=1 saved=true savedBoardStillThere={schemaVersion: 1, level: 11, game: {schemaVersion: 3, level: {id: generated_11, rows: 4, cols: 4, holes: [[0, 2], [0, 3], [1, 2], [1, 3]], clues: [{id: row-2, side: right, line: 2, target: 11}, {id: row-3, side: left, line: 3, target: 8}, {id: col-0, side: top, line: 0, target: 4}, {id: col-1, side: top, line: 1, target: 9}, {id: col-2, side: bottom, line: 2, target: 3}, {id: col-3, side: top, line: 3, target: 3}], tray: [{v: 3, n: 2}, {v: 4, n: 2}, {v: 5, n: 1}, {v: 6, n: 1, decoy: true}], moveLimit: 13, par: 5, tier: medium, solution: [{r: 2, c: 0, v: 4}, {r: 2, c: 1, v: 4}, {r: 2, c: 2, v: 3}, {r: 3, c: 1, v: 5}, {r: 3, c: 3, v: 3}]}, dice: [{r: 2, c: 0, v: 4}], tray: [{v: 3, n: 2}, {v: 4, n: 1}, {v: 5, n: 1}, {v: 6, n: 1, decoy: true}], movesUsed: 1, bonusMoves: 0, revealedClueIds: [], history: [], status: playing}, freeHintUsed: false, clearUsedFree: false, level1TutorialActive: false, clearDecoysTutorialActive: false, attemptId: 1797336000000-1, extraMovesUsed: false}
+00:01 +1: audit: zero hearts, direct game route, heart chip not tappable
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+[lottie] coins_burst: using fallback (Unable to load asset: "assets/lottie/coins_burst.json".
+The asset does not exist or has empty data.)
+[lottie] heart_break: using fallback (Unable to load asset: "assets/lottie/heart_break.json".
+The asset does not exist or has empty data.)
+AUDIT_HEARTS directGame11AtZero loaded=true hearts=0 noHeartsDialog=false
+AUDIT_HEARTS tapHomeChip sheets=0 noHeartsDialog=false playStillVisible=true
+[lottie] heart_refill: using fallback (Unable to load asset: "assets/lottie/heart_refill.json".
+The asset does not exist or has empty data.)
+AUDIT_HEARTS homePlayAtZero noHeartsDialog=true watchAd=true refillCoins=true
+00:01 +2: audit: an ad heart leaves the running refill timer unchanged
+AUDIT_HEARTS adHeart count=2to3 nextRefillDeltaMs=0 whenReachesMaxNext=null
+00:02 +3: All tests passed!

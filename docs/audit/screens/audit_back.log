@@ -1,0 +1,29 @@
+00:00 +0: loading E:/Craftline Interactive/dise-doku/test/audit_back_nav_probe_test.dart
+00:00 +0: system back from each route after normal navigation
+AUDIT_BACK fromHome=settings before=/settings canPop=false after=/settings systemPopCalls=1
+AUDIT_BACK fromHome=shop before=/shop canPop=false after=/shop systemPopCalls=1
+AUDIT_BACK fromHome=map before=/levels canPop=false after=/levels systemPopCalls=1
+00:01 +1: system back on direct routes and overlays
+AUDIT_BACK direct route=/home before=/home canPop=false after=/home systemPopCalls=0 ui=exitToast
+AUDIT_BACK direct route=/settings before=/settings canPop=false after=/settings systemPopCalls=1 ui=none
+AUDIT_BACK direct route=/shop before=/shop canPop=false after=/shop systemPopCalls=1 ui=none
+AUDIT_BACK direct route=/credits before=/credits canPop=false after=/credits systemPopCalls=1 ui=none
+AUDIT_BACK direct route=/levels before=/levels canPop=false after=/levels systemPopCalls=1 ui=none
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] sparkles: using fallback (Unable to load asset: "assets/lottie/sparkles.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+AUDIT_BACK direct route=/level-complete/5 before=/level-complete/5 canPop=false after=/home systemPopCalls=0 ui=none
+[lottie] confetti_burst: using fallback (Unable to load asset: "assets/lottie/confetti_burst.json".
+The asset does not exist or has empty data.)
+[lottie] chest_open: using fallback (Unable to load asset: "assets/lottie/chest_open.json".
+The asset does not exist or has empty data.)
+AUDIT_BACK direct route=/game/5 before=/game/5 canPop=false after=/game/5 systemPopCalls=0 ui=leaveDialog
+AUDIT_BACK gameLeaveDialogSecondBack after=/game/5 systemPopCalls=0 dialog=false
+AUDIT_BACK settingsPrivacyDialog after=/settings systemPopCalls=0 dialogStillOpen=false
+00:02 +2: home double back
+AUDIT_BACK home firstBack systemPopCalls=0 toast=1
+AUDIT_BACK home secondBack systemPopCalls=1
+00:02 +3: All tests passed!

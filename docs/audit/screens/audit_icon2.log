@@ -1,0 +1,8 @@
+CLASS assets/dice-doku.png x yellow bbox=(160,116)..(876,948) n=35427 cream bbox=(184,256)..(866,956) n=21645
+PIXEL assets/dice-doku.png corner=1,2,139,A255 center=253,238,221,A255
+CLASS android/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png x yellow bbox=(68,50)..(368,396) n=6305 cream bbox=(132,214)..(348,394) n=3797
+PIXEL android/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png corner=1,1,142,A255 center=252,238,221,A255
+CLASS android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png x yellow bbox=(30,22)..(162,174) n=1258 cream bbox=(60,96)..(138,174) n=727
+PIXEL android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png corner=1,2,144,A255 center=252,239,222,A255
+CLASS ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png x yellow bbox=(160,116)..(876,948) n=35427 cream bbox=(184,256)..(866,956) n=21645
+PIXEL ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png corner=1,2,139,A255 center=253,238,221,A255

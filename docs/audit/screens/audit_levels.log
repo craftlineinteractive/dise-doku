@@ -1,0 +1,15 @@
+Running build hooks...Running build hooks...total=10000
+tiers={}
+hiddenLevels=1692 hiddenClues=1692 maxHidden=1 twoHidden=0 hiddenUnder16=0 firstHidden=29
+decoyLevels=2267 firstDecoy=11 decoy11to15=2 maxDecoyStacks=1
+lockedLevels=1538 maxLocked=3 firstHard=31 firstMoveLimit=11
+sections_not_45_40_15=0
+1-10: n=10 hidden=0 decoy=0 lockedLevels=5 lockedDice=8 hard=0 unlimitedMoves=10
+11-15: n=5 hidden=0 decoy=2 lockedLevels=1 lockedDice=1 hard=0 unlimitedMoves=0
+16-19: n=4 hidden=0 decoy=0 lockedLevels=0 lockedDice=0 hard=0 unlimitedMoves=0
+20-100: n=81 hidden=9 decoy=23 lockedLevels=12 lockedDice=27 hard=15 unlimitedMoves=0
+1-15: n=15 hidden=0 decoy=2 lockedLevels=6 lockedDice=9 hard=0 unlimitedMoves=10
+1-100: n=100 hidden=9 decoy=25 lockedLevels=18 lockedDice=36 hard=15 unlimitedMoves=10
+101-200: n=100 hidden=24 decoy=21 lockedLevels=20 lockedDice=34 hard=15 unlimitedMoves=0
+1-10000: n=10000 hidden=1692 decoy=2267 lockedLevels=1538 lockedDice=3019 hard=1500 unlimitedMoves=10
+hidden leak levels: [29, 37, 44, 69, 71, 78, 85, 88, 100, 110, 113, 114, 115, 120, 122, 134, 135, 136, 142, 144]
