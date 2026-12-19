@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/audio/audio_providers.dart';
 import '../../../../core/routing/app_routes.dart';
+import '../../../../core/routing/back_scope.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../shared_widgets/indicators/game_loader.dart';
@@ -35,10 +36,7 @@ class _SplashPageState extends ConsumerState<SplashPage> {
 
   Future<void> _boot() async {
     // Lottie slot: a celebration mark could load here instead of the logo.
-    await Future.wait<void>([
-      _preload(),
-      Future<void>.delayed(minimumShow),
-    ]);
+    await Future.wait<void>([_preload(), Future<void>.delayed(minimumShow)]);
     if (!mounted || _navigated) return;
     _navigated = true;
     // Home offers the daily calendar once per launch, after the brand screen.
@@ -56,16 +54,19 @@ class _SplashPageState extends ConsumerState<SplashPage> {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
 
-    return GameScaffold(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-      body: Column(
-        children: [
-          const Spacer(flex: 2),
-          GameLogo(width: (width * 0.82).clamp(240.0, 360.0)),
-          const Spacer(flex: 1),
-          const GameLoader(size: 34, color: AppColors.navy),
-          const SizedBox(height: AppSpacing.xl),
-        ],
+    return BackScope(
+      routeKey: AppRoutes.splashPath,
+      child: GameScaffold(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+        body: Column(
+          children: [
+            const Spacer(flex: 2),
+            GameLogo(width: (width * 0.82).clamp(240.0, 360.0)),
+            const Spacer(flex: 1),
+            const GameLoader(size: 34, color: AppColors.navy),
+            const SizedBox(height: AppSpacing.xl),
+          ],
+        ),
       ),
     );
   }

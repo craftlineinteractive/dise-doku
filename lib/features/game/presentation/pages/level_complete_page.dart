@@ -9,6 +9,7 @@ import '../../../../core/ads/ads_providers.dart';
 import '../../../../core/ads/interstitial_policy.dart';
 import '../../../../core/feedback/app_game_events.dart';
 import '../../../../core/routing/app_routes.dart';
+import '../../../../core/routing/back_scope.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_radii.dart';
@@ -129,7 +130,7 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
         context,
         level: next,
         onStart: () {
-          if (mounted) context.pushReplacement(AppRoutes.gameFor(next));
+          if (mounted) context.go(AppRoutes.gameFor(next));
         },
       );
       if (mounted) _leaving = false;
@@ -173,7 +174,7 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
     if (toHome) {
       context.go(AppRoutes.homePath);
     } else {
-      context.pushReplacement(AppRoutes.gameFor(next ?? widget.level + 1));
+      context.go(AppRoutes.gameFor(next ?? widget.level + 1));
     }
   }
 
@@ -246,11 +247,10 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
         !chestReady &&
         profile.chestsOpened >= ChestRewards.numberFor(widget.level);
 
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _home();
-      },
+    return BackScope(
+      routeKey: AppRoutes.levelCompleteFor(widget.level),
+      onAction: _home,
+      blocked: _leaving,
       child: GameScaffold(
         background: const FlatBackground(color: GameColors.screenFlat),
         padding: const EdgeInsets.symmetric(
@@ -261,69 +261,71 @@ class _LevelCompletePageState extends ConsumerState<LevelCompletePage>
           clipBehavior: Clip.none,
           children: [
             LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _Header(level: widget.level),
-                  _DiceParade(
-                    values: _dice,
-                    animation: _diceIn,
-                    reduceMotion: ref.watch(
-                      settingsProvider.select((s) => s.reduceMotion),
-                    ),
-                  ),
-                  _ChestCard(
-                    level: widget.level,
-                    opened: opened,
-                    ready: chestReady,
-                    bob: _chestBob,
-                    openProgress: _open,
-                    playLottie: _playChest,
-                    onLottieCompleted: _onChestLottieCompleted,
-                    onTap: chestReady ? _openChest : null,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  if (_isLastLevel)
-                    Text(
-                      l10n.allLevelsCompleted,
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.title.copyWith(
-                        color: AppColors.navy,
+              builder: (context, constraints) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      _Header(level: widget.level),
+                      _DiceParade(
+                        values: _dice,
+                        animation: _diceIn,
+                        reduceMotion: ref.watch(
+                          settingsProvider.select((s) => s.reduceMotion),
+                        ),
                       ),
-                    )
-                  else
-                    GameButton(
-                      label: l10n.levelContinue,
-                      expand: true,
-                      onPressed: _continue,
-                      semanticLabel: l10n.winNextLevelSemantics(widget.level + 1),
-                    ),
-                  const SizedBox(height: AppSpacing.sm),
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: _home,
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.sm),
-                      child: Text(
-                        l10n.commonHome,
-                        style: AppTextStyles.caption.copyWith(
-                          color: AppColors.navy.withValues(alpha: 0.7),
-                          decoration: TextDecoration.underline,
-                          decorationColor: AppColors.navy.withValues(
-                            alpha: 0.7,
+                      _ChestCard(
+                        level: widget.level,
+                        opened: opened,
+                        ready: chestReady,
+                        bob: _chestBob,
+                        openProgress: _open,
+                        playLottie: _playChest,
+                        onLottieCompleted: _onChestLottieCompleted,
+                        onTap: chestReady ? _openChest : null,
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      if (_isLastLevel)
+                        Text(
+                          l10n.allLevelsCompleted,
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.title.copyWith(
+                            color: AppColors.navy,
+                          ),
+                        )
+                      else
+                        GameButton(
+                          label: l10n.levelContinue,
+                          expand: true,
+                          onPressed: _continue,
+                          semanticLabel: l10n.winNextLevelSemantics(
+                            widget.level + 1,
+                          ),
+                        ),
+                      const SizedBox(height: AppSpacing.sm),
+                      GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: _home,
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSpacing.sm),
+                          child: Text(
+                            l10n.commonHome,
+                            style: AppTextStyles.caption.copyWith(
+                              color: AppColors.navy.withValues(alpha: 0.7),
+                              decoration: TextDecoration.underline,
+                              decorationColor: AppColors.navy.withValues(
+                                alpha: 0.7,
+                              ),
+                            ),
                           ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
-          ),
-        ),
             // One-shot confetti across the top area, above the content.
             Positioned(
               top: -AppSpacing.sm,
@@ -504,7 +506,10 @@ class _ChestCard extends StatelessWidget {
       chest = AnimatedBuilder(
         animation: Listenable.merge([bob, openProgress]),
         builder: (context, child) => Transform.scale(
-          scale: 1 + 0.08 * math.sin(bob.value * math.pi) + openProgress.value * 0.1,
+          scale:
+              1 +
+              0.08 * math.sin(bob.value * math.pi) +
+              openProgress.value * 0.1,
           child: Transform.translate(
             offset: Offset(0, -6 * math.sin(bob.value * math.pi)),
             child: child,

@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../../core/routing/app_navigation.dart';
+import '../../../../core/routing/app_routes.dart';
+import '../../../../core/routing/back_scope.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -47,24 +49,27 @@ class _CreditsPageState extends State<CreditsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return GameScaffold(
-      topBar: PageHeader(
-        title: context.l10n.creditsTitle,
-        onBack: () => context.backOrHome(),
-      ),
-      body: FutureBuilder<String>(
-        future: _future,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(
-              child: GameLoader(size: 36, color: AppColors.navy),
-            );
-          }
-          if (snapshot.hasError || snapshot.data == null) {
-            return _ErrorState(onRetry: _retry);
-          }
-          return _CreditsBody(markdown: snapshot.data!);
-        },
+    return BackScope(
+      routeKey: AppRoutes.creditsPath,
+      child: GameScaffold(
+        topBar: PageHeader(
+          title: context.l10n.creditsTitle,
+          onBack: () => context.backOrHome(),
+        ),
+        body: FutureBuilder<String>(
+          future: _future,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const Center(
+                child: GameLoader(size: 36, color: AppColors.navy),
+              );
+            }
+            if (snapshot.hasError || snapshot.data == null) {
+              return _ErrorState(onRetry: _retry);
+            }
+            return _CreditsBody(markdown: snapshot.data!);
+          },
+        ),
       ),
     );
   }
@@ -85,9 +90,7 @@ class _ErrorState extends StatelessWidget {
             Text(
               context.l10n.creditsErrorTitle,
               textAlign: TextAlign.center,
-              style: AppTextStyles.sectionTitle.copyWith(
-                color: AppColors.navy,
-              ),
+              style: AppTextStyles.sectionTitle.copyWith(color: AppColors.navy),
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
@@ -195,51 +198,50 @@ class _CreditsBody extends StatelessWidget {
         final block = blocks[index];
         return switch (block.kind) {
           _BlockKind.title => Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.md),
-              child: Center(
-                child: Text(
-                  block.text,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.title.copyWith(color: AppColors.navy),
-                ),
-              ),
-            ),
-          _BlockKind.section => Padding(
-              padding: const EdgeInsets.only(
-                top: AppSpacing.md,
-                bottom: AppSpacing.xs,
-              ),
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: Center(
               child: Text(
-                block.text.toUpperCase(),
-                style: AppTextStyles.sectionTitle.copyWith(
-                  color: AppColors.navy,
-                  fontSize: 15,
-                ),
+                block.text,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.title.copyWith(color: AppColors.navy),
               ),
             ),
+          ),
+          _BlockKind.section => Padding(
+            padding: const EdgeInsets.only(
+              top: AppSpacing.md,
+              bottom: AppSpacing.xs,
+            ),
+            child: Text(
+              block.text.toUpperCase(),
+              style: AppTextStyles.sectionTitle.copyWith(
+                color: AppColors.navy,
+                fontSize: 15,
+              ),
+            ),
+          ),
           _BlockKind.bullet => Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('•  ', style: AppTextStyles.body),
-                  Expanded(
-                    child: Text(block.text, style: AppTextStyles.body),
-                  ),
-                ],
-              ),
+            padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('•  ', style: AppTextStyles.body),
+                Expanded(child: Text(block.text, style: AppTextStyles.body)),
+              ],
             ),
-          _BlockKind.paragraph => block.text.isEmpty
-              ? const SizedBox(height: AppSpacing.sm)
-              : Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: Text(
-                    block.text,
-                    style: AppTextStyles.body.copyWith(
-                      color: AppColors.navy.withValues(alpha: 0.85),
+          ),
+          _BlockKind.paragraph =>
+            block.text.isEmpty
+                ? const SizedBox(height: AppSpacing.sm)
+                : Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                    child: Text(
+                      block.text,
+                      style: AppTextStyles.body.copyWith(
+                        color: AppColors.navy.withValues(alpha: 0.85),
+                      ),
                     ),
                   ),
-                ),
         };
       },
     );

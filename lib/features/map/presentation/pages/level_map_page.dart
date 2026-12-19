@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/game_economy_config.dart';
 import '../../../../core/routing/app_navigation.dart';
+import '../../../../core/routing/app_routes.dart';
+import '../../../../core/routing/back_scope.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radii.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -426,201 +428,206 @@ class _LevelMapPageState extends ConsumerState<LevelMapPage>
       }
     });
 
-    return GameScaffold(
-      background: FlatBackground(color: currentTheme.bgTop),
-      padding: EdgeInsets.zero,
-      topBar: ValueListenableBuilder<int>(
-        valueListenable: _section,
-        builder: (context, section, _) {
-          final done =
-              (profile.highestCompleted -
-                      (section - 1) * MapConfig.levelsPerSection)
-                  .clamp(0, MapConfig.levelsPerSection);
-          return Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              AppSpacing.sm,
-              AppSpacing.lg,
-              0,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+    return BackScope(
+      routeKey: AppRoutes.levelsPath,
+      child: GameScaffold(
+        background: FlatBackground(color: currentTheme.bgTop),
+        padding: EdgeInsets.zero,
+        topBar: ValueListenableBuilder<int>(
+          valueListenable: _section,
+          builder: (context, section, _) {
+            final done =
+                (profile.highestCompleted -
+                        (section - 1) * MapConfig.levelsPerSection)
+                    .clamp(0, MapConfig.levelsPerSection);
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.sm,
+                AppSpacing.lg,
+                0,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  PageHeader(
+                    title: l10n.mapSectionTitle(section),
+                    titleColor: currentTheme.titleOnBackground,
+                    onBack: () => context.backOrHome(),
+                    trailing: [
+                      CoinIndicator(value: profile.coins, iconSize: 15),
+                      HeartIndicator(
+                        count: unlimited
+                            ? GameEconomyConfig.maxHearts
+                            : hearts.count,
+                        max: GameEconomyConfig.maxHearts,
+                        unlimited: unlimited,
+                        size: 18,
+                      ),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                    child: Container(
+                      key: const ValueKey<String>('map-progress-pill'),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color:
+                            currentTheme.titleOnBackground ==
+                                const Color(0xFFFFFFFF)
+                            ? kMapCream.withValues(alpha: 0.18)
+                            : AppColors.navy.withValues(alpha: 0.10),
+                        borderRadius: AppRadii.pillAll,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            l10n.mapProgress(done),
+                            key: const ValueKey<String>('map-progress-text'),
+                            style: AppTextStyles.caption.copyWith(
+                              color: currentTheme.titleOnBackground,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          MapSparkleGlyph(size: 12, color: AppColors.gold),
+                          const SizedBox(width: 3),
+                          Text(
+                            l10n.mapLuckyProgress(
+                              LuckySpots.spotsForSection(section)
+                                  .where(
+                                    (s) =>
+                                        profile.luckySpotsFound.contains(s.id),
+                                  )
+                                  .length,
+                            ),
+                            key: const ValueKey<String>('map-lucky-text'),
+                            style: AppTextStyles.caption.copyWith(
+                              color: currentTheme.titleOnBackground,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            final height = constraints.maxHeight;
+            _ensureScroll(width, height);
+            final scroll = _scroll!;
+            return Stack(
+              clipBehavior: Clip.none,
               children: [
-                PageHeader(
-                  title: l10n.mapSectionTitle(section),
-                  titleColor: currentTheme.titleOnBackground,
-                  onBack: () => context.backOrHome(),
-                  trailing: [
-                    CoinIndicator(value: profile.coins, iconSize: 15),
-                    HeartIndicator(
-                      count: unlimited
-                          ? GameEconomyConfig.maxHearts
-                          : hearts.count,
-                      max: GameEconomyConfig.maxHearts,
-                      unlimited: unlimited,
-                      size: 18,
-                    ),
-                  ],
+                ListView.builder(
+                  key: const ValueKey<String>('map-list'),
+                  controller: scroll,
+                  reverse: true,
+                  scrollCacheExtent: const ScrollCacheExtent.pixels(
+                    MapConfig.cacheExtent,
+                  ),
+                  itemCount: MapConfig.chunkCount + 2,
+                  itemExtentBuilder: (index, _) {
+                    if (index == 0) return MapConfig.startCapHeight;
+                    if (index == MapConfig.chunkCount + 1) {
+                      return MapConfig.topCapHeight;
+                    }
+                    return MapConfig.chunkHeight;
+                  },
+                  itemBuilder: (context, index) {
+                    if (index == 0) {
+                      return SizedBox(
+                        key: const ValueKey<String>('map-start-cap'),
+                        height: MapConfig.startCapHeight,
+                        width: width,
+                      );
+                    }
+                    if (index == MapConfig.chunkCount + 1) {
+                      return _TopCap(
+                        width: width,
+                        allDone: allLevelsDone(profile),
+                      );
+                    }
+                    final chunkIndex = index - 1;
+                    final section =
+                        chunkIndex ~/ MapConfig.chunksPerSection + 1;
+                    final theme = themeFor(section);
+                    return AnimatedBuilder(
+                      animation: _pulse,
+                      builder: (context, _) => MapChunk(
+                        key: ValueKey<String>('map-chunk-$chunkIndex'),
+                        chunkIndex: chunkIndex,
+                        width: width,
+                        theme: theme,
+                        profile: profile,
+                        pulse: reduceMotion ? 0 : _pulse.value,
+                        gateOpen: _gateOpen,
+                        unlockSection: unlockSection,
+                        leavingLevel: _leavingLevel,
+                        popTrigger: _popTrigger,
+                        currentPopTrigger: _currentPopTrigger,
+                        onNodeTap: _openNode,
+                        onLuckyTap: _collectLucky,
+                        collectedSpotId: mapRead.lastCollectedSpotId,
+                        luckySeq: mapRead.luckySeq,
+                        showGeometry: showGeometry,
+                      ),
+                    );
+                  },
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                  child: Container(
-                    key: const ValueKey<String>('map-progress-pill'),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.md,
-                      vertical: 3,
+                _buildAvatar(width, height, reduceMotion, scroll),
+                if (_showConfetti)
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: 260,
+                    child: IgnorePointer(
+                      child: ConfettiLayer(
+                        key: ValueKey<String>('map-unlock-confetti'),
+                        autoPlay: !reduceMotion,
+                      ),
                     ),
-                    decoration: BoxDecoration(
-                      color:
-                          currentTheme.titleOnBackground ==
-                              const Color(0xFFFFFFFF)
-                          ? kMapCream.withValues(alpha: 0.18)
-                          : AppColors.navy.withValues(alpha: 0.10),
-                      borderRadius: AppRadii.pillAll,
+                  ),
+                if (_bannerSlide > 0 && unlockSection != null)
+                  Positioned(
+                    top: AppSpacing.sm,
+                    left: AppSpacing.lg,
+                    right: AppSpacing.lg,
+                    child: Center(
+                      child: SectionBanner(
+                        section: unlockSection,
+                        theme: themeFor(unlockSection),
+                        slide: _bannerSlide,
+                      ),
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          l10n.mapProgress(done),
-                          key: const ValueKey<String>('map-progress-text'),
-                          style: AppTextStyles.caption.copyWith(
-                            color: currentTheme.titleOnBackground,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        MapSparkleGlyph(size: 12, color: AppColors.gold),
-                        const SizedBox(width: 3),
-                        Text(
-                          l10n.mapLuckyProgress(
-                            LuckySpots.spotsForSection(section)
-                                .where(
-                                  (s) => profile.luckySpotsFound.contains(s.id),
-                                )
-                                .length,
-                          ),
-                          key: const ValueKey<String>('map-lucky-text'),
-                          style: AppTextStyles.caption.copyWith(
-                            color: currentTheme.titleOnBackground,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
+                  ),
+                Positioned(
+                  right: AppSpacing.lg,
+                  bottom: AppSpacing.xl,
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: _showGoCurrent,
+                    builder: (context, show, _) => show
+                        ? GoToCurrentButton(
+                            onPressed: () => _scrollTo(_currentLevel),
+                          )
+                        : const SizedBox.shrink(),
                   ),
                 ),
               ],
-            ),
-          );
-        },
-      ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final width = constraints.maxWidth;
-          final height = constraints.maxHeight;
-          _ensureScroll(width, height);
-          final scroll = _scroll!;
-          return Stack(
-            clipBehavior: Clip.none,
-            children: [
-              ListView.builder(
-                key: const ValueKey<String>('map-list'),
-                controller: scroll,
-                reverse: true,
-                scrollCacheExtent: const ScrollCacheExtent.pixels(
-                  MapConfig.cacheExtent,
-                ),
-                itemCount: MapConfig.chunkCount + 2,
-                itemExtentBuilder: (index, _) {
-                  if (index == 0) return MapConfig.startCapHeight;
-                  if (index == MapConfig.chunkCount + 1) {
-                    return MapConfig.topCapHeight;
-                  }
-                  return MapConfig.chunkHeight;
-                },
-                itemBuilder: (context, index) {
-                  if (index == 0) {
-                    return SizedBox(
-                      key: const ValueKey<String>('map-start-cap'),
-                      height: MapConfig.startCapHeight,
-                      width: width,
-                    );
-                  }
-                  if (index == MapConfig.chunkCount + 1) {
-                    return _TopCap(
-                      width: width,
-                      allDone: allLevelsDone(profile),
-                    );
-                  }
-                  final chunkIndex = index - 1;
-                  final section = chunkIndex ~/ MapConfig.chunksPerSection + 1;
-                  final theme = themeFor(section);
-                  return AnimatedBuilder(
-                    animation: _pulse,
-                    builder: (context, _) => MapChunk(
-                      key: ValueKey<String>('map-chunk-$chunkIndex'),
-                      chunkIndex: chunkIndex,
-                      width: width,
-                      theme: theme,
-                      profile: profile,
-                      pulse: reduceMotion ? 0 : _pulse.value,
-                      gateOpen: _gateOpen,
-                      unlockSection: unlockSection,
-                      leavingLevel: _leavingLevel,
-                      popTrigger: _popTrigger,
-                      currentPopTrigger: _currentPopTrigger,
-                      onNodeTap: _openNode,
-                      onLuckyTap: _collectLucky,
-                      collectedSpotId: mapRead.lastCollectedSpotId,
-                      luckySeq: mapRead.luckySeq,
-                      showGeometry: showGeometry,
-                    ),
-                  );
-                },
-              ),
-              _buildAvatar(width, height, reduceMotion, scroll),
-              if (_showConfetti)
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: 260,
-                  child: IgnorePointer(
-                    child: ConfettiLayer(
-                      key: ValueKey<String>('map-unlock-confetti'),
-                      autoPlay: !reduceMotion,
-                    ),
-                  ),
-                ),
-              if (_bannerSlide > 0 && unlockSection != null)
-                Positioned(
-                  top: AppSpacing.sm,
-                  left: AppSpacing.lg,
-                  right: AppSpacing.lg,
-                  child: Center(
-                    child: SectionBanner(
-                      section: unlockSection,
-                      theme: themeFor(unlockSection),
-                      slide: _bannerSlide,
-                    ),
-                  ),
-                ),
-              Positioned(
-                right: AppSpacing.lg,
-                bottom: AppSpacing.xl,
-                child: ValueListenableBuilder<bool>(
-                  valueListenable: _showGoCurrent,
-                  builder: (context, show, _) => show
-                      ? GoToCurrentButton(
-                          onPressed: () => _scrollTo(_currentLevel),
-                        )
-                      : const SizedBox.shrink(),
-                ),
-              ),
-            ],
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

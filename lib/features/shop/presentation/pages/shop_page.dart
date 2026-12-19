@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/purchases/product_catalog.dart';
 import '../../../../core/purchases/purchase_providers.dart';
 import '../../../../core/routing/app_navigation.dart';
+import '../../../../core/routing/app_routes.dart';
+import '../../../../core/routing/back_scope.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -115,9 +117,7 @@ class _ShopPageState extends ConsumerState<ShopPage> {
     final profile = ref.watch(profileProvider);
     final owned = ref.watch(ownedEntitlementsProvider);
     final shop = ref.watch(shopControllerProvider);
-    final animate = !ref.watch(
-      settingsProvider.select((s) => s.reduceMotion),
-    );
+    final animate = !ref.watch(settingsProvider.select((s) => s.reduceMotion));
     final l10n = context.l10n;
     final specs = [
       for (final spec in kProductCatalog)
@@ -198,9 +198,8 @@ class _ShopPageState extends ConsumerState<ShopPage> {
                   spec: spec,
                   product: shop.products[spec.id],
                   cardState: _cardState(spec, shop, owned),
-                  onBuy: () => ref
-                      .read(shopControllerProvider.notifier)
-                      .buy(spec),
+                  onBuy: () =>
+                      ref.read(shopControllerProvider.notifier).buy(spec),
                 ),
               ),
             );
@@ -208,40 +207,46 @@ class _ShopPageState extends ConsumerState<ShopPage> {
         );
     }
 
-    return GameScaffold(
-      topBar: PageHeader(
-        title: l10n.shopTitle,
-        onBack: () => context.backOrHome(),
-        trailing: [
-          CoinIndicator(
-            value: profile.coins,
-            iconSize: 16,
-            onPlus: () => showGameToast(context, l10n.toastPurchaseNotConnected),
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          GameTabBar(
-            labels: [for (final tab in ShopTab.values) shopTabLabel(l10n, tab)],
-            selectedIndex: _tab.index,
-            onSelected: (index) =>
-                setState(() => _tab = ShopTab.values[index]),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Expanded(child: body),
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: GameButton(
-              label: shop.restoring ? l10n.shopRestoring : l10n.shopRestore,
-              variant: GameButtonVariant.ghost,
-              size: GameButtonSize.small,
-              expand: true,
-              isLoading: shop.restoring,
-              onPressed: shop.restoring ? null : _restore,
+    return BackScope(
+      routeKey: AppRoutes.shopPath,
+      child: GameScaffold(
+        topBar: PageHeader(
+          title: l10n.shopTitle,
+          onBack: () => context.backOrHome(),
+          trailing: [
+            CoinIndicator(
+              value: profile.coins,
+              iconSize: 16,
+              onPlus: () =>
+                  showGameToast(context, l10n.toastPurchaseNotConnected),
             ),
-          ),
-        ],
+          ],
+        ),
+        body: Column(
+          children: [
+            GameTabBar(
+              labels: [
+                for (final tab in ShopTab.values) shopTabLabel(l10n, tab),
+              ],
+              selectedIndex: _tab.index,
+              onSelected: (index) =>
+                  setState(() => _tab = ShopTab.values[index]),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Expanded(child: body),
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: GameButton(
+                label: shop.restoring ? l10n.shopRestoring : l10n.shopRestore,
+                variant: GameButtonVariant.ghost,
+                size: GameButtonSize.small,
+                expand: true,
+                isLoading: shop.restoring,
+                onPressed: shop.restoring ? null : _restore,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

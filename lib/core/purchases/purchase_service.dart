@@ -55,6 +55,7 @@ class PurchaseService {
   void _warn(String message) => (onWarning ?? debugPrint)(message);
   bool get started => _started;
   bool get buying => _buying;
+  bool get restoring => _restoring;
   String? get buyingProductId => _buyingProductId;
 
   /// Subscribes to the gateway stream immediately. Late purchase events from
@@ -190,10 +191,7 @@ class PurchaseService {
       return;
     }
 
-    if (grants.alreadyProcessed(
-      ref.read(profileProvider),
-      record.purchaseId,
-    )) {
+    if (grants.alreadyProcessed(ref.read(profileProvider), record.purchaseId)) {
       // Already granted in an earlier run: complete so the store stops
       // delivering it, but grant nothing again.
       await _safeComplete(record);

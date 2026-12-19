@@ -8,6 +8,7 @@ import '../../../../core/config/game_economy_config.dart';
 import '../../../../core/feedback/app_game_events.dart';
 import '../../../../core/routing/app_navigation.dart';
 import '../../../../core/routing/app_routes.dart';
+import '../../../../core/routing/back_scope.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_game_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -312,11 +313,12 @@ class _GamePageState extends ConsumerState<GamePage>
   /// The newest unlock comes first, so level 12 shows Clear Decoys.
   Widget? _featureRow() {
     final all = SectionFeatureConfig.newAt(widget.level);
-    final features = [...all]..sort((a, b) {
-      final byLevel = b.unlockLevel.compareTo(a.unlockLevel);
-      if (byLevel != 0) return byLevel;
-      return all.indexOf(a).compareTo(all.indexOf(b));
-    });
+    final features = [...all]
+      ..sort((a, b) {
+        final byLevel = b.unlockLevel.compareTo(a.unlockLevel);
+        if (byLevel != 0) return byLevel;
+        return all.indexOf(a).compareTo(all.indexOf(b));
+      });
     if (features.length > 2) features.removeRange(2, features.length);
     if (features.isEmpty) return null;
     final l10n = context.l10n;
@@ -459,10 +461,7 @@ class _GamePageState extends ConsumerState<GamePage>
     if (!mounted) return;
     // The completed screen draws the level's own dice, or 3, 5, 6.
     final dice = [for (final die in game.dice.values) die.value.value];
-    context.pushReplacement(
-      AppRoutes.levelCompleteFor(session.levelNumber),
-      extra: dice,
-    );
+    context.go(AppRoutes.levelCompleteFor(session.levelNumber), extra: dice);
   }
 
   Future<void> _retry() async {
@@ -485,8 +484,7 @@ class _GamePageState extends ConsumerState<GamePage>
     // disk BEFORE the dialog is drawn, so killing the app on the lose screen
     // cannot undo the loss.
     final heartLost = ref.read(heartsProvider.notifier).loseHeart();
-    _lostHeart =
-        heartLost && widget.level >= GameEconomyConfig.firstHeartLevel;
+    _lostHeart = heartLost && widget.level >= GameEconomyConfig.firstHeartLevel;
     await _controller.clearSaved();
     await ref.read(profileProvider.notifier).flush();
     if (!mounted) return;
@@ -567,31 +565,30 @@ class _GamePageState extends ConsumerState<GamePage>
       final before = previous?.game?.status;
       final now = next.game?.status;
       if (now == GameStatus.won && before != GameStatus.won) _handleWin(next);
-      if (now == GameStatus.lost && before != GameStatus.lost) _handleLose(next);
+      if (now == GameStatus.lost && before != GameStatus.lost) {
+        _handleLose(next);
+      }
     });
 
     final view = game == null
         ? null
-        : GameStateMapper.map(
-            game,
-            session.clues,
-            hintCell: session.hintCell,
-          );
+        : GameStateMapper.map(game, session.clues, hintCell: session.hintCell);
 
     int? selectedIndex;
     final selected = session.selectedValue;
     if (view != null && selected != null) {
       final index = view.tray.slots.indexWhere(
-        (slot) => slot.value == selected.value && slot.isDecoy == session.selectedIsDecoy,
+        (slot) =>
+            slot.value == selected.value &&
+            slot.isDecoy == session.selectedIsDecoy,
       );
       if (index >= 0) selectedIndex = index;
     }
 
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _confirmLeave();
-      },
+    return BackScope(
+      routeKey: AppRoutes.gameFor(widget.level),
+      onAction: _confirmLeave,
+      blocked: _tutorialActive || _clearTutorialActive || _finishing,
       child: GameScaffold(
         background: const FlatBackground(color: GameColors.screenFlat),
         padding: const EdgeInsets.symmetric(
@@ -608,9 +605,7 @@ class _GamePageState extends ConsumerState<GamePage>
           features: view == null ? null : _featureRow(),
         ),
         body: view == null
-            ? const Center(
-                child: GameLoader(size: 36, color: AppColors.navy),
-              )
+            ? const Center(child: GameLoader(size: 36, color: AppColors.navy))
             : Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.lg),
                 child: BoardPanel(
@@ -668,7 +663,9 @@ class _GamePageState extends ConsumerState<GamePage>
                     child: BoosterBar(
                       hints: profile.boosterCount(BoosterKind.hint),
                       undos: profile.boosterCount(BoosterKind.undo),
-                      clearDecoys: profile.boosterCount(BoosterKind.clearDecoys),
+                      clearDecoys: profile.boosterCount(
+                        BoosterKind.clearDecoys,
+                      ),
                       reveals: profile.boosterCount(BoosterKind.reveal),
                       buttonSize: 50,
                       allowEmptyTaps: true,

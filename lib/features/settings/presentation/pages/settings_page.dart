@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/purchases/purchase_providers.dart';
 import '../../../../core/routing/app_navigation.dart';
+import '../../../../core/routing/app_routes.dart';
+import '../../../../core/routing/back_scope.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -64,152 +66,156 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         ? l10n.settingsLanguageSystem
         : (languageFor(locale)?.nativeName ?? locale.toLanguageTag());
 
-    return GameScaffold(
-      topBar: PageHeader(
-        title: l10n.settingsTitle,
-        onBack: () => context.backOrHome(),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: AppSpacing.xl),
-        children: [
-          StaggeredEntrance(
-            animate: animate,
-            child: GamePanel(
-              child: Column(
-                children: [
-                  SettingsRow(
-                    icon: settings.music
-                        ? AppIconType.musicOn
-                        : AppIconType.musicOff,
-                    label: l10n.settingsMusic,
-                    trailing: GameSwitch(
-                      value: settings.music,
+    return BackScope(
+      routeKey: AppRoutes.settingsPath,
+      child: GameScaffold(
+        topBar: PageHeader(
+          title: l10n.settingsTitle,
+          onBack: () => context.backOrHome(),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.only(
+            top: AppSpacing.sm,
+            bottom: AppSpacing.xl,
+          ),
+          children: [
+            StaggeredEntrance(
+              animate: animate,
+              child: GamePanel(
+                child: Column(
+                  children: [
+                    SettingsRow(
+                      icon: settings.music
+                          ? AppIconType.musicOn
+                          : AppIconType.musicOff,
                       label: l10n.settingsMusic,
-                      onChanged: controller.setMusic,
+                      trailing: GameSwitch(
+                        value: settings.music,
+                        label: l10n.settingsMusic,
+                        onChanged: controller.setMusic,
+                      ),
                     ),
-                  ),
-                  SettingsRow(
-                    icon: settings.sfx
-                        ? AppIconType.soundOn
-                        : AppIconType.soundOff,
-                    label: l10n.settingsSfx,
-                    trailing: GameSwitch(
-                      value: settings.sfx,
+                    SettingsRow(
+                      icon: settings.sfx
+                          ? AppIconType.soundOn
+                          : AppIconType.soundOff,
                       label: l10n.settingsSfx,
-                      onChanged: controller.setSfx,
+                      trailing: GameSwitch(
+                        value: settings.sfx,
+                        label: l10n.settingsSfx,
+                        onChanged: controller.setSfx,
+                      ),
                     ),
-                  ),
-                  SettingsRow(
-                    icon: AppIconType.vibration,
-                    label: l10n.settingsHaptics,
-                    subtitle: l10n.settingsHapticsSub,
-                    trailing: GameSwitch(
-                      value: settings.haptics,
+                    SettingsRow(
+                      icon: AppIconType.vibration,
                       label: l10n.settingsHaptics,
-                      onChanged: controller.setHaptics,
+                      subtitle: l10n.settingsHapticsSub,
+                      trailing: GameSwitch(
+                        value: settings.haptics,
+                        label: l10n.settingsHaptics,
+                        onChanged: controller.setHaptics,
+                      ),
                     ),
-                  ),
-                  SettingsRow(
-                    icon: AppIconType.eye,
-                    label: l10n.settingsReduceMotion,
-                    subtitle: l10n.settingsReduceMotionSub,
-                    trailing: GameSwitch(
-                      value: settings.reduceMotion,
+                    SettingsRow(
+                      icon: AppIconType.eye,
                       label: l10n.settingsReduceMotion,
-                      onChanged: controller.setReduceMotion,
+                      subtitle: l10n.settingsReduceMotionSub,
+                      trailing: GameSwitch(
+                        value: settings.reduceMotion,
+                        label: l10n.settingsReduceMotion,
+                        onChanged: controller.setReduceMotion,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          StaggeredEntrance(
-            index: 1,
-            animate: animate,
-            child: GamePanel(
-              child: Column(
-                children: [
-                  SettingsRow(
-                    icon: AppIconType.language,
-                    label: l10n.settingsLanguage,
-                    subtitle: languageName,
-                    onTap: () => showLanguageSheet(context),
-                  ),
-                  SettingsRow(
-                    icon: AppIconType.shop,
-                    label: l10n.settingsRestore,
-                    subtitle: _restoring ? l10n.shopRestoring : null,
-                    trailing: _restoring ? const GameLoader(size: 20) : null,
-                    onTap: _restoring ? null : _restore,
-                  ),
-                  const PrivacyOptionsRow(),
-                  SettingsRow(
-                    icon: AppIconType.info,
-                    label: l10n.settingsPrivacy,
-                    onTap: () => InfoDialog.show(
-                      context,
-                      title: l10n.settingsPrivacyTitle,
-                      message: l10n.settingsPrivacyBody,
+            const SizedBox(height: AppSpacing.md),
+            StaggeredEntrance(
+              index: 1,
+              animate: animate,
+              child: GamePanel(
+                child: Column(
+                  children: [
+                    SettingsRow(
+                      icon: AppIconType.language,
+                      label: l10n.settingsLanguage,
+                      subtitle: languageName,
+                      onTap: () => showLanguageSheet(context),
                     ),
-                  ),
-                  SettingsRow(
-                    icon: AppIconType.info,
-                    label: l10n.settingsTerms,
-                    onTap: () => InfoDialog.show(
-                      context,
-                      title: l10n.settingsTermsTitle,
-                      message: l10n.settingsTermsBody,
+                    SettingsRow(
+                      icon: AppIconType.shop,
+                      label: l10n.settingsRestore,
+                      subtitle: _restoring ? l10n.shopRestoring : null,
+                      trailing: _restoring ? const GameLoader(size: 20) : null,
+                      onTap: _restoring ? null : _restore,
                     ),
-                  ),
-                  SettingsRow(
-                    icon: AppIconType.coinOrStar,
-                    label: l10n.settingsRate,
-                    onTap: () => showGameToast(
-                      context,
-                      l10n.toastRatingNotConnected,
+                    const PrivacyOptionsRow(),
+                    SettingsRow(
+                      icon: AppIconType.info,
+                      label: l10n.settingsPrivacy,
+                      onTap: () => InfoDialog.show(
+                        context,
+                        title: l10n.settingsPrivacyTitle,
+                        message: l10n.settingsPrivacyBody,
+                      ),
                     ),
-                  ),
-                ],
+                    SettingsRow(
+                      icon: AppIconType.info,
+                      label: l10n.settingsTerms,
+                      onTap: () => InfoDialog.show(
+                        context,
+                        title: l10n.settingsTermsTitle,
+                        message: l10n.settingsTermsBody,
+                      ),
+                    ),
+                    SettingsRow(
+                      icon: AppIconType.coinOrStar,
+                      label: l10n.settingsRate,
+                      onTap: () =>
+                          showGameToast(context, l10n.toastRatingNotConnected),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          StaggeredEntrance(
-            index: 2,
-            animate: animate,
-            child: GameButton(
-              label: l10n.settingsResetProgress,
-              variant: GameButtonVariant.danger,
-              expand: true,
-              onPressed: () => ConfirmDialog.show(
-                context,
-                title: l10n.settingsResetTitle,
-                message: l10n.settingsResetBody,
-                confirmLabel: l10n.commonReset,
-                confirmVariant: GameButtonVariant.danger,
-                onConfirm: () {
-                  ref.read(profileProvider.notifier).resetProgress();
-                  showGameToast(
-                    context,
-                    l10n.toastProgressReset,
-                    tone: GameToastTone.info,
-                  );
-                },
+            const SizedBox(height: AppSpacing.lg),
+            StaggeredEntrance(
+              index: 2,
+              animate: animate,
+              child: GameButton(
+                label: l10n.settingsResetProgress,
+                variant: GameButtonVariant.danger,
+                expand: true,
+                onPressed: () => ConfirmDialog.show(
+                  context,
+                  title: l10n.settingsResetTitle,
+                  message: l10n.settingsResetBody,
+                  confirmLabel: l10n.commonReset,
+                  confirmVariant: GameButtonVariant.danger,
+                  onConfirm: () {
+                    ref.read(profileProvider.notifier).resetProgress();
+                    showGameToast(
+                      context,
+                      l10n.toastProgressReset,
+                      tone: GameToastTone.info,
+                    );
+                  },
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          // Version label lives only here, just above the banner slot.
-          Text(
-            l10n.settingsVersion,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.caption.copyWith(
-              color: AppColors.navy.withValues(alpha: 0.55),
+            const SizedBox(height: AppSpacing.md),
+            // Version label lives only here, just above the banner slot.
+            Text(
+              l10n.settingsVersion,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.caption.copyWith(
+                color: AppColors.navy.withValues(alpha: 0.55),
+              ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-        ],
+            const SizedBox(height: AppSpacing.sm),
+          ],
+        ),
       ),
     );
   }

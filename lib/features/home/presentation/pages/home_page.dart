@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/config/game_economy_config.dart';
 import '../../../../core/purchases/purchase_providers.dart';
 import '../../../../core/routing/app_navigation.dart';
+import '../../../../core/routing/app_routes.dart';
+import '../../../../core/routing/back_scope.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -64,8 +66,9 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   Future<void> _handleBack() async {
-    final now = DateTime.now();
-    final isSecond = _lastBackPress != null &&
+    final now = ref.read(clockProvider).now();
+    final isSecond =
+        _lastBackPress != null &&
         now.difference(_lastBackPress!) < const Duration(seconds: 2);
     if (isSecond) {
       await SystemNavigator.pop();
@@ -76,16 +79,15 @@ class _HomePageState extends ConsumerState<HomePage> {
     showGameToast(context, context.l10n.homeExitHint);
   }
 
-  Future<void> _play(int level) => startLevelWithHeartGate(
-    context: context,
-    ref: ref,
-    level: level,
-  );
+  Future<void> _play(int level) =>
+      startLevelWithHeartGate(context: context, ref: ref, level: level);
 
   @override
   Widget build(BuildContext context) {
     final profile = ref.watch(profileProvider);
-    final ownsNoAds = ref.watch(ownedEntitlementsProvider).contains('remove_ads');
+    final ownsNoAds = ref
+        .watch(ownedEntitlementsProvider)
+        .contains('remove_ads');
     final hearts = ref.watch(heartsProvider);
     // One tick per second while home is on screen and in the foreground.
     ref.watch(heartTickerProvider);
@@ -93,9 +95,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     final level = profile.currentLevel > GameEconomyConfig.totalLevels
         ? GameEconomyConfig.totalLevels
         : profile.currentLevel;
-    final animate = !ref.watch(
-      settingsProvider.select((s) => s.reduceMotion),
-    );
+    final animate = !ref.watch(settingsProvider.select((s) => s.reduceMotion));
     final width = MediaQuery.sizeOf(context).width;
     final logoHeight = (width * 0.40).clamp(132.0, 190.0);
     final unlimited = hearts.isUnlimitedAt(now);
@@ -106,12 +106,9 @@ class _HomePageState extends ConsumerState<HomePage> {
                 GameEconomyConfig.heartRefillInterval,
           );
 
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) return;
-        _handleBack();
-      },
+    return BackScope(
+      routeKey: AppRoutes.homePath,
+      onAction: _handleBack,
       child: GameScaffold(
         topBar: Row(
           children: [
@@ -160,10 +157,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             StaggeredEntrance(
               index: 1,
               animate: animate,
-              child: _PlayBlock(
-                level: level,
-                onPressed: () => _play(level),
-              ),
+              child: _PlayBlock(level: level, onPressed: () => _play(level)),
             ),
             const Spacer(flex: 1),
             StaggeredEntrance(
@@ -194,10 +188,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                     HomeRoundAction(
                       icon: AppIconType.noAds,
                       label: context.l10n.homeNoAds,
-                      onPressed: () => context.goShop(
-                        tab: 'special',
-                        product: 'remove_ads',
-                      ),
+                      onPressed: () =>
+                          context.goShop(tab: 'special', product: 'remove_ads'),
                     ),
                 ],
               ),
@@ -211,10 +203,7 @@ class _HomePageState extends ConsumerState<HomePage> {
 }
 
 class _PlayBlock extends StatelessWidget {
-  const _PlayBlock({
-    required this.level,
-    required this.onPressed,
-  });
+  const _PlayBlock({required this.level, required this.onPressed});
 
   final int level;
   final VoidCallback onPressed;
